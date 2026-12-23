@@ -1,0 +1,343 @@
+//! Host tests: `cargo test -p units --target x86_64-unknown-linux-gnu`.
+//!
+//! Most assertions are also type assertions: each `let x: Type = ...` fails to
+//! compile if an operation produces the wrong unit. Things that must *not*
+//! compile are the `compile_fail` examples in the crate docs.
+
+extern crate std;
+
+use std::format;
+
+use crate::*;
+
+/// For conversions that legitimately round (offsets, factors like 5/9).
+fn close(a: f32, b: f32) -> bool {
+    (a - b).abs() <= 1e-5 * b.abs().max(1.0)
+}
+
+#[test]
+fn ohms_law_is_exact_and_typed() {
+    const V: Millivolts = Microamps::new(19.25).mul(Kiloohms::new(4.5));
+    assert_eq!(V.as_f32(), 86.625);
+
+    let i: Microamps = Millivolts::new(86.625) / Kiloohms::new(4.5);
+    assert_eq!(i.as_f32(), 19.25);
+    let r: Kiloohms = Millivolts::new(86.625) / Microamps::new(19.25);
+    assert_eq!(r.as_f32(), 4.5);
+    let v: Volts = Ohms::new(2.0) * Amps::new(3.0);
+    assert_eq!(v.as_f32(), 6.0);
+}
+
+#[test]
+fn power_and_charge() {
+    let p: Microwatts = Millivolts::new(3700.0) * Milliamps::new(500.0);
+    assert_eq!(p.as_f32(), 1_850_000.0);
+    let i: Amps = Watts::new(10.0) / Volts::new(2.0);
+    assert_eq!(i.as_f32(), 5.0);
+    let q: Millicoulombs = Amps::new(12.0) * Milliseconds::new(10.0);
+    assert_eq!(q.as_f32(), 120.0);
+}
+
+#[test]
+fn same_unit_ops_are_plain_f32_ops() {
+    let (a, b) = (Millivolts::new(240.0), Millivolts::new(100.0));
+    assert_eq!((a + b).as_f32(), 340.0);
+    assert_eq!((a - b).as_f32(), 140.0);
+    assert_eq!((a % b).as_f32(), 40.0);
+    assert_eq!((-a).as_f32(), -240.0);
+    let doubled: Millivolts = a * 2.0;
+    assert_eq!(doubled.as_f32(), 480.0);
+    assert_eq!((2.0 * a).as_f32(), 480.0);
+    let halved: Millivolts = a / 2.0;
+    assert_eq!(halved.as_f32(), 120.0);
+
+    let mut acc = Millivolts::ZERO;
+    acc += a;
+    acc -= b;
+    acc *= 3.0;
+    acc /= 2.0;
+    assert_eq!(acc.as_f32(), 210.0);
+
+    const SUM: Millivolts = Millivolts::new(1.0)
+        .add(Millivolts::new(2.0))
+        .sub(Millivolts::new(0.5));
+    assert_eq!(SUM.as_f32(), 2.5);
+}
+
+#[test]
+fn same_unit_ratio_is_f32() {
+    let r: f32 = Volts::new(3.0) / Volts::new(1.5);
+    assert_eq!(r, 2.0);
+    let r: f32 = Feet::new(6.0) / Feet::new(3.0);
+    assert_eq!(r, 2.0);
+}
+
+#[test]
+fn conversions_round_once() {
+    assert_eq!(Millivolts::new(240.0).into_volts().as_f32(), 0.24);
+    assert_eq!(Volts::new(3.7).into_millivolts().as_f32(), 3700.0);
+    assert_eq!(Kilovolts::new(1.0).into_millivolts().as_f32(), 1.0e6);
+    assert_eq!(Feet::new(5280.0).into_miles().as_f32(), 1.0);
+    assert_eq!(Miles::new(1.0).into_feet().as_f32(), 5280.0);
+    assert_eq!(Miles::new(1.0).into_kilometers().as_f32(), 1.609_344);
+    assert_eq!(Hours::new(1.0).into_seconds().as_f32(), 3600.0);
+    assert_eq!(
+        MilesPerHour::new(1.0).into_meters_per_second().as_f32(),
+        0.447_04
+    );
+    assert_eq!(
+        KilometersPerHour::new(36.0).into_meters_per_second().as_f32(),
+        10.0
+    );
+
+    const MV: Millivolts = Volts::new(3.7).into_millivolts();
+    assert_eq!(MV.as_f32(), 3700.0);
+}
+
+#[test]
+fn temperatures() {
+    let t = Celsius::new(30.0) + Celsius::new(20.0);
+    assert_eq!(t.as_f32(), 50.0);
+    assert_eq!(t.as_kelvin().as_f32(), 323.15);
+    assert_eq!(t.as_fahrenheit().as_f32(), 122.0);
+    assert!(close(Fahrenheit::new(140.0).as_celsius().as_f32(), 60.0));
+    assert!(close(Kelvin::new(0.0).as_fahrenheit().as_f32(), -459.67));
+    assert_eq!(Kelvin::new(0.0).as_celsius().as_f32(), -273.15);
+    assert_eq!(Millikelvin::new(1500.0).as_kelvin().as_f32(), 1.5);
+
+    let avg = (Celsius::new(30.0) + Celsius::new(20.0)) / 2.0;
+    assert_eq!(avg, Celsius::new(25.0));
+    let temps = [Celsius::new(30.0), Celsius::new(20.0), Celsius::new(25.0)];
+    assert_eq!(temps.iter().sum::<Celsius>() / 3.0, Celsius::new(25.0));
+}
+
+#[test]
+fn non_decimal_products_resolve_to_declared_units() {
+    let ah: AmpHours = Amps::new(2.0) * Hours::new(1.5);
+    assert_eq!(ah.as_f32(), 3.0);
+    let mah: MilliampHours = Milliamps::new(2500.0) * Hours::new(2.0);
+    assert_eq!(mah.as_f32(), 5000.0);
+    let mah: MilliampHours = Hours::new(2.0) * Milliamps::new(2500.0);
+    assert_eq!(mah.as_f32(), 5000.0);
+    let a: Amps = AmpHours::new(3.0) / Hours::new(1.5);
+    assert_eq!(a.as_f32(), 2.0);
+    let h: Hours = AmpHours::new(3.0) / Amps::new(2.0);
+    assert_eq!(h.as_f32(), 1.5);
+
+    let kmh: KilometersPerHour = Kilometers::new(120.0) / Hours::new(1.5);
+    assert_eq!(kmh.as_f32(), 80.0);
+    let mph: MilesPerHour = Miles::new(60.0) / Hours::new(1.0);
+    assert_eq!(mph.as_f32(), 60.0);
+    let mi: Miles = MilesPerHour::new(60.0) * Hours::new(0.5);
+    assert_eq!(mi.as_f32(), 30.0);
+}
+
+#[test]
+fn area_and_speed() {
+    let a: SquareCentimeters = Centimeters::new(3.0) * Centimeters::new(4.0);
+    assert_eq!(a.as_f32(), 12.0);
+    let l: Centimeters = a / Centimeters::new(4.0);
+    assert_eq!(l.as_f32(), 3.0);
+    let a: SquareKilometers = Kilometers::new(2.0) * Kilometers::new(3.0);
+    assert_eq!(a.as_f32(), 6.0);
+    assert_eq!(SquareKilometers::new(1.0).as_square_meters().as_f32(), 1.0e6);
+
+    let v: MetersPerSecond = Meters::new(100.0) / Seconds::new(10.0);
+    assert_eq!(v.as_f32(), 10.0);
+    let d: Meters = v * Seconds::new(10.0);
+    assert_eq!(d.as_f32(), 100.0);
+    let t: Seconds = Meters::new(100.0) / v;
+    assert_eq!(t.as_f32(), 10.0);
+}
+
+#[test]
+fn helpers() {
+    let (lo, hi) = (Volts::new(2.5), Volts::new(4.2));
+    assert_eq!(Volts::new(-3.0).abs(), Volts::new(3.0));
+    assert_eq!(lo.min(hi), lo);
+    assert_eq!(lo.max(hi), hi);
+    assert_eq!(Volts::new(5.0).clamp(lo, hi), hi);
+    assert!(lo < hi);
+    assert_eq!(Volts::default(), Volts::ZERO);
+    let cells = [Volts::new(3.6), Volts::new(3.7), Volts::new(3.8)];
+    assert!(close(cells.into_iter().sum::<Volts>().as_f32(), 11.1));
+}
+
+#[test]
+fn names_and_symbols() {
+    assert_eq!(Kiloohms::SYMBOL, "kΩ");
+    assert_eq!(Microamps::SYMBOL, "µA");
+    assert_eq!(MilliampHours::SYMBOL, "mAh");
+    assert_eq!(Decavolts::SYMBOL, "daV");
+    assert_eq!(Celsius::SYMBOL, "°C");
+}
+
+#[test]
+fn display() {
+    assert_eq!(format!("{}", Millivolts::new(240.0)), "240 mV");
+    assert_eq!(format!("{:.2}", Volts::new(1.23456)), "1.23 V");
+    assert_eq!(format!("{}", Celsius::new(25.5)), "25.5 °C");
+    assert_eq!(format!("{:?}", Kiloohms::new(4.5)), "Kiloohms(4.5)");
+}
+
+#[test]
+fn as_into_and_from_agree() {
+    let mv = Millivolts::new(240.0);
+    let v = mv.as_volts(); // borrows: `mv` is still usable
+    assert_eq!(v, Volts::new(0.24));
+    assert_eq!(mv.into_volts(), v);
+    let via_into: Volts = mv.into();
+    assert_eq!(via_into, v);
+    assert_eq!(Volts::from(mv), v);
+
+    assert_eq!(mv.as_f32(), 240.0);
+    assert_eq!(mv.into_f32(), 240.0);
+    let raw: f32 = mv.into();
+    assert_eq!(raw, 240.0);
+    assert_eq!(f32::from(Celsius::new(25.0)), 25.0);
+
+    // Non-decimal units of the same quantity convert too.
+    let k: Kelvin = Celsius::new(0.0).into();
+    assert_eq!(k, Kelvin::new(273.15));
+    let s: Seconds = Hours::new(1.0).into();
+    assert_eq!(s, Seconds::new(3600.0));
+
+    const UV: Microvolts = Millivolts::new(1.5).as_microvolts();
+    assert_eq!(UV.as_f32(), 1500.0);
+}
+
+#[test]
+fn quantity_traits_accept_any_unit() {
+    fn in_volts(v: impl Voltage) -> Volts {
+        v.into_volts()
+    }
+    assert_eq!(in_volts(Millivolts::new(250.0)), Volts::new(0.25));
+    assert_eq!(in_volts(Kilovolts::new(0.5)), Volts::new(500.0));
+    // The conversion to the unit itself only exists on the trait.
+    assert_eq!(in_volts(Volts::new(3.7)), Volts::new(3.7));
+
+    fn borrowed<T: Temperature>(t: &T) -> Kelvin {
+        t.as_kelvin()
+    }
+    assert_eq!(borrowed(&Celsius::new(0.0)), Kelvin::new(273.15));
+
+    // `Into` every unit of the quantity is part of the trait.
+    fn via_into<V: Voltage>(v: V) -> Microvolts {
+        v.into()
+    }
+    assert_eq!(via_into(Millivolts::new(1.5)), Microvolts::new(1500.0));
+    assert_eq!(via_into(Microvolts::new(7.0)), Microvolts::new(7.0));
+}
+
+#[test]
+fn prefixed_celsius_keeps_the_offset() {
+    // m°C is the °C reading × 1000, still an absolute temperature.
+    let t = Millicelsius::new(25_000.0);
+    assert_eq!(t.as_celsius(), Celsius::new(25.0));
+    assert_eq!(t.as_kelvin(), Kelvin::new(298.15));
+    assert!(close(t.as_fahrenheit().as_f32(), 77.0));
+    assert_eq!(Celsius::new(-40.0).as_millicelsius(), Millicelsius::new(-40_000.0));
+    assert!(close(Kelvin::new(373.15).as_millicelsius().as_f32(), 100_000.0));
+    assert_eq!(Celsius::new(1.5).as_microcelsius(), Microcelsius::new(1.5e6));
+    assert_eq!(Kilocelsius::new(1.0).as_millicelsius(), Millicelsius::new(1.0e6));
+    let k: Kelvin = Decicelsius::new(250.0).into();
+    assert_eq!(k, Kelvin::new(298.15));
+    assert_eq!(Millicelsius::SYMBOL, "m°C");
+
+    const T: Celsius = Millicelsius::new(1500.0).into_celsius();
+    assert_eq!(T.as_f32(), 1.5);
+
+    // Same-unit arithmetic works like `Celsius`.
+    let avg = (Millicelsius::new(20_000.0) + Millicelsius::new(30_000.0)) / 2.0;
+    assert_eq!(avg, Millicelsius::new(25_000.0));
+}
+
+#[test]
+fn operations_without_a_unit_give_unknown_unit() {
+    use crate::dim::{Area, Current, Scalar, Temperature, Voltage};
+    use crate::scale::{CelsiusScale, Exp, ExpNeg, FeetScale, MilesScale};
+    use crate::unknown::ops::{Sub, Mul, Div, Rem, Add};
+
+    // `*` and `/`: no unit at the scale, no relation, no unit for a
+    // non-decimal product, no quantity for `f32 / unit`.
+    let x: UnknownUnit<Voltage, Exp<5>> = Kiloamps::new(2.0) * Hectoohms::new(3.0);
+    assert_eq!(x.into_f32(), 6.0);
+    let x: UnknownUnit<Mul<Voltage, Voltage>, Exp<0>> = Volts::new(2.0) * Volts::new(3.0);
+    assert_eq!(x.into_f32(), 6.0);
+    let x: UnknownUnit<Area, Mul<FeetScale, MilesScale>> = Feet::new(2.0) * Miles::new(3.0);
+    assert_eq!(x.into_f32(), 6.0);
+    let x: UnknownUnit<Div<Scalar, Voltage>, Exp<0>> = 1.0 / Volts::new(4.0);
+    assert_eq!(x.into_f32(), 0.25);
+    let x: UnknownUnit<Scalar, Exp<3>> = Kilovolts::new(1.0) / Volts::new(4.0);
+    assert_eq!(x.into_f32(), 0.25);
+    let x: UnknownUnit<Scalar, Div<CelsiusScale, CelsiusScale>> =
+        Celsius::new(30.0) / Celsius::new(20.0);
+    assert_eq!(x.into_f32(), 1.5);
+
+    // `+ - %` between different units: raw f32 arithmetic, typed as mixed.
+    let x: UnknownUnit<Voltage, Add<ExpNeg<3>, ExpNeg<6>>> =
+        Millivolts::new(240.0) + Microvolts::new(120.0);
+    assert_eq!(x.into_f32(), 360.0);
+    let x: UnknownUnit<Sub<Voltage, Current>, Exp<0>> = Volts::new(5.0) - Amps::new(2.0);
+    assert_eq!(x.into_f32(), 3.0);
+    let x: UnknownUnit<Temperature, Rem<CelsiusScale, Exp<0>>> =
+        Celsius::new(30.0) % Kelvin::new(7.0);
+    assert_eq!(x.into_f32(), 2.0);
+    let x: UnknownUnit<Add<Voltage, Scalar>, Exp<0>> = Volts::new(1.0) + 0.5;
+    assert_eq!(x.into_f32(), 1.5);
+    let x: UnknownUnit<Sub<Scalar, Voltage>, Exp<0>> = 2.0 - Volts::new(0.5);
+    assert_eq!(x.into_f32(), 1.5);
+
+    // Usable in `const`, through the inherent `const fn`s.
+    const SUM: UnknownUnit<Voltage, Add<ExpNeg<3>, ExpNeg<6>>> =
+        Millivolts::new(1.0).add(Microvolts::new(1.0));
+    const RAW: f32 = SUM.into_f32();
+    assert_eq!(RAW, 2.0);
+}
+
+#[test]
+fn operations_with_a_unit_stay_typed() {
+    // `f32` on either side keeps the unit, including affine and non-decimal ones.
+    let t: Celsius = 2.0 * Celsius::new(10.0);
+    assert_eq!(t, Celsius::new(20.0));
+    let t: Celsius = Celsius::new(10.0) * 2.0;
+    assert_eq!(t, Celsius::new(20.0));
+    let f: Feet = 3.0 * Feet::new(2.0);
+    assert_eq!(f, Feet::new(6.0));
+    let v: Millivolts = Millivolts::new(7.0) % Millivolts::new(4.0);
+    assert_eq!(v, Millivolts::new(3.0));
+    let v: Volts = Volts::new(1.0) - Volts::new(0.25);
+    assert_eq!(v, Volts::new(0.75));
+    let a: SquareFeet = Feet::new(10.0) * Feet::new(12.0);
+    assert_eq!(a, SquareFeet::new(120.0));
+    const MV: Millivolts = Millivolts::new(1.0).add(Millivolts::new(2.0));
+    assert_eq!(MV, Millivolts::new(3.0));
+}
+
+/// How many `f32` steps apart two values of the same sign are.
+fn steps_apart(a: f32, b: f32) -> u32 {
+    if a == b {
+        0
+    } else if a.is_sign_negative() != b.is_sign_negative() {
+        u32::MAX
+    } else {
+        a.to_bits().abs_diff(b.to_bits())
+    }
+}
+
+#[test]
+fn fahrenheit_to_celsius_stays_accurate_near_freezing() {
+    // Steps of 1/64 °F are exact in f32, so the exact answer
+    // (x - 32) * 5/9 = (i - 2048) * 5 / 576 is one correctly rounded division.
+    // Folding the offset into a single add (`x * 0.5555556 - 17.777779`)
+    // was off by up to ~100 000 steps here.
+    for i in (-460 * 64)..=(1000 * 64) {
+        let x = i as f32 / 64.0;
+        let want = ((i - 2048) * 5) as f32 / 576.0;
+        let got = Fahrenheit::new(x).as_celsius().as_f32();
+        assert!(steps_apart(got, want) <= 2, "{x} °F: got {got:?}, want {want:?}");
+    }
+    assert_eq!(Fahrenheit::new(32.0).as_celsius(), Celsius::ZERO);
+    assert_eq!(Fahrenheit::new(33.0).as_celsius(), Celsius::new(0.5555556));
+    assert_eq!(Fahrenheit::new(32.5).as_millicelsius(), Millicelsius::new(277.77777));
+}

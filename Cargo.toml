@@ -1,0 +1,11 @@
+[package]
+name = "units"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+units-macro.path = "./units-macro"
+defmt = { version = "1", optional = true }
+
+[features]
+defmt = ["dep:defmt"]
