@@ -34,5 +34,7 @@ fn main() {
     let v4: UnknownUnit<dim::Current, unknown::ops::Add<scale::ExpNeg<6>, scale::ExpNeg<3>>>= Microamps::new(13.0) + Milliamps::new(35.0);
 
     let v5 = Microvolts::new(1425.4) % Microvolts::new(13353.4);
+
+    let r = Celsius::new(10.0) / Celsius::new(5.0);
     println!("{f}");
 }

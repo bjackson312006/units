@@ -11,26 +11,17 @@ use crate::parse::Op;
 use crate::rational::Rational;
 
 pub fn emit(m: &Model) -> TokenStream {
-    let by_scale: Vec<Vec<usize>> = (0..m.quantities.len())
-        .map(|qi| units_by_scale(m, qi))
-        .collect();
+    let by_scale: Vec<Vec<usize>> = (0..m.quantities.len()).map(|qi| units_by_scale(m, qi)).collect();
     let dims = (0..m.quantities.len()).map(|qi| dim_tokens(m, qi));
     let traits = (0..m.quantities.len()).map(|qi| quantity_trait_tokens(m, qi, &by_scale[qi]));
     let named_scales = (0..m.named_scales.len()).map(|i| named_scale_tokens(m, i));
-    let units = m
-        .units
-        .iter()
-        .map(|u| unit_tokens(m, u, &by_scale[u.quantity]));
+    let units = m.units.iter().map(|u| unit_tokens(m, u, &by_scale[u.quantity]));
     let dim_table = dim_table_tokens(m);
     let scale_table = scale_table_tokens(m);
     let named_fallbacks = named_fallback_tokens(m);
 
     quote! {
-        /// Dimension markers, one per quantity.
-        ///
-        /// You never use these directly. They decide what multiplying or
-        /// dividing two units produces, so they show up in error messages, and
-        /// each one's docs list its units and relations.
+        /// Module containing dimension marker types. These never get used directly (they are for error messages and the type solver).
         pub mod dim {
             pub use crate::internal::{Dimension, Scalar};
             #(#dims)*
@@ -50,12 +41,7 @@ pub fn emit(m: &Model) -> TokenStream {
     }
 }
 
-// The three lookup tables are total over the operands (every unit, and `f32`),
-// so every operator compiles; see `src/internal.rs`. What isn't declared
-// resolves to `Product`/`Quotient`/`Sum`/`Difference`/`Remainder` and then to an
-// `UnknownUnit`.
-
-/// Every operand quantity: `Scalar` (`None`, for `f32`) and each declared one.
+/// Returns an iterator over all the quantities.
 fn operand_dims(m: &Model) -> impl Iterator<Item = Option<usize>> + Clone {
     std::iter::once(None).chain((0..m.quantities.len()).map(Some))
 }
@@ -70,21 +56,15 @@ fn dim_path(m: &Model, q: Option<usize>) -> TokenStream {
     }
 }
 
-/// `MulDimension`, `DivDimension` and `CombineDim` for every pair of operand quantities.
-/// `X op Scalar` and `X + X` are generic impls in `internal.rs`.
+/// Generate `MulDimension`, `DivDimension`, and `CombineDim` for every pair of operand quantities.
 fn dim_table_tokens(m: &Model) -> TokenStream {
-    let rules: HashMap<(Op, usize, usize), Option<usize>> = m
-        .dim_rules
-        .iter()
-        .map(|r| ((r.op, r.lhs, r.rhs), r.out))
-        .collect();
+    let rules: HashMap<(Op, usize, usize), Option<usize>> = m.dim_rules.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect();
     let mut out = TokenStream::new();
     for l in operand_dims(m) {
         for r in operand_dims(m) {
             let (lp, rp) = (dim_path(m, l), dim_path(m, r));
             if let Some(b) = r {
                 let (mul, div) = match l {
-                    // `f32 * Volts` is volts; `f32 / Volts` has no quantity.
                     None => (rp.clone(), quote!(crate::unknown::ops::Div<#lp, #rp>)),
                     Some(a) => (
                         rules.get(&(Op::Mul, a, b)).map_or_else(
@@ -114,14 +94,9 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
     out
 }
 
-/// `MulScale`, `DivScale` and `CombineScale` for every pair of operand scales.
-/// `S + S` is a generic impl in `internal.rs`.
+/// Generate `MulScale`, `DivScale`, and `CombineScale` for every pair of operand scales.
 fn scale_table_tokens(m: &Model) -> TokenStream {
-    let rows: HashMap<(Op, ScaleRef, ScaleRef), ScaleRef> = m
-        .scale_rows
-        .iter()
-        .map(|r| ((r.op, r.lhs, r.rhs), r.out))
-        .collect();
+    let rows: HashMap<(Op, ScaleRef, ScaleRef), ScaleRef> = m.scale_rows.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect();
     let mut out = TokenStream::new();
     for &l in &m.operand_scales {
         for &r in &m.operand_scales {
@@ -161,7 +136,6 @@ fn named_fallback_tokens(m: &Model) -> TokenStream {
         for &s in &scales {
             let taken = match q {
                 Some(q) => declared.contains(&(q, s)),
-                // `Scalar` at `Exp<0>` is `f32`, in `internal.rs`.
                 None => s == ScaleRef::Exp(0),
             };
             if !taken {
@@ -192,13 +166,10 @@ fn named_fallback_tokens(m: &Model) -> TokenStream {
     out
 }
 
-/// The units of quantity `qi`, largest first (`Exavolts` … `Volts` …
-/// `Attovolts`), which is the order their conversion methods are listed in.
-/// Units with the same factor (`Kelvin`, `Celsius`) keep declaration order.
+/// Get a vec of quantity `qi`'s units.
 fn units_by_scale(m: &Model, qi: usize) -> Vec<usize> {
     let mut units = m.quantities[qi].units.clone();
     units.sort_by(|&a, &b| {
-        // Factors are positive, so `b / a < 1` means `a` is larger.
         match m.units[b].factor.div(m.units[a].factor) {
             Some(r) => r.num.cmp(&r.den),
             None => Ordering::Equal,
@@ -207,12 +178,12 @@ fn units_by_scale(m: &Model, qi: usize) -> Vec<usize> {
     units
 }
 
-/// `MilliampHours` → `milliamp_hours`, for `as_milliamp_hours()`.
+/// Turns CamelCase into snake_case
 fn snake(name: &Ident) -> String {
     words(&name.to_string()).replace(' ', "_")
 }
 
-/// `as_millivolts` and `into_millivolts`.
+/// Returns `as_...` and `into_...` names for unit `u`.
 fn conversion_names(u: &Unit) -> (Ident, Ident) {
     let snake = snake(&u.name);
     (
@@ -221,7 +192,7 @@ fn conversion_names(u: &Unit) -> (Ident, Ident) {
     )
 }
 
-/// The doc line of a conversion to `u`.
+/// Returns rustdoc for conversion to unit `u`.
 fn conversion_doc(u: &Unit) -> String {
     let factor = u.factor.describe();
     if factor == "1" {
@@ -231,8 +202,7 @@ fn conversion_doc(u: &Unit) -> String {
     }
 }
 
-/// The body and docs of a conversion method from `from` to `to`: the
-/// arithmetic, written out, such as `Volts(self.0 / 1000.0)`.
+/// Generates the body and rustdocs for the conversion method between `from` to `to`.
 fn conversion_body(from: &Unit, to: &Unit) -> (TokenStream, String) {
     let ty = &to.name;
     match conversion_expr(from, to, quote!(self.0)) {
@@ -247,55 +217,23 @@ fn conversion_body(from: &Unit, to: &Unit) -> (TokenStream, String) {
     }
 }
 
-/// The arithmetic that converts `x`, a value stored in `from`, to `to`: as
-/// tokens, and as text for the docs (`x / 1000.0`, `(x - 32.0) * 0.5555556`).
-///
-/// The conversion is `y = x × k + b`. Two choices keep its rounding small:
-///
-/// - **Divide or multiply.** Converting to a larger unit by an exact integer
-///   `n` divides by `n`: an exact divisor rounds once (5280 ft is exactly
-///   1 mi), while multiplying by an inexact `1/n` would round twice. Every
-///   other factor multiplies, and a factor of exactly 1 is left out.
-/// - **Where the offset goes.** `x × k + b` rounds `x × k` and then adds `b`,
-///   which cancels badly when the result is near zero (32 °F as °C:
-///   `x * 0.5555556 - 17.777779` turns 33 °F into `0.55555534` instead of
-///   `0.5555556`). So when the source value that maps to zero, `x0 = −b / k`,
-///   is exactly an `f32`, the offset is subtracted first instead:
-///   `(x - 32.0) * 0.5555556`. That subtraction is exact for ordinary values,
-///   leaving a single rounding, and `x0` converts to exactly zero. Otherwise
-///   (`x0` is inexact, as for °C → °F) it stays `x * 1.8 + 32.0`.
-///
-/// Each constant is the correctly rounded `f32` of the exact value, so the
-/// run-time work is one subtract or add and one multiply or divide at most.
-fn conversion_expr(
-    from: &Unit,
-    to: &Unit,
-    x: TokenStream,
-) -> Result<(TokenStream, String), String> {
+/// Generates the arithmetic to convert `x` (a value stored in `from`) to `to`.
+fn conversion_expr(from: &Unit, to: &Unit, x: TokenStream) -> Result<(TokenStream, String), String> {
     let fail = |what: &str| {
         format!(
             "converting `{}` to `{}`: the {what} doesn't fit in the exact arithmetic or in an `f32`",
             from.name, to.name
         )
     };
-    // SI value = x × F + O, so in `to`: x × Ff/Ft + (Of − Ot)/Ft.
     let k = from.factor.div(to.factor).ok_or_else(|| fail("factor"))?;
-    let offset = from
-        .offset
-        .sub(to.offset)
-        .and_then(|o| o.div(to.factor))
-        .ok_or_else(|| fail("offset"))?;
-    // With k = 1 both forms are the same single add.
+    let offset = from.offset.sub(to.offset).and_then(|o| o.div(to.factor)).ok_or_else(|| fail("offset"))?;
     let shift = if offset.is_zero() || k == Rational::ONE {
         None
     } else {
-        offset
-            .neg()
-            .and_then(|minus_b| minus_b.div(k))
-            .filter(|x0| x0.exact_f32().is_some())
+        offset.neg().and_then(|minus_b| minus_b.div(k)).filter(|x0| x0.exact_f32().is_some())
     };
 
-    // `+ c` or `- c` for a nonzero constant, as tokens and text.
+    // Returns `+ c` or `- c` for a nonzero constant, both as tokens and text
     let signed = |value: Rational| -> Result<(TokenStream, String), String> {
         let magnitude = Rational { num: value.num.abs(), den: value.den };
         let (lit, lit_text) = f32_literal(magnitude).ok_or_else(|| fail("offset"))?;
@@ -330,35 +268,29 @@ fn conversion_expr(
     Ok((tokens, text))
 }
 
-/// A correctly rounded `f32` literal for a positive `r`, in its shortest form
-/// (`1000.0`, `1.609344`, `1e-5`), and that text. `None` if it overflows or
-/// underflows `f32`.
+/// Turns a `Rational` into a correctly-rounded `f32`. Returns it in both tokens and text. If this returns `None`, it means that the `Rational` overflows/underflows an `f32`.
 fn f32_literal(r: Rational) -> Option<(TokenStream, String)> {
     let value = r.to_f32();
     if !value.is_finite() || value == 0.0 {
         return None;
     }
-    // `{:?}` is the shortest text that parses back to exactly `value`.
     let text = format!("{value:?}");
     let lit = syn::LitFloat::new(&text, proc_macro2::Span::call_site());
     Some((quote!(#lit), text))
 }
 
-/// `pub trait Voltage`: implemented by every unit of the quantity, with one
-/// `as_*` and one `into_*` method per unit, and `Into` each unit as a
-/// supertrait.
+/// Returns quantity trait implementation for quantity `qi`.
 fn quantity_trait_tokens(m: &Model, qi: usize, units: &[usize]) -> TokenStream {
     let q = &m.quantities[qi];
     let name = &q.name;
     let attrs = &q.attrs;
     let quantity_words = words(&name.to_string());
     let doc = format!(
-        "\n\nImplemented by every {quantity_words} unit, so generic code can accept any of them.\n\n\
-         There is one `as_*` (copying) and one `into_*` (consuming) method per {quantity_words} \
-         unit, and `Into` every {quantity_words} unit is guaranteed. The unit types also have \
-         the conversions as inherent `const fn`s, which these methods delegate to; call those \
-         directly in `const` code. The units are listed on \
-         [`dim::{name}`](crate::dim::{name})."
+        "\n\nThis trait is implemented by every {quantity_words} unit.\n\n\
+         This trait provides one `as_*` (copying) and one `into_*` (consuming) method per {quantity_words} \
+         unit. This trait also provides `Into` impls every {quantity_words} unit.\n\n# Note\n All these trait methods do
+         is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
+         const-compatible inherent methods."
     );
     let unit_names = units.iter().map(|&ui| &m.units[ui].name);
     let as_fns = units.iter().map(|&ui| {
@@ -392,9 +324,7 @@ fn quantity_trait_tokens(m: &Model, qi: usize, units: &[usize]) -> TokenStream {
 fn scale_path(m: &Model, s: ScaleRef) -> TokenStream {
     match s {
         ScaleRef::Exp(e) => {
-            // A bare non-negative literal: rust-analyzer can't evaluate a
-            // negative const argument or a `{ ... }` block on 32-bit targets.
-            // See `ExpNeg` in `src/internal.rs`.
+            // Delegate to either ExpNeg or Exp depending on sign of exponent.
             let abs = proc_macro2::Literal::u8_unsuffixed(e.unsigned_abs());
             if e < 0 {
                 quote!(crate::internal::ExpNeg<#abs>)
@@ -409,7 +339,7 @@ fn scale_path(m: &Model, s: ScaleRef) -> TokenStream {
     }
 }
 
-/// `MilliampHours` → `milliamp hours`.
+/// Convert CamelCase to normal words (e.g., "MilliampHours" to "milliamp hours")
 fn words(name: &str) -> String {
     let mut out = String::new();
     for (i, c) in name.chars().enumerate() {
@@ -421,11 +351,9 @@ fn words(name: &str) -> String {
     out
 }
 
-fn unit_link(u: &Unit) -> String {
-    format!("[`{0}`](crate::{0})", u.name)
-}
+fn unit_link(u: &Unit) -> String { format!("[`{0}`](crate::{0})", u.name) }
 
-/// One line saying what a unit is, relative to its quantity's SI unit.
+/// Returns a rustdoc saying what a unit is relative to the quantity's SI unit
 fn definition(m: &Model, u: &Unit) -> String {
     let quantity = &m.quantities[u.quantity];
     let base = quantity.base.map(|b| &m.units[b]);
@@ -433,7 +361,7 @@ fn definition(m: &Model, u: &Unit) -> String {
         (Some(b), _) if std::ptr::eq(b, u) => "coherent SI unit".to_owned(),
         (Some(b), Some(def)) => format!("{} = {def}, x in {}", b.symbol, u.symbol),
         (Some(b), None) if !u.offset.is_zero() => format!(
-            "{} = x × {} + {}, x in {}",
+            "{} = x ⋅ {} + {}, x in {}",
             b.symbol,
             u.factor.describe(),
             u.offset.describe(),
@@ -446,7 +374,7 @@ fn definition(m: &Model, u: &Unit) -> String {
             } else {
                 format!(" + {}", u.offset.describe())
             };
-            format!("SI value = x × {}{offset}", u.factor.describe())
+            format!("SI value = x ⋅ {}{offset}", u.factor.describe())
         }
     }
 }
@@ -456,8 +384,7 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
     let name = &q.name;
     let attrs = &q.attrs;
     let mut doc = format!(
-        "\n\nDimension marker for {}. It only shows up in error messages; use the unit types, \
-         or the [`{name}`](crate::{name}) trait to accept any of them.\n\n\
+        "\n\nDimension marker type for {}. This is used by the type system and for error messages. You should not need to use this directly.\n\n\
          # Units\n\n| Type | Symbol | Definition |\n|---|---|---|\n",
         words(&name.to_string())
     );
@@ -476,7 +403,7 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
     }
     let has_offset = q.units.iter().any(|&ui| !m.units[ui].offset.is_zero());
     let except = if has_offset {
-        "; not for units with an offset, like °C"
+        ". Units with an offset (e.g., °C) do not use this."
     } else {
         ""
     };
@@ -493,11 +420,7 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
 fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
     let named_scale = &m.named_scales[i];
     let name = &named_scale.name;
-    let users: Vec<String> = named_scale
-        .units
-        .iter()
-        .map(|&u| unit_link(&m.units[u]))
-        .collect();
+    let users: Vec<String> = named_scale.units.iter().map(|&u| unit_link(&m.units[u])).collect();
     let offset = if named_scale.offset.is_zero() {
         String::new()
     } else {
@@ -516,8 +439,7 @@ fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
     }
 }
 
-/// One unit type with its methods and impls. `siblings` is every unit of the
-/// same quantity (including `u`), largest first.
+/// Returns the implementation for a unit type `u` (including its methods and impls). `siblings` must be every unit type of the same quantity (including `u`). Order `siblings` by largest first.
 fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let name = &u.name;
     let quantity = &m.quantities[u.quantity];
@@ -527,7 +449,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let suffix = format!(" {symbol}");
     let attrs = &u.attrs;
     let plural = words(&name.to_string());
-    let quantity_words = words(&dim.to_string());
+    let proc_macroquantity_words = words(&dim.to_string());
 
     let doc = format!(
         "Represents an `f32` in units of {plural}.\n\n\
@@ -539,14 +461,10 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
          should just be thought of as an `f32`.",
     );
     let zero_doc = format!("Zero {plural}.");
-    let new_doc = format!("Types `value` as {plural}.\n\n# Parameters\n* `value` - Raw `f32`. Should be in {plural}.");
-    let raw_doc = format!("Gets the raw `f32` value (in {plural}).\n\nThis does not perform any conversions, since this type is just an `f32` wrapper.");
+    let new_doc = format!("Types `value` as {plural}. This is a zero-cost operation.\n\n# Parameters\n* `value` - Raw `f32`. Should be in {plural}.");
+    let raw_doc = format!("Gets the raw `f32` value (in {plural}).\n\nThis does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.");
 
-    let others: Vec<&Unit> = siblings
-        .iter()
-        .map(|&i| &m.units[i])
-        .filter(|o| !std::ptr::eq(*o, u))
-        .collect();
+    let others: Vec<&Unit> = siblings.iter().map(|&i| &m.units[i]).filter(|o| !std::ptr::eq(*o, u)).collect();
     let as_methods = others.iter().map(|target| {
         let (as_name, _) = conversion_names(target);
         let ty = &target.name;
@@ -665,9 +583,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
         /// Arithmetic.
         impl #name {
             /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
-            ///
-            /// The same unit gives the same unit; anything else gives an
-            /// [`UnknownUnit`](crate::UnknownUnit).
             #[inline]
             #[must_use]
             pub const fn add<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -678,9 +593,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
 
             /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
-            ///
-            /// The same unit gives the same unit; anything else gives an
-            /// [`UnknownUnit`](crate::UnknownUnit).
             #[inline]
             #[must_use]
             pub const fn sub<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -691,9 +603,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
 
             /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
-            ///
-            /// The same unit gives the same unit; anything else gives an
-            /// [`UnknownUnit`](crate::UnknownUnit).
             #[inline]
             #[must_use]
             pub const fn rem<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -714,9 +623,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// 
             /// ### Parameters
             /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
-            ///
-            /// The resulting type will be whatever unit results from this operation, or an
-            /// [`UnknownUnit`](crate::UnknownUnit) if no unit fits.
             #[inline]
             #[must_use]
             pub const fn mul<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::MulBy<R>>::Output
@@ -730,9 +636,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// 
             /// # Parameters
             /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
-            ///
-            /// The resulting type will be whatever unit results from this operation, or an
-            /// [`UnknownUnit`](crate::UnknownUnit) if no unit fits.
             #[inline]
             #[must_use]
             pub const fn div<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::DivBy<R>>::Output
@@ -797,9 +700,6 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
 
         #(#from_impls)*
 
-        // Every operator takes any unit or `f32`. The same unit gives the same
-        // unit (`+ - %`) and products/quotients give the unit that makes the raw
-        // result correct; anything else gives an `UnknownUnit`.
         impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for #name
         where
             Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
