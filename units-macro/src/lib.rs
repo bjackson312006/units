@@ -1,19 +1,6 @@
-//! Code generator for the `units` crate. Not meant to be used anywhere else.
-//!
-//! [`quantities!`] reads every quantity, unit and relation of the crate in one
-//! place. It can then do the work a `macro_rules!` macro can't:
-//!
-//! - Build prefixed names (`Volts` + `milli` → `Millivolts`, `mV`).
-//! - Evaluate unit definitions like `(x + 459.67) * 5 / 9` exactly, as
-//!   rationals, and decide whether a unit is a plain power of ten (`Exp<E>`)
-//!   or needs its own scale marker.
-//! - Generate the scale multiplication table for exactly the scales in use,
-//!   including non-decimal products (`Miles / Hours` → `MilesPerHour`).
-//! - Expand each relation (`Voltage = Current * Resistance`) into all four
-//!   dimension rules.
-//! - Write the rustdoc for every type.
-//! - Reject mistakes (unknown prefix, two units with the same scale,
-//!   conflicting relations) with an error at the offending token.
+//! This crate handles the codegen for the `units` crate. It isn't meant to be used anywhere else. It basically
+//! just provides a big proc macro ([`quantities!`]) that lets you define quantities and relations. Reference the docs on the
+//! [`quantities!`] macro for specific syntax.
 
 mod emit;
 mod model;
@@ -22,44 +9,107 @@ mod rational;
 
 use proc_macro::TokenStream;
 
-/// Declares the quantities, units and relations of the `units` crate.
-///
-/// Must be invoked exactly once, inside the `units` crate. The generated code
-/// refers to `crate::internal`.
-///
+/// This is a macro that allows you to declare the quantities, units, and relations for the `units` crate. Obviously, it is only meant to be used inside the `units` crate and will not work
+/// elsewhere. It must only be invoked once.
+/// 
 /// # Syntax
-///
 /// ```text
 /// /// Doc comment for the quantity (goes on its dimension marker).
 /// quantity Voltage {
 ///     /// Optional extra docs for this unit.
-///     Volts "V", prefixes: all;                    // factor 1: the coherent SI unit
+///     Volts "V", prefixes: all;                    // Normal SI unit. <Unit Name>, <Symbol>, <Prefixes to generate>
 /// }
 /// quantity Length {
-///     Meters "m", prefixes: [kilo, centi, milli];  // only these prefixes
-///     Feet "ft" = x * 0.3048;                      // SI value = x * 0.3048, x = stored value
+///     Meters "m", prefixes: [kilo, centi, milli];  // Normal SI unit, but only generate a subset of prefixes
+///     Feet "ft" = x * 0.3048;                      // We can define non-SI units with the snytax "SI Value = x * <conversion factor>". This line specifically means "Meters = Feet * 0.3048".
+///                                                  // The macro infers that `Meters` is the SI unit because it does not have a `= ...` definition.
 /// }
 /// quantity Temperature {
-///     Kelvin "K";
-///     Fahrenheit "°F" = (x + 459.67) * 5 / 9;      // affine units are fine too
+///     Kelvin "K", prefixes: all;
+///     Celsius "°C" = x + 273.15, prefixes: all;    // Affine units can be defined as well. You can also use `prefixes` with units that have `= ...` definitions.
+///     Fahrenheit "°F" = (x + 459.67) * 5 / 9;
 /// }
-/// relation Voltage = Current * Resistance;         // or `A / B`
+/// 
+/// // You can define relations between quantities. This allows the type system to map the correct units onto the results of certain operations.
+/// relation Voltage = Current * Resistance;
+/// relation Power = Voltage * Current;
+/// relation Charge = Current * Time;
+/// relation Area = Length * Length;
+/// relation Speed = Length / Time;
 /// ```
+/// 
+/// Here is a full example of how the macro could be used:
+/// ```rust,no_run
+/// units_macro::quantities! {
+///     /// Electric potential difference.
+///     quantity Voltage {
+///         Volts "V", prefixes: all;
+///     }
 ///
-/// A unit's definition is an expression in `x`, the stored value, giving the
-/// value in the quantity's coherent SI unit. It may use `x`, number literals,
-/// `+ - * /` and parentheses, and must be linear in `x`. Numbers are read
-/// exactly as decimals, so `0.3048` is exactly 3048/10000. Without a
-/// definition, a unit is `x`, i.e. the coherent SI unit itself.
+///    /// Electric current.
+///     quantity Current {
+///         Amps "A", prefixes: all;
+///     }
 ///
-/// `prefixes:` adds one unit per SI prefix (`all`, or a list such as
-/// `[milli, micro]`). The prefixed name is the prefix followed by the unit
-/// name (`Kilo` + `ohms` → `Kiloohms`), and the symbol is the prefix symbol
-/// followed by the unit symbol (`k` + `Ω` → `kΩ`).
+///     /// Electrical resistance.
+///     quantity Resistance {
+///         Ohms "Ω", prefixes: all;
+///    }
 ///
-/// Prefixes work on units with an offset too. The prefix scales the stored
-/// value and the offset stays as declared, so `Celsius "°C" = x + 273.15,
-/// prefixes: [milli]` gives `Millicelsius`, with K = x × 10⁻³ + 273.15.
+///     /// Power.
+///     quantity Power {
+///         Watts "W", prefixes: all;
+///     }
+///
+///     /// Duration.
+///     quantity Time {
+///         Seconds "s", prefixes: all;
+///         Hours "h" = x * 3600;
+///     }
+///
+///     /// Electric charge.
+///     quantity Charge {
+///         Coulombs "C", prefixes: all;
+///         AmpHours "Ah" = x * 3600, prefixes: [milli];
+///     }
+///
+///     /// Thermodynamic temperature.
+///     quantity Temperature {
+///         Kelvin "K", prefixes: all;
+///         Celsius "°C" = x + 273.15, prefixes: all;
+///         Fahrenheit "°F" = (x + 459.67) * 5 / 9;
+///     }
+///
+///     /// Length.
+///     quantity Length {
+///         Meters "m", prefixes: all;
+///         Feet "ft" = x * 0.3048;
+///         Miles "mi" = x * 1609.344;
+///     }
+///
+///     /// Area.
+///     quantity Area {
+///         SquareMeters "m²";
+///         SquareKilometers "km²" = x * 1e6;
+///         SquareCentimeters "cm²" = x * 1e-4;
+///         SquareMillimeters "mm²" = x * 1e-6;
+///         SquareFeet "ft²" = x * 0.09290304;
+///     }
+///
+///     /// Speed.
+///     quantity Speed {
+///         MetersPerSecond "m/s";
+///         KilometersPerHour "km/h" = x / 3.6;
+///         MilesPerHour "mph" = x * 0.44704;
+///     }
+///
+///     relation Voltage = Current * Resistance;
+///     relation Power = Voltage * Current;
+///     relation Charge = Current * Time;
+///     relation Area = Length * Length;
+///     relation Speed = Length / Time;
+/// }
+/// ```
 #[proc_macro]
 pub fn quantities(input: TokenStream) -> TokenStream {
     let input = syn::parse_macro_input!(input as parse::Input);

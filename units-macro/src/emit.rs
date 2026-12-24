@@ -209,7 +209,7 @@ fn conversion_body(from: &Unit, to: &Unit) -> (TokenStream, String) {
         Ok((expr, text)) => (
             quote!(#ty(#expr)),
             format!(
-                "{}\n\nComputes `{text}`, where `x` is the stored value.",
+                "{}\n\nComputes `{text}`.",
                 conversion_doc(to)
             ),
         ),
@@ -244,7 +244,7 @@ fn conversion_expr(from: &Unit, to: &Unit, x: TokenStream) -> Result<(TokenStrea
         })
     };
 
-    let (mut tokens, mut text) = (x, String::from("x"));
+    let (mut tokens, mut text) = (x, String::from("self"));
     if let Some(x0) = shift {
         let (term, term_text) = signed(x0.neg().ok_or_else(|| fail("offset"))?)?;
         tokens = quote!((#tokens #term));
@@ -449,7 +449,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let suffix = format!(" {symbol}");
     let attrs = &u.attrs;
     let plural = words(&name.to_string());
-    let proc_macroquantity_words = words(&dim.to_string());
+    let _proc_macroquantity_words = words(&dim.to_string());
 
     let doc = format!(
         "Represents an `f32` in units of {plural}.\n\n\

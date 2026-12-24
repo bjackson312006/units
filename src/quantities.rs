@@ -32,7 +32,7 @@ units_macro::quantities! {
     /// Electric charge.
     quantity Charge {
         Coulombs "C", prefixes: all;
-        AmpHours "Ah" = x * 3600, prefixes: [milli];
+        AmpHours "Ah" = x * 3600, prefixes: [atto, femto, pico, nano, micro, milli, centi, deci, deca, hecto, kilo, mega, giga, tera, peta];
     }
 
     /// Thermodynamic temperature.
