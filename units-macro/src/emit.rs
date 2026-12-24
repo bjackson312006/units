@@ -534,7 +534,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
          This type is just an `f32`, but with stronger typing and built-in conversion methods. You can 
          use it in arithmetic with other unit types. The type system will output the correct resulting
          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
-         will be an [`UnknownUnit`](crate::UnknownUnit), whose raw `f32` you only get by acknowledging it with `into_f32()`.\n\n# Note\nNo conversions will ever be performed implicitly/under-the-hood for this
+         will be an [`UnknownUnit`](crate::UnknownUnit).\n\n# Note\nNo conversions will ever be performed implicitly/under-the-hood for this
          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
          should just be thought of as an `f32`.",
     );

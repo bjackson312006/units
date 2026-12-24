@@ -311,6 +311,7 @@ impl Model {
 
         // Make same-quantity ratios just be f32
         // u_TODO probably have a dedicated Ratio quantity for this eventually, maybe with Ratio and Percentage types?
+        // ACTUALLY nvm i don't want to do that this is simpler
         for (qi, q) in self.quantities.iter().enumerate() {
             let text = format!("{0} / {0} = f32", q.name);
             add(Op::Div, qi, qi, None, q.name.span(), &text)?;

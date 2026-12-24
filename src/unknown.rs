@@ -3,7 +3,7 @@ use crate::internal::{Dimension, Raw, Scale};
 
 /// This is a type that may be returned by the type system when no unit exists to express the result of an operation.
 /// 
-/// The `D` parameter (a [`Dimension`](crate::dim::Dimension)) expresses the dimension of the result (e.g., `Voltage`, `Current`), and the `S` parameter (a [`Scale`](crate::scale::Scale)) expresses the scale
+/// The `D` parameter (a [`Dimension`]) expresses the dimension of the result (e.g., `Voltage`, `Current`), and the `S` parameter (a [`Scale`]) expresses the scale
 /// of the result (e.g., `Exp<...>`, `ExpNeg<...>`, `Add<Exp<...>, ExpNeg<...>>`).
 /// 
 /// When you receive this type from an operation, you generally have two options:
