@@ -16,7 +16,7 @@ pub fn emit(m: &Model) -> TokenStream {
         .collect();
     let dims = (0..m.quantities.len()).map(|qi| dim_tokens(m, qi));
     let traits = (0..m.quantities.len()).map(|qi| quantity_trait_tokens(m, qi, &by_scale[qi]));
-    let markers = (0..m.markers.len()).map(|i| marker_tokens(m, i));
+    let named_scales = (0..m.named_scales.len()).map(|i| named_scale_tokens(m, i));
     let units = m
         .units
         .iter()
@@ -36,16 +36,10 @@ pub fn emit(m: &Model) -> TokenStream {
             #(#dims)*
         }
 
-        /// Scale markers: how a stored value relates to its quantity's coherent
-        /// SI unit.
-        ///
-        /// [`Exp<E>`](Exp) is exactly `10^E` and [`ExpNeg<E>`](ExpNeg) is
-        /// exactly `10^-E` (`ExpNeg<3>` is milli). Every other scale gets a
-        /// marker named after the first unit that uses it. Like the dimension
-        /// markers, they only show up in error messages.
+        /// Module containing the normal scales (Exp, ExpNeg, Scale) + all the named scales from nonstandard units defined in the macro
         pub mod scale {
             pub use crate::internal::{Exp, ExpNeg, Scale};
-            #(#markers)*
+            #(#named_scales)*
         }
 
         #(#traits)*
@@ -408,8 +402,8 @@ fn scale_path(m: &Model, s: ScaleRef) -> TokenStream {
                 quote!(crate::internal::Exp<#abs>)
             }
         }
-        ScaleRef::Marker(i) => {
-            let name = &m.markers[i].name;
+        ScaleRef::NamedScale(i) => {
+            let name = &m.named_scales[i].name;
             quote!(scale::#name)
         }
     }
@@ -496,23 +490,23 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
     }
 }
 
-fn marker_tokens(m: &Model, i: usize) -> TokenStream {
-    let marker = &m.markers[i];
-    let name = &marker.name;
-    let users: Vec<String> = marker
+fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
+    let named_scale = &m.named_scales[i];
+    let name = &named_scale.name;
+    let users: Vec<String> = named_scale
         .units
         .iter()
         .map(|&u| unit_link(&m.units[u]))
         .collect();
-    let offset = if marker.offset.is_zero() {
+    let offset = if named_scale.offset.is_zero() {
         String::new()
     } else {
-        format!(" + {}", marker.offset.describe())
+        format!(" + {}", named_scale.offset.describe())
     };
     let doc = format!(
-        "Scale of {}: value in SI units = stored × {}{offset}.",
+        "Scale of {}: value in SI units = stored * {}{offset}.",
         users.join(", "),
-        marker.factor.describe()
+        named_scale.factor.describe()
     );
     quote! {
         #[doc = #doc]

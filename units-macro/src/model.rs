@@ -1,25 +1,22 @@
-//! The validated model: every unit with its exact scale, the scale markers,
-//! the dimension rules and the scale multiplication table.
+//! Framework for modeling the units.
 
 use std::collections::{BTreeMap, BTreeSet, HashMap};
-
 use proc_macro2::Span;
 use quote::{ToTokens, format_ident};
 use syn::{Attribute, Ident};
-
 use crate::parse::{Input, Op};
 use crate::rational::{Rational, eval};
 
-/// Exponents are capped so that `Exp` sums always fit in an `i8`.
+/// Note: Exponents have a max so that `Exp` sums always fit in an `i8`.
 const MAX_EXP: i32 = 30;
 
 pub struct Quantity {
     pub attrs: Vec<Attribute>,
     pub name: Ident,
     pub units: Vec<usize>,
-    /// The unit with scale `Exp<0>`, if declared.
+    /// The base unit for this quantity.
     pub base: Option<usize>,
-    /// Relations this quantity takes part in, as display text.
+    /// List of relations relavent to this quantity (as defined in the macro).
     pub relations: Vec<String>,
 }
 
@@ -32,7 +29,7 @@ pub struct Unit {
     pub quantity: usize,
     pub factor: Rational,
     pub offset: Rational,
-    /// The user's definition, for docs (only for affine units).
+    /// Definition of this unit in text (only relavent for affine units).
     pub def_text: Option<String>,
     pub attrs: Vec<Attribute>,
     pub scale: ScaleRef,
@@ -40,22 +37,21 @@ pub struct Unit {
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
 pub enum ScaleRef {
-    /// Exactly `10^E`, no offset.
+    /// Payload is the E in `10^E`.
     Exp(i8),
-    /// Index into `Model::markers`.
-    Marker(usize),
+    /// Payload is an index into `Model::named_scales`.
+    NamedScale(usize),
 }
 
-/// A scale that isn't a power of ten. Units of any quantity that share a
-/// factor and offset share a marker (`Hours`, `AmpHours`: 3600).
-pub struct Marker {
+/// Represents a scale that isn't a power of ten. Aka, relavent for imperial units.
+pub struct NamedScale {
     pub name: Ident,
     pub factor: Rational,
     pub offset: Rational,
     pub units: Vec<usize>,
 }
 
-/// `lhs op rhs` has dimension `out`; `None` is the dimensionless `Scalar`.
+/// Models a dimension rule. `lhs op rhs` has dimension `out`. If `out` is `None`, the dimension is `Scalar`.
 pub struct DimRule {
     pub op: Op,
     pub lhs: usize,
@@ -63,7 +59,7 @@ pub struct DimRule {
     pub out: Option<usize>,
 }
 
-/// `lhs op rhs` has scale `out`.
+/// Models a scale rule. `lhs op rhs` has scale `out`.
 pub struct ScaleRow {
     pub op: Op,
     pub lhs: ScaleRef,
@@ -74,23 +70,18 @@ pub struct ScaleRow {
 pub struct Model {
     pub quantities: Vec<Quantity>,
     pub units: Vec<Unit>,
-    pub markers: Vec<Marker>,
+    pub named_scales: Vec<NamedScale>,
     pub dim_rules: Vec<DimRule>,
     pub scale_rows: Vec<ScaleRow>,
-    /// Every scale an operand can have: the units' scales and `Exp<0>` (`f32`).
+    /// List of the scales an operand can have (will just be the units' scales and `Exp<0>`).
     pub operand_scales: Vec<ScaleRef>,
 }
 
-fn error(span: Span, msg: impl std::fmt::Display) -> syn::Error {
-    syn::Error::new(span, msg)
-}
+fn error(span: Span, msg: impl std::fmt::Display) -> syn::Error { syn::Error::new(span, msg) }
 
 fn lower_first(s: &str) -> String {
     let mut chars = s.chars();
-    chars
-        .next()
-        .map(|c| c.to_lowercase().chain(chars).collect())
-        .unwrap_or_default()
+    chars.next().map(|c| c.to_lowercase().chain(chars).collect()).unwrap_or_default()
 }
 
 pub fn op_symbol(op: Op) -> &'static str {
@@ -104,7 +95,7 @@ impl Model {
     pub fn scale_value(&self, s: ScaleRef) -> (Rational, Rational) {
         match s {
             ScaleRef::Exp(e) => (Rational::pow10(e.into()).unwrap_or(Rational::ONE), Rational::ZERO),
-            ScaleRef::Marker(i) => (self.markers[i].factor, self.markers[i].offset),
+            ScaleRef::NamedScale(i) => (self.named_scales[i].factor, self.named_scales[i].offset),
         }
     }
 
@@ -112,7 +103,7 @@ impl Model {
         let mut model = Model {
             quantities: Vec::new(),
             units: Vec::new(),
-            markers: Vec::new(),
+            named_scales: Vec::new(),
             dim_rules: Vec::new(),
             scale_rows: Vec::new(),
             operand_scales: Vec::new(),
@@ -128,7 +119,7 @@ impl Model {
             if qname == "Scalar" {
                 return Err(error(
                     decl.name.span(),
-                    "`Scalar` is reserved for plain `f32`",
+                    "`Scalar` is reserved `f32`",
                 ));
             }
             if quantity_index.insert(qname.clone(), qi).is_some() {
@@ -162,8 +153,7 @@ impl Model {
                     }
                 };
 
-                // The user's definition text only describes the declared unit;
-                // prefixed variants are documented from their factor and offset.
+                // Generates the SI prefixed unit variants.
                 let mut variants = vec![(
                     unit.name.clone(),
                     unit.symbol.value(),
@@ -172,8 +162,6 @@ impl Model {
                     def_text,
                 )];
                 for (word, prefix) in &unit.prefixes {
-                    // A prefix scales the stored value only: m°C is °C × 1000, so
-                    // SI value = x × 10⁻³ + 273.15. The offset stays as declared.
                     let factor = Rational::pow10(prefix.exp.into())
                         .and_then(|p| factor.mul(p))
                         .ok_or_else(|| error(word.span(), "prefixed factor overflows"))?;
@@ -204,9 +192,7 @@ impl Model {
                             if e.abs() > MAX_EXP {
                                 return Err(error(
                                     name.span(),
-                                    format!(
-                                        "`{name}` is 10^{e}; scales beyond 10^±{MAX_EXP} aren't supported"
-                                    ),
+                                    format!("`{name}` is 10^{e}. Scales beyond 10^±{MAX_EXP} are not supported"),
                                 ));
                             }
                             ScaleRef::Exp(i8::try_from(e).unwrap_or_default())
@@ -215,16 +201,16 @@ impl Model {
                             let ui = model.units.len();
                             let index =
                                 *marker_index.entry((factor, offset)).or_insert_with(|| {
-                                    model.markers.push(Marker {
+                                    model.named_scales.push(NamedScale {
                                         name: format_ident!("{}Scale", name),
                                         factor,
                                         offset,
                                         units: Vec::new(),
                                     });
-                                    model.markers.len() - 1
+                                    model.named_scales.len() - 1
                                 });
-                            model.markers[index].units.push(ui);
-                            ScaleRef::Marker(index)
+                            model.named_scales[index].units.push(ui);
+                            ScaleRef::NamedScale(index)
                         }
                     };
 
@@ -233,7 +219,7 @@ impl Model {
                         return Err(error(
                             name.span(),
                             format!(
-                                "`{name}` has the same scale as `{}`; each unit of a quantity needs its own scale",
+                                "`{name}` has the same scale as `{}`. Each unit of a quantity must have a unique scale.",
                                 model.units[other].name
                             ),
                         ));
@@ -258,13 +244,13 @@ impl Model {
             }
         }
 
-        // Each quantity becomes a trait in the same module as the unit types.
+        // Turn each quantity into a trait that includes all the quantities children units.
         for q in &model.quantities {
             if unit_names.contains_key(&q.name.to_string()) {
                 return Err(error(
                     q.name.span(),
                     format!(
-                        "quantity `{}` has the same name as a unit; each quantity gets a trait of its name next to the unit types",
+                        "quantity `{}` has the same name as a unit. This is not allowed, because it causes name collisions when generating the quantity traits.",
                         q.name
                     ),
                 ));
@@ -276,26 +262,15 @@ impl Model {
         Ok(model)
     }
 
-    fn build_dim_rules(
-        &mut self,
-        relations: &[crate::parse::RelationDecl],
-        quantity_index: &HashMap<String, usize>,
-    ) -> syn::Result<()> {
-        // (op, lhs, rhs) -> (out, text of the relation that defined it)
+    fn build_dim_rules(&mut self, relations: &[crate::parse::RelationDecl], quantity_index: &HashMap<String, usize>) -> syn::Result<()> {
+        // See docs on DimRule
         let mut rules: BTreeMap<(Op, usize, usize), (Option<usize>, String)> = BTreeMap::new();
-        let mut add = |op: Op,
-                       lhs: usize,
-                       rhs: usize,
-                       out: Option<usize>,
-                       span: Span,
-                       text: &str| {
+        let mut add = |op: Op, lhs: usize, rhs: usize, out: Option<usize>, span: Span, text: &str| {
             match rules.get(&(op, lhs, rhs)) {
                 Some((existing, _)) if *existing == out => Ok(()),
                 Some((_, prev)) => Err(error(
                     span,
-                    format!(
-                        "`{text}` conflicts with `{prev}`: both decide the result of the same operation"
-                    ),
+                    format!("`{text}` conflicts with `{prev}`."),
                 )),
                 None => {
                     rules.insert((op, lhs, rhs), (out, text.to_owned()));
@@ -306,10 +281,7 @@ impl Model {
 
         for r in relations {
             let find = |id: &Ident| {
-                quantity_index
-                    .get(&id.to_string())
-                    .copied()
-                    .ok_or_else(|| error(id.span(), format!("unknown quantity `{id}`")))
+                quantity_index.get(&id.to_string()).copied().ok_or_else(|| error(id.span(), format!("unknown quantity `{id}`")))
             };
             let (out, lhs, rhs) = (find(&r.out)?, find(&r.lhs)?, find(&r.rhs)?);
             let text = format!("{} = {} {} {}", r.out, r.lhs, op_symbol(r.op), r.rhs);
@@ -337,40 +309,31 @@ impl Model {
             }
         }
 
-        // Same-quantity ratios are plain numbers: Volts / Volts = f32.
+        // Make same-quantity ratios just be f32
+        // u_TODO probably have a dedicated Ratio quantity for this eventually, maybe with Ratio and Percentage types?
         for (qi, q) in self.quantities.iter().enumerate() {
             let text = format!("{0} / {0} = f32", q.name);
             add(Op::Div, qi, qi, None, q.name.span(), &text)?;
         }
 
-        self.dim_rules = rules
-            .into_iter()
-            .map(|((op, lhs, rhs), (out, _))| DimRule { op, lhs, rhs, out })
-            .collect();
+        self.dim_rules = rules.into_iter().map(|((op, lhs, rhs), (out, _))| DimRule { op, lhs, rhs, out }).collect();
         Ok(())
     }
 
-    /// Decides the scale of `a op b` for every pair of scales in use.
-    ///
-    /// - Two powers of ten: exponents add/subtract. Always emitted, even when
-    ///   no unit has the result, so the error names the missing scale.
-    /// - Affine scales (with an offset) only combine with `Exp<0>`, i.e.
-    ///   scaling by a plain `f32`: `x * 2.0`, `2.0 * x` and `x / 2.0`.
-    /// - Otherwise the exact product/quotient is looked up: a power of ten,
-    ///   or a marker some unit already uses. If neither, no row: the result
-    ///   is an `UnknownUnit` with a `Product`/`Quotient` scale.
-    fn build_scale_rows(&mut self, marker_index: &HashMap<(Rational, Rational), usize>) {
+    /// Function that decides the scale of `a op b` for every pair of scales in use.
+    /// * For two powers of ten, exponents will add/subtract.
+    /// * For affine scales (aka units w/ an offset), only combine with `Exp<0>`
+    /// * Otherwise, the specific product/quotient will be looked up (either a power of ten
+    ///   or a named scale some unit uses already). If it is neither, no row will be emitted and the op
+    ///   will evaluate to an UnknownUnit.
+    fn build_scale_rows(&mut self, named_scale_index: &HashMap<(Rational, Rational), usize>) {
         let mut exps: BTreeSet<i8> = BTreeSet::from([0]);
         for unit in &self.units {
             if let ScaleRef::Exp(e) = unit.scale {
                 exps.insert(e);
             }
         }
-        let scales: Vec<ScaleRef> = exps
-            .into_iter()
-            .map(ScaleRef::Exp)
-            .chain((0..self.markers.len()).map(ScaleRef::Marker))
-            .collect();
+        let scales: Vec<ScaleRef> = exps.into_iter().map(ScaleRef::Exp).chain((0..self.named_scales.len()).map(ScaleRef::NamedScale)).collect();
 
         for &lhs in &scales {
             for &rhs in &scales {
@@ -401,9 +364,7 @@ impl Model {
                                     i8::try_from(e).ok().map(ScaleRef::Exp)
                                 }
                                 Some(_) => None,
-                                None => marker_index
-                                    .get(&(p, Rational::ZERO))
-                                    .map(|&i| ScaleRef::Marker(i)),
+                                None => named_scale_index.get(&(p, Rational::ZERO)).map(|&i| ScaleRef::NamedScale(i)),
                             })
                         }
                     };
