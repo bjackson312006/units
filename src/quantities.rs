@@ -1,20 +1,6 @@
-//! Every quantity, unit and relation in the crate.
-//!
-//! To add a unit, quantity or relation, edit the list below. The syntax is
-//! documented on `units_macro::quantities!` (`units-macro/src/lib.rs`). In
-//! short:
-//!
-//! - `Name "symbol";` is the quantity's coherent SI unit.
-//! - `Name "symbol" = <expr in x>;` defines a unit by its value in that SI
-//!   unit, where `x` is the stored value. Numbers are read exactly.
-//! - `, prefixes: all` or `, prefixes: [milli, kilo]` adds SI-prefixed units.
-//! - `relation C = A * B;` (or `A / B`) makes `A * B`, `B * A`, `C / A` and
-//!   `C / B` work, with the result type computed from the operands' units.
-//!
-//! A unit whose scale is an exact power of ten multiplies automatically with
-//! every other power-of-ten unit. Other units multiply automatically when the
-//! exact product is the scale of some declared unit (`Miles / Hours` gives
-//! `MilesPerHour`), and otherwise need a conversion (`.into_<unit>()`) first.
+//! PLACE WHERE WE DEFINE ALL THE UNITS!
+//! 
+//! To add a unit, quantity, or relation, you can edit the list below. The syntax is documented on the proc macro.
 
 units_macro::quantities! {
     /// Electric potential difference.
