@@ -32,7 +32,7 @@ pub fn emit(m: &Model) -> TokenStream {
         /// dividing two units produces, so they show up in error messages, and
         /// each one's docs list its units and relations.
         pub mod dim {
-            pub use crate::internal::Scalar;
+            pub use crate::internal::{Dimension, Scalar};
             #(#dims)*
         }
 
@@ -44,7 +44,7 @@ pub fn emit(m: &Model) -> TokenStream {
         /// marker named after the first unit that uses it. Like the dimension
         /// markers, they only show up in error messages.
         pub mod scale {
-            pub use crate::internal::{Exp, ExpNeg};
+            pub use crate::internal::{Exp, ExpNeg, Scale};
             #(#markers)*
         }
 
@@ -111,7 +111,7 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
             if l != r {
                 out.extend(quote! {
                     impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<#rp, Op> for #lp {
-                        type Output = <Op as crate::internal::CombineOp>::Of<#lp, #rp>;
+                        type Output = <Op as crate::internal::CombineOp>::DimOf<#lp, #rp>;
                     }
                 });
             }
@@ -147,7 +147,7 @@ fn scale_table_tokens(m: &Model) -> TokenStream {
             if l != r {
                 out.extend(quote! {
                     impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<#rp, Op> for #lp {
-                        type Output = <Op as crate::internal::CombineOp>::Of<#lp, #rp>;
+                        type Output = <Op as crate::internal::CombineOp>::ScaleOf<#lp, #rp>;
                     }
                 });
             }
@@ -187,7 +187,9 @@ fn named_fallback_tokens(m: &Model) -> TokenStream {
             quote!(Rem),
         ] {
             out.extend(quote! {
-                impl<A, B> crate::internal::Named<crate::unknown::ops::#marker<A, B>> for #d {
+                impl<A: crate::internal::Scale, B: crate::internal::Scale>
+                    crate::internal::Named<crate::unknown::ops::#marker<A, B>> for #d
+                {
                     type T = crate::unknown::UnknownUnit<#d, crate::unknown::ops::#marker<A, B>>;
                 }
             });
@@ -489,6 +491,8 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
         #(#attrs)*
         #[doc = #doc]
         pub struct #name;
+        impl crate::internal::sealed::Sealed for #name {}
+        impl crate::internal::Dimension for #name {}
     }
 }
 
@@ -513,6 +517,7 @@ fn marker_tokens(m: &Model, i: usize) -> TokenStream {
     quote! {
         #[doc = #doc]
         pub struct #name;
+        impl crate::internal::sealed::Sealed for #name {}
         impl crate::internal::Scale for #name {}
     }
 }

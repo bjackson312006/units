@@ -341,3 +341,25 @@ fn fahrenheit_to_celsius_stays_accurate_near_freezing() {
     assert_eq!(Fahrenheit::new(33.0).as_celsius(), Celsius::new(0.5555556));
     assert_eq!(Fahrenheit::new(32.5).as_millicelsius(), Millicelsius::new(277.77777));
 }
+
+#[test]
+fn dimension_and_scale_are_usable_bounds() {
+    use crate::unknown::ops;
+
+    fn dimension<D: dim::Dimension>() {}
+    fn scale<S: scale::Scale>() {}
+    dimension::<dim::Voltage>();
+    dimension::<dim::Scalar>();
+    dimension::<ops::Mul<dim::Voltage, dim::Current>>();
+    scale::<scale::Exp<3>>();
+    scale::<scale::ExpNeg<3>>();
+    scale::<scale::FeetScale>();
+    scale::<ops::Add<scale::ExpNeg<3>, scale::ExpNeg<6>>>();
+
+    // Code generic over any `UnknownUnit`.
+    fn acknowledge<D: dim::Dimension, S: scale::Scale>(u: UnknownUnit<D, S>) -> f32 {
+        u.into_f32()
+    }
+    assert_eq!(acknowledge(Volts::new(2.0) * Volts::new(3.0)), 6.0);
+    assert_eq!(acknowledge(Millivolts::new(1.0) + Microvolts::new(2.0)), 3.0);
+}

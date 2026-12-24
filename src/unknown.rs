@@ -1,9 +1,9 @@
 use core::marker::PhantomData;
-use crate::internal::Raw;
+use crate::internal::{Dimension, Raw, Scale};
 
 /// This is a type that may be returned by the type system when no unit exists to express the result of an operation.
 /// 
-/// The `Dimension` parameter expresses the dimension of the result (e.g., `Voltage`, `Current`), and the `Scale` parameter expresses the scale
+/// The `D` parameter (a [`Dimension`](crate::dim::Dimension)) expresses the dimension of the result (e.g., `Voltage`, `Current`), and the `S` parameter (a [`Scale`](crate::scale::Scale)) expresses the scale
 /// of the result (e.g., `Exp<...>`, `ExpNeg<...>`, `Add<Exp<...>, ExpNeg<...>>`).
 /// 
 /// When you receive this type from an operation, you generally have two options:
@@ -45,8 +45,8 @@ use crate::internal::Raw;
 /// ```rust,no_run
 /// let v = Microvolts::new(13.0) + Millivolts::new(124.3);
 /// ```
-/// In this example, `v` will be of type `UnknownUnit<Voltage, Add<ExpNeg<6>, ExpNeg<3>>>`. `Dimension` is just `Voltage`, which reflects the fact
-/// that both operands use the same dimension. However, `Scale` is `Add<ExpNeg<6>, ExpNeg<3>>`, which reflects the fact that each operand uses a different
+/// In this example, `v` will be of type `UnknownUnit<Voltage, Add<ExpNeg<6>, ExpNeg<3>>>`. `D` is just `Voltage`, which reflects the fact
+/// that both operands use the same dimension. However, `S` is `Add<ExpNeg<6>, ExpNeg<3>>`, which reflects the fact that each operand uses a different
 /// scale (Micro versus Milli). Obviously, this is a meaningless value, because you are adding together two values with different prefixes.
 /// 
 /// To get a result with a normal type, you just need to explicitly convert one of the operands to the unit of the other:
@@ -63,9 +63,9 @@ use crate::internal::Raw;
 /// This makes it so that you can use the result as an `f32`. However, as mentioned, this is a meaningless value. Of course, this option
 /// is still here if you really really want to use the result.
 #[repr(transparent)]
-pub struct UnknownUnit<Dimension, Scale>(f32, PhantomData<fn() -> (Dimension, Scale)>);
+pub struct UnknownUnit<D: Dimension, S: Scale>(f32, PhantomData<fn() -> (D, S)>);
 
-impl<Dimension, Scale> UnknownUnit<Dimension, Scale> {
+impl<D: Dimension, S: Scale> UnknownUnit<D, S> {
     /// Unwraps this result into a raw `f32`.
     /// 
     /// By calling this, you are "acknowledging" that whatever operation you've written to produce this type is valid. Beyond this
@@ -78,17 +78,17 @@ impl<Dimension, Scale> UnknownUnit<Dimension, Scale> {
 }
 
 // This is written out so we don't need Copy on the generic params.
-impl<Dimension, Scale> Clone for UnknownUnit<Dimension, Scale> {
+impl<D: Dimension, S: Scale> Clone for UnknownUnit<D, S> {
     #[inline]
     fn clone(&self) -> Self {
         *self
     }
 }
 
-impl<Dimension, Scale> Copy for UnknownUnit<Dimension, Scale> {}
+impl<D: Dimension, S: Scale> Copy for UnknownUnit<D, S> {}
 
 // SAFETY: `#[repr(transparent)]` over `f32`.
-unsafe impl<Dimension, Scale> Raw for UnknownUnit<Dimension, Scale> {}
+unsafe impl<D: Dimension, S: Scale> Raw for UnknownUnit<D, S> {}
 
 /// Types that express the operations making up `Dimension` and/or `Scale` in an [`UnknownUnit`].
 pub mod ops {

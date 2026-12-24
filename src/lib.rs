@@ -181,6 +181,14 @@
 //! let _ = Millivolts::new(1.0) < Microvolts::new(1.0);
 //! ```
 //!
+//! Adding a dimension or scale outside the crate (both traits are sealed;
+//! quantities and scales are declared in `src/quantities.rs`):
+//!
+//! ```compile_fail,E0277
+//! struct Luminosity;
+//! impl units::dim::Dimension for Luminosity {}
+//! ```
+//!
 //! # Adding units
 //!
 //! Every quantity, unit and relation is declared in `src/quantities.rs`. The
