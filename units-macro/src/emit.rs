@@ -76,7 +76,7 @@ fn dim_path(m: &Model, q: Option<usize>) -> TokenStream {
     }
 }
 
-/// `MulDim`, `DivDim` and `CombineDim` for every pair of operand quantities.
+/// `MulDimension`, `DivDimension` and `CombineDim` for every pair of operand quantities.
 /// `X op Scalar` and `X + X` are generic impls in `internal.rs`.
 fn dim_table_tokens(m: &Model) -> TokenStream {
     let rules: HashMap<(Op, usize, usize), Option<usize>> = m
@@ -104,8 +104,8 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
                     ),
                 };
                 out.extend(quote! {
-                    impl crate::internal::MulDim<#rp> for #lp { type Output = #mul; }
-                    impl crate::internal::DivDim<#rp> for #lp { type Output = #div; }
+                    impl crate::internal::MulDimension<#rp> for #lp { type Output = #mul; }
+                    impl crate::internal::DivDimension<#rp> for #lp { type Output = #div; }
                 });
             }
             if l != r {
@@ -120,7 +120,7 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
     out
 }
 
-/// `ScaleMul`, `ScaleDiv` and `CombineScale` for every pair of operand scales.
+/// `MulScale`, `DivScale` and `CombineScale` for every pair of operand scales.
 /// `S + S` is a generic impl in `internal.rs`.
 fn scale_table_tokens(m: &Model) -> TokenStream {
     let rows: HashMap<(Op, ScaleRef, ScaleRef), ScaleRef> = m
@@ -141,8 +141,8 @@ fn scale_table_tokens(m: &Model) -> TokenStream {
                 |&o| scale_path(m, o),
             );
             out.extend(quote! {
-                impl crate::internal::ScaleMul<#rp> for #lp { type Output = #mul; }
-                impl crate::internal::ScaleDiv<#rp> for #lp { type Output = #div; }
+                impl crate::internal::MulScale<#rp> for #lp { type Output = #mul; }
+                impl crate::internal::DivScale<#rp> for #lp { type Output = #div; }
             });
             if l != r {
                 out.extend(quote! {

@@ -1,60 +1,38 @@
-//! The machinery behind the unit types.
+//! Internal type system machinery.
 //!
-//! Everything here is `pub` only because bounds on public items have to name
-//! it. Nothing in this module is meant to be used directly.
-//!
-//! Only associated types and consts drive the type-level work. Trait *methods*
-//! can't be called in `const fn` on stable Rust, so every operation is a free
-//! `const fn` that moves the `f32` in and out of the newtype with [`raw`] and
-//! [`from_raw`].
+//! This stuff is `pub` because the bounds on public items have to name
+//! these types. However, nothing in this module is meant to be used directly.
+//! That is why it is hidden from public docs.
 
 use crate::unknown::{ops::{Sub, Mul, Div, Rem, Add}, UnknownUnit};
 
-/// A scale marker: [`Exp`], [`ExpNeg`], or one the macro generates for a scale
-/// that isn't a power of ten. Only the type matters; the conversion factors
-/// are computed by the macro and written into each conversion method.
+/// Marker trait for types that represent a scale.
 pub trait Scale {}
 
-/// Exactly `10^E` times the coherent SI unit (`Exp<3>` is kilo). Negative
-/// exponents are [`ExpNeg`].
-///
-/// Powers of ten are what make `µA × kΩ = mV` work: multiplying two values
-/// adds their exponents, and the result is looked up by exponent.
-///
-/// The sign is in the type rather than the const argument because
-/// rust-analyzer can't evaluate a negative const argument when the target's
-/// pointer size differs from the host's (any 32-bit microcontroller). It then
-/// can't tell `Exp<-3>` from `Exp<0>`, and every product's type shows as
-/// unknown in the IDE. Non-negative literals need no evaluation.
-pub struct Exp<const E: u8>;
+// NOTE: `Exp<>` and `ExpNeg` are different types because rust-analyzer can't resolve negative const generics when you are cross-compiling for
+// targets with a different pointer size, which makes it show types as unknown in VSCode. Weird!
 
+/// Represents a scale of `10^E`. For example, `Exp<3>` is kilo.
+pub struct Exp<const E: u8>;
 impl<const E: u8> Scale for Exp<E> {}
 
-/// Exactly `10^-E` times the coherent SI unit (`ExpNeg<3>` is milli). See
-/// [`Exp`] for why the sign is part of the type.
+/// Represents a scale of `10^-E`. For example, `ExpNeg<3>` is milli.
 pub struct ExpNeg<const E: u8>;
-
 impl<const E: u8> Scale for ExpNeg<E> {}
 
-/// A type that is `#[repr(transparent)]` over `f32`: every unit type, `f32`
-/// itself and [`UnknownUnit`]. [`raw`] and [`from_raw`] work on these.
+/// Marker trait for types that are `#[repr(transparent)]` over `f32`.
 ///
 /// # Safety
-/// `Self` must be `#[repr(transparent)]` over `f32`, so [`raw`] and
-/// [`from_raw`] can reinterpret it.
+/// `Self` must be `#[repr(transparent)]` over `f32`.
 pub unsafe trait Raw: Copy {}
 
-/// Trait for types that are a unit: they have a dimension and a scale, so
-/// they can be operands of `+ - * / %`.
-///
-/// [`UnknownUnit`] is [`Raw`] but deliberately not a unit, so it can't be an
-/// operand: it has to be acknowledged with `.into_f32()` first.
+/// Trait for types that are a unit (i.e., something with a dimension and a scale).
 ///
 /// See [`Unit`] for the public (sealed) marker trait.
 #[diagnostic::on_unimplemented(
     message = "`{Self}` is not a unit type",
     label = "not a unit",
-    note = "an `UnknownUnit` has to be acknowledged with `.into_f32()` before it can be used again; other dimensionless factors must be plain `f32`"
+    note = "Only unit types or raw `f32`s can be used here. If you have an `UnknownUnit`, you need to acknowledge it with `into_f32()` to use it again."
 )]
 pub trait UnitInternal: Raw {
     type Dim;
@@ -62,37 +40,18 @@ pub trait UnitInternal: Raw {
     const SYMBOL: &'static str;
 }
 
-// The lookup tables below are total: the macro emits an impl for every
-// combination an operation can produce. Combinations with no declared
-// relation or unit resolve to `Product`, `Quotient`, `Sum`, `Difference` or
-// `Remainder`, and from
-// there to an `UnknownUnit`, instead of failing to compile.
+// "LOOKUP TABLE" TRAITS
 
-/// Reverse lookup: the type of quantity `Self` at scale `S`. Combinations
-/// with no declared unit give an [`UnknownUnit`].
-pub trait Named<S> {
-    type T: Raw;
-}
-
-/// The scale of `Self × R`: the exact product, or [`Product<Self, R>`].
-pub trait ScaleMul<R> {
-    type Output;
-}
-
-/// The scale of `Self / R`: the exact quotient, or [`Quotient<Self, R>`].
-pub trait ScaleDiv<R> {
-    type Output;
-}
-
-/// The quantity of `Self × R`: a declared relation, or [`Product<Self, R>`].
-pub trait MulDim<R> {
-    type Output;
-}
-
-/// The quantity of `Self / R`: a declared relation, or [`Quotient<Self, R>`].
-pub trait DivDim<R> {
-    type Output;
-}
+/// Gets the type `T` of the quantity `Self` at a particular `Scale`. Ex. if `Self` is `Voltage` and `Scale` is `Exp<3>`, `T` will be `Kilovolts`.
+pub trait Named<Scale> { type T: Raw; }
+/// Gets the output scale of `Self * Rhs`.
+pub trait MulScale<Rhs> { type Output; }
+/// Gets the output scale of `Self / Rhs`.
+pub trait DivScale<Rhs> { type Output; }
+/// Gets the output dimension of `Self * Rhs`.
+pub trait MulDimension<Rhs> { type Output; }
+/// Gets the output dimension of `Self / Rhs`.
+pub trait DivDimension<Rhs> { type Output; }
 
 /// One of `+`, `-` and `%`, and the marker it leaves in an [`UnknownUnit`]
 /// when its operands differ: [`Sum`], [`Difference`] or [`Remainder`].
@@ -126,71 +85,58 @@ impl CombineOp for OpRem {
 
 /// The quantity of `Self op R` for `op` one of `+ - %`: `Self` if both are
 /// the same, otherwise `Op::Of<Self, R>`.
-pub trait CombineDim<R, Op> {
-    type Output;
-}
+pub trait CombineDim<Rhs, Op> { type Output; }
 
 /// The scale of `Self op R` for `op` one of `+ - %`: `Self` if both are the
 /// same, otherwise `Op::Of<Self, R>`.
-pub trait CombineScale<R, Op> {
-    type Output;
-}
+pub trait CombineScale<Rhs, Op> { type Output; }
 
 /// `L × R`: the three lookups (quantity, scale, unit type) in one bound.
-pub trait MulBy<R: UnitInternal>: UnitInternal {
-    type Output: Raw;
-}
+pub trait MulBy<R: UnitInternal>: UnitInternal { type Output: Raw; }
 
-impl<L: UnitInternal, R: UnitInternal> MulBy<R> for L
+impl<Lhs: UnitInternal, Rhs: UnitInternal> MulBy<Rhs> for Lhs
 where
-    L::Dim: MulDim<R::Dim>,
-    L::Scale: ScaleMul<R::Scale>,
-    <L::Dim as MulDim<R::Dim>>::Output: Named<<L::Scale as ScaleMul<R::Scale>>::Output>,
+    Lhs::Dim: MulDimension<Rhs::Dim>,
+    Lhs::Scale: MulScale<Rhs::Scale>,
+    <Lhs::Dim as MulDimension<Rhs::Dim>>::Output: Named<<Lhs::Scale as MulScale<Rhs::Scale>>::Output>,
 {
     type Output =
-        <<L::Dim as MulDim<R::Dim>>::Output as Named<<L::Scale as ScaleMul<R::Scale>>::Output>>::T;
+        <<Lhs::Dim as MulDimension<Rhs::Dim>>::Output as Named<<Lhs::Scale as MulScale<Rhs::Scale>>::Output>>::T;
 }
 
 /// `L / R`: the three lookups (quantity, scale, unit type) in one bound.
-pub trait DivBy<R: UnitInternal>: UnitInternal {
+pub trait DivBy<Rhs: UnitInternal>: UnitInternal {
     type Output: Raw;
 }
 
-impl<L: UnitInternal, R: UnitInternal> DivBy<R> for L
+impl<Lhs: UnitInternal, Rhs: UnitInternal> DivBy<Rhs> for Lhs
 where
-    L::Dim: DivDim<R::Dim>,
-    L::Scale: ScaleDiv<R::Scale>,
-    <L::Dim as DivDim<R::Dim>>::Output: Named<<L::Scale as ScaleDiv<R::Scale>>::Output>,
+    Lhs::Dim: DivDimension<Rhs::Dim>,
+    Lhs::Scale: DivScale<Rhs::Scale>,
+    <Lhs::Dim as DivDimension<Rhs::Dim>>::Output: Named<<Lhs::Scale as DivScale<Rhs::Scale>>::Output>,
 {
-    type Output =
-        <<L::Dim as DivDim<R::Dim>>::Output as Named<<L::Scale as ScaleDiv<R::Scale>>::Output>>::T;
+    type Output = <<Lhs::Dim as DivDimension<Rhs::Dim>>::Output as Named<<Lhs::Scale as DivScale<Rhs::Scale>>::Output>>::T;
 }
 
 /// `L op R` for `op` one of `+ - %` (chosen by `Op`): the same unit if both
 /// operands are, otherwise an [`UnknownUnit`] with a [`Sum`], [`Difference`]
 /// or [`Remainder`] quantity or scale.
-pub trait CombineBy<R: UnitInternal, Op>: UnitInternal {
+pub trait CombineBy<Rhs: UnitInternal, Op>: UnitInternal {
     type Output: Raw;
 }
 
-impl<L: UnitInternal, R: UnitInternal, Op> CombineBy<R, Op> for L
+impl<Lhs: UnitInternal, Rhs: UnitInternal, Op> CombineBy<Rhs, Op> for Lhs
 where
-    L::Dim: CombineDim<R::Dim, Op>,
-    L::Scale: CombineScale<R::Scale, Op>,
-    <L::Dim as CombineDim<R::Dim, Op>>::Output: Named<<L::Scale as CombineScale<R::Scale, Op>>::Output>,
+    Lhs::Dim: CombineDim<Rhs::Dim, Op>,
+    Lhs::Scale: CombineScale<Rhs::Scale, Op>,
+    <Lhs::Dim as CombineDim<Rhs::Dim, Op>>::Output: Named<<Lhs::Scale as CombineScale<Rhs::Scale, Op>>::Output>,
 {
-    type Output = <<L::Dim as CombineDim<R::Dim, Op>>::Output as Named<
-        <L::Scale as CombineScale<R::Scale, Op>>::Output,
-    >>::T;
+    type Output = <<Lhs::Dim as CombineDim<Rhs::Dim, Op>>::Output as Named<<Lhs::Scale as CombineScale<Rhs::Scale, Op>>::Output>>::T;
 }
 
-impl<D, Op> CombineDim<D, Op> for D {
-    type Output = D;
-}
+impl<D, Op> CombineDim<D, Op> for D { type Output = D; }
 
-impl<S, Op> CombineScale<S, Op> for S {
-    type Output = S;
-}
+impl<S, Op> CombineScale<S, Op> for S { type Output = S; }
 
 // ---------------------------------------------------------------------------
 // Plain `f32` is the dimensionless unit, so scaling by a number goes through
@@ -212,11 +158,11 @@ impl Named<Exp<0>> for Scalar {
     type T = f32;
 }
 
-impl<D> MulDim<Scalar> for D {
+impl<D> MulDimension<Scalar> for D {
     type Output = D;
 }
 
-impl<D> DivDim<Scalar> for D {
+impl<D> DivDimension<Scalar> for D {
     type Output = D;
 }
 
