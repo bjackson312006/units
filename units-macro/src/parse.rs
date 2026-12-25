@@ -1,4 +1,4 @@
-//! Syntax of the `quantities!` input. See the macro docs for the grammar.
+//! Module for syntax of the `quantities!` input.
 
 use syn::{
     Attribute, Expr, Ident, LitStr, Token, braced, bracketed,
@@ -13,7 +13,7 @@ mod kw {
     syn::custom_keyword!(all);
 }
 
-/// One SI prefix.
+/// Models an SI prefix.
 pub struct Prefix {
     /// Name used in `prefixes: [...]`.
     pub word: &'static str,
@@ -21,7 +21,7 @@ pub struct Prefix {
     pub name: &'static str,
     /// Text prepended to the unit symbol.
     pub symbol: &'static str,
-    /// Power of ten.
+    /// Prefix's power of ten.
     pub exp: i8,
 }
 
@@ -69,7 +69,7 @@ pub struct UnitDecl {
     pub name: Ident,
     pub symbol: LitStr,
     pub def: Option<Expr>,
-    /// Each requested prefix, with the token that requested it (for errors).
+    /// List of all requested prefixes for a unit declaration (both in the prefix struct and raw token)
     pub prefixes: Vec<(Ident, &'static Prefix)>,
 }
 
@@ -131,10 +131,7 @@ impl Parse for Input {
                 return Err(lookahead.error());
             }
         }
-        Ok(Input {
-            quantities,
-            relations,
-        })
+        Ok(Input { quantities, relations })
     }
 }
 
@@ -166,7 +163,7 @@ impl Parse for UnitDecl {
                         return Err(syn::Error::new(
                             word.span(),
                             format!(
-                                "unknown SI prefix `{word}`; expected one of: {}",
+                                "unknown SI prefix `{word}`. Expected one of: {}",
                                 known.join(", ")
                             ),
                         ));
@@ -176,12 +173,6 @@ impl Parse for UnitDecl {
             }
         }
         input.parse::<Token![;]>()?;
-        Ok(UnitDecl {
-            attrs,
-            name,
-            symbol,
-            def,
-            prefixes,
-        })
+        Ok(UnitDecl {attrs, name, symbol, def, prefixes })
     }
 }

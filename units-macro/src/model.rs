@@ -5,7 +5,7 @@ use proc_macro2::Span;
 use quote::{ToTokens, format_ident};
 use syn::{Attribute, Ident};
 use crate::parse::{Input, Op};
-use crate::rational::{Rational, eval};
+use crate::rational::{Rational, Affine};
 
 /// Note: Exponents have a max so that `Exp` sums always fit in an `i8`.
 const MAX_EXP: i32 = 30;
@@ -140,7 +140,7 @@ impl Model {
                 let (factor, offset, def_text) = match &unit.def {
                     None => (Rational::ONE, Rational::ZERO, None),
                     Some(expr) => {
-                        let affine = eval(expr)?;
+                        let affine = Affine::from_expression(expr)?;
                         if affine.a.num <= 0 {
                             return Err(syn::Error::new_spanned(
                                 expr,
