@@ -24,13 +24,18 @@ pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
         #(mod #modules;)*
         #(pub use #modules::*;)*
 
-        /// Module containing dimension marker types. These never get used directly (they are for error messages and the type solver).
+        /// Module containing dimension marker types. 
+        /// 
+        /// You do not need to use these directly. They are just for error messages and the type solver. 
+        /// They include some nice docs showing all the individual units for each dimension though, in case you want to see that.
         pub mod dim {
             pub use crate::internal::{Dimension, Scalar};
             #(#dims)*
         }
 
-        /// Module containing the normal scales (Exp, ExpNeg, Scale) + all the named scales from nonstandard units
+        /// Module containig all the different scales used in this crate.
+        /// 
+        /// Most scales are just the standard SI scales (`Exp` and `ExpNeg`). However, there's also some special scales for weird imperial units.
         pub mod scale {
             pub use crate::internal::{Exp, ExpNeg, Scale};
             #(#named_scales)*
