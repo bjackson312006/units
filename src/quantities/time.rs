@@ -120,13 +120,16 @@ pub trait Time: ::core::convert::Into<
 }
 /// Represents an `f32` in units of seconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -154,7 +157,7 @@ impl Seconds {
     }
     /// Gets the raw `f32` value (in seconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -162,7 +165,7 @@ impl Seconds {
     }
     /// Gets the raw `f32` value (in seconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -970,13 +973,16 @@ impl ::defmt::Format for Seconds {
 }
 /// Represents an `f32` in units of exaseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -1004,7 +1010,7 @@ impl Exaseconds {
     }
     /// Gets the raw `f32` value (in exaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -1012,7 +1018,7 @@ impl Exaseconds {
     }
     /// Gets the raw `f32` value (in exaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -1820,13 +1826,16 @@ impl ::defmt::Format for Exaseconds {
 }
 /// Represents an `f32` in units of petaseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -1854,7 +1863,7 @@ impl Petaseconds {
     }
     /// Gets the raw `f32` value (in petaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -1862,7 +1871,7 @@ impl Petaseconds {
     }
     /// Gets the raw `f32` value (in petaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -2670,13 +2679,16 @@ impl ::defmt::Format for Petaseconds {
 }
 /// Represents an `f32` in units of teraseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -2704,7 +2716,7 @@ impl Teraseconds {
     }
     /// Gets the raw `f32` value (in teraseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -2712,7 +2724,7 @@ impl Teraseconds {
     }
     /// Gets the raw `f32` value (in teraseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -3520,13 +3532,16 @@ impl ::defmt::Format for Teraseconds {
 }
 /// Represents an `f32` in units of gigaseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -3554,7 +3569,7 @@ impl Gigaseconds {
     }
     /// Gets the raw `f32` value (in gigaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -3562,7 +3577,7 @@ impl Gigaseconds {
     }
     /// Gets the raw `f32` value (in gigaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -4370,13 +4385,16 @@ impl ::defmt::Format for Gigaseconds {
 }
 /// Represents an `f32` in units of megaseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -4404,7 +4422,7 @@ impl Megaseconds {
     }
     /// Gets the raw `f32` value (in megaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -4412,7 +4430,7 @@ impl Megaseconds {
     }
     /// Gets the raw `f32` value (in megaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -5220,13 +5238,16 @@ impl ::defmt::Format for Megaseconds {
 }
 /// Represents an `f32` in units of kiloseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -5254,7 +5275,7 @@ impl Kiloseconds {
     }
     /// Gets the raw `f32` value (in kiloseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -5262,7 +5283,7 @@ impl Kiloseconds {
     }
     /// Gets the raw `f32` value (in kiloseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -6070,13 +6091,16 @@ impl ::defmt::Format for Kiloseconds {
 }
 /// Represents an `f32` in units of hectoseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -6104,7 +6128,7 @@ impl Hectoseconds {
     }
     /// Gets the raw `f32` value (in hectoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -6112,7 +6136,7 @@ impl Hectoseconds {
     }
     /// Gets the raw `f32` value (in hectoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -6920,13 +6944,16 @@ impl ::defmt::Format for Hectoseconds {
 }
 /// Represents an `f32` in units of decaseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -6954,7 +6981,7 @@ impl Decaseconds {
     }
     /// Gets the raw `f32` value (in decaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -6962,7 +6989,7 @@ impl Decaseconds {
     }
     /// Gets the raw `f32` value (in decaseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -7770,13 +7797,16 @@ impl ::defmt::Format for Decaseconds {
 }
 /// Represents an `f32` in units of deciseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -7804,7 +7834,7 @@ impl Deciseconds {
     }
     /// Gets the raw `f32` value (in deciseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -7812,7 +7842,7 @@ impl Deciseconds {
     }
     /// Gets the raw `f32` value (in deciseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -8620,13 +8650,16 @@ impl ::defmt::Format for Deciseconds {
 }
 /// Represents an `f32` in units of centiseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -8654,7 +8687,7 @@ impl Centiseconds {
     }
     /// Gets the raw `f32` value (in centiseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -8662,7 +8695,7 @@ impl Centiseconds {
     }
     /// Gets the raw `f32` value (in centiseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -9470,13 +9503,16 @@ impl ::defmt::Format for Centiseconds {
 }
 /// Represents an `f32` in units of milliseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -9504,7 +9540,7 @@ impl Milliseconds {
     }
     /// Gets the raw `f32` value (in milliseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -9512,7 +9548,7 @@ impl Milliseconds {
     }
     /// Gets the raw `f32` value (in milliseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -10320,13 +10356,16 @@ impl ::defmt::Format for Milliseconds {
 }
 /// Represents an `f32` in units of microseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -10354,7 +10393,7 @@ impl Microseconds {
     }
     /// Gets the raw `f32` value (in microseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -10362,7 +10401,7 @@ impl Microseconds {
     }
     /// Gets the raw `f32` value (in microseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -11170,13 +11209,16 @@ impl ::defmt::Format for Microseconds {
 }
 /// Represents an `f32` in units of nanoseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -11204,7 +11246,7 @@ impl Nanoseconds {
     }
     /// Gets the raw `f32` value (in nanoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -11212,7 +11254,7 @@ impl Nanoseconds {
     }
     /// Gets the raw `f32` value (in nanoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -12020,13 +12062,16 @@ impl ::defmt::Format for Nanoseconds {
 }
 /// Represents an `f32` in units of picoseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -12054,7 +12099,7 @@ impl Picoseconds {
     }
     /// Gets the raw `f32` value (in picoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -12062,7 +12107,7 @@ impl Picoseconds {
     }
     /// Gets the raw `f32` value (in picoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -12870,13 +12915,16 @@ impl ::defmt::Format for Picoseconds {
 }
 /// Represents an `f32` in units of femtoseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -12904,7 +12952,7 @@ impl Femtoseconds {
     }
     /// Gets the raw `f32` value (in femtoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -12912,7 +12960,7 @@ impl Femtoseconds {
     }
     /// Gets the raw `f32` value (in femtoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -13720,13 +13768,16 @@ impl ::defmt::Format for Femtoseconds {
 }
 /// Represents an `f32` in units of attoseconds.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -13754,7 +13805,7 @@ impl Attoseconds {
     }
     /// Gets the raw `f32` value (in attoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -13762,7 +13813,7 @@ impl Attoseconds {
     }
     /// Gets the raw `f32` value (in attoseconds).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -14570,13 +14621,16 @@ impl ::defmt::Format for Attoseconds {
 }
 /// Represents an `f32` in units of hours.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -14604,7 +14658,7 @@ impl Hours {
     }
     /// Gets the raw `f32` value (in hours).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -14612,7 +14666,7 @@ impl Hours {
     }
     /// Gets the raw `f32` value (in hours).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {

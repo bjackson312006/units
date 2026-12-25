@@ -30,13 +30,16 @@ pub trait Speed: ::core::convert::Into<
 }
 /// Represents an `f32` in units of meters per second.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -64,7 +67,7 @@ impl MetersPerSecond {
     }
     /// Gets the raw `f32` value (in meters per second).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -72,7 +75,7 @@ impl MetersPerSecond {
     }
     /// Gets the raw `f32` value (in meters per second).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -430,13 +433,16 @@ impl ::defmt::Format for MetersPerSecond {
 }
 /// Represents an `f32` in units of kilometers per hour.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -464,7 +470,7 @@ impl KilometersPerHour {
     }
     /// Gets the raw `f32` value (in kilometers per hour).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -472,7 +478,7 @@ impl KilometersPerHour {
     }
     /// Gets the raw `f32` value (in kilometers per hour).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {
@@ -830,13 +836,16 @@ impl ::defmt::Format for KilometersPerHour {
 }
 /// Represents an `f32` in units of miles per hour.
 ///
-/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can
-///          use it in arithmetic with other unit types. The type system will output the correct resulting
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
 ///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
 ///          will be an [`UnknownUnit`](crate::UnknownUnit).
 ///
-/// # Note
-/// No conversions will ever be performed implicitly/under-the-hood for this
+/// * No conversions will ever be performed implicitly/under-the-hood for this
 ///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
 ///          should just be thought of as an `f32`.
 #[repr(transparent)]
@@ -864,7 +873,7 @@ impl MilesPerHour {
     }
     /// Gets the raw `f32` value (in miles per hour).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn as_f32(&self) -> f32 {
@@ -872,7 +881,7 @@ impl MilesPerHour {
     }
     /// Gets the raw `f32` value (in miles per hour).
     ///
-    /// This does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.
+    /// This does not perform any conversions. It is a zero-cost operation.
     #[inline]
     #[must_use]
     pub const fn into_f32(self) -> f32 {

@@ -472,16 +472,17 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
 
     let doc = format!(
         "Represents an `f32` in units of {plural}.\n\n\
-         This type is just an `f32`, but with stronger typing and built-in conversion methods. You can 
-         use it in arithmetic with other unit types. The type system will output the correct resulting
+         This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+         with the zero-cost [Self::into_f32] and [Self::as_f32] methods.\n\n# Notes\n* You can
+         use this type in arithmetic with other unit types. The type system will output the correct resulting
          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
-         will be an [`UnknownUnit`](crate::UnknownUnit).\n\n# Note\nNo conversions will ever be performed implicitly/under-the-hood for this
+         will be an [`UnknownUnit`](crate::UnknownUnit).\n\n* No conversions will ever be performed implicitly/under-the-hood for this
          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
          should just be thought of as an `f32`.",
     );
     let zero_doc = format!("Zero {plural}.");
     let new_doc = format!("Types `value` as {plural}. This is a zero-cost operation.\n\n# Parameters\n* `value` - Raw `f32`. Should be in {plural}.");
-    let raw_doc = format!("Gets the raw `f32` value (in {plural}).\n\nThis does not perform any conversions, since this type is just an `f32` wrapper. In other words, this is completely zero-cost.");
+    let raw_doc = format!("Gets the raw `f32` value (in {plural}).\n\nThis does not perform any conversions. It is a zero-cost operation.");
 
     let others: Vec<&Unit> = siblings.iter().map(|&i| &m.units[i]).filter(|o| !std::ptr::eq(*o, u)).collect();
     let as_methods = others.iter().map(|target| {

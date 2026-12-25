@@ -33,7 +33,7 @@ pub unsafe trait Raw: Copy {}
 
 /// Trait for types that are a unit (i.e., something with a dimension and a scale).
 ///
-/// See [`Unit`] for the public (sealed) marker trait.
+/// (The public equivalent of this is the `Unit` trait (sealed) marker trait).
 #[diagnostic::on_unimplemented(
     message = "`{Self}` is not a unit type",
     label = "not a unit",
