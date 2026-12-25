@@ -82,7 +82,30 @@ quantity Resistivity {
     OhmCentimeters "Ω⋅cm" = x * 1e-2, prefixes: [milli, micro];
 }
 
+/// Energy.
+quantity Energy {
+    Joules "J", prefixes: [giga, mega, kilo, milli, micro, nano];
+    WattHours "Wh" = x * 3600, prefixes: [giga, mega, kilo, milli];
+}
+
+/// Capacitance.
+quantity Capacitance {
+    Farads "F", prefixes: [milli, micro, nano, pico, femto];
+}
+
+/// Force.
+quantity Force {
+    Newtons "N", prefixes: [mega, kilo, milli, micro];
+    PoundsForce "lbf" = x * 4.4482216152605;
+}
+
 relation Voltage = Current * Resistance;
+relation Energy = Charge * Voltage;
+relation Time = Capacitance * Resistance;
+relation Power = Force * Speed;
+relation Charge = Capacitance * Voltage;
+relation Energy = Power * Time;
+relation Energy = Force * Length;
 relation Power = Voltage * Current;
 relation Charge = Current * Time;
 relation Area = Length * Length;
