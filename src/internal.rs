@@ -57,6 +57,11 @@ pub trait DivScale<Rhs: Scale>: Scale { type Output: Scale; }
 pub trait MulDimension<Rhs: Dimension>: Dimension { type Output: Dimension; }
 /// Gets the output dimension of `Self / Rhs`.
 pub trait DivDimension<Rhs: Dimension>: Dimension { type Output: Dimension; }
+/// Gets the output scale of `Self / Rhs`, where `Self` and `Rhs` are dimensions, and `A` and `B` are their respective scales.
+///
+/// Usually, this just forwards to [`DivScale`]. The dimensions only matter for units that are defined as a quotient. For example, `Ohms / Millimeters`
+/// and `Kiloohms / Meters` have the same scale, but they need to output different types (`OhmsPerMillimeter` and `KiloohmsPerMeter`).
+pub trait DivScaleOf<Rhs: Dimension, A: Scale, B: Scale>: Dimension { type Output: Scale; }
 /// Trait for operators that combine stuff (aka. `+`, `-`, and `%`).
 pub trait CombineOp {
     type DimOf<A: Dimension, B: Dimension>: Dimension;
@@ -105,10 +110,10 @@ pub trait DivBy<Rhs: UnitInternal>: UnitInternal { type Output: Raw; }
 impl<Lhs: UnitInternal, Rhs: UnitInternal> DivBy<Rhs> for Lhs
 where
     Lhs::Dim: DivDimension<Rhs::Dim>,
-    Lhs::Scale: DivScale<Rhs::Scale>,
-    <Lhs::Dim as DivDimension<Rhs::Dim>>::Output: Named<<Lhs::Scale as DivScale<Rhs::Scale>>::Output>,
+    Lhs::Dim: DivScaleOf<Rhs::Dim, Lhs::Scale, Rhs::Scale>,
+    <Lhs::Dim as DivDimension<Rhs::Dim>>::Output: Named<<Lhs::Dim as DivScaleOf<Rhs::Dim, Lhs::Scale, Rhs::Scale>>::Output>,
 {
-    type Output = <<Lhs::Dim as DivDimension<Rhs::Dim>>::Output as Named<<Lhs::Scale as DivScale<Rhs::Scale>>::Output>>::T;
+    type Output = <<Lhs::Dim as DivDimension<Rhs::Dim>>::Output as Named<<Lhs::Dim as DivScaleOf<Rhs::Dim, Lhs::Scale, Rhs::Scale>>::Output>>::T;
 }
 
 /// Gets the output type (dim + scale) of `Self Op Rhs`. This basically just forwards CombineDim and CombineScale.
@@ -143,6 +148,7 @@ impl UnitInternal for f32 {
 impl Named<Exp<0>> for Scalar { type T = f32; }
 impl<D: Dimension> MulDimension<Scalar> for D { type Output = D; }
 impl<D: Dimension> DivDimension<Scalar> for D { type Output = D; }
+impl<D: Dimension, A: DivScale<B>, B: Scale> DivScaleOf<Scalar, A, B> for D { type Output = A::Output; }
 
 // ---------------------------------------------------------------------------------------------------------------------------
 

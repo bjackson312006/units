@@ -65,8 +65,20 @@ quantity Speed {
     MilesPerHour "mph" = x * 0.44704;
 }
 
+/// Electrical resistance per unit length.
+quantity ResistancePerLength {
+    OhmsPerMeter "Ω/m" = Ohms / Meters, prefixes: all;
+    OhmsPerKilometer "Ω/km" = Ohms / Kilometers;
+    OhmsPerCentimeter "Ω/cm" = Ohms / Centimeters;
+    OhmsPerMillimeter "Ω/mm" = Ohms / Millimeters;
+    OhmsPerMicrometer "Ω/µm" = Ohms / Micrometers;
+    OhmsPerFoot "Ω/ft" = Ohms / Feet, prefixes: [milli, micro];
+    OhmsPerMile "Ω/mi" = Ohms / Miles;
+}
+
 relation Voltage = Current * Resistance;
 relation Power = Voltage * Current;
 relation Charge = Current * Time;
 relation Area = Length * Length;
 relation Speed = Length / Time;
+relation ResistancePerLength = Resistance / Length;

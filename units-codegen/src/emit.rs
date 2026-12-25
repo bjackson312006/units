@@ -1,7 +1,7 @@
 //! Code generation.
 
 use std::cmp::Ordering;
-use std::collections::{BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap};
 
 use proc_macro2::{Ident, TokenStream};
 use quote::{format_ident, quote};
@@ -73,7 +73,37 @@ fn dim_path(m: &Model, q: Option<usize>) -> TokenStream {
     }
 }
 
-/// Generate `MulDimension`, `DivDimension`, and `CombineDim` for every pair of operand quantities.
+/// Generate `DivScaleOf` for `l / r`.
+///
+/// If any units are defined as a quotient of these two quantities, this looks at the exact units being divided.
+fn div_scale_tokens(m: &Model, l: Option<usize>, r: usize) -> TokenStream {
+    let (lp, rp) = (dim_path(m, l), dim_path(m, Some(r)));
+    let quotients: HashMap<(usize, usize), ScaleRef> = m.units.iter().filter_map(|u| {
+        let (num, den) = u.quotient?;
+        (Some(m.units[num].quantity) == l && m.units[den].quantity == r).then_some(((num, den), u.scale))
+    }).collect();
+    let Some(l) = l.filter(|_| !quotients.is_empty()) else {
+        return quote! {
+            impl<A: crate::internal::DivScale<B>, B: crate::internal::Scale> crate::internal::DivScaleOf<#rp, A, B> for #lp { type Output = A::Output; }
+        };
+    };
+    let mut out = TokenStream::new();
+    for &num in &m.quantities[l].units {
+        for &den in &m.quantities[r].units {
+            let (a, b) = (scale_path(m, m.units[num].scale), scale_path(m, m.units[den].scale));
+            let scale = quotients.get(&(num, den)).map_or_else(
+                || quote!(<#a as crate::internal::DivScale<#b>>::Output),
+                |&s| scale_path(m, s),
+            );
+            out.extend(quote! {
+                impl crate::internal::DivScaleOf<#rp, #a, #b> for #lp { type Output = #scale; }
+            });
+        }
+    }
+    out
+}
+
+/// Generate `MulDimension`, `DivDimension`, `DivScaleOf`, and `CombineDim` for every pair of operand quantities.
 fn dim_table_tokens(m: &Model) -> TokenStream {
     let rules: HashMap<(Op, usize, usize), Option<usize>> = m.dim_rules.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect();
     let mut out = TokenStream::new();
@@ -98,6 +128,7 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
                     impl crate::internal::MulDimension<#rp> for #lp { type Output = #mul; }
                     impl crate::internal::DivDimension<#rp> for #lp { type Output = #div; }
                 });
+                out.extend(div_scale_tokens(m, l, b));
             }
             if l != r {
                 out.extend(quote! {
@@ -145,21 +176,24 @@ fn scale_table_tokens(m: &Model) -> TokenStream {
 fn named_fallback_tokens(m: &Model) -> TokenStream {
     let mut scales: BTreeSet<ScaleRef> = m.operand_scales.iter().copied().collect();
     scales.extend(m.scale_rows.iter().map(|r| r.out));
-    let declared: HashSet<(usize, ScaleRef)> =
-        m.units.iter().map(|u| (u.quantity, u.scale)).collect();
+    let declared: HashMap<(usize, ScaleRef), &Ident> =
+        m.units.iter().map(|u| ((u.quantity, u.scale), &u.name)).collect();
+    let named = |q: Option<usize>, s: ScaleRef| match q {
+        Some(q) => declared.get(&(q, s)).map(|name| quote!(crate::#name)),
+        None => (s == ScaleRef::Exp(0)).then(|| quote!(f32)),
+    };
     let mut out = TokenStream::new();
     for q in operand_dims(m) {
         let d = dim_path(m, q);
         for &s in &scales {
-            let taken = match q {
-                Some(q) => declared.contains(&(q, s)),
-                None => s == ScaleRef::Exp(0),
-            };
-            if !taken {
-                let sp = scale_path(m, s);
+            if named(q, s).is_none() {
+                // For scales like `OhmsPerMillimeterScale`, other quantities should just use the normal version of the scale (`Exp<3>`).
+                let canonical = m.canonical_scale(s);
+                let (sp, cp) = (scale_path(m, s), scale_path(m, canonical));
+                let ty = named(q, canonical).unwrap_or_else(|| quote!(crate::unknown::UnknownUnit<#d, #cp>));
                 out.extend(quote! {
                     impl crate::internal::Named<#sp> for #d {
-                        type T = crate::unknown::UnknownUnit<#d, #sp>;
+                        type T = #ty;
                     }
                 });
             }
@@ -445,11 +479,17 @@ fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
     } else {
         format!(" + {}", named_scale.offset.describe())
     };
-    let doc = format!(
+    let mut doc = format!(
         "Scale of {}: SI base = self * {}{offset}.",
         users.join(", "),
         named_scale.factor.describe()
     );
+    if let Some(original) = named_scale.same_as {
+        let twin = m.units.iter().find(|u| u.scale == original && named_scale.units.iter().any(|&i| m.units[i].quantity == u.quantity));
+        if let Some(twin) = twin {
+            doc += &format!("\n\nThis is the same scale as {}. It is a separate type so that the units are different types.", unit_link(twin));
+        }
+    }
     quote! {
         #[doc = #doc]
         pub struct #name;

@@ -10,6 +10,7 @@ mod temperature;
 mod length;
 mod area;
 mod speed;
+mod resistance_per_length;
 pub use voltage::*;
 pub use current::*;
 pub use resistance::*;
@@ -20,6 +21,7 @@ pub use temperature::*;
 pub use length::*;
 pub use area::*;
 pub use speed::*;
+pub use resistance_per_length::*;
 /// Module containing dimension marker types.
 ///
 /// You do not need to use these directly. They are just for error messages and the type solver.
@@ -127,6 +129,7 @@ pub mod dim {
     /// # Relations
     ///
     /// - `Voltage = Current ⋅ Resistance`
+    /// - `ResistancePerLength = Resistance / Length`
     /// - `Resistance / Resistance = f32` (a ratio of two values in the same unit)
     pub struct Resistance;
     impl crate::internal::sealed::Sealed for Resistance {}
@@ -335,6 +338,7 @@ pub mod dim {
     ///
     /// - `Area = Length ⋅ Length`
     /// - `Speed = Length / Time`
+    /// - `ResistancePerLength = Resistance / Length`
     /// - `Length / Length = f32` (a ratio of two values in the same unit)
     pub struct Length;
     impl crate::internal::sealed::Sealed for Length {}
@@ -381,6 +385,48 @@ pub mod dim {
     pub struct Speed;
     impl crate::internal::sealed::Sealed for Speed {}
     impl crate::internal::Dimension for Speed {}
+    /// Electrical resistance per unit length.
+    ///
+    ///
+    /// Dimension marker type for resistance per length. This is used by the type system and for error messages. You should not need to use this directly.
+    ///
+    /// # Units
+    ///
+    /// | Type | Symbol | Definition |
+    /// |---|---|---|
+    /// | [`OhmsPerMeter`](crate::OhmsPerMeter) | `Ω/m` | coherent SI unit |
+    /// | [`ExaohmsPerMeter`](crate::ExaohmsPerMeter) | `EΩ/m` | 1 EΩ/m = 10¹⁸ Ω/m |
+    /// | [`PetaohmsPerMeter`](crate::PetaohmsPerMeter) | `PΩ/m` | 1 PΩ/m = 10¹⁵ Ω/m |
+    /// | [`TeraohmsPerMeter`](crate::TeraohmsPerMeter) | `TΩ/m` | 1 TΩ/m = 10¹² Ω/m |
+    /// | [`GigaohmsPerMeter`](crate::GigaohmsPerMeter) | `GΩ/m` | 1 GΩ/m = 10⁹ Ω/m |
+    /// | [`MegaohmsPerMeter`](crate::MegaohmsPerMeter) | `MΩ/m` | 1 MΩ/m = 10⁶ Ω/m |
+    /// | [`KiloohmsPerMeter`](crate::KiloohmsPerMeter) | `kΩ/m` | 1 kΩ/m = 10³ Ω/m |
+    /// | [`HectoohmsPerMeter`](crate::HectoohmsPerMeter) | `hΩ/m` | 1 hΩ/m = 10² Ω/m |
+    /// | [`DecaohmsPerMeter`](crate::DecaohmsPerMeter) | `daΩ/m` | 1 daΩ/m = 10¹ Ω/m |
+    /// | [`DeciohmsPerMeter`](crate::DeciohmsPerMeter) | `dΩ/m` | 1 dΩ/m = 10⁻¹ Ω/m |
+    /// | [`CentiohmsPerMeter`](crate::CentiohmsPerMeter) | `cΩ/m` | 1 cΩ/m = 10⁻² Ω/m |
+    /// | [`MilliohmsPerMeter`](crate::MilliohmsPerMeter) | `mΩ/m` | 1 mΩ/m = 10⁻³ Ω/m |
+    /// | [`MicroohmsPerMeter`](crate::MicroohmsPerMeter) | `µΩ/m` | 1 µΩ/m = 10⁻⁶ Ω/m |
+    /// | [`NanoohmsPerMeter`](crate::NanoohmsPerMeter) | `nΩ/m` | 1 nΩ/m = 10⁻⁹ Ω/m |
+    /// | [`PicoohmsPerMeter`](crate::PicoohmsPerMeter) | `pΩ/m` | 1 pΩ/m = 10⁻¹² Ω/m |
+    /// | [`FemtoohmsPerMeter`](crate::FemtoohmsPerMeter) | `fΩ/m` | 1 fΩ/m = 10⁻¹⁵ Ω/m |
+    /// | [`AttoohmsPerMeter`](crate::AttoohmsPerMeter) | `aΩ/m` | 1 aΩ/m = 10⁻¹⁸ Ω/m |
+    /// | [`OhmsPerKilometer`](crate::OhmsPerKilometer) | `Ω/km` | 1 Ω/km = 10⁻³ Ω/m |
+    /// | [`OhmsPerCentimeter`](crate::OhmsPerCentimeter) | `Ω/cm` | 1 Ω/cm = 10² Ω/m |
+    /// | [`OhmsPerMillimeter`](crate::OhmsPerMillimeter) | `Ω/mm` | 1 Ω/mm = 10³ Ω/m |
+    /// | [`OhmsPerMicrometer`](crate::OhmsPerMicrometer) | `Ω/µm` | 1 Ω/µm = 10⁶ Ω/m |
+    /// | [`OhmsPerFoot`](crate::OhmsPerFoot) | `Ω/ft` | 1 Ω/ft = 1250/381 Ω/m |
+    /// | [`MilliohmsPerFoot`](crate::MilliohmsPerFoot) | `mΩ/ft` | 1 mΩ/ft = 5/1524 Ω/m |
+    /// | [`MicroohmsPerFoot`](crate::MicroohmsPerFoot) | `µΩ/ft` | 1 µΩ/ft = 1/304800 Ω/m |
+    /// | [`OhmsPerMile`](crate::OhmsPerMile) | `Ω/mi` | 1 Ω/mi = 125/201168 Ω/m |
+    ///
+    /// # Relations
+    ///
+    /// - `ResistancePerLength = Resistance / Length`
+    /// - `ResistancePerLength / ResistancePerLength = f32` (a ratio of two values in the same unit)
+    pub struct ResistancePerLength;
+    impl crate::internal::sealed::Sealed for ResistancePerLength {}
+    impl crate::internal::Dimension for ResistancePerLength {}
 }
 /// Module containig all the different scales used in this crate.
 ///
@@ -543,12 +589,58 @@ pub mod scale {
     pub struct MilesPerHourScale;
     impl crate::internal::sealed::Sealed for MilesPerHourScale {}
     impl crate::internal::Scale for MilesPerHourScale {}
+    /// Scale of [`OhmsPerKilometer`](crate::OhmsPerKilometer): SI base = self * 10⁻³.
+    ///
+    /// This is the same scale as [`MilliohmsPerMeter`](crate::MilliohmsPerMeter). It is a separate type so that the units are different types.
+    pub struct OhmsPerKilometerScale;
+    impl crate::internal::sealed::Sealed for OhmsPerKilometerScale {}
+    impl crate::internal::Scale for OhmsPerKilometerScale {}
+    /// Scale of [`OhmsPerCentimeter`](crate::OhmsPerCentimeter): SI base = self * 10².
+    ///
+    /// This is the same scale as [`HectoohmsPerMeter`](crate::HectoohmsPerMeter). It is a separate type so that the units are different types.
+    pub struct OhmsPerCentimeterScale;
+    impl crate::internal::sealed::Sealed for OhmsPerCentimeterScale {}
+    impl crate::internal::Scale for OhmsPerCentimeterScale {}
+    /// Scale of [`OhmsPerMillimeter`](crate::OhmsPerMillimeter): SI base = self * 10³.
+    ///
+    /// This is the same scale as [`KiloohmsPerMeter`](crate::KiloohmsPerMeter). It is a separate type so that the units are different types.
+    pub struct OhmsPerMillimeterScale;
+    impl crate::internal::sealed::Sealed for OhmsPerMillimeterScale {}
+    impl crate::internal::Scale for OhmsPerMillimeterScale {}
+    /// Scale of [`OhmsPerMicrometer`](crate::OhmsPerMicrometer): SI base = self * 10⁶.
+    ///
+    /// This is the same scale as [`MegaohmsPerMeter`](crate::MegaohmsPerMeter). It is a separate type so that the units are different types.
+    pub struct OhmsPerMicrometerScale;
+    impl crate::internal::sealed::Sealed for OhmsPerMicrometerScale {}
+    impl crate::internal::Scale for OhmsPerMicrometerScale {}
+    /// Scale of [`OhmsPerFoot`](crate::OhmsPerFoot): SI base = self * 1250/381.
+    pub struct OhmsPerFootScale;
+    impl crate::internal::sealed::Sealed for OhmsPerFootScale {}
+    impl crate::internal::Scale for OhmsPerFootScale {}
+    /// Scale of [`MilliohmsPerFoot`](crate::MilliohmsPerFoot): SI base = self * 5/1524.
+    pub struct MilliohmsPerFootScale;
+    impl crate::internal::sealed::Sealed for MilliohmsPerFootScale {}
+    impl crate::internal::Scale for MilliohmsPerFootScale {}
+    /// Scale of [`MicroohmsPerFoot`](crate::MicroohmsPerFoot): SI base = self * 1/304800.
+    pub struct MicroohmsPerFootScale;
+    impl crate::internal::sealed::Sealed for MicroohmsPerFootScale {}
+    impl crate::internal::Scale for MicroohmsPerFootScale {}
+    /// Scale of [`OhmsPerMile`](crate::OhmsPerMile): SI base = self * 125/201168.
+    pub struct OhmsPerMileScale;
+    impl crate::internal::sealed::Sealed for OhmsPerMileScale {}
+    impl crate::internal::Scale for OhmsPerMileScale {}
 }
 impl crate::internal::MulDimension<dim::Voltage> for dim::Scalar {
     type Output = dim::Voltage;
 }
 impl crate::internal::DivDimension<dim::Voltage> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Voltage>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Scalar {
@@ -560,6 +652,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Scalar {
 impl crate::internal::DivDimension<dim::Current> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Current>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Scalar {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Scalar, dim::Current>;
@@ -569,6 +667,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Resistance>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Scalar {
@@ -583,6 +687,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Scalar {
 impl crate::internal::DivDimension<dim::Power> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Power>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Scalar {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Scalar, dim::Power>;
@@ -592,6 +702,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Time>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Scalar {
@@ -603,6 +719,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Scalar {
 impl crate::internal::DivDimension<dim::Charge> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Scalar {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Scalar, dim::Charge>;
@@ -612,6 +734,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Scalar {
@@ -626,6 +754,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Scalar {
 impl crate::internal::DivDimension<dim::Length> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Scalar {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Scalar, dim::Length>;
@@ -635,6 +769,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Scalar {
@@ -646,9 +786,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Scalar {
 impl crate::internal::DivDimension<dim::Speed> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Scalar {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Scalar, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Scalar {
+    type Output = dim::ResistancePerLength;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Scalar {
+    type Output = crate::unknown::ops::Div<dim::Scalar, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Scalar {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Scalar,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Voltage {
@@ -660,11 +826,23 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Voltage {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Voltage {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Current> for dim::Voltage {
     type Output = dim::Power;
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Voltage {
     type Output = dim::Resistance;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Voltage {
@@ -675,6 +853,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Voltage {
     type Output = dim::Current;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Voltage {
@@ -689,6 +873,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Voltage {
 impl crate::internal::DivDimension<dim::Power> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Power>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Voltage {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Voltage, dim::Power>;
@@ -698,6 +888,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Time>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Voltage {
@@ -709,6 +905,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Voltage {
 impl crate::internal::DivDimension<dim::Charge> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Voltage {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Voltage, dim::Charge>;
@@ -718,6 +920,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Voltage {
@@ -732,6 +940,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Voltage {
 impl crate::internal::DivDimension<dim::Length> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Voltage {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Voltage, dim::Length>;
@@ -741,6 +955,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Voltage {
@@ -752,9 +972,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Voltage {
 impl crate::internal::DivDimension<dim::Speed> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Voltage {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Voltage, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Voltage {
+    type Output = crate::unknown::ops::Mul<dim::Voltage, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Voltage {
+    type Output = crate::unknown::ops::Div<dim::Voltage, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Voltage {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Voltage,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Current {
@@ -766,6 +1012,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Current {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Current {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Current, dim::Voltage>;
@@ -776,11 +1028,23 @@ impl crate::internal::MulDimension<dim::Current> for dim::Current {
 impl crate::internal::DivDimension<dim::Current> for dim::Current {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Resistance> for dim::Current {
     type Output = dim::Voltage;
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Resistance>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Current {
@@ -795,6 +1059,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Current {
 impl crate::internal::DivDimension<dim::Power> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Power>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Current {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Current, dim::Power>;
@@ -804,6 +1074,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Time>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Current {
@@ -815,6 +1091,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Current {
 impl crate::internal::DivDimension<dim::Charge> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Current {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Current, dim::Charge>;
@@ -824,6 +1106,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Current {
@@ -838,6 +1126,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Current {
 impl crate::internal::DivDimension<dim::Length> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Current {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Current, dim::Length>;
@@ -847,6 +1141,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Current {
@@ -858,9 +1158,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Current {
 impl crate::internal::DivDimension<dim::Speed> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Current {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Current {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Current, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Current {
+    type Output = crate::unknown::ops::Mul<dim::Current, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Current {
+    type Output = crate::unknown::ops::Div<dim::Current, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Current {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Current,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Resistance {
@@ -875,6 +1201,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Resistance {
     type Output = <Op as crate::internal::CombineOp>::DimOf<
@@ -887,6 +1219,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Resistance {
@@ -901,11 +1239,23 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Resistance {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Power> for dim::Resistance {
     type Output = crate::unknown::ops::Mul<dim::Resistance, dim::Power>;
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Resistance {
@@ -917,6 +1267,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Time> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Time>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Resistance {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Resistance, dim::Time>;
@@ -926,6 +1282,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Charge>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Resistance {
@@ -940,6 +1302,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Temperature> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Temperature>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Resistance {
     type Output = <Op as crate::internal::CombineOp>::DimOf<
@@ -951,7 +1319,2819 @@ impl crate::internal::MulDimension<dim::Length> for dim::Resistance {
     type Output = crate::unknown::ops::Mul<dim::Resistance, dim::Length>;
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Resistance {
-    type Output = crate::unknown::ops::Div<dim::Resistance, dim::Length>;
+    type Output = dim::ResistancePerLength;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = scale::OhmsPerKilometerScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = scale::OhmsPerCentimeterScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = scale::OhmsPerMillimeterScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = scale::OhmsPerMicrometerScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<0>, scale::FeetScale>
+for dim::Resistance {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<0>, scale::MilesScale>
+for dim::Resistance {
+    type Output = scale::OhmsPerMileScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<18>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<18>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<15>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<12>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<9>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<9>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<6>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<6>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<3>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<3>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<2>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<2>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<2>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::Exp<1>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<1>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<1>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::DivScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Resistance {
@@ -966,6 +4146,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Area> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Area>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Resistance {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Resistance, dim::Area>;
@@ -976,9 +4162,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Speed> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Resistance {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Resistance, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Resistance {
+    type Output = crate::unknown::ops::Mul<dim::Resistance, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Resistance {
+    type Output = dim::Length;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Resistance {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Resistance,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Power {
@@ -990,6 +4202,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Power {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Power {
     type Output = dim::Current;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Power {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Power, dim::Voltage>;
@@ -999,6 +4217,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Power {
     type Output = dim::Voltage;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Power {
@@ -1010,6 +4234,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Power {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Resistance>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Power {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Power, dim::Resistance>;
@@ -1020,11 +4250,23 @@ impl crate::internal::MulDimension<dim::Power> for dim::Power {
 impl crate::internal::DivDimension<dim::Power> for dim::Power {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Time> for dim::Power {
     type Output = crate::unknown::ops::Mul<dim::Power, dim::Time>;
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Time>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Power {
@@ -1036,6 +4278,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Power {
 impl crate::internal::DivDimension<dim::Charge> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Power {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Power, dim::Charge>;
@@ -1045,6 +4293,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Power {
@@ -1059,6 +4313,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Power {
 impl crate::internal::DivDimension<dim::Length> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Power {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Power, dim::Length>;
@@ -1068,6 +4328,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Power {
@@ -1079,9 +4345,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Power {
 impl crate::internal::DivDimension<dim::Speed> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Power {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Power {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Power, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Power {
+    type Output = crate::unknown::ops::Mul<dim::Power, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Power {
+    type Output = crate::unknown::ops::Div<dim::Power, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Power {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Power,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Time {
@@ -1093,6 +4385,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Time {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Time {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Time, dim::Voltage>;
@@ -1102,6 +4400,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Time {
@@ -1113,6 +4417,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Time {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Resistance>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Time {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Time, dim::Resistance>;
@@ -1122,6 +4432,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Time {
@@ -1133,11 +4449,23 @@ impl crate::internal::MulDimension<dim::Time> for dim::Time {
 impl crate::internal::DivDimension<dim::Time> for dim::Time {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Charge> for dim::Time {
     type Output = crate::unknown::ops::Mul<dim::Time, dim::Charge>;
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Charge>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Time {
@@ -1149,6 +4477,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Time {
 impl crate::internal::DivDimension<dim::Temperature> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Temperature>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Time {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Time, dim::Temperature>;
@@ -1158,6 +4492,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Length>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Time {
@@ -1169,6 +4509,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Time {
 impl crate::internal::DivDimension<dim::Area> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Area>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Time {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Time, dim::Area>;
@@ -1179,9 +4525,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Time {
 impl crate::internal::DivDimension<dim::Speed> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Time {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Time {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Time, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Time {
+    type Output = crate::unknown::ops::Mul<dim::Time, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Time {
+    type Output = crate::unknown::ops::Div<dim::Time, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Time {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Time,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Charge {
@@ -1193,6 +4565,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Charge {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Charge {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Charge, dim::Voltage>;
@@ -1203,6 +4581,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Charge {
 impl crate::internal::DivDimension<dim::Current> for dim::Charge {
     type Output = dim::Time;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Charge {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Charge, dim::Current>;
@@ -1212,6 +4596,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Resistance>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Charge {
@@ -1226,6 +4616,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Charge {
 impl crate::internal::DivDimension<dim::Power> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Power>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Charge {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Charge, dim::Power>;
@@ -1235,6 +4631,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Charge {
     type Output = dim::Current;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Charge {
@@ -1246,11 +4648,23 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Charge {
 impl crate::internal::DivDimension<dim::Charge> for dim::Charge {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Temperature> for dim::Charge {
     type Output = crate::unknown::ops::Mul<dim::Charge, dim::Temperature>;
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Charge {
@@ -1265,6 +4679,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Charge {
 impl crate::internal::DivDimension<dim::Length> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Charge {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Charge, dim::Length>;
@@ -1274,6 +4694,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Charge {
@@ -1285,9 +4711,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Charge {
 impl crate::internal::DivDimension<dim::Speed> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Charge {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Charge {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Charge, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Charge {
+    type Output = crate::unknown::ops::Mul<dim::Charge, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Charge {
+    type Output = crate::unknown::ops::Div<dim::Charge, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Charge {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Charge,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Temperature {
@@ -1302,6 +4754,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Temperature {
     type Output = <Op as crate::internal::CombineOp>::DimOf<
@@ -1314,6 +4772,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Temperature {
@@ -1328,6 +4792,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Resistance>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Temperature {
     type Output = <Op as crate::internal::CombineOp>::DimOf<
@@ -1340,6 +4810,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Temperature {
@@ -1354,6 +4830,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Time> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Time>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Temperature {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Temperature, dim::Time>;
@@ -1363,6 +4845,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Charge>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Temperature {
@@ -1377,11 +4865,23 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Temperature> for dim::Temperature {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Length> for dim::Temperature {
     type Output = crate::unknown::ops::Mul<dim::Temperature, dim::Length>;
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Length>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Temperature {
@@ -1396,6 +4896,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Area> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Area>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Temperature {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Temperature, dim::Area>;
@@ -1406,11 +4912,37 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Temperature {
 impl crate::internal::DivDimension<dim::Speed> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Temperature {
     type Output = <Op as crate::internal::CombineOp>::DimOf<
         dim::Temperature,
         dim::Speed,
+    >;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Temperature {
+    type Output = crate::unknown::ops::Mul<dim::Temperature, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Temperature {
+    type Output = crate::unknown::ops::Div<dim::Temperature, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Temperature {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Temperature,
+        dim::ResistancePerLength,
     >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
@@ -1423,6 +4955,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Length {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Length {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Length, dim::Voltage>;
@@ -1433,6 +4971,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Length {
 impl crate::internal::DivDimension<dim::Current> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Current>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Length {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Length, dim::Current>;
@@ -1442,6 +4986,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Resistance>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Length {
@@ -1456,6 +5006,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Length {
 impl crate::internal::DivDimension<dim::Power> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Power>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Length {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Length, dim::Power>;
@@ -1465,6 +5021,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Length {
     type Output = dim::Speed;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Length {
@@ -1476,6 +5038,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Length {
 impl crate::internal::DivDimension<dim::Charge> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Length {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Length, dim::Charge>;
@@ -1485,6 +5053,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Length {
@@ -1499,11 +5073,23 @@ impl crate::internal::MulDimension<dim::Length> for dim::Length {
 impl crate::internal::DivDimension<dim::Length> for dim::Length {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Area> for dim::Length {
     type Output = crate::unknown::ops::Mul<dim::Length, dim::Area>;
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Length {
@@ -1515,9 +5101,35 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Length {
 impl crate::internal::DivDimension<dim::Speed> for dim::Length {
     type Output = dim::Time;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Length {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Length {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Length, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Length {
+    type Output = dim::Resistance;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Length {
+    type Output = crate::unknown::ops::Div<dim::Length, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Length {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Length,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Area {
@@ -1529,6 +5141,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Area {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Area {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Area, dim::Voltage>;
@@ -1538,6 +5156,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Area {
@@ -1549,6 +5173,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Area {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Resistance>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Area {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Area, dim::Resistance>;
@@ -1558,6 +5188,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Area {
@@ -1569,6 +5205,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Area {
 impl crate::internal::DivDimension<dim::Time> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Time>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Area {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Area, dim::Time>;
@@ -1578,6 +5220,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Charge>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Area {
@@ -1589,6 +5237,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Area {
 impl crate::internal::DivDimension<dim::Temperature> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Temperature>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Area {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Area, dim::Temperature>;
@@ -1598,6 +5252,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Area {
     type Output = dim::Length;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Area {
@@ -1609,15 +5269,47 @@ impl crate::internal::MulDimension<dim::Area> for dim::Area {
 impl crate::internal::DivDimension<dim::Area> for dim::Area {
     type Output = dim::Scalar;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl crate::internal::MulDimension<dim::Speed> for dim::Area {
     type Output = crate::unknown::ops::Mul<dim::Area, dim::Speed>;
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Speed>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Area {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
 for dim::Area {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Area, dim::Speed>;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Area {
+    type Output = crate::unknown::ops::Mul<dim::Area, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Area {
+    type Output = crate::unknown::ops::Div<dim::Area, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Area {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Area,
+        dim::ResistancePerLength,
+    >;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
 for dim::Speed {
@@ -1629,6 +5321,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Speed {
 impl crate::internal::DivDimension<dim::Voltage> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Voltage>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Voltage>;
@@ -1638,6 +5336,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
 for dim::Speed {
@@ -1649,6 +5353,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Speed {
 impl crate::internal::DivDimension<dim::Resistance> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Resistance>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Resistance>;
@@ -1658,6 +5368,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
 for dim::Speed {
@@ -1669,6 +5385,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Speed {
 impl crate::internal::DivDimension<dim::Time> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Time>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Time>;
@@ -1679,6 +5401,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Speed {
 impl crate::internal::DivDimension<dim::Charge> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Charge>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Charge>;
@@ -1688,6 +5416,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
 for dim::Speed {
@@ -1702,6 +5436,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Speed {
 impl crate::internal::DivDimension<dim::Length> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Length>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Length>;
@@ -1712,6 +5452,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Speed {
 impl crate::internal::DivDimension<dim::Area> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Area>;
 }
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::Speed {
+    type Output = A::Output;
+}
 impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
 for dim::Speed {
     type Output = <Op as crate::internal::CombineOp>::DimOf<dim::Speed, dim::Area>;
@@ -1721,6 +5467,247 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Speed {
     type Output = dim::Scalar;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Speed {
+    type Output = crate::unknown::ops::Mul<dim::Speed, dim::ResistancePerLength>;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Speed {
+    type Output = crate::unknown::ops::Div<dim::Speed, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineDim<dim::ResistancePerLength, Op> for dim::Speed {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::Speed,
+        dim::ResistancePerLength,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Scalar, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Scalar,
+    >;
+}
+impl crate::internal::MulDimension<dim::Voltage> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Voltage>;
+}
+impl crate::internal::DivDimension<dim::Voltage> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Voltage>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Voltage, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Voltage,
+    >;
+}
+impl crate::internal::MulDimension<dim::Current> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Current>;
+}
+impl crate::internal::DivDimension<dim::Current> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Current>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Current, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Current, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Current,
+    >;
+}
+impl crate::internal::MulDimension<dim::Resistance> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Resistance>;
+}
+impl crate::internal::DivDimension<dim::Resistance> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Resistance>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Resistance, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Resistance,
+    >;
+}
+impl crate::internal::MulDimension<dim::Power> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Power>;
+}
+impl crate::internal::DivDimension<dim::Power> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Power>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Power, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Power, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Power,
+    >;
+}
+impl crate::internal::MulDimension<dim::Time> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Time>;
+}
+impl crate::internal::DivDimension<dim::Time> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Time>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Time, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Time, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Time,
+    >;
+}
+impl crate::internal::MulDimension<dim::Charge> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Charge>;
+}
+impl crate::internal::DivDimension<dim::Charge> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Charge>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Charge, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Charge, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Charge,
+    >;
+}
+impl crate::internal::MulDimension<dim::Temperature> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Temperature>;
+}
+impl crate::internal::DivDimension<dim::Temperature> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Temperature>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Temperature, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Temperature,
+    >;
+}
+impl crate::internal::MulDimension<dim::Length> for dim::ResistancePerLength {
+    type Output = dim::Resistance;
+}
+impl crate::internal::DivDimension<dim::Length> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Length>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Length, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Length, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Length,
+    >;
+}
+impl crate::internal::MulDimension<dim::Area> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Area>;
+}
+impl crate::internal::DivDimension<dim::Area> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Area>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Area, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Area, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Area,
+    >;
+}
+impl crate::internal::MulDimension<dim::Speed> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<dim::ResistancePerLength, dim::Speed>;
+}
+impl crate::internal::DivDimension<dim::Speed> for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Speed>;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::Speed, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineDim<dim::Speed, Op>
+for dim::ResistancePerLength {
+    type Output = <Op as crate::internal::CombineOp>::DimOf<
+        dim::ResistancePerLength,
+        dim::Speed,
+    >;
+}
+impl crate::internal::MulDimension<dim::ResistancePerLength>
+for dim::ResistancePerLength {
+    type Output = crate::unknown::ops::Mul<
+        dim::ResistancePerLength,
+        dim::ResistancePerLength,
+    >;
+}
+impl crate::internal::DivDimension<dim::ResistancePerLength>
+for dim::ResistancePerLength {
+    type Output = dim::Scalar;
+}
+impl<
+    A: crate::internal::DivScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::DivScaleOf<dim::ResistancePerLength, A, B>
+for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<18> {
@@ -2846,6 +6833,162 @@ for crate::internal::ExpNeg<18> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<16>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<20>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<24>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<15> {
     type Output = crate::internal::ExpNeg<33>;
@@ -3961,6 +8104,162 @@ for crate::internal::ExpNeg<15> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<13>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<17>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<12> {
     type Output = crate::internal::ExpNeg<30>;
@@ -5073,6 +9372,162 @@ for crate::internal::ExpNeg<12> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<10>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<14>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<9> {
     type Output = crate::internal::ExpNeg<27>;
@@ -6137,6 +10592,162 @@ for crate::internal::ExpNeg<9> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<11>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<6> {
     type Output = crate::internal::ExpNeg<24>;
@@ -7108,7 +11719,7 @@ impl crate::internal::MulScale<scale::FeetScale> for crate::internal::ExpNeg<6> 
     type Output = crate::unknown::ops::Mul<crate::internal::ExpNeg<6>, scale::FeetScale>;
 }
 impl crate::internal::DivScale<scale::FeetScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Div<crate::internal::ExpNeg<6>, scale::FeetScale>;
+    type Output = scale::MicroohmsPerFootScale;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
 for crate::internal::ExpNeg<6> {
@@ -7196,6 +11807,156 @@ for crate::internal::ExpNeg<6> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<6>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<8>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<6> {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<6>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<6> {
+    type Output = scale::FeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -8280,6 +13041,162 @@ for crate::internal::ExpNeg<4> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::Exp<2>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<10>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<4>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<4>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<4>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<4>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<4> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<3> {
     type Output = crate::internal::ExpNeg<21>;
@@ -9242,7 +14159,7 @@ impl crate::internal::MulScale<scale::FeetScale> for crate::internal::ExpNeg<3> 
     type Output = crate::unknown::ops::Mul<crate::internal::ExpNeg<3>, scale::FeetScale>;
 }
 impl crate::internal::DivScale<scale::FeetScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Div<crate::internal::ExpNeg<3>, scale::FeetScale>;
+    type Output = scale::MilliohmsPerFootScale;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
 for crate::internal::ExpNeg<3> {
@@ -9330,6 +14247,153 @@ for crate::internal::ExpNeg<3> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<3>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<3> {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<3> {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<3> {
+    type Output = scale::FeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<3>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<3>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<3> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -10414,6 +15478,162 @@ for crate::internal::ExpNeg<2> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::Exp<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::ExpNeg<8>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::ExpNeg<1> {
     type Output = crate::internal::ExpNeg<19>;
@@ -11493,6 +16713,162 @@ for crate::internal::ExpNeg<1> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::Exp<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::Exp<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::Exp<2>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::ExpNeg<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<0> {
     type Output = crate::internal::ExpNeg<18>;
 }
@@ -12356,7 +17732,7 @@ impl crate::internal::MulScale<scale::FeetScale> for crate::internal::Exp<0> {
     type Output = scale::FeetScale;
 }
 impl crate::internal::DivScale<scale::FeetScale> for crate::internal::Exp<0> {
-    type Output = crate::unknown::ops::Div<crate::internal::Exp<0>, scale::FeetScale>;
+    type Output = scale::OhmsPerFootScale;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
 for crate::internal::Exp<0> {
@@ -12369,7 +17745,7 @@ impl crate::internal::MulScale<scale::MilesScale> for crate::internal::Exp<0> {
     type Output = scale::MilesScale;
 }
 impl crate::internal::DivScale<scale::MilesScale> for crate::internal::Exp<0> {
-    type Output = crate::unknown::ops::Div<crate::internal::Exp<0>, scale::MilesScale>;
+    type Output = scale::OhmsPerMileScale;
 }
 impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
 for crate::internal::Exp<0> {
@@ -12428,6 +17804,144 @@ for crate::internal::Exp<0> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<0>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerKilometerScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<0> {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerCentimeterScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<0> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerMillimeterScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<0> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerMicrometerScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<0> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<0> {
+    type Output = scale::FeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<0> {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<0> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<0>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<0> {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<0> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<0>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<0> {
+    type Output = scale::OhmsPerMileScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<0> {
+    type Output = scale::MilesScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<1> {
@@ -13455,6 +18969,162 @@ for crate::internal::Exp<1> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<1>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::Exp<7>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<1> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<1>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<1> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<1>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<2> {
@@ -14487,6 +20157,162 @@ for crate::internal::Exp<2> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<2> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<2> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<3> {
     type Output = crate::internal::ExpNeg<15>;
 }
@@ -15494,6 +21320,156 @@ for crate::internal::Exp<3> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<3>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<3> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<3>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<3>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<3> {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<3>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<3> {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<3>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<3>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<3> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<3>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<6> {
@@ -16509,6 +22485,159 @@ for crate::internal::Exp<6> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<6>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<6>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<6>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<6> {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<6>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<6>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<6> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<6>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for crate::internal::Exp<9> {
@@ -17527,6 +23656,162 @@ for crate::internal::Exp<9> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<9>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<11>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<9>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<9> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<9>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -18563,6 +24848,162 @@ for crate::internal::Exp<12> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<12>,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<14>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<10>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<18>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<12>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<12> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<12>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -19604,6 +26045,162 @@ for crate::internal::Exp<15> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<17>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<13>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<18>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<21>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<15> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for crate::internal::Exp<18> {
     type Output = crate::internal::Exp<0>;
@@ -20643,6 +27240,162 @@ for crate::internal::Exp<18> {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<20>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<16>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<21>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<24>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Mul<
+        crate::internal::Exp<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for crate::internal::Exp<18> {
+    type Output = crate::unknown::ops::Div<
+        crate::internal::Exp<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::HoursScale {
     type Output = scale::AttoampHoursScale;
 }
@@ -21442,6 +28195,133 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::HoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::HoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::HoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale> for scale::HoursScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale> for scale::HoursScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale> for scale::HoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale> for scale::HoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale> for scale::HoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale> for scale::HoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Mul<scale::HoursScale, scale::OhmsPerFootScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Div<scale::HoursScale, scale::OhmsPerFootScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Mul<scale::HoursScale, scale::OhmsPerMileScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::HoursScale {
+    type Output = crate::unknown::ops::Div<scale::HoursScale, scale::OhmsPerMileScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -22523,6 +29403,177 @@ for scale::AttoampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::AttoampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::AttoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::AttoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::AttoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -23612,6 +30663,171 @@ for scale::FemtoampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::FemtoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::PicoampHoursScale {
     type Output = crate::unknown::ops::Mul<
@@ -24681,6 +31897,168 @@ for scale::PicoampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::PicoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::PicoampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::PicoampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::PicoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::PicoampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::PicoampHoursScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::PicoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::NanoampHoursScale {
     type Output = crate::unknown::ops::Mul<
@@ -25742,6 +33120,168 @@ for scale::NanoampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::NanoampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::NanoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::NanoampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::NanoampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::NanoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::NanoampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::NanoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::NanoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -26810,6 +34350,168 @@ for scale::MicroampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MicroampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MicroampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MicroampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MicroampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MicroampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MicroampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MicroampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::MilliampHoursScale {
     type Output = crate::unknown::ops::Mul<
@@ -27856,6 +35558,165 @@ for scale::MilliampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MilliampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MilliampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MilliampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MilliampHoursScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MilliampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MilliampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MilliampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MilliampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MilliampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -28957,6 +36818,177 @@ for scale::CentiampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::CentiampHoursScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::CentiampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::CentiampHoursScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::DeciampHoursScale {
     type Output = crate::unknown::ops::Mul<
@@ -30041,6 +38073,174 @@ for scale::DeciampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::DeciampHoursScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::DeciampHoursScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::DeciampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::DeciampHoursScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::DecaampHoursScale {
     type Output = crate::unknown::ops::Mul<
@@ -31123,6 +39323,174 @@ for scale::DecaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::DecaampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::DecaampHoursScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::DecaampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::DecaampHoursScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::DecaampHoursScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -32224,6 +40592,177 @@ for scale::HectoampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::HectoampHoursScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::HectoampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::HectoampHoursScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::KiloampHoursScale {
     type Output = scale::FemtoampHoursScale;
@@ -33264,6 +41803,165 @@ for scale::KiloampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::KiloampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::KiloampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::KiloampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KiloampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::KiloampHoursScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::KiloampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::KiloampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::KiloampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::KiloampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KiloampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KiloampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KiloampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KiloampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KiloampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KiloampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KiloampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::KiloampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KiloampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -34324,6 +43022,168 @@ for scale::MegaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MegaampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MegaampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MegaampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MegaampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MegaampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MegaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MegaampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MegaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -35393,6 +44253,168 @@ for scale::GigaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::GigaampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::GigaampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::GigaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::GigaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::GigaampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::GigaampHoursScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::GigaampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::GigaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -36468,6 +45490,171 @@ for scale::TeraampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::TeraampHoursScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::TeraampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::TeraampHoursScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeraampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::TeraampHoursScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::TeraampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::TeraampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeraampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeraampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeraampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::TeraampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -37551,6 +46738,177 @@ for scale::PetaampHoursScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::PetaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::PetaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::PetaampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::CelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::CelsiusScale,
@@ -38544,6 +47902,160 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::CelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, scale::OhmsPerFootScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<scale::CelsiusScale, scale::OhmsPerFootScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, scale::OhmsPerMileScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<scale::CelsiusScale, scale::OhmsPerMileScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::ExacelsiusScale {
@@ -39679,6 +49191,178 @@ for scale::ExacelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::ExacelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::PetacelsiusScale {
@@ -40831,6 +50515,186 @@ for scale::PetacelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::TeracelsiusScale,
@@ -41979,6 +51843,186 @@ for scale::TeracelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::TeracelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::GigacelsiusScale {
@@ -43131,6 +53175,186 @@ for scale::GigacelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::MegacelsiusScale,
@@ -44281,6 +54505,186 @@ for scale::MegacelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::KilocelsiusScale,
@@ -45429,6 +55833,186 @@ for scale::KilocelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::KilocelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -46596,6 +57180,186 @@ for scale::HectocelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::DecacelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::DecacelsiusScale,
@@ -47746,6 +58510,186 @@ for scale::DecacelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::DecicelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::DecicelsiusScale,
@@ -48894,6 +59838,186 @@ for scale::DecicelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::DecicelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -50061,6 +61185,186 @@ for scale::CenticelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::MillicelsiusScale {
     type Output = crate::unknown::ops::Mul<
@@ -51224,6 +62528,186 @@ for scale::MillicelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MillicelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -52391,6 +63875,186 @@ for scale::MicrocelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::NanocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::NanocelsiusScale,
@@ -53541,6 +65205,186 @@ for scale::NanocelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::PicocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::PicocelsiusScale,
@@ -54689,6 +66533,186 @@ for scale::PicocelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::PicocelsiusScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -55856,6 +67880,186 @@ for scale::FemtocelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::AttocelsiusScale,
@@ -57006,6 +69210,186 @@ for scale::AttocelsiusScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::FahrenheitScale {
     type Output = crate::unknown::ops::Mul<
         scale::FahrenheitScale,
@@ -58141,6 +70525,178 @@ for scale::FahrenheitScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::FeetScale {
     type Output = crate::unknown::ops::Mul<
         scale::FeetScale,
@@ -58909,7 +71465,7 @@ impl crate::internal::MulScale<scale::SquareFeetScale> for scale::FeetScale {
     type Output = crate::unknown::ops::Mul<scale::FeetScale, scale::SquareFeetScale>;
 }
 impl crate::internal::DivScale<scale::SquareFeetScale> for scale::FeetScale {
-    type Output = crate::unknown::ops::Div<scale::FeetScale, scale::SquareFeetScale>;
+    type Output = scale::OhmsPerFootScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -58951,6 +71507,148 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::FeetScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::FeetScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::FeetScale {
+    type Output = scale::SquareFeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::FeetScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::FeetScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FeetScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<scale::FeetScale, scale::OhmsPerMileScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<scale::FeetScale, scale::OhmsPerMileScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::MilesScale {
@@ -59800,6 +72498,157 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MilesScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<scale::MilesScale, scale::OhmsPerFootScale>;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<scale::MilesScale, scale::OhmsPerFootScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MilesScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<scale::MilesScale, scale::OhmsPerMileScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::SquareFeetScale {
@@ -60932,6 +73781,175 @@ for scale::SquareFeetScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::SquareFeetScale,
         scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::SquareFeetScale {
+    type Output = scale::FeetScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op> for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op> for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmsPerMileScale,
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
@@ -62165,6 +75183,190 @@ for scale::KilometersPerHourScale {
         scale::MilesPerHourScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
 for scale::MilesPerHourScale {
     type Output = crate::unknown::ops::Mul<
@@ -63327,6 +76529,10847 @@ impl crate::internal::MulScale<scale::MilesPerHourScale> for scale::MilesPerHour
 impl crate::internal::DivScale<scale::MilesPerHourScale> for scale::MilesPerHourScale {
     type Output = crate::internal::Exp<0>;
 }
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::OhmsPerKilometerScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::OhmsPerKilometerScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerKilometerScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::KilometersPerHourScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerKilometerScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = scale::FeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<16>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<20>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<13>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<17>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<10>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<14>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<11>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::OhmsPerCentimeterScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::OhmsPerCentimeterScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<11>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<14>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<10>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<17>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<13>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<20>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<16>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerCentimeterScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::KilometersPerHourScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<2>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::OhmsPerMillimeterScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::OhmsPerMillimeterScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<18>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<21>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerMillimeterScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerMillimeterScale {
+    type Output = scale::KilometersPerHourScale;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<24>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<2>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<10>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<7>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::OhmsPerMicrometerScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::OhmsPerMicrometerScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<7>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<18>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<21>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<24>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerMicrometerScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::KilometersPerHourScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::FeetScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<8>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::OhmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::OhmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>> for scale::OhmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>> for scale::OhmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::OhmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::OhmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerFootScale, scale::HoursScale>;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerFootScale, scale::HoursScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerFootScale, scale::CelsiusScale>;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerFootScale, scale::CelsiusScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op> for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op> for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op> for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerFootScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerFootScale, scale::FeetScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerFootScale, scale::MilesScale>;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerFootScale, scale::MilesScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::OhmsPerFootScale {
+    type Output = scale::FeetScale;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op> for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::OhmsPerFootScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerFootScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::FeetScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::MilliohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::FeetScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>> for scale::OhmsPerMileScale {
+    type Output = scale::OhmsPerMileScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>> for scale::OhmsPerMileScale {
+    type Output = scale::OhmsPerMileScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerMileScale, scale::HoursScale>;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerMileScale, scale::HoursScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerMileScale, scale::CelsiusScale>;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerMileScale, scale::CelsiusScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op> for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op> for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op> for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmsPerMileScale, scale::FeetScale>;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerMileScale, scale::FeetScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmsPerMileScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<scale::OhmsPerMileScale, scale::MilesScale>;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op> for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::OhmsPerMileScale {
+    type Output = crate::internal::Exp<0>;
+}
 impl crate::internal::Named<crate::internal::ExpNeg<36>> for dim::Scalar {
     type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::ExpNeg<36>>;
 }
@@ -63606,6 +87649,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Scalar {
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Scalar {
     type T = crate::unknown::UnknownUnit<dim::Scalar, scale::MilesPerHourScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::ExpNeg<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::Exp<2>>;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::Exp<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::Exp<6>>;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -63866,6 +87933,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Voltage {
 }
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Voltage {
     type T = crate::unknown::UnknownUnit<dim::Voltage, scale::MilesPerHourScale>;
+}
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Voltage {
+    type T = crate::Millivolts;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Voltage {
+    type T = crate::Hectovolts;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Voltage {
+    type T = crate::Kilovolts;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Voltage {
+    type T = crate::Megavolts;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Voltage {
+    type T = crate::unknown::UnknownUnit<dim::Voltage, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Voltage {
+    type T = crate::unknown::UnknownUnit<dim::Voltage, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Voltage {
+    type T = crate::unknown::UnknownUnit<dim::Voltage, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Voltage {
+    type T = crate::unknown::UnknownUnit<dim::Voltage, scale::OhmsPerMileScale>;
 }
 impl<
     A: crate::internal::Scale,
@@ -64128,6 +88219,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Current {
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Current {
     type T = crate::unknown::UnknownUnit<dim::Current, scale::MilesPerHourScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Current {
+    type T = crate::Milliamps;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Current {
+    type T = crate::Hectoamps;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Current {
+    type T = crate::Kiloamps;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Current {
+    type T = crate::Megaamps;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Current {
+    type T = crate::unknown::UnknownUnit<dim::Current, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Current {
+    type T = crate::unknown::UnknownUnit<dim::Current, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Current {
+    type T = crate::unknown::UnknownUnit<dim::Current, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Current {
+    type T = crate::unknown::UnknownUnit<dim::Current, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -64388,6 +88503,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Resistance {
 }
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Resistance {
     type T = crate::unknown::UnknownUnit<dim::Resistance, scale::MilesPerHourScale>;
+}
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Resistance {
+    type T = crate::Milliohms;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Resistance {
+    type T = crate::Hectoohms;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Resistance {
+    type T = crate::Kiloohms;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Resistance {
+    type T = crate::Megaohms;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Resistance {
+    type T = crate::unknown::UnknownUnit<dim::Resistance, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Resistance {
+    type T = crate::unknown::UnknownUnit<dim::Resistance, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Resistance {
+    type T = crate::unknown::UnknownUnit<dim::Resistance, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Resistance {
+    type T = crate::unknown::UnknownUnit<dim::Resistance, scale::OhmsPerMileScale>;
 }
 impl<
     A: crate::internal::Scale,
@@ -64665,6 +88804,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Power {
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Power {
     type T = crate::unknown::UnknownUnit<dim::Power, scale::MilesPerHourScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Power {
+    type T = crate::Milliwatts;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Power {
+    type T = crate::Hectowatts;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Power {
+    type T = crate::Kilowatts;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Power {
+    type T = crate::Megawatts;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Power {
+    type T = crate::unknown::UnknownUnit<dim::Power, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Power {
+    type T = crate::unknown::UnknownUnit<dim::Power, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Power {
+    type T = crate::unknown::UnknownUnit<dim::Power, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Power {
+    type T = crate::unknown::UnknownUnit<dim::Power, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -64923,6 +89086,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Time {
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Time {
     type T = crate::unknown::UnknownUnit<dim::Time, scale::MilesPerHourScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Time {
+    type T = crate::Milliseconds;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Time {
+    type T = crate::Hectoseconds;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Time {
+    type T = crate::Kiloseconds;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Time {
+    type T = crate::Megaseconds;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Time {
+    type T = crate::unknown::UnknownUnit<dim::Time, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Time {
+    type T = crate::unknown::UnknownUnit<dim::Time, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Time {
+    type T = crate::unknown::UnknownUnit<dim::Time, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Time {
+    type T = crate::unknown::UnknownUnit<dim::Time, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -65136,6 +89323,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Charge {
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Charge {
     type T = crate::unknown::UnknownUnit<dim::Charge, scale::MilesPerHourScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Charge {
+    type T = crate::Millicoulombs;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Charge {
+    type T = crate::Hectocoulombs;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Charge {
+    type T = crate::Kilocoulombs;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Charge {
+    type T = crate::Megacoulombs;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Charge {
+    type T = crate::unknown::UnknownUnit<dim::Charge, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Charge {
+    type T = crate::unknown::UnknownUnit<dim::Charge, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Charge {
+    type T = crate::unknown::UnknownUnit<dim::Charge, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Charge {
+    type T = crate::unknown::UnknownUnit<dim::Charge, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -65345,6 +89556,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Temperature 
 }
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Temperature {
     type T = crate::unknown::UnknownUnit<dim::Temperature, scale::MilesPerHourScale>;
+}
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Temperature {
+    type T = crate::Millikelvin;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Temperature {
+    type T = crate::Hectokelvin;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Temperature {
+    type T = crate::Kilokelvin;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Temperature {
+    type T = crate::Megakelvin;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Temperature {
+    type T = crate::unknown::UnknownUnit<dim::Temperature, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Temperature {
+    type T = crate::unknown::UnknownUnit<dim::Temperature, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Temperature {
+    type T = crate::unknown::UnknownUnit<dim::Temperature, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Temperature {
+    type T = crate::unknown::UnknownUnit<dim::Temperature, scale::OhmsPerMileScale>;
 }
 impl<
     A: crate::internal::Scale,
@@ -65615,6 +89850,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Length {
 }
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Length {
     type T = crate::unknown::UnknownUnit<dim::Length, scale::MilesPerHourScale>;
+}
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Length {
+    type T = crate::Millimeters;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Length {
+    type T = crate::Hectometers;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Length {
+    type T = crate::Kilometers;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Length {
+    type T = crate::Megameters;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Length {
+    type T = crate::unknown::UnknownUnit<dim::Length, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Length {
+    type T = crate::unknown::UnknownUnit<dim::Length, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Length {
+    type T = crate::unknown::UnknownUnit<dim::Length, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Length {
+    type T = crate::unknown::UnknownUnit<dim::Length, scale::OhmsPerMileScale>;
 }
 impl<
     A: crate::internal::Scale,
@@ -65912,6 +90171,30 @@ impl crate::internal::Named<scale::KilometersPerHourScale> for dim::Area {
 }
 impl crate::internal::Named<scale::MilesPerHourScale> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, scale::MilesPerHourScale>;
+}
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::Exp<2>>;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::Exp<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Area {
+    type T = crate::SquareKilometers;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, scale::OhmsPerMileScale>;
 }
 impl<
     A: crate::internal::Scale,
@@ -66216,6 +90499,30 @@ impl crate::internal::Named<scale::MilesScale> for dim::Speed {
 impl crate::internal::Named<scale::SquareFeetScale> for dim::Speed {
     type T = crate::unknown::UnknownUnit<dim::Speed, scale::SquareFeetScale>;
 }
+impl crate::internal::Named<scale::OhmsPerKilometerScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, crate::internal::ExpNeg<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerCentimeterScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, crate::internal::Exp<2>>;
+}
+impl crate::internal::Named<scale::OhmsPerMillimeterScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, crate::internal::Exp<3>>;
+}
+impl crate::internal::Named<scale::OhmsPerMicrometerScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, crate::internal::Exp<6>>;
+}
+impl crate::internal::Named<scale::OhmsPerFootScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, scale::OhmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MilliohmsPerFootScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, scale::MilliohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, scale::MicroohmsPerFootScale>;
+}
+impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, scale::OhmsPerMileScale>;
+}
 impl<
     A: crate::internal::Scale,
     B: crate::internal::Scale,
@@ -66245,4 +90552,499 @@ impl<
     B: crate::internal::Scale,
 > crate::internal::Named<crate::unknown::ops::Rem<A, B>> for dim::Speed {
     type T = crate::unknown::UnknownUnit<dim::Speed, crate::unknown::ops::Rem<A, B>>;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<36>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<36>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<33>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<33>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<30>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<30>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<27>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<27>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<24>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<24>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<22>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<22>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<21>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<21>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<20>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<20>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<19>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<19>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<17>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<17>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<16>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<16>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<14>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<14>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<13>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<13>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<11>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<11>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<10>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<10>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<8>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<8>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<7>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<7>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<5>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<5>,
+    >;
+}
+impl crate::internal::Named<crate::internal::ExpNeg<4>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<4>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<4>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<5>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<5>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<7>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<7>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<8>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<8>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<10>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<10>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<11>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<11>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<13>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<13>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<14>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<14>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<16>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<16>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<17>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<17>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<19>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<19>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<20>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<20>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<21>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<21>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<22>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<22>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<24>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<24>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<27>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<27>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<30>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<30>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<33>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<33>,
+    >;
+}
+impl crate::internal::Named<crate::internal::Exp<36>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::internal::Exp<36>,
+    >;
+}
+impl crate::internal::Named<scale::HoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<dim::ResistancePerLength, scale::HoursScale>;
+}
+impl crate::internal::Named<scale::AttoampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::FemtoampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::PicoampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::NanoampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::MicroampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::MilliampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::CentiampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::DeciampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::DecaampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::HectoampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::KiloampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::MegaampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::GigaampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::TeraampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::PetaampHoursScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::Named<scale::CelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<dim::ResistancePerLength, scale::CelsiusScale>;
+}
+impl crate::internal::Named<scale::ExacelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::PetacelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::TeracelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::GigacelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::MegacelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::KilocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::HectocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::DecacelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::DecicelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::CenticelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::MillicelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::MicrocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::NanocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::PicocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::FemtocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::AttocelsiusScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::Named<scale::FahrenheitScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::Named<scale::FeetScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<dim::ResistancePerLength, scale::FeetScale>;
+}
+impl crate::internal::Named<scale::MilesScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<dim::ResistancePerLength, scale::MilesScale>;
+}
+impl crate::internal::Named<scale::SquareFeetScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::Named<scale::KilometersPerHourScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::Named<scale::MilesPerHourScale> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    A: crate::internal::Scale,
+    B: crate::internal::Scale,
+> crate::internal::Named<crate::unknown::ops::Mul<A, B>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::unknown::ops::Mul<A, B>,
+    >;
+}
+impl<
+    A: crate::internal::Scale,
+    B: crate::internal::Scale,
+> crate::internal::Named<crate::unknown::ops::Div<A, B>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::unknown::ops::Div<A, B>,
+    >;
+}
+impl<
+    A: crate::internal::Scale,
+    B: crate::internal::Scale,
+> crate::internal::Named<crate::unknown::ops::Add<A, B>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::unknown::ops::Add<A, B>,
+    >;
+}
+impl<
+    A: crate::internal::Scale,
+    B: crate::internal::Scale,
+> crate::internal::Named<crate::unknown::ops::Sub<A, B>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::unknown::ops::Sub<A, B>,
+    >;
+}
+impl<
+    A: crate::internal::Scale,
+    B: crate::internal::Scale,
+> crate::internal::Named<crate::unknown::ops::Rem<A, B>> for dim::ResistancePerLength {
+    type T = crate::unknown::UnknownUnit<
+        dim::ResistancePerLength,
+        crate::unknown::ops::Rem<A, B>,
+    >;
 }

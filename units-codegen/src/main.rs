@@ -29,6 +29,18 @@
 //!     Celsius "°C" = x + 273.15, prefixes: all;    // Affine units can be defined as well. You can also use `prefixes` with units that have `= ...` definitions.
 //!     Fahrenheit "°F" = (x + 459.67) * 5 / 9;
 //! }
+//! quantity ResistancePerLength {
+//!     OhmsPerMeter "Ω/m" = Ohms / Meters, prefixes: [kilo, milli];  // Units can be defined as a quotient of two units that are declared above. This needs a matching `relation` (see below).
+//!     OhmsPerMillimeter "Ω/mm" = Ohms / Millimeters;                // Quotient units are allowed to have the same scale as another unit (this one is the same as `KiloohmsPerMeter`).
+//!                                                                   // They are still separate types though. `Ohms / Millimeters` outputs a `OhmsPerMillimeter` value, and `Kiloohms / Meters` outputs a `KiloohmsPerMeter` value.
+//!                                                                   // If there isn't a unit for an exact division (e.g., `Milliohms / Millimeters`), the first unit with the right scale will be used (`OhmsPerMeter`).
+//! }
+//! quantity Speed {
+//!     // Quotient units can also have denominator prefixes. This generates every combination (`MetersPerSecond`, `KilometersPerSecond`,
+//!     // `MetersPerMillisecond`, and `KilometersPerMillisecond`). The name must have `Per` in it and the symbol must have `/` in it.
+//!     // NOTE: Each unit gets conversions to every other unit in the quantity, so the generated code will get big very fast. You should probably avoid doing `all / all`.
+//!     MetersPerSecond "m/s" = Meters / Seconds, prefixes: [kilo] / [milli];
+//! }
 //!
 //! // You can define relations between quantities. This allows the type system to map the correct units onto the results of certain operations.
 //! relation Voltage = Current * Resistance;
@@ -36,6 +48,7 @@
 //! relation Charge = Current * Time;
 //! relation Area = Length * Length;
 //! relation Speed = Length / Time;
+//! relation ResistancePerLength = Resistance / Length;
 //! ```
 
 mod emit;

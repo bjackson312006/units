@@ -322,3 +322,72 @@ fn dimension_and_scale_are_usable_bounds() {
     assert_eq!(acknowledge(Volts::new(2.0) * Volts::new(3.0)), 6.0);
     assert_eq!(acknowledge(Millivolts::new(1.0) + Microvolts::new(2.0)), 3.0);
 }
+
+#[test]
+fn quotient_units_with_the_same_scale_are_different_types() {
+    use crate::dim::Voltage;
+    use crate::scale::Exp;
+    use crate::unknown::ops;
+
+    // The output type follows the exact units being divided, even though these all have the same scale.
+    let a: OhmsPerMillimeter = Ohms::new(10.0) / Millimeters::new(4.0);
+    let b: KiloohmsPerMeter = Kiloohms::new(10.0) / Meters::new(4.0);
+    assert_eq!((a.as_f32(), b.as_f32()), (2.5, 2.5));
+    assert_eq!((format!("{a}"), format!("{b}")), ("2.5 Ω/mm".into(), "2.5 kΩ/m".into()));
+    assert_eq!((format!("{a:?}"), format!("{b:?}")), ("OhmsPerMillimeter(2.5)".into(), "KiloohmsPerMeter(2.5)".into()));
+    let c: OhmsPerMicrometer = Ohms::new(10.0) / Micrometers::new(4.0);
+    assert_eq!(c.as_f32(), 2.5);
+    let d: OhmsPerKilometer = Ohms::new(10.0) / Kilometers::new(4.0);
+    assert_eq!(d.as_f32(), 2.5);
+    let e: MilliohmsPerMeter = Milliohms::new(10.0) / Meters::new(4.0);
+    assert_eq!(e.as_f32(), 2.5);
+    let f: OhmsPerFoot = Ohms::new(10.0) / Feet::new(4.0);
+    assert_eq!(f.as_f32(), 2.5);
+
+    // If there's no unit for the exact division, it uses the first unit with the right scale.
+    let g: OhmsPerMeter = Milliohms::new(10.0) / Millimeters::new(4.0);
+    assert_eq!(g.as_f32(), 2.5);
+
+    // Converting between units with the same scale doesn't change the value.
+    let x = OhmsPerMillimeter::new(0.1);
+    assert_eq!(x.into_kiloohms_per_meter(), KiloohmsPerMeter::new(0.1));
+    assert_eq!(OhmsPerMillimeter::from(x.into_kiloohms_per_meter()), x);
+    assert_eq!(x.as_ohms_per_meter(), OhmsPerMeter::new(100.0));
+
+    // Math that isn't a division shouldn't turn it into the other unit.
+    let x: OhmsPerMillimeter = (a + a - a % a) * 2.0 / 4.0;
+    assert_eq!(x, a);
+    let x: OhmsPerMillimeter = 2.0 * a;
+    assert_eq!(x.as_f32(), 5.0);
+    let r: f32 = a / a;
+    assert_eq!(r, 1.0);
+    let r: f32 = a / b;
+    assert_eq!(r, 1.0);
+
+    // Going back to resistance and length.
+    let r: Ohms = a * Millimeters::new(4.0);
+    assert_eq!(r.as_f32(), 10.0);
+    let r: Ohms = Millimeters::new(4.0) * a;
+    assert_eq!(r.as_f32(), 10.0);
+    let r: Kiloohms = a * Meters::new(4.0);
+    assert_eq!(r.as_f32(), 10.0);
+    let r: Kiloohms = Meters::new(4.0) * a;
+    assert_eq!(r.as_f32(), 10.0);
+    let l: Millimeters = Ohms::new(10.0) / a;
+    assert_eq!(l.as_f32(), 4.0);
+    let l: Meters = Kiloohms::new(10.0) / a;
+    assert_eq!(l.as_f32(), 4.0);
+
+    // Other quantities with that scale aren't affected.
+    let x: UnknownUnit<ops::Div<Voltage, dim::Length>, Exp<3>> = Volts::new(10.0) / Millimeters::new(4.0);
+    assert_eq!(x.into_f32(), 2.5);
+
+    // Mixing the two in a sum still needs an explicit conversion.
+    let x: UnknownUnit<dim::ResistancePerLength, ops::Add<scale::OhmsPerMillimeterScale, Exp<3>>> = a + b;
+    assert_eq!(x.into_f32(), 5.0);
+    let x: KiloohmsPerMeter = a.into_kiloohms_per_meter() + b;
+    assert_eq!(x.as_f32(), 5.0);
+
+    const R: OhmsPerMillimeter = Ohms::new(10.0).div(Millimeters::new(4.0));
+    assert_eq!(R, a);
+}

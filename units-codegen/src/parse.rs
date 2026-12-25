@@ -1,7 +1,7 @@
 //! Module for syntax of `quantities.units`.
 
 use syn::{
-    Attribute, Expr, Ident, LitStr, Token, braced, bracketed,
+    Attribute, BinOp, Expr, Ident, LitStr, Token, braced, bracketed,
     parse::{Parse, ParseStream},
     punctuated::Punctuated,
 };
@@ -68,9 +68,39 @@ pub struct UnitDecl {
     pub attrs: Vec<Attribute>,
     pub name: Ident,
     pub symbol: LitStr,
-    pub def: Option<Expr>,
+    pub def: UnitDef,
     /// List of all requested prefixes for a unit declaration (both in the prefix struct and raw token)
     pub prefixes: Vec<(Ident, &'static Prefix)>,
+    /// `prefixes` but for the denominator (the part after the `/` in `prefixes: ... / ...`). This is only relevant for `UnitDef::Quotient`.
+    pub den_prefixes: Vec<(Ident, &'static Prefix)>,
+}
+
+/// Models the `= ...` part of a unit declaration.
+pub enum UnitDef {
+    /// No definition, meaning this is the SI unit.
+    Base,
+    /// Formula in terms of `x` (e.g., `x * 0.3048`).
+    Formula(Expr),
+    /// One unit divided by another (e.g., `Ohms / Meters`).
+    Quotient { num: Ident, den: Ident },
+}
+
+impl UnitDef {
+    fn from_expression(expr: Expr) -> UnitDef {
+        if let Expr::Binary(binary) = &expr
+            && let BinOp::Div(_) = binary.op
+            && let (Some(num), Some(den)) = (unit_name(&binary.left), unit_name(&binary.right))
+        {
+            return UnitDef::Quotient { num, den };
+        }
+        UnitDef::Formula(expr)
+    }
+}
+
+/// Checks if `expr` is just the name of a unit. If so, returns the name. Otherwise, returns `None`.
+fn unit_name(expr: &Expr) -> Option<Ident> {
+    let Expr::Path(path) = expr else { return None };
+    path.path.get_ident().filter(|id| *id != "x").cloned()
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
@@ -142,37 +172,51 @@ impl Parse for UnitDecl {
         let symbol = input.parse()?;
         let def = if input.peek(Token![=]) {
             input.parse::<Token![=]>()?;
-            Some(input.parse()?)
+            UnitDef::from_expression(input.parse()?)
         } else {
-            None
+            UnitDef::Base
         };
-        let mut prefixes = Vec::new();
+        let (mut prefixes, mut den_prefixes) = (Vec::new(), Vec::new());
         if input.peek(Token![,]) {
             input.parse::<Token![,]>()?;
             input.parse::<kw::prefixes>()?;
             input.parse::<Token![:]>()?;
-            if input.peek(kw::all) {
-                let all = input.parse::<kw::all>()?;
-                prefixes.extend(PREFIXES.iter().map(|p| (Ident::new(p.word, all.span), p)));
-            } else {
-                let list;
-                bracketed!(list in input);
-                for word in Punctuated::<Ident, Token![,]>::parse_terminated(&list)? {
-                    let Some(p) = PREFIXES.iter().find(|p| word == p.word) else {
-                        let known: Vec<_> = PREFIXES.iter().map(|p| p.word).collect();
-                        return Err(syn::Error::new(
-                            word.span(),
-                            format!(
-                                "unknown SI prefix `{word}`. Expected one of: {}",
-                                known.join(", ")
-                            ),
-                        ));
-                    };
-                    prefixes.push((word, p));
+            prefixes = parse_prefixes(input)?;
+            if input.peek(Token![/]) {
+                let slash = input.parse::<Token![/]>()?;
+                if !matches!(def, UnitDef::Quotient { .. }) {
+                    return Err(syn::Error::new_spanned(
+                        slash,
+                        "only units defined as a quotient (e.g., `= Ohms / Meters`) can have denominator prefixes",
+                    ));
                 }
+                den_prefixes = parse_prefixes(input)?;
             }
         }
         input.parse::<Token![;]>()?;
-        Ok(UnitDecl {attrs, name, symbol, def, prefixes })
+        Ok(UnitDecl { attrs, name, symbol, def, prefixes, den_prefixes })
     }
+}
+
+/// Parses either `all` or a list of prefixes (e.g., `[kilo, milli]`).
+fn parse_prefixes(input: ParseStream) -> syn::Result<Vec<(Ident, &'static Prefix)>> {
+    if input.peek(kw::all) {
+        let all = input.parse::<kw::all>()?;
+        return Ok(PREFIXES.iter().map(|p| (Ident::new(p.word, all.span), p)).collect());
+    }
+    let list;
+    bracketed!(list in input);
+    Punctuated::<Ident, Token![,]>::parse_terminated(&list)?.into_iter().map(|word| {
+        let Some(p) = PREFIXES.iter().find(|p| word == p.word) else {
+            let known: Vec<_> = PREFIXES.iter().map(|p| p.word).collect();
+            return Err(syn::Error::new(
+                word.span(),
+                format!(
+                    "unknown SI prefix `{word}`. Expected one of: {}",
+                    known.join(", ")
+                ),
+            ));
+        };
+        Ok((word, p))
+    }).collect()
 }
