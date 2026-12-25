@@ -33,6 +33,8 @@ pub trait Length: ::core::convert::Into<
     > + ::core::convert::Into<
         Meters,
     > + ::core::convert::Into<
+        Yards,
+    > + ::core::convert::Into<
         Feet,
     > + ::core::convert::Into<
         Decimeters,
@@ -67,6 +69,8 @@ pub trait Length: ::core::convert::Into<
     fn as_decameters(&self) -> Decameters;
     /// Converts to [`Meters`](crate::Meters) (`m`).
     fn as_meters(&self) -> Meters;
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    fn as_yards(&self) -> Yards;
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     fn as_feet(&self) -> Feet;
     /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
@@ -105,6 +109,8 @@ pub trait Length: ::core::convert::Into<
     fn into_decameters(self) -> Decameters;
     /// Converts to [`Meters`](crate::Meters) (`m`).
     fn into_meters(self) -> Meters;
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    fn into_yards(self) -> Yards;
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     fn into_feet(self) -> Feet;
     /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
@@ -252,6 +258,14 @@ impl Meters {
     pub const fn as_decameters(&self) -> Decameters {
         Decameters(self.0 / 10.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1.0936133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1.0936133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084`.
@@ -398,6 +412,14 @@ impl Meters {
     #[must_use]
     pub const fn into_decameters(self) -> Decameters {
         Decameters(self.0 / 10.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1.0936133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1.0936133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -623,6 +645,10 @@ impl Length for Meters {
         *self
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Meters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Meters::as_feet(self)
     }
@@ -697,6 +723,10 @@ impl Length for Meters {
     #[inline]
     fn into_meters(self) -> Meters {
         self
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Meters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -793,6 +823,12 @@ impl ::core::convert::From<Meters> for Decameters {
     #[inline]
     fn from(value: Meters) -> Decameters {
         value.into_decameters()
+    }
+}
+impl ::core::convert::From<Meters> for Yards {
+    #[inline]
+    fn from(value: Meters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Meters> for Feet {
@@ -1135,6 +1171,14 @@ impl Exameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1e18)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1.0936133e18`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1.0936133e18)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084e18`.
@@ -1281,6 +1325,14 @@ impl Exameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1e18)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1.0936133e18`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1.0936133e18)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -1506,6 +1558,10 @@ impl Length for Exameters {
         Exameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Exameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Exameters::as_feet(self)
     }
@@ -1580,6 +1636,10 @@ impl Length for Exameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Exameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Exameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -1676,6 +1736,12 @@ impl ::core::convert::From<Exameters> for Meters {
     #[inline]
     fn from(value: Exameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Exameters> for Yards {
+    #[inline]
+    fn from(value: Exameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Exameters> for Feet {
@@ -2018,6 +2084,14 @@ impl Petameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1093613300000000.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000000.0`.
@@ -2164,6 +2238,14 @@ impl Petameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1093613300000000.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -2389,6 +2471,10 @@ impl Length for Petameters {
         Petameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Petameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Petameters::as_feet(self)
     }
@@ -2463,6 +2549,10 @@ impl Length for Petameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Petameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Petameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -2559,6 +2649,12 @@ impl ::core::convert::From<Petameters> for Meters {
     #[inline]
     fn from(value: Petameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Petameters> for Yards {
+    #[inline]
+    fn from(value: Petameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Petameters> for Feet {
@@ -2901,6 +2997,14 @@ impl Terameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1093613300000.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000.0`.
@@ -3047,6 +3151,14 @@ impl Terameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1093613300000.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -3272,6 +3384,10 @@ impl Length for Terameters {
         Terameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Terameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Terameters::as_feet(self)
     }
@@ -3346,6 +3462,10 @@ impl Length for Terameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Terameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Terameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -3442,6 +3562,12 @@ impl ::core::convert::From<Terameters> for Meters {
     #[inline]
     fn from(value: Terameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Terameters> for Yards {
+    #[inline]
+    fn from(value: Terameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Terameters> for Feet {
@@ -3784,6 +3910,14 @@ impl Gigameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1093613300.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000.0`.
@@ -3930,6 +4064,14 @@ impl Gigameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613300.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1093613300.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -4155,6 +4297,10 @@ impl Length for Gigameters {
         Gigameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Gigameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Gigameters::as_feet(self)
     }
@@ -4229,6 +4375,10 @@ impl Length for Gigameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Gigameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Gigameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -4325,6 +4475,12 @@ impl ::core::convert::From<Gigameters> for Meters {
     #[inline]
     fn from(value: Gigameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Gigameters> for Yards {
+    #[inline]
+    fn from(value: Gigameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Gigameters> for Feet {
@@ -4667,6 +4823,14 @@ impl Megameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613.3`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1093613.3)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840.0`.
@@ -4813,6 +4977,14 @@ impl Megameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093613.3`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1093613.3)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -5038,6 +5210,10 @@ impl Length for Megameters {
         Megameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Megameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Megameters::as_feet(self)
     }
@@ -5112,6 +5288,10 @@ impl Length for Megameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Megameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Megameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -5208,6 +5388,12 @@ impl ::core::convert::From<Megameters> for Meters {
     #[inline]
     fn from(value: Megameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Megameters> for Yards {
+    #[inline]
+    fn from(value: Megameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Megameters> for Feet {
@@ -5550,6 +5736,14 @@ impl Kilometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093.6133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1093.6133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280.8398`.
@@ -5696,6 +5890,14 @@ impl Kilometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1093.6133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1093.6133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -5921,6 +6123,10 @@ impl Length for Kilometers {
         Kilometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Kilometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Kilometers::as_feet(self)
     }
@@ -5995,6 +6201,10 @@ impl Length for Kilometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Kilometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Kilometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -6091,6 +6301,12 @@ impl ::core::convert::From<Kilometers> for Meters {
     #[inline]
     fn from(value: Kilometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Kilometers> for Yards {
+    #[inline]
+    fn from(value: Kilometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Kilometers> for Feet {
@@ -6433,6 +6649,14 @@ impl Hectometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 100.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 109.36133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 109.36133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 328.08398`.
@@ -6579,6 +6803,14 @@ impl Hectometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 100.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 109.36133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 109.36133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -6804,6 +7036,10 @@ impl Length for Hectometers {
         Hectometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Hectometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Hectometers::as_feet(self)
     }
@@ -6878,6 +7114,10 @@ impl Length for Hectometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Hectometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Hectometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -6974,6 +7214,12 @@ impl ::core::convert::From<Hectometers> for Meters {
     #[inline]
     fn from(value: Hectometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Hectometers> for Yards {
+    #[inline]
+    fn from(value: Hectometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Hectometers> for Feet {
@@ -7316,6 +7562,14 @@ impl Decameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 10.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 10.936133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 10.936133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 32.8084`.
@@ -7462,6 +7716,14 @@ impl Decameters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 10.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 10.936133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 10.936133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -7687,6 +7949,10 @@ impl Length for Decameters {
         Decameters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Decameters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Decameters::as_feet(self)
     }
@@ -7761,6 +8027,10 @@ impl Length for Decameters {
     #[inline]
     fn into_meters(self) -> Meters {
         Decameters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Decameters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -7857,6 +8127,12 @@ impl ::core::convert::From<Decameters> for Meters {
     #[inline]
     fn from(value: Decameters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Decameters> for Yards {
+    #[inline]
+    fn from(value: Decameters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Decameters> for Feet {
@@ -8207,6 +8483,14 @@ impl Decimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 10.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.10936133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 0.10936133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.328084`.
@@ -8353,6 +8637,14 @@ impl Decimeters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 10.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.10936133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 0.10936133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -8570,6 +8862,10 @@ impl Length for Decimeters {
         Decimeters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Decimeters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Decimeters::as_feet(self)
     }
@@ -8644,6 +8940,10 @@ impl Length for Decimeters {
     #[inline]
     fn into_meters(self) -> Meters {
         Decimeters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Decimeters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -8746,6 +9046,12 @@ impl ::core::convert::From<Decimeters> for Meters {
     #[inline]
     fn from(value: Decimeters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Decimeters> for Yards {
+    #[inline]
+    fn from(value: Decimeters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Decimeters> for Feet {
@@ -9090,6 +9396,14 @@ impl Centimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 100.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.010936133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 0.010936133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0328084`.
@@ -9236,6 +9550,14 @@ impl Centimeters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 100.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.010936133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 0.010936133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -9453,6 +9775,10 @@ impl Length for Centimeters {
         Centimeters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Centimeters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Centimeters::as_feet(self)
     }
@@ -9527,6 +9853,10 @@ impl Length for Centimeters {
     #[inline]
     fn into_meters(self) -> Meters {
         Centimeters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Centimeters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -9629,6 +9959,12 @@ impl ::core::convert::From<Centimeters> for Meters {
     #[inline]
     fn from(value: Centimeters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Centimeters> for Yards {
+    #[inline]
+    fn from(value: Centimeters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Centimeters> for Feet {
@@ -9973,6 +10309,14 @@ impl Millimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.0010936133`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 0.0010936133)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0032808399`.
@@ -10119,6 +10463,14 @@ impl Millimeters {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 0.0010936133`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 0.0010936133)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -10336,6 +10688,10 @@ impl Length for Millimeters {
         Millimeters::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Millimeters::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Millimeters::as_feet(self)
     }
@@ -10410,6 +10766,10 @@ impl Length for Millimeters {
     #[inline]
     fn into_meters(self) -> Meters {
         Millimeters::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Millimeters::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -10512,6 +10872,12 @@ impl ::core::convert::From<Millimeters> for Meters {
     #[inline]
     fn from(value: Millimeters) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Millimeters> for Yards {
+    #[inline]
+    fn from(value: Millimeters) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Millimeters> for Feet {
@@ -10856,6 +11222,14 @@ impl Micrometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 914400.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800.0`.
@@ -11002,6 +11376,14 @@ impl Micrometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 914400.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -11219,6 +11601,10 @@ impl Length for Micrometers {
         Micrometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Micrometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Micrometers::as_feet(self)
     }
@@ -11293,6 +11679,10 @@ impl Length for Micrometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Micrometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Micrometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -11395,6 +11785,12 @@ impl ::core::convert::From<Micrometers> for Meters {
     #[inline]
     fn from(value: Micrometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Micrometers> for Yards {
+    #[inline]
+    fn from(value: Micrometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Micrometers> for Feet {
@@ -11739,6 +12135,14 @@ impl Nanometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 914400000.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000.0`.
@@ -11885,6 +12289,14 @@ impl Nanometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 914400000.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -12102,6 +12514,10 @@ impl Length for Nanometers {
         Nanometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Nanometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Nanometers::as_feet(self)
     }
@@ -12176,6 +12592,10 @@ impl Length for Nanometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Nanometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Nanometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -12278,6 +12698,12 @@ impl ::core::convert::From<Nanometers> for Meters {
     #[inline]
     fn from(value: Nanometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Nanometers> for Yards {
+    #[inline]
+    fn from(value: Nanometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Nanometers> for Feet {
@@ -12622,6 +13048,14 @@ impl Picometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 914400000000.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000.0`.
@@ -12768,6 +13202,14 @@ impl Picometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 914400000000.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -12985,6 +13427,10 @@ impl Length for Picometers {
         Picometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Picometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Picometers::as_feet(self)
     }
@@ -13059,6 +13505,10 @@ impl Length for Picometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Picometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Picometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -13161,6 +13611,12 @@ impl ::core::convert::From<Picometers> for Meters {
     #[inline]
     fn from(value: Picometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Picometers> for Yards {
+    #[inline]
+    fn from(value: Picometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Picometers> for Feet {
@@ -13505,6 +13961,14 @@ impl Femtometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000000000.0)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 914400000000000.0)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000000.0`.
@@ -13651,6 +14115,14 @@ impl Femtometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000000000.0)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 914400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 914400000000000.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -13868,6 +14340,10 @@ impl Length for Femtometers {
         Femtometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Femtometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Femtometers::as_feet(self)
     }
@@ -13942,6 +14418,10 @@ impl Length for Femtometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Femtometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Femtometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -14044,6 +14524,12 @@ impl ::core::convert::From<Femtometers> for Meters {
     #[inline]
     fn from(value: Femtometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Femtometers> for Yards {
+    #[inline]
+    fn from(value: Femtometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Femtometers> for Feet {
@@ -14388,6 +14874,14 @@ impl Attometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1e18)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 9.144e17`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 9.144e17)
+    }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 3.048e17`.
@@ -14534,6 +15028,14 @@ impl Attometers {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1e18)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 9.144e17`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 9.144e17)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -14751,6 +15253,10 @@ impl Length for Attometers {
         Attometers::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Attometers::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Attometers::as_feet(self)
     }
@@ -14825,6 +15331,10 @@ impl Length for Attometers {
     #[inline]
     fn into_meters(self) -> Meters {
         Attometers::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Attometers::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -14927,6 +15437,12 @@ impl ::core::convert::From<Attometers> for Meters {
     #[inline]
     fn from(value: Attometers) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Attometers> for Yards {
+    #[inline]
+    fn from(value: Attometers) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Attometers> for Feet {
@@ -15271,6 +15787,14 @@ impl Feet {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 0.3048)
     }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 3.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 3.0)
+    }
     /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 3.048`.
@@ -15417,6 +15941,14 @@ impl Feet {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 0.3048)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 3.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 3.0)
     }
     /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
@@ -15634,6 +16166,10 @@ impl Length for Feet {
         Feet::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Feet::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         *self
     }
@@ -15708,6 +16244,10 @@ impl Length for Feet {
     #[inline]
     fn into_meters(self) -> Meters {
         Feet::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Feet::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -15810,6 +16350,12 @@ impl ::core::convert::From<Feet> for Meters {
     #[inline]
     fn from(value: Feet) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Feet> for Yards {
+    #[inline]
+    fn from(value: Feet) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Feet> for Decimeters {
@@ -16018,6 +16564,919 @@ impl ::defmt::Format for Feet {
         ::defmt::write!(f, "{=f32} {=str}", self.0, "ft");
     }
 }
+/// Represents an `f32` in units of yards.
+///
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
+///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
+///          will be an [`UnknownUnit`](crate::UnknownUnit).
+///
+/// * No conversions will ever be performed implicitly/under-the-hood for this
+///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
+///          should just be thought of as an `f32`.
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, PartialOrd, Default, Debug)]
+pub struct Yards(f32);
+unsafe impl crate::internal::Raw for Yards {}
+impl crate::internal::UnitInternal for Yards {
+    type Dim = dim::Length;
+    type Scale = scale::YardsScale;
+    const SYMBOL: &'static str = "yd";
+}
+impl crate::internal::Named<scale::YardsScale> for dim::Length {
+    type T = Yards;
+}
+/// Basic methods.
+impl Yards {
+    /// Types `value` as yards. This is a zero-cost operation.
+    ///
+    /// # Parameters
+    /// * `value` - Raw `f32`. Should be in yards.
+    #[inline]
+    #[must_use]
+    pub const fn new(value: f32) -> Self {
+        Self(value)
+    }
+    /// Gets the raw `f32` value (in yards).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn as_f32(&self) -> f32 {
+        self.0
+    }
+    /// Gets the raw `f32` value (in yards).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn into_f32(self) -> f32 {
+        self.0
+    }
+}
+/// Non-consuming scalers.
+impl Yards {
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
+    ///
+    /// Computes `self * 9.144e-19`.
+    #[inline]
+    #[must_use]
+    pub const fn as_exameters(&self) -> Exameters {
+        Exameters(self.0 * 9.144e-19)
+    }
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
+    ///
+    /// Computes `self * 9.144e-16`.
+    #[inline]
+    #[must_use]
+    pub const fn as_petameters(&self) -> Petameters {
+        Petameters(self.0 * 9.144e-16)
+    }
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
+    ///
+    /// Computes `self * 9.144e-13`.
+    #[inline]
+    #[must_use]
+    pub const fn as_terameters(&self) -> Terameters {
+        Terameters(self.0 * 9.144e-13)
+    }
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
+    ///
+    /// Computes `self * 9.144e-10`.
+    #[inline]
+    #[must_use]
+    pub const fn as_gigameters(&self) -> Gigameters {
+        Gigameters(self.0 * 9.144e-10)
+    }
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
+    ///
+    /// Computes `self * 9.144e-7`.
+    #[inline]
+    #[must_use]
+    pub const fn as_megameters(&self) -> Megameters {
+        Megameters(self.0 * 9.144e-7)
+    }
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
+    ///
+    /// Computes `self / 1760.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_miles(&self) -> Miles {
+        Miles(self.0 / 1760.0)
+    }
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
+    ///
+    /// Computes `self * 0.0009144`.
+    #[inline]
+    #[must_use]
+    pub const fn as_kilometers(&self) -> Kilometers {
+        Kilometers(self.0 * 0.0009144)
+    }
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
+    ///
+    /// Computes `self * 0.009144`.
+    #[inline]
+    #[must_use]
+    pub const fn as_hectometers(&self) -> Hectometers {
+        Hectometers(self.0 * 0.009144)
+    }
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
+    ///
+    /// Computes `self * 0.09144`.
+    #[inline]
+    #[must_use]
+    pub const fn as_decameters(&self) -> Decameters {
+        Decameters(self.0 * 0.09144)
+    }
+    /// Converts to [`Meters`](crate::Meters) (`m`).
+    ///
+    /// Computes `self * 0.9144`.
+    #[inline]
+    #[must_use]
+    pub const fn as_meters(&self) -> Meters {
+        Meters(self.0 * 0.9144)
+    }
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
+    ///
+    /// Computes `self * 3.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_feet(&self) -> Feet {
+        Feet(self.0 * 3.0)
+    }
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
+    ///
+    /// Computes `self * 9.144`.
+    #[inline]
+    #[must_use]
+    pub const fn as_decimeters(&self) -> Decimeters {
+        Decimeters(self.0 * 9.144)
+    }
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
+    ///
+    /// Computes `self * 91.44`.
+    #[inline]
+    #[must_use]
+    pub const fn as_centimeters(&self) -> Centimeters {
+        Centimeters(self.0 * 91.44)
+    }
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
+    ///
+    /// Computes `self * 914.4`.
+    #[inline]
+    #[must_use]
+    pub const fn as_millimeters(&self) -> Millimeters {
+        Millimeters(self.0 * 914.4)
+    }
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
+    ///
+    /// Computes `self * 914400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_micrometers(&self) -> Micrometers {
+        Micrometers(self.0 * 914400.0)
+    }
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
+    ///
+    /// Computes `self * 914400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_nanometers(&self) -> Nanometers {
+        Nanometers(self.0 * 914400000.0)
+    }
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
+    ///
+    /// Computes `self * 914400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_picometers(&self) -> Picometers {
+        Picometers(self.0 * 914400000000.0)
+    }
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
+    ///
+    /// Computes `self * 914400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_femtometers(&self) -> Femtometers {
+        Femtometers(self.0 * 914400000000000.0)
+    }
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
+    ///
+    /// Computes `self * 9.144e17`.
+    #[inline]
+    #[must_use]
+    pub const fn as_attometers(&self) -> Attometers {
+        Attometers(self.0 * 9.144e17)
+    }
+}
+/// Consuming scalers.
+impl Yards {
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
+    ///
+    /// Computes `self * 9.144e-19`.
+    #[inline]
+    #[must_use]
+    pub const fn into_exameters(self) -> Exameters {
+        Exameters(self.0 * 9.144e-19)
+    }
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
+    ///
+    /// Computes `self * 9.144e-16`.
+    #[inline]
+    #[must_use]
+    pub const fn into_petameters(self) -> Petameters {
+        Petameters(self.0 * 9.144e-16)
+    }
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
+    ///
+    /// Computes `self * 9.144e-13`.
+    #[inline]
+    #[must_use]
+    pub const fn into_terameters(self) -> Terameters {
+        Terameters(self.0 * 9.144e-13)
+    }
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
+    ///
+    /// Computes `self * 9.144e-10`.
+    #[inline]
+    #[must_use]
+    pub const fn into_gigameters(self) -> Gigameters {
+        Gigameters(self.0 * 9.144e-10)
+    }
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
+    ///
+    /// Computes `self * 9.144e-7`.
+    #[inline]
+    #[must_use]
+    pub const fn into_megameters(self) -> Megameters {
+        Megameters(self.0 * 9.144e-7)
+    }
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
+    ///
+    /// Computes `self / 1760.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_miles(self) -> Miles {
+        Miles(self.0 / 1760.0)
+    }
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
+    ///
+    /// Computes `self * 0.0009144`.
+    #[inline]
+    #[must_use]
+    pub const fn into_kilometers(self) -> Kilometers {
+        Kilometers(self.0 * 0.0009144)
+    }
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
+    ///
+    /// Computes `self * 0.009144`.
+    #[inline]
+    #[must_use]
+    pub const fn into_hectometers(self) -> Hectometers {
+        Hectometers(self.0 * 0.009144)
+    }
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
+    ///
+    /// Computes `self * 0.09144`.
+    #[inline]
+    #[must_use]
+    pub const fn into_decameters(self) -> Decameters {
+        Decameters(self.0 * 0.09144)
+    }
+    /// Converts to [`Meters`](crate::Meters) (`m`).
+    ///
+    /// Computes `self * 0.9144`.
+    #[inline]
+    #[must_use]
+    pub const fn into_meters(self) -> Meters {
+        Meters(self.0 * 0.9144)
+    }
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
+    ///
+    /// Computes `self * 3.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_feet(self) -> Feet {
+        Feet(self.0 * 3.0)
+    }
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
+    ///
+    /// Computes `self * 9.144`.
+    #[inline]
+    #[must_use]
+    pub const fn into_decimeters(self) -> Decimeters {
+        Decimeters(self.0 * 9.144)
+    }
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
+    ///
+    /// Computes `self * 91.44`.
+    #[inline]
+    #[must_use]
+    pub const fn into_centimeters(self) -> Centimeters {
+        Centimeters(self.0 * 91.44)
+    }
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
+    ///
+    /// Computes `self * 914.4`.
+    #[inline]
+    #[must_use]
+    pub const fn into_millimeters(self) -> Millimeters {
+        Millimeters(self.0 * 914.4)
+    }
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
+    ///
+    /// Computes `self * 914400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_micrometers(self) -> Micrometers {
+        Micrometers(self.0 * 914400.0)
+    }
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
+    ///
+    /// Computes `self * 914400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_nanometers(self) -> Nanometers {
+        Nanometers(self.0 * 914400000.0)
+    }
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
+    ///
+    /// Computes `self * 914400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_picometers(self) -> Picometers {
+        Picometers(self.0 * 914400000000.0)
+    }
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
+    ///
+    /// Computes `self * 914400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_femtometers(self) -> Femtometers {
+        Femtometers(self.0 * 914400000000000.0)
+    }
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
+    ///
+    /// Computes `self * 9.144e17`.
+    #[inline]
+    #[must_use]
+    pub const fn into_attometers(self) -> Attometers {
+        Attometers(self.0 * 9.144e17)
+    }
+}
+/// Arithmetic.
+impl Yards {
+    /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn add<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+    {
+        crate::internal::add(self, rhs)
+    }
+    /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn sub<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+    {
+        crate::internal::sub(self, rhs)
+    }
+    /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn rem<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+    {
+        crate::internal::rem(self, rhs)
+    }
+    /// `-self` but usable in `const`.
+    #[inline]
+    #[must_use]
+    pub const fn neg(self) -> Self {
+        Self(-self.0)
+    }
+    /// `self * rhs` but usable in `const`.
+    ///
+    /// ### Parameters
+    /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn mul<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::MulBy<R>>::Output
+    where
+        Self: crate::internal::MulBy<R>,
+    {
+        crate::internal::mul(self, rhs)
+    }
+    /// `self / rhs` but usable in `const`.
+    ///
+    /// # Parameters
+    /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn div<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::DivBy<R>>::Output
+    where
+        Self: crate::internal::DivBy<R>,
+    {
+        crate::internal::div(self, rhs)
+    }
+    /// Absolute value.
+    #[inline]
+    #[must_use]
+    pub const fn abs(self) -> Self {
+        Self(self.0.abs())
+    }
+    /// Returns the minimum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn min(self, other: Self) -> Self {
+        Self(self.0.min(other.0))
+    }
+    /// Returns the maximum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn max(self, other: Self) -> Self {
+        Self(self.0.max(other.0))
+    }
+    /// Restrict a value to a certain interval unless it is NaN.
+    ///
+    /// # Panics
+    /// Panics if `min > max`, `min` is NaN, or `max` is NaN.
+    #[inline]
+    #[must_use]
+    pub const fn clamp(self, min: Self, max: Self) -> Self {
+        Self(self.0.clamp(min.0, max.0))
+    }
+}
+/// Unit consts.
+impl Yards {
+    /// Zero yards.
+    pub const ZERO: Self = Self(0.0_f32);
+    /// The unit symbol.
+    pub const SYMBOL: &'static str = "yd";
+}
+impl Length for Yards {
+    #[inline]
+    fn as_exameters(&self) -> Exameters {
+        Yards::as_exameters(self)
+    }
+    #[inline]
+    fn as_petameters(&self) -> Petameters {
+        Yards::as_petameters(self)
+    }
+    #[inline]
+    fn as_terameters(&self) -> Terameters {
+        Yards::as_terameters(self)
+    }
+    #[inline]
+    fn as_gigameters(&self) -> Gigameters {
+        Yards::as_gigameters(self)
+    }
+    #[inline]
+    fn as_megameters(&self) -> Megameters {
+        Yards::as_megameters(self)
+    }
+    #[inline]
+    fn as_miles(&self) -> Miles {
+        Yards::as_miles(self)
+    }
+    #[inline]
+    fn as_kilometers(&self) -> Kilometers {
+        Yards::as_kilometers(self)
+    }
+    #[inline]
+    fn as_hectometers(&self) -> Hectometers {
+        Yards::as_hectometers(self)
+    }
+    #[inline]
+    fn as_decameters(&self) -> Decameters {
+        Yards::as_decameters(self)
+    }
+    #[inline]
+    fn as_meters(&self) -> Meters {
+        Yards::as_meters(self)
+    }
+    #[inline]
+    fn as_yards(&self) -> Yards {
+        *self
+    }
+    #[inline]
+    fn as_feet(&self) -> Feet {
+        Yards::as_feet(self)
+    }
+    #[inline]
+    fn as_decimeters(&self) -> Decimeters {
+        Yards::as_decimeters(self)
+    }
+    #[inline]
+    fn as_centimeters(&self) -> Centimeters {
+        Yards::as_centimeters(self)
+    }
+    #[inline]
+    fn as_millimeters(&self) -> Millimeters {
+        Yards::as_millimeters(self)
+    }
+    #[inline]
+    fn as_micrometers(&self) -> Micrometers {
+        Yards::as_micrometers(self)
+    }
+    #[inline]
+    fn as_nanometers(&self) -> Nanometers {
+        Yards::as_nanometers(self)
+    }
+    #[inline]
+    fn as_picometers(&self) -> Picometers {
+        Yards::as_picometers(self)
+    }
+    #[inline]
+    fn as_femtometers(&self) -> Femtometers {
+        Yards::as_femtometers(self)
+    }
+    #[inline]
+    fn as_attometers(&self) -> Attometers {
+        Yards::as_attometers(self)
+    }
+    #[inline]
+    fn into_exameters(self) -> Exameters {
+        Yards::into_exameters(self)
+    }
+    #[inline]
+    fn into_petameters(self) -> Petameters {
+        Yards::into_petameters(self)
+    }
+    #[inline]
+    fn into_terameters(self) -> Terameters {
+        Yards::into_terameters(self)
+    }
+    #[inline]
+    fn into_gigameters(self) -> Gigameters {
+        Yards::into_gigameters(self)
+    }
+    #[inline]
+    fn into_megameters(self) -> Megameters {
+        Yards::into_megameters(self)
+    }
+    #[inline]
+    fn into_miles(self) -> Miles {
+        Yards::into_miles(self)
+    }
+    #[inline]
+    fn into_kilometers(self) -> Kilometers {
+        Yards::into_kilometers(self)
+    }
+    #[inline]
+    fn into_hectometers(self) -> Hectometers {
+        Yards::into_hectometers(self)
+    }
+    #[inline]
+    fn into_decameters(self) -> Decameters {
+        Yards::into_decameters(self)
+    }
+    #[inline]
+    fn into_meters(self) -> Meters {
+        Yards::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        self
+    }
+    #[inline]
+    fn into_feet(self) -> Feet {
+        Yards::into_feet(self)
+    }
+    #[inline]
+    fn into_decimeters(self) -> Decimeters {
+        Yards::into_decimeters(self)
+    }
+    #[inline]
+    fn into_centimeters(self) -> Centimeters {
+        Yards::into_centimeters(self)
+    }
+    #[inline]
+    fn into_millimeters(self) -> Millimeters {
+        Yards::into_millimeters(self)
+    }
+    #[inline]
+    fn into_micrometers(self) -> Micrometers {
+        Yards::into_micrometers(self)
+    }
+    #[inline]
+    fn into_nanometers(self) -> Nanometers {
+        Yards::into_nanometers(self)
+    }
+    #[inline]
+    fn into_picometers(self) -> Picometers {
+        Yards::into_picometers(self)
+    }
+    #[inline]
+    fn into_femtometers(self) -> Femtometers {
+        Yards::into_femtometers(self)
+    }
+    #[inline]
+    fn into_attometers(self) -> Attometers {
+        Yards::into_attometers(self)
+    }
+}
+impl ::core::convert::From<Yards> for f32 {
+    #[inline]
+    fn from(value: Yards) -> f32 {
+        value.into_f32()
+    }
+}
+impl ::core::convert::From<Yards> for Exameters {
+    #[inline]
+    fn from(value: Yards) -> Exameters {
+        value.into_exameters()
+    }
+}
+impl ::core::convert::From<Yards> for Petameters {
+    #[inline]
+    fn from(value: Yards) -> Petameters {
+        value.into_petameters()
+    }
+}
+impl ::core::convert::From<Yards> for Terameters {
+    #[inline]
+    fn from(value: Yards) -> Terameters {
+        value.into_terameters()
+    }
+}
+impl ::core::convert::From<Yards> for Gigameters {
+    #[inline]
+    fn from(value: Yards) -> Gigameters {
+        value.into_gigameters()
+    }
+}
+impl ::core::convert::From<Yards> for Megameters {
+    #[inline]
+    fn from(value: Yards) -> Megameters {
+        value.into_megameters()
+    }
+}
+impl ::core::convert::From<Yards> for Miles {
+    #[inline]
+    fn from(value: Yards) -> Miles {
+        value.into_miles()
+    }
+}
+impl ::core::convert::From<Yards> for Kilometers {
+    #[inline]
+    fn from(value: Yards) -> Kilometers {
+        value.into_kilometers()
+    }
+}
+impl ::core::convert::From<Yards> for Hectometers {
+    #[inline]
+    fn from(value: Yards) -> Hectometers {
+        value.into_hectometers()
+    }
+}
+impl ::core::convert::From<Yards> for Decameters {
+    #[inline]
+    fn from(value: Yards) -> Decameters {
+        value.into_decameters()
+    }
+}
+impl ::core::convert::From<Yards> for Meters {
+    #[inline]
+    fn from(value: Yards) -> Meters {
+        value.into_meters()
+    }
+}
+impl ::core::convert::From<Yards> for Feet {
+    #[inline]
+    fn from(value: Yards) -> Feet {
+        value.into_feet()
+    }
+}
+impl ::core::convert::From<Yards> for Decimeters {
+    #[inline]
+    fn from(value: Yards) -> Decimeters {
+        value.into_decimeters()
+    }
+}
+impl ::core::convert::From<Yards> for Centimeters {
+    #[inline]
+    fn from(value: Yards) -> Centimeters {
+        value.into_centimeters()
+    }
+}
+impl ::core::convert::From<Yards> for Millimeters {
+    #[inline]
+    fn from(value: Yards) -> Millimeters {
+        value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Yards> for Micrometers {
+    #[inline]
+    fn from(value: Yards) -> Micrometers {
+        value.into_micrometers()
+    }
+}
+impl ::core::convert::From<Yards> for Nanometers {
+    #[inline]
+    fn from(value: Yards) -> Nanometers {
+        value.into_nanometers()
+    }
+}
+impl ::core::convert::From<Yards> for Picometers {
+    #[inline]
+    fn from(value: Yards) -> Picometers {
+        value.into_picometers()
+    }
+}
+impl ::core::convert::From<Yards> for Femtometers {
+    #[inline]
+    fn from(value: Yards) -> Femtometers {
+        value.into_femtometers()
+    }
+}
+impl ::core::convert::From<Yards> for Attometers {
+    #[inline]
+    fn from(value: Yards) -> Attometers {
+        value.into_attometers()
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Yards
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: R) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Yards
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: R) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Yards
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: R) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Neg for Yards {
+    type Output = Self;
+    #[inline]
+    fn neg(self) -> Self {
+        Self(-self.0)
+    }
+}
+impl ::core::ops::AddAssign for Yards {
+    #[inline]
+    fn add_assign(&mut self, rhs: Self) {
+        self.0 += rhs.0;
+    }
+}
+impl ::core::ops::SubAssign for Yards {
+    #[inline]
+    fn sub_assign(&mut self, rhs: Self) {
+        self.0 -= rhs.0;
+    }
+}
+impl ::core::ops::MulAssign<f32> for Yards {
+    #[inline]
+    fn mul_assign(&mut self, rhs: f32) {
+        self.0 *= rhs;
+    }
+}
+impl ::core::ops::DivAssign<f32> for Yards {
+    #[inline]
+    fn div_assign(&mut self, rhs: f32) {
+        self.0 /= rhs;
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Yards
+where
+    Self: crate::internal::MulBy<R>,
+{
+    type Output = <Self as crate::internal::MulBy<R>>::Output;
+    #[inline]
+    fn mul(self, rhs: R) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Yards
+where
+    Self: crate::internal::DivBy<R>,
+{
+    type Output = <Self as crate::internal::DivBy<R>>::Output;
+    #[inline]
+    fn div(self, rhs: R) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::ops::Add<Yards> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Yards,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: Yards) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl ::core::ops::Sub<Yards> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Yards,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: Yards) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl ::core::ops::Rem<Yards> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Yards,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: Yards) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Mul<Yards> for f32 {
+    type Output = <f32 as crate::internal::MulBy<Yards>>::Output;
+    #[inline]
+    fn mul(self, rhs: Yards) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl ::core::ops::Div<Yards> for f32 {
+    type Output = <f32 as crate::internal::DivBy<Yards>>::Output;
+    #[inline]
+    fn div(self, rhs: Yards) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::iter::Sum for Yards {
+    fn sum<I: ::core::iter::Iterator<Item = Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl<'a> ::core::iter::Sum<&'a Yards> for Yards {
+    fn sum<I: ::core::iter::Iterator<Item = &'a Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl ::core::fmt::Display for Yards {
+    /// Formats as `<value> <symbol>`. Format options (`{:.2}`) apply to the value.
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        ::core::fmt::Display::fmt(&self.0, f)?;
+        f.write_str(" yd")
+    }
+}
+impl crate::Unit for Yards {}
+#[cfg(feature = "defmt")]
+impl ::defmt::Format for Yards {
+    fn format(&self, f: ::defmt::Formatter<'_>) {
+        ::defmt::write!(f, "{=f32} {=str}", self.0, "yd");
+    }
+}
 /// Represents an `f32` in units of miles.
 ///
 /// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
@@ -16145,6 +17604,14 @@ impl Miles {
     #[must_use]
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1609.344)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1760.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 * 1760.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -16292,6 +17759,14 @@ impl Miles {
     #[must_use]
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1609.344)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self * 1760.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 * 1760.0)
     }
     /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
@@ -16517,6 +17992,10 @@ impl Length for Miles {
         Miles::as_meters(self)
     }
     #[inline]
+    fn as_yards(&self) -> Yards {
+        Miles::as_yards(self)
+    }
+    #[inline]
     fn as_feet(&self) -> Feet {
         Miles::as_feet(self)
     }
@@ -16591,6 +18070,10 @@ impl Length for Miles {
     #[inline]
     fn into_meters(self) -> Meters {
         Miles::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Miles::into_yards(self)
     }
     #[inline]
     fn into_feet(self) -> Feet {
@@ -16687,6 +18170,12 @@ impl ::core::convert::From<Miles> for Meters {
     #[inline]
     fn from(value: Miles) -> Meters {
         value.into_meters()
+    }
+}
+impl ::core::convert::From<Miles> for Yards {
+    #[inline]
+    fn from(value: Miles) -> Yards {
+        value.into_yards()
     }
 }
 impl ::core::convert::From<Miles> for Feet {

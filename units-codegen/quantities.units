@@ -46,6 +46,7 @@ quantity Temperature {
 quantity Length {
     Meters "m", prefixes: all;
     Feet "ft" = x * 0.3048;
+    Yards "yd" = x * 0.9144;
     Miles "mi" = x * 1609.344;
 }
 
@@ -56,6 +57,7 @@ quantity Area {
     SquareCentimeters "cm²" = Centimeters * Centimeters;
     SquareMillimeters "mm²" = Millimeters * Millimeters;
     SquareFeet "ft²" = Feet * Feet;
+    SquareYards "yd²" = Yards * Yards;
 }
 
 /// Speed.
@@ -113,6 +115,22 @@ quantity Acceleration {
     StandardGravities "g₀" = x * 9.80665;
 }
 
+/// Mass per unit area, also known as area density. Not the same as normal Density (since that is mass per volume).
+quantity MassPerArea {
+    KilogramsPerSquareMeter "kg/m²" = Kilograms / SquareMeters;
+    GramsPerSquareMeter "g/m²" = Grams / SquareMeters;
+    GramsPerSquareCentimeter "g/cm²" = Grams / SquareCentimeters, prefixes: [milli, micro];
+    OuncesPerSquareFoot "oz/ft²" = Ounces / SquareFeet;
+    OuncesPerSquareYard "oz/yd²" = Ounces / SquareYards;
+    PoundsPerSquareFoot "lb/ft²" = Pounds / SquareFeet;
+}
+
+/// Mass per unit volume.
+quantity Density {
+    KilogramsPerCubicMeter "kg/m³";
+    GramsPerCubicCentimeter "g/cm³" = x * 1e3;
+}
+
 relation Voltage = Current * Resistance;
 relation Energy = Charge * Voltage;
 relation Time = Capacitance * Resistance;
@@ -129,3 +147,5 @@ relation Resistivity = Resistance * Length;
 relation Resistivity = ResistancePerLength * Area;
 relation Acceleration = Speed / Time;
 relation Force = Mass * Acceleration;
+relation MassPerArea = Mass / Area;
+relation MassPerArea = Density * Length;
