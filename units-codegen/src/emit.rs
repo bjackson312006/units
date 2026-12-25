@@ -446,7 +446,7 @@ fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
         format!(" + {}", named_scale.offset.describe())
     };
     let doc = format!(
-        "Scale of {}: value in SI units = stored * {}{offset}.",
+        "Scale of {}: SI base = self * {}{offset}.",
         users.join(", "),
         named_scale.factor.describe()
     );

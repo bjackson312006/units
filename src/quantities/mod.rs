@@ -228,21 +228,21 @@ pub mod dim {
     /// | [`Femtocoulombs`](crate::Femtocoulombs) | `fC` | 1 fC = 10⁻¹⁵ C |
     /// | [`Attocoulombs`](crate::Attocoulombs) | `aC` | 1 aC = 10⁻¹⁸ C |
     /// | [`AmpHours`](crate::AmpHours) | `Ah` | 1 Ah = 3600 C |
-    /// | [`AttoampHours`](crate::AttoampHours) | `aAh` | 1 aAh = 0.0000000000000036 C |
-    /// | [`FemtoampHours`](crate::FemtoampHours) | `fAh` | 1 fAh = 0.0000000000036 C |
-    /// | [`PicoampHours`](crate::PicoampHours) | `pAh` | 1 pAh = 0.0000000036 C |
-    /// | [`NanoampHours`](crate::NanoampHours) | `nAh` | 1 nAh = 0.0000036 C |
+    /// | [`AttoampHours`](crate::AttoampHours) | `aAh` | 1 aAh = 3.6⋅10⁻¹⁵ C |
+    /// | [`FemtoampHours`](crate::FemtoampHours) | `fAh` | 1 fAh = 3.6⋅10⁻¹² C |
+    /// | [`PicoampHours`](crate::PicoampHours) | `pAh` | 1 pAh = 3.6⋅10⁻⁹ C |
+    /// | [`NanoampHours`](crate::NanoampHours) | `nAh` | 1 nAh = 3.6⋅10⁻⁶ C |
     /// | [`MicroampHours`](crate::MicroampHours) | `µAh` | 1 µAh = 0.0036 C |
     /// | [`MilliampHours`](crate::MilliampHours) | `mAh` | 1 mAh = 3.6 C |
     /// | [`CentiampHours`](crate::CentiampHours) | `cAh` | 1 cAh = 36 C |
     /// | [`DeciampHours`](crate::DeciampHours) | `dAh` | 1 dAh = 360 C |
     /// | [`DecaampHours`](crate::DecaampHours) | `daAh` | 1 daAh = 36000 C |
     /// | [`HectoampHours`](crate::HectoampHours) | `hAh` | 1 hAh = 360000 C |
-    /// | [`KiloampHours`](crate::KiloampHours) | `kAh` | 1 kAh = 3600000 C |
-    /// | [`MegaampHours`](crate::MegaampHours) | `MAh` | 1 MAh = 3600000000 C |
-    /// | [`GigaampHours`](crate::GigaampHours) | `GAh` | 1 GAh = 3600000000000 C |
-    /// | [`TeraampHours`](crate::TeraampHours) | `TAh` | 1 TAh = 3600000000000000 C |
-    /// | [`PetaampHours`](crate::PetaampHours) | `PAh` | 1 PAh = 3600000000000000000 C |
+    /// | [`KiloampHours`](crate::KiloampHours) | `kAh` | 1 kAh = 3.6⋅10⁶ C |
+    /// | [`MegaampHours`](crate::MegaampHours) | `MAh` | 1 MAh = 3.6⋅10⁹ C |
+    /// | [`GigaampHours`](crate::GigaampHours) | `GAh` | 1 GAh = 3.6⋅10¹² C |
+    /// | [`TeraampHours`](crate::TeraampHours) | `TAh` | 1 TAh = 3.6⋅10¹⁵ C |
+    /// | [`PetaampHours`](crate::PetaampHours) | `PAh` | 1 PAh = 3.6⋅10¹⁸ C |
     ///
     /// # Relations
     ///
@@ -387,159 +387,159 @@ pub mod dim {
 /// Most scales are just the standard SI scales (`Exp` and `ExpNeg`). However, there's also some special scales for weird imperial units.
 pub mod scale {
     pub use crate::internal::{Exp, ExpNeg, Scale};
-    /// Scale of [`Hours`](crate::Hours), [`AmpHours`](crate::AmpHours): value in SI units = stored * 3600.
+    /// Scale of [`Hours`](crate::Hours), [`AmpHours`](crate::AmpHours): SI base = self * 3600.
     pub struct HoursScale;
     impl crate::internal::sealed::Sealed for HoursScale {}
     impl crate::internal::Scale for HoursScale {}
-    /// Scale of [`AttoampHours`](crate::AttoampHours): value in SI units = stored * 0.0000000000000036.
+    /// Scale of [`AttoampHours`](crate::AttoampHours): SI base = self * 3.6⋅10⁻¹⁵.
     pub struct AttoampHoursScale;
     impl crate::internal::sealed::Sealed for AttoampHoursScale {}
     impl crate::internal::Scale for AttoampHoursScale {}
-    /// Scale of [`FemtoampHours`](crate::FemtoampHours): value in SI units = stored * 0.0000000000036.
+    /// Scale of [`FemtoampHours`](crate::FemtoampHours): SI base = self * 3.6⋅10⁻¹².
     pub struct FemtoampHoursScale;
     impl crate::internal::sealed::Sealed for FemtoampHoursScale {}
     impl crate::internal::Scale for FemtoampHoursScale {}
-    /// Scale of [`PicoampHours`](crate::PicoampHours): value in SI units = stored * 0.0000000036.
+    /// Scale of [`PicoampHours`](crate::PicoampHours): SI base = self * 3.6⋅10⁻⁹.
     pub struct PicoampHoursScale;
     impl crate::internal::sealed::Sealed for PicoampHoursScale {}
     impl crate::internal::Scale for PicoampHoursScale {}
-    /// Scale of [`NanoampHours`](crate::NanoampHours): value in SI units = stored * 0.0000036.
+    /// Scale of [`NanoampHours`](crate::NanoampHours): SI base = self * 3.6⋅10⁻⁶.
     pub struct NanoampHoursScale;
     impl crate::internal::sealed::Sealed for NanoampHoursScale {}
     impl crate::internal::Scale for NanoampHoursScale {}
-    /// Scale of [`MicroampHours`](crate::MicroampHours): value in SI units = stored * 0.0036.
+    /// Scale of [`MicroampHours`](crate::MicroampHours): SI base = self * 0.0036.
     pub struct MicroampHoursScale;
     impl crate::internal::sealed::Sealed for MicroampHoursScale {}
     impl crate::internal::Scale for MicroampHoursScale {}
-    /// Scale of [`MilliampHours`](crate::MilliampHours): value in SI units = stored * 3.6.
+    /// Scale of [`MilliampHours`](crate::MilliampHours): SI base = self * 3.6.
     pub struct MilliampHoursScale;
     impl crate::internal::sealed::Sealed for MilliampHoursScale {}
     impl crate::internal::Scale for MilliampHoursScale {}
-    /// Scale of [`CentiampHours`](crate::CentiampHours): value in SI units = stored * 36.
+    /// Scale of [`CentiampHours`](crate::CentiampHours): SI base = self * 36.
     pub struct CentiampHoursScale;
     impl crate::internal::sealed::Sealed for CentiampHoursScale {}
     impl crate::internal::Scale for CentiampHoursScale {}
-    /// Scale of [`DeciampHours`](crate::DeciampHours): value in SI units = stored * 360.
+    /// Scale of [`DeciampHours`](crate::DeciampHours): SI base = self * 360.
     pub struct DeciampHoursScale;
     impl crate::internal::sealed::Sealed for DeciampHoursScale {}
     impl crate::internal::Scale for DeciampHoursScale {}
-    /// Scale of [`DecaampHours`](crate::DecaampHours): value in SI units = stored * 36000.
+    /// Scale of [`DecaampHours`](crate::DecaampHours): SI base = self * 36000.
     pub struct DecaampHoursScale;
     impl crate::internal::sealed::Sealed for DecaampHoursScale {}
     impl crate::internal::Scale for DecaampHoursScale {}
-    /// Scale of [`HectoampHours`](crate::HectoampHours): value in SI units = stored * 360000.
+    /// Scale of [`HectoampHours`](crate::HectoampHours): SI base = self * 360000.
     pub struct HectoampHoursScale;
     impl crate::internal::sealed::Sealed for HectoampHoursScale {}
     impl crate::internal::Scale for HectoampHoursScale {}
-    /// Scale of [`KiloampHours`](crate::KiloampHours): value in SI units = stored * 3600000.
+    /// Scale of [`KiloampHours`](crate::KiloampHours): SI base = self * 3.6⋅10⁶.
     pub struct KiloampHoursScale;
     impl crate::internal::sealed::Sealed for KiloampHoursScale {}
     impl crate::internal::Scale for KiloampHoursScale {}
-    /// Scale of [`MegaampHours`](crate::MegaampHours): value in SI units = stored * 3600000000.
+    /// Scale of [`MegaampHours`](crate::MegaampHours): SI base = self * 3.6⋅10⁹.
     pub struct MegaampHoursScale;
     impl crate::internal::sealed::Sealed for MegaampHoursScale {}
     impl crate::internal::Scale for MegaampHoursScale {}
-    /// Scale of [`GigaampHours`](crate::GigaampHours): value in SI units = stored * 3600000000000.
+    /// Scale of [`GigaampHours`](crate::GigaampHours): SI base = self * 3.6⋅10¹².
     pub struct GigaampHoursScale;
     impl crate::internal::sealed::Sealed for GigaampHoursScale {}
     impl crate::internal::Scale for GigaampHoursScale {}
-    /// Scale of [`TeraampHours`](crate::TeraampHours): value in SI units = stored * 3600000000000000.
+    /// Scale of [`TeraampHours`](crate::TeraampHours): SI base = self * 3.6⋅10¹⁵.
     pub struct TeraampHoursScale;
     impl crate::internal::sealed::Sealed for TeraampHoursScale {}
     impl crate::internal::Scale for TeraampHoursScale {}
-    /// Scale of [`PetaampHours`](crate::PetaampHours): value in SI units = stored * 3600000000000000000.
+    /// Scale of [`PetaampHours`](crate::PetaampHours): SI base = self * 3.6⋅10¹⁸.
     pub struct PetaampHoursScale;
     impl crate::internal::sealed::Sealed for PetaampHoursScale {}
     impl crate::internal::Scale for PetaampHoursScale {}
-    /// Scale of [`Celsius`](crate::Celsius): value in SI units = stored * 1 + 273.15.
+    /// Scale of [`Celsius`](crate::Celsius): SI base = self * 1 + 273.15.
     pub struct CelsiusScale;
     impl crate::internal::sealed::Sealed for CelsiusScale {}
     impl crate::internal::Scale for CelsiusScale {}
-    /// Scale of [`Exacelsius`](crate::Exacelsius): value in SI units = stored * 10¹⁸ + 273.15.
+    /// Scale of [`Exacelsius`](crate::Exacelsius): SI base = self * 10¹⁸ + 273.15.
     pub struct ExacelsiusScale;
     impl crate::internal::sealed::Sealed for ExacelsiusScale {}
     impl crate::internal::Scale for ExacelsiusScale {}
-    /// Scale of [`Petacelsius`](crate::Petacelsius): value in SI units = stored * 10¹⁵ + 273.15.
+    /// Scale of [`Petacelsius`](crate::Petacelsius): SI base = self * 10¹⁵ + 273.15.
     pub struct PetacelsiusScale;
     impl crate::internal::sealed::Sealed for PetacelsiusScale {}
     impl crate::internal::Scale for PetacelsiusScale {}
-    /// Scale of [`Teracelsius`](crate::Teracelsius): value in SI units = stored * 10¹² + 273.15.
+    /// Scale of [`Teracelsius`](crate::Teracelsius): SI base = self * 10¹² + 273.15.
     pub struct TeracelsiusScale;
     impl crate::internal::sealed::Sealed for TeracelsiusScale {}
     impl crate::internal::Scale for TeracelsiusScale {}
-    /// Scale of [`Gigacelsius`](crate::Gigacelsius): value in SI units = stored * 10⁹ + 273.15.
+    /// Scale of [`Gigacelsius`](crate::Gigacelsius): SI base = self * 10⁹ + 273.15.
     pub struct GigacelsiusScale;
     impl crate::internal::sealed::Sealed for GigacelsiusScale {}
     impl crate::internal::Scale for GigacelsiusScale {}
-    /// Scale of [`Megacelsius`](crate::Megacelsius): value in SI units = stored * 10⁶ + 273.15.
+    /// Scale of [`Megacelsius`](crate::Megacelsius): SI base = self * 10⁶ + 273.15.
     pub struct MegacelsiusScale;
     impl crate::internal::sealed::Sealed for MegacelsiusScale {}
     impl crate::internal::Scale for MegacelsiusScale {}
-    /// Scale of [`Kilocelsius`](crate::Kilocelsius): value in SI units = stored * 10³ + 273.15.
+    /// Scale of [`Kilocelsius`](crate::Kilocelsius): SI base = self * 10³ + 273.15.
     pub struct KilocelsiusScale;
     impl crate::internal::sealed::Sealed for KilocelsiusScale {}
     impl crate::internal::Scale for KilocelsiusScale {}
-    /// Scale of [`Hectocelsius`](crate::Hectocelsius): value in SI units = stored * 10² + 273.15.
+    /// Scale of [`Hectocelsius`](crate::Hectocelsius): SI base = self * 10² + 273.15.
     pub struct HectocelsiusScale;
     impl crate::internal::sealed::Sealed for HectocelsiusScale {}
     impl crate::internal::Scale for HectocelsiusScale {}
-    /// Scale of [`Decacelsius`](crate::Decacelsius): value in SI units = stored * 10¹ + 273.15.
+    /// Scale of [`Decacelsius`](crate::Decacelsius): SI base = self * 10¹ + 273.15.
     pub struct DecacelsiusScale;
     impl crate::internal::sealed::Sealed for DecacelsiusScale {}
     impl crate::internal::Scale for DecacelsiusScale {}
-    /// Scale of [`Decicelsius`](crate::Decicelsius): value in SI units = stored * 10⁻¹ + 273.15.
+    /// Scale of [`Decicelsius`](crate::Decicelsius): SI base = self * 10⁻¹ + 273.15.
     pub struct DecicelsiusScale;
     impl crate::internal::sealed::Sealed for DecicelsiusScale {}
     impl crate::internal::Scale for DecicelsiusScale {}
-    /// Scale of [`Centicelsius`](crate::Centicelsius): value in SI units = stored * 10⁻² + 273.15.
+    /// Scale of [`Centicelsius`](crate::Centicelsius): SI base = self * 10⁻² + 273.15.
     pub struct CenticelsiusScale;
     impl crate::internal::sealed::Sealed for CenticelsiusScale {}
     impl crate::internal::Scale for CenticelsiusScale {}
-    /// Scale of [`Millicelsius`](crate::Millicelsius): value in SI units = stored * 10⁻³ + 273.15.
+    /// Scale of [`Millicelsius`](crate::Millicelsius): SI base = self * 10⁻³ + 273.15.
     pub struct MillicelsiusScale;
     impl crate::internal::sealed::Sealed for MillicelsiusScale {}
     impl crate::internal::Scale for MillicelsiusScale {}
-    /// Scale of [`Microcelsius`](crate::Microcelsius): value in SI units = stored * 10⁻⁶ + 273.15.
+    /// Scale of [`Microcelsius`](crate::Microcelsius): SI base = self * 10⁻⁶ + 273.15.
     pub struct MicrocelsiusScale;
     impl crate::internal::sealed::Sealed for MicrocelsiusScale {}
     impl crate::internal::Scale for MicrocelsiusScale {}
-    /// Scale of [`Nanocelsius`](crate::Nanocelsius): value in SI units = stored * 10⁻⁹ + 273.15.
+    /// Scale of [`Nanocelsius`](crate::Nanocelsius): SI base = self * 10⁻⁹ + 273.15.
     pub struct NanocelsiusScale;
     impl crate::internal::sealed::Sealed for NanocelsiusScale {}
     impl crate::internal::Scale for NanocelsiusScale {}
-    /// Scale of [`Picocelsius`](crate::Picocelsius): value in SI units = stored * 10⁻¹² + 273.15.
+    /// Scale of [`Picocelsius`](crate::Picocelsius): SI base = self * 10⁻¹² + 273.15.
     pub struct PicocelsiusScale;
     impl crate::internal::sealed::Sealed for PicocelsiusScale {}
     impl crate::internal::Scale for PicocelsiusScale {}
-    /// Scale of [`Femtocelsius`](crate::Femtocelsius): value in SI units = stored * 10⁻¹⁵ + 273.15.
+    /// Scale of [`Femtocelsius`](crate::Femtocelsius): SI base = self * 10⁻¹⁵ + 273.15.
     pub struct FemtocelsiusScale;
     impl crate::internal::sealed::Sealed for FemtocelsiusScale {}
     impl crate::internal::Scale for FemtocelsiusScale {}
-    /// Scale of [`Attocelsius`](crate::Attocelsius): value in SI units = stored * 10⁻¹⁸ + 273.15.
+    /// Scale of [`Attocelsius`](crate::Attocelsius): SI base = self * 10⁻¹⁸ + 273.15.
     pub struct AttocelsiusScale;
     impl crate::internal::sealed::Sealed for AttocelsiusScale {}
     impl crate::internal::Scale for AttocelsiusScale {}
-    /// Scale of [`Fahrenheit`](crate::Fahrenheit): value in SI units = stored * 5/9 + 45967/180.
+    /// Scale of [`Fahrenheit`](crate::Fahrenheit): SI base = self * 5/9 + 45967/180.
     pub struct FahrenheitScale;
     impl crate::internal::sealed::Sealed for FahrenheitScale {}
     impl crate::internal::Scale for FahrenheitScale {}
-    /// Scale of [`Feet`](crate::Feet): value in SI units = stored * 0.3048.
+    /// Scale of [`Feet`](crate::Feet): SI base = self * 0.3048.
     pub struct FeetScale;
     impl crate::internal::sealed::Sealed for FeetScale {}
     impl crate::internal::Scale for FeetScale {}
-    /// Scale of [`Miles`](crate::Miles): value in SI units = stored * 1609.344.
+    /// Scale of [`Miles`](crate::Miles): SI base = self * 1609.344.
     pub struct MilesScale;
     impl crate::internal::sealed::Sealed for MilesScale {}
     impl crate::internal::Scale for MilesScale {}
-    /// Scale of [`SquareFeet`](crate::SquareFeet): value in SI units = stored * 0.09290304.
+    /// Scale of [`SquareFeet`](crate::SquareFeet): SI base = self * 0.09290304.
     pub struct SquareFeetScale;
     impl crate::internal::sealed::Sealed for SquareFeetScale {}
     impl crate::internal::Scale for SquareFeetScale {}
-    /// Scale of [`KilometersPerHour`](crate::KilometersPerHour): value in SI units = stored * 5/18.
+    /// Scale of [`KilometersPerHour`](crate::KilometersPerHour): SI base = self * 5/18.
     pub struct KilometersPerHourScale;
     impl crate::internal::sealed::Sealed for KilometersPerHourScale {}
     impl crate::internal::Scale for KilometersPerHourScale {}
-    /// Scale of [`MilesPerHour`](crate::MilesPerHour): value in SI units = stored * 0.44704.
+    /// Scale of [`MilesPerHour`](crate::MilesPerHour): SI base = self * 0.44704.
     pub struct MilesPerHourScale;
     impl crate::internal::sealed::Sealed for MilesPerHourScale {}
     impl crate::internal::Scale for MilesPerHourScale {}

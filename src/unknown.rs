@@ -1,4 +1,6 @@
-//! Module for [UnknownUnit].
+//! Module for [UnknownUnit]. 
+//! 
+//! Please see the docs on [UnknownUnit].
 
 use core::marker::PhantomData;
 use crate::internal::{Dimension, Raw, Scale};

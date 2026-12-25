@@ -91,7 +91,8 @@ impl Rational {
     }
 
     /// Returns a human-readable value of the rational for doc purposes.
-    /// Examples: `10⁻³`, `0.3048`, `3600` or `5/18`.
+    /// Very large/small values use scientific notation.
+    /// Examples: `10⁻³`, `0.3048`, `3600`, `3.6⋅10¹⁸` or `5/18`.
     pub fn describe(self) -> String {
         if let Some(e) = self.pow10_exponent() {
             return if e == 0 {
@@ -121,6 +122,13 @@ impl Rational {
         let digits = scaled.unsigned_abs().to_string();
         let sign = if scaled < 0 { "-" } else { "" };
         let places = places as usize;
+        // Power of ten of the leading digit.
+        let exp = digits.len() as i32 - 1 - places as i32;
+        if !(-3..6).contains(&exp) {
+            let (first, rest) = digits.trim_end_matches('0').split_at(1);
+            let point = if rest.is_empty() { "" } else { "." };
+            return format!("{sign}{first}{point}{rest}⋅10{}", superscript(exp));
+        }
         if places == 0 {
             return format!("{sign}{digits}");
         }
@@ -320,6 +328,19 @@ mod tests {
         assert_eq!(r(-160, 9).to_f32(), -17.777779);
         assert_eq!(r(36, 10_000_000_000_000_000).to_f32(), 3.6e-15);
         assert_eq!(r(10_i128.pow(18), 1).to_f32(), 1e18);
+    }
+
+    #[test]
+    fn describe_uses_scientific_notation_for_extreme_values() {
+        assert_eq!(r(36 * 10_i128.pow(17), 1).describe(), "3.6⋅10¹⁸");
+        assert_eq!(r(36, 10_i128.pow(16)).describe(), "3.6⋅10⁻¹⁵");
+        assert_eq!(r(-2_000_000, 1).describe(), "-2⋅10⁶");
+        assert_eq!(r(360_000, 1).describe(), "360000");
+        assert_eq!(r(36, 10_000).describe(), "0.0036");
+        assert_eq!(r(3048, 10_000).describe(), "0.3048");
+        assert_eq!(r(1609344, 1000).describe(), "1609.344");
+        assert_eq!(r(1, 1000).describe(), "10⁻³");
+        assert_eq!(r(5, 18).describe(), "5/18");
     }
 
     #[test]
