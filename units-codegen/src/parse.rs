@@ -71,8 +71,8 @@ pub struct UnitDecl {
     pub def: UnitDef,
     /// List of all requested prefixes for a unit declaration (both in the prefix struct and raw token)
     pub prefixes: Vec<(Ident, &'static Prefix)>,
-    /// `prefixes` but for the denominator (the part after the `/` in `prefixes: ... / ...`). This is only relevant for `UnitDef::Quotient`.
-    pub den_prefixes: Vec<(Ident, &'static Prefix)>,
+    /// `prefixes` but for the right-hand unit (the second list in `prefixes: ... / ...` or `prefixes: ... * ...`). This is only relevant for `UnitDef::Compound`.
+    pub rhs_prefixes: Vec<(Ident, &'static Prefix)>,
 }
 
 /// Models the `= ...` part of a unit declaration.
@@ -81,17 +81,20 @@ pub enum UnitDef {
     Base,
     /// Formula in terms of `x` (e.g., `x * 0.3048`).
     Formula(Expr),
-    /// One unit divided by another (e.g., `Ohms / Meters`).
-    Quotient { num: Ident, den: Ident },
+    /// A product or quotient of two other units (e.g., `Ohms * Meters` or `Ohms / Meters`).
+    Compound { op: Op, lhs: Ident, rhs: Ident },
 }
 
 impl UnitDef {
     fn from_expression(expr: Expr) -> UnitDef {
         if let Expr::Binary(binary) = &expr
-            && let BinOp::Div(_) = binary.op
-            && let (Some(num), Some(den)) = (unit_name(&binary.left), unit_name(&binary.right))
+            && let (Some(lhs), Some(rhs)) = (unit_name(&binary.left), unit_name(&binary.right))
         {
-            return UnitDef::Quotient { num, den };
+            match binary.op {
+                BinOp::Mul(_) => return UnitDef::Compound { op: Op::Mul, lhs, rhs },
+                BinOp::Div(_) => return UnitDef::Compound { op: Op::Div, lhs, rhs },
+                _ => {}
+            }
         }
         UnitDef::Formula(expr)
     }
@@ -107,6 +110,21 @@ fn unit_name(expr: &Expr) -> Option<Ident> {
 pub enum Op {
     Mul,
     Div,
+}
+
+impl Parse for Op {
+    fn parse(input: ParseStream) -> syn::Result<Self> {
+        let lookahead = input.lookahead1();
+        if lookahead.peek(Token![*]) {
+            input.parse::<Token![*]>()?;
+            Ok(Op::Mul)
+        } else if lookahead.peek(Token![/]) {
+            input.parse::<Token![/]>()?;
+            Ok(Op::Div)
+        } else {
+            Err(lookahead.error())
+        }
+    }
 }
 
 pub struct RelationDecl {
@@ -144,16 +162,7 @@ impl Parse for Input {
                 let out = input.parse()?;
                 input.parse::<Token![=]>()?;
                 let lhs = input.parse()?;
-                let lookahead = input.lookahead1();
-                let op = if lookahead.peek(Token![*]) {
-                    input.parse::<Token![*]>()?;
-                    Op::Mul
-                } else if lookahead.peek(Token![/]) {
-                    input.parse::<Token![/]>()?;
-                    Op::Div
-                } else {
-                    return Err(lookahead.error());
-                };
+                let op = input.parse()?;
                 let rhs = input.parse()?;
                 input.parse::<Token![;]>()?;
                 relations.push(RelationDecl { out, lhs, op, rhs });
@@ -176,25 +185,26 @@ impl Parse for UnitDecl {
         } else {
             UnitDef::Base
         };
-        let (mut prefixes, mut den_prefixes) = (Vec::new(), Vec::new());
+        let (mut prefixes, mut rhs_prefixes) = (Vec::new(), Vec::new());
         if input.peek(Token![,]) {
             input.parse::<Token![,]>()?;
             input.parse::<kw::prefixes>()?;
             input.parse::<Token![:]>()?;
             prefixes = parse_prefixes(input)?;
-            if input.peek(Token![/]) {
-                let slash = input.parse::<Token![/]>()?;
-                if !matches!(def, UnitDef::Quotient { .. }) {
-                    return Err(syn::Error::new_spanned(
-                        slash,
-                        "only units defined as a quotient (e.g., `= Ohms / Meters`) can have denominator prefixes",
+            if input.peek(Token![*]) || input.peek(Token![/]) {
+                let span = input.span();
+                let prefix_op = input.parse::<Op>()?;
+                if !matches!(def, UnitDef::Compound { op, .. } if op == prefix_op) {
+                    return Err(syn::Error::new(
+                        span,
+                        "you cannot add a second list of prefixes unless the unit is defined with the same operator (e.g., `= Ohms / Meters, prefixes: [kilo] / [milli]`)",
                     ));
                 }
-                den_prefixes = parse_prefixes(input)?;
+                rhs_prefixes = parse_prefixes(input)?;
             }
         }
         input.parse::<Token![;]>()?;
-        Ok(UnitDecl { attrs, name, symbol, def, prefixes, den_prefixes })
+        Ok(UnitDecl { attrs, name, symbol, def, prefixes, rhs_prefixes })
     }
 }
 

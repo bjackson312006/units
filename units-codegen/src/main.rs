@@ -35,10 +35,15 @@
 //!                                                                   // They are still separate types though. `Ohms / Millimeters` outputs a `OhmsPerMillimeter` value, and `Kiloohms / Meters` outputs a `KiloohmsPerMeter` value.
 //!                                                                   // If there isn't a unit for an exact division (e.g., `Milliohms / Millimeters`), the first unit with the right scale will be used (`OhmsPerMeter`).
 //! }
+//! quantity Resistivity {
+//!     OhmMeters "Ω⋅m" = Ohms * Meters, prefixes: [milli];           // Units can also be defined as a product of two units. These work the same way as quotient units.
+//!     OhmMillimeters "Ω⋅mm" = Ohms * Millimeters;                   // This has the same scale as `MilliohmMeters`, but it's a separate type. Order doesn't matter (`Millimeters * Ohms` also outputs `OhmMillimeters`).
+//! }
 //! quantity Speed {
-//!     // Quotient units can also have denominator prefixes. This generates every combination (`MetersPerSecond`, `KilometersPerSecond`,
-//!     // `MetersPerMillisecond`, and `KilometersPerMillisecond`). The name must have `Per` in it and the symbol must have `/` in it.
-//!     // NOTE: Each unit gets conversions to every other unit in the quantity, so the generated code will get big very fast. You should probably avoid doing `all / all`.
+//!     // Products and quotients can also have prefixes on the right-hand unit. This generates every combination (`MetersPerSecond`, `KilometersPerSecond`,
+//!     // `MetersPerMillisecond`, and `KilometersPerMillisecond`). For quotients, the name must have `Per` in it and the symbol must have `/` in it.
+//!     // For products, use `prefixes: [...] * [...]`. The name and symbol must end with the right-hand unit's name and symbol (e.g., `OhmMeters "Ω⋅m" = Ohms * Meters`).
+//!     // NOTE: Each unit gets conversions to every other unit in the quantity. As such, the generated code will get big very fast. You should probably avoid doing `all / all`.
 //!     MetersPerSecond "m/s" = Meters / Seconds, prefixes: [kilo] / [milli];
 //! }
 //!
@@ -49,6 +54,7 @@
 //! relation Area = Length * Length;
 //! relation Speed = Length / Time;
 //! relation ResistancePerLength = Resistance / Length;
+//! relation Resistivity = Resistance * Length;
 //! ```
 
 mod emit;

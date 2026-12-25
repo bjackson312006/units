@@ -34,8 +34,24 @@ pub struct Unit {
     pub def_text: Option<String>,
     pub attrs: Vec<Attribute>,
     pub scale: ScaleRef,
-    /// The `(numerator, denominator)` units (only relavent if this unit is defined as a quotient).
-    pub quotient: Option<(usize, usize)>,
+    /// What this unit is made of (only relavent if this unit is defined as a product or quotient of other units).
+    pub compound: Option<Compound>,
+}
+
+/// Models a unit that is the product or quotient of two other units. `lhs` and `rhs` are indexes into `Model::units`.
+#[derive(Clone, Copy, PartialEq, Eq, Hash)]
+pub struct Compound {
+    pub op: Op,
+    pub lhs: usize,
+    pub rhs: usize,
+}
+
+impl Compound {
+    /// Returns every pair of operands that makes this unit. Products work in either order.
+    pub fn operands(self) -> impl Iterator<Item = (usize, usize)> {
+        let swapped = (self.op == Op::Mul && self.lhs != self.rhs).then_some((self.rhs, self.lhs));
+        std::iter::once((self.lhs, self.rhs)).chain(swapped)
+    }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Debug)]
@@ -48,7 +64,7 @@ pub enum ScaleRef {
 
 /// Represents a scale that has its own marker type. This is relavent for:
 /// * Scales that aren't a power of ten (aka. imperial units).
-/// * Quotient units with the same scale as another unit of the quantity (see `same_as`).
+/// * Compound units (products and quotients) with the same scale as another unit of the quantity (see `same_as`).
 pub struct NamedScale {
     pub name: Ident,
     pub factor: Rational,
@@ -92,7 +108,7 @@ struct Variant {
     offset: Rational,
     attrs: Vec<Attribute>,
     def_text: Option<String>,
-    quotient: Option<(usize, usize)>,
+    compound: Option<Compound>,
 }
 
 fn error(span: Span, msg: impl std::fmt::Display) -> syn::Error { syn::Error::new(span, msg) }
@@ -114,7 +130,7 @@ pub fn op_symbol(op: Op) -> &'static str {
     }
 }
 
-/// Generates every variant of a unit that is not a quotient. One gets generated for each prefix.
+/// Generates every variant of a unit that is not a product or quotient. One variant gets generated for each prefix.
 fn prefix_variants(unit: &UnitDecl, factor: Rational, offset: Rational, def_text: Option<String>) -> syn::Result<Vec<Variant>> {
     let mut variants = vec![Variant {
         name: unit.name.clone(),
@@ -123,7 +139,7 @@ fn prefix_variants(unit: &UnitDecl, factor: Rational, offset: Rational, def_text
         offset,
         attrs: unit.attrs.clone(),
         def_text,
-        quotient: None,
+        compound: None,
     }];
     for (word, prefix) in &unit.prefixes {
         variants.push(Variant {
@@ -135,7 +151,7 @@ fn prefix_variants(unit: &UnitDecl, factor: Rational, offset: Rational, def_text
             offset,
             attrs: Vec::new(),
             def_text: None,
-            quotient: None,
+            compound: None,
         });
     }
     Ok(variants)
@@ -168,7 +184,7 @@ impl Model {
         };
         let mut quantity_index: HashMap<String, usize> = HashMap::new();
         let mut unit_names: HashMap<String, usize> = HashMap::new();
-        let mut quotients: HashMap<(usize, usize), usize> = HashMap::new();
+        let mut compounds: HashMap<(Op, usize, usize), usize> = HashMap::new();
         let mut marker_index: HashMap<(Rational, Rational), usize> = HashMap::new();
         let mut scale_owner: HashMap<(usize, ScaleRef), usize> = HashMap::new();
 
@@ -197,7 +213,7 @@ impl Model {
 
             for unit in decl.units {
                 let variants = match &unit.def {
-                    UnitDef::Quotient { num, den } => model.quotient_variants(&unit, num, den, &unit_names)?,
+                    UnitDef::Compound { op, lhs, rhs } => model.compound_variants(&unit, *op, lhs, rhs, &unit_names)?,
                     UnitDef::Base => prefix_variants(&unit, Rational::ONE, Rational::ZERO, None)?,
                     UnitDef::Formula(expr) => {
                         let affine = Affine::from_expression(expr)?;
@@ -213,7 +229,7 @@ impl Model {
                     }
                 };
 
-                for Variant { name, symbol, factor, offset, attrs, def_text, quotient } in variants {
+                for Variant { name, symbol, factor, offset, attrs, def_text, compound } in variants {
                     let ui = model.units.len();
                     if unit_names.insert(name.to_string(), ui).is_some() {
                         return Err(error(
@@ -221,16 +237,18 @@ impl Model {
                             format!("unit `{name}` is declared twice"),
                         ));
                     }
-                    if let Some((num, den)) = quotient
-                        && let Some(other) = quotients.insert((num, den), ui)
-                    {
-                        return Err(error(
-                            name.span(),
-                            format!(
-                                "`{name}` and `{}` are both defined as `{} / {}`",
-                                model.units[other].name, model.units[num].name, model.units[den].name
-                            ),
-                        ));
+                    if let Some(compound) = compound {
+                        for (lhs, rhs) in compound.operands() {
+                            if let Some(other) = compounds.insert((compound.op, lhs, rhs), ui) {
+                                return Err(error(
+                                    name.span(),
+                                    format!(
+                                        "`{name}` and `{}` are both defined as `{} {} {}`",
+                                        model.units[other].name, model.units[lhs].name, op_symbol(compound.op), model.units[rhs].name
+                                    ),
+                                ));
+                            }
+                        }
                     }
                     let mut scale = match (offset.is_zero(), factor.pow10_exponent()) {
                         (true, Some(e)) => {
@@ -259,16 +277,16 @@ impl Model {
                     };
 
                     if let Some(&other) = scale_owner.get(&(qi, scale)) {
-                        if quotient.is_none() {
+                        if compound.is_none() {
                             return Err(error(
                                 name.span(),
                                 format!(
-                                    "`{name}` has the same scale as `{}`. Each unit of a quantity must have a unique scale, unless it is defined as a quotient (e.g., `= Ohms / Millimeters`).",
+                                    "`{name}` has the same scale as `{}`. Each unit of a quantity must have a unique scale unless it is defined as a product or quotient of other units (e.g., `= Ohms / Millimeters`).",
                                     model.units[other].name
                                 ),
                             ));
                         }
-                        // Quotient units are allowed to share a scale (e.g., Ω/mm and kΩ/m) so we need to give this its own marker.
+                        // Compound units are allowed to share a scale (e.g., Ω/mm and kΩ/m) so we need to give this its own marker.
                         model.named_scales.push(NamedScale {
                             name: format_ident!("{}Scale", name),
                             factor,
@@ -296,7 +314,7 @@ impl Model {
                         def_text,
                         attrs,
                         scale,
-                        quotient,
+                        compound,
                     });
                 }
             }
@@ -320,47 +338,60 @@ impl Model {
         Ok(model)
     }
 
-    /// Generates every variant of a unit `num / den` unit. One variant will be generated for every combination of numerator and denominator prefixes.
-    fn quotient_variants(&self, unit: &UnitDecl, num: &Ident, den: &Ident, unit_names: &HashMap<String, usize>) -> syn::Result<Vec<Variant>> {
+    /// Generates every variant of a unit that's defined as a product or quotient of two other units. One variant gets generated for each combination of left-hand and right-hand prefixes.
+    fn compound_variants(&self, unit: &UnitDecl, op: Op, lhs: &Ident, rhs: &Ident, unit_names: &HashMap<String, usize>) -> syn::Result<Vec<Variant>> {
         let find = |prefix: Option<&(Ident, &'static Prefix)>, id: &Ident| {
             let name = prefixed(prefix.map(|(_, p)| *p), &id.to_string());
             let span = prefix.map_or(id.span(), |(word, _)| word.span());
             let &ui = unit_names.get(&name).ok_or_else(|| {
-                error(span, format!("unknown unit `{name}`. Units used in a quotient must be declared above it."))
+                error(span, format!("unknown unit `{name}`. Units used in a product or quotient must be declared above it."))
             })?;
             if !self.units[ui].offset.is_zero() {
-                return Err(error(span, format!("`{name}` has an offset, so it cannot be used in a quotient")));
+                return Err(error(span, format!("`{name}` has an offset, so it cannot be used in a product or quotient")));
             }
             Ok(ui)
         };
 
-        let mut variants = Vec::new();
-        for den_prefix in std::iter::once(None).chain(unit.den_prefixes.iter().map(Some)) {
-            let den = find(den_prefix, den)?;
-            let (mut base_name, mut base_symbol) = (unit.name.to_string(), unit.symbol.value());
-            if let Some((word, prefix)) = den_prefix {
-                let (Some((num_name, den_name)), Some((num_symbol, den_symbol))) = (base_name.split_once("Per"), base_symbol.split_once('/')) else {
-                    return Err(error(
-                        word.span(),
-                        "denominator prefixes can only be generated for units with `Per` in the name and a symbol with `/` in it (e.g., `OhmsPerMeter \"Ω/m\"`)",
-                    ));
-                };
-                (base_name, base_symbol) = (
-                    format!("{num_name}Per{}", prefixed(Some(prefix), den_name)),
-                    format!("{num_symbol}/{}{den_symbol}", prefix.symbol),
-                );
+        // Splits the name and symbol right before the right-hand unit (since that is where the prefixes go). Ex. "OhmsPer" + "Meter" or "Ohm" + "Meters"
+        let (name, symbol) = (unit.name.to_string(), unit.symbol.value());
+        let split = match op {
+            Op::Mul => {
+                let rhs_symbol = &self.units[find(None, rhs)?].symbol;
+                name.strip_suffix(&rhs.to_string()).zip(symbol.strip_suffix(rhs_symbol.as_str())).map(|(n, s)| (n.len(), s.len()))
             }
-            for num_prefix in std::iter::once(None).chain(unit.prefixes.iter().map(Some)) {
-                let num = find(num_prefix, num)?;
-                let prefix = num_prefix.map(|(_, p)| *p);
+            Op::Div => name.find("Per").zip(symbol.find('/')).map(|(n, s)| (n + "Per".len(), s + "/".len())),
+        };
+
+        let mut variants = Vec::new();
+        for rhs_prefix in std::iter::once(None).chain(unit.rhs_prefixes.iter().map(Some)) {
+            let rhs = find(rhs_prefix, rhs)?;
+            let (mut base_name, mut base_symbol) = (name.clone(), symbol.clone());
+            if let Some((word, prefix)) = rhs_prefix {
+                let Some((n, s)) = split else {
+                    return Err(error(word.span(), match op {
+                        Op::Mul => "right-hand prefixes can only be generated for products if the name and symbol end with the right-hand unit (e.g., `OhmMeters \"Ω⋅m\" = Ohms * Meters`)",
+                        Op::Div => "denominator prefixes can only be generated for units with `Per` in the name and a symbol with `/` in it (e.g., `OhmsPerMeter \"Ω/m\"`)",
+                    }));
+                };
+                base_name = format!("{}{}", &name[..n], prefixed(Some(prefix), &name[n..]));
+                base_symbol = format!("{}{}{}", &symbol[..s], prefix.symbol, &symbol[s..]);
+            }
+            for lhs_prefix in std::iter::once(None).chain(unit.prefixes.iter().map(Some)) {
+                let lhs = find(lhs_prefix, lhs)?;
+                let prefix = lhs_prefix.map(|(_, p)| *p);
+                let (fl, fr) = (self.units[lhs].factor, self.units[rhs].factor);
+                let factor = match op {
+                    Op::Mul => fl.mul(fr),
+                    Op::Div => fl.div(fr),
+                };
                 variants.push(Variant {
                     name: Ident::new(&prefixed(prefix, &base_name), unit.name.span()),
                     symbol: format!("{}{base_symbol}", prefix.map_or("", |p| p.symbol)),
-                    factor: self.units[num].factor.div(self.units[den].factor).ok_or_else(|| error(unit.name.span(), "quotient factor overflows"))?,
+                    factor: factor.ok_or_else(|| error(unit.name.span(), "the unit's factor overflows"))?,
                     offset: Rational::ZERO,
                     attrs: if variants.is_empty() { unit.attrs.clone() } else { Vec::new() },
                     def_text: None,
-                    quotient: Some((num, den)),
+                    compound: Some(Compound { op, lhs, rhs }),
                 });
             }
         }
@@ -423,11 +454,15 @@ impl Model {
         }
 
         for u in &self.units {
-            let Some((num, den)) = u.quotient else { continue };
-            let (num, den) = (self.units[num].quantity, self.units[den].quantity);
-            if !matches!(rules.get(&(Op::Div, num, den)), Some((Some(out), _)) if *out == u.quantity) {
-                let [out, num, den] = [u.quantity, num, den].map(|q| &self.quantities[q].name);
-                return Err(error(u.name.span(), format!("`{}` needs `relation {out} = {num} / {den};`", u.name)));
+            let Some(Compound { op, lhs, rhs }) = u.compound else { continue };
+            let (lhs, rhs) = (self.units[lhs].quantity, self.units[rhs].quantity);
+            if !matches!(rules.get(&(op, lhs, rhs)), Some((Some(out), _)) if *out == u.quantity) {
+                let [out, lhs, rhs] = [u.quantity, lhs, rhs].map(|q| &self.quantities[q].name);
+                let op = match op {
+                    Op::Mul => '*',
+                    Op::Div => '/',
+                };
+                return Err(error(u.name.span(), format!("`{}` needs `relation {out} = {lhs} {op} {rhs};`", u.name)));
             }
         }
 

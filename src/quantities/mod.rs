@@ -466,6 +466,7 @@ pub mod dim {
     /// | [`OhmCentimeters`](crate::OhmCentimeters) | `Ω⋅cm` | 1 Ω⋅cm = 10⁻² Ω⋅m |
     /// | [`MilliohmCentimeters`](crate::MilliohmCentimeters) | `mΩ⋅cm` | 1 mΩ⋅cm = 10⁻⁵ Ω⋅m |
     /// | [`MicroohmCentimeters`](crate::MicroohmCentimeters) | `µΩ⋅cm` | 1 µΩ⋅cm = 10⁻⁸ Ω⋅m |
+    /// | [`OhmMillimeters`](crate::OhmMillimeters) | `Ω⋅mm` | 1 Ω⋅mm = 10⁻³ Ω⋅m |
     ///
     /// # Relations
     ///
@@ -756,6 +757,12 @@ pub mod scale {
     pub struct OhmsPerMileScale;
     impl crate::internal::sealed::Sealed for OhmsPerMileScale {}
     impl crate::internal::Scale for OhmsPerMileScale {}
+    /// Scale of [`OhmMillimeters`](crate::OhmMillimeters): SI base = self * 10⁻³.
+    ///
+    /// This is the same scale as [`MilliohmMeters`](crate::MilliohmMeters). It is a separate type so that the units are different types.
+    pub struct OhmMillimetersScale;
+    impl crate::internal::sealed::Sealed for OhmMillimetersScale {}
+    impl crate::internal::Scale for OhmMillimetersScale {}
     /// Scale of [`PoundsForce`](crate::PoundsForce): SI base = self * 4.4482216152605.
     pub struct PoundsForceScale;
     impl crate::internal::sealed::Sealed for PoundsForceScale {}
@@ -766,6 +773,12 @@ impl crate::internal::MulDimension<dim::Voltage> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Voltage> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Voltage>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -784,6 +797,12 @@ impl crate::internal::DivDimension<dim::Current> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Current>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Current, A, B> for dim::Scalar {
@@ -798,6 +817,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Resistance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -819,6 +844,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Power>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Scalar {
@@ -833,6 +864,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Time>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -851,6 +888,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Scalar {
@@ -865,6 +908,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -886,6 +935,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Scalar {
@@ -900,6 +955,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -918,6 +979,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Scalar {
@@ -932,6 +999,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -954,6 +1027,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Scalar {
@@ -973,6 +1052,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Scalar {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Scalar {
@@ -987,6 +1072,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1006,6 +1097,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Scalar {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Scalar {
     type Output = crate::unknown::ops::Div<dim::Scalar, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Scalar {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1028,6 +1125,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Voltage {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Voltage {
@@ -1038,6 +1141,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Voltage {
     type Output = dim::Resistance;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1054,6 +1163,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Voltage {
     type Output = dim::Current;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1075,6 +1190,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Power>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Voltage {
@@ -1089,6 +1210,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Time>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1107,6 +1234,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Voltage {
@@ -1121,6 +1254,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1142,6 +1281,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Voltage {
@@ -1156,6 +1301,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1174,6 +1325,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Voltage {
@@ -1188,6 +1345,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1210,6 +1373,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Voltage {
@@ -1229,6 +1398,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Voltage {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Voltage {
@@ -1243,6 +1418,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1262,6 +1443,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Voltage {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Voltage {
     type Output = crate::unknown::ops::Div<dim::Voltage, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Voltage {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1284,6 +1471,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Current {
@@ -1300,6 +1493,12 @@ impl crate::internal::DivDimension<dim::Current> for dim::Current {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Current, A, B> for dim::Current {
@@ -1310,6 +1509,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Resistance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1331,6 +1536,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Power>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Current {
@@ -1345,6 +1556,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Time>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1363,6 +1580,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Current {
@@ -1377,6 +1600,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1398,6 +1627,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Current {
@@ -1412,6 +1647,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1430,6 +1671,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Current {
@@ -1444,6 +1691,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1466,6 +1719,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Current {
@@ -1485,6 +1744,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Current {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Current {
@@ -1499,6 +1764,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1518,6 +1789,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Current {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Current {
     type Output = crate::unknown::ops::Div<dim::Current, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Current {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1543,6 +1820,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Resistance {
@@ -1560,6 +1843,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1581,6 +1870,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Resistance {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Resistance {
@@ -1591,6 +1886,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1609,6 +1910,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Resistance {
@@ -1623,6 +1930,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -1644,6 +1957,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Resistance {
@@ -1662,12 +1981,2874 @@ impl crate::internal::MulDimension<dim::Length> for dim::Resistance {
 impl crate::internal::DivDimension<dim::Length> for dim::Resistance {
     type Output = dim::ResistancePerLength;
 }
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = scale::OhmMillimetersScale;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<0>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<0>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<18>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<18>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<15>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<15>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<12>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<12>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<9>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<9>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<6>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<6>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<3>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<3>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<2>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<2>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<1>, scale::FeetScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<dim::Length, crate::internal::Exp<1>, scale::MilesScale>
+for dim::Resistance {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<1>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<2>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<3>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<6>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<9>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<12>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<15>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<0>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    scale::FeetScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<scale::FeetScale>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Length,
+    crate::internal::ExpNeg<18>,
+    scale::MilesScale,
+> for dim::Resistance {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<scale::MilesScale>>::Output;
+}
 impl crate::internal::DivScaleOf<
     dim::Length,
     crate::internal::Exp<0>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<0>;
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -1807,18 +4988,24 @@ impl crate::internal::DivScaleOf<
 }
 impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<0>, scale::FeetScale>
 for dim::Resistance {
-    type Output = scale::OhmsPerFootScale;
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
 }
 impl crate::internal::DivScaleOf<dim::Length, crate::internal::Exp<0>, scale::MilesScale>
 for dim::Resistance {
-    type Output = scale::OhmsPerMileScale;
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::DivScale<scale::MilesScale>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
     crate::internal::Exp<18>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<18>;
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -1984,7 +5171,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<15>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<15>;
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2150,7 +5339,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<12>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<12>;
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2316,7 +5507,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<9>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<9>;
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2479,7 +5672,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<6>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<6>;
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2642,7 +5837,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<3>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<3>;
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2805,7 +6002,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<2>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<2>;
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -2968,7 +6167,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::Exp<1>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::Exp<1>;
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3131,7 +6332,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<1>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<1>;
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3300,7 +6503,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<2>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<2>;
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3469,7 +6674,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<3>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<3>;
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3620,7 +6827,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<3>,
     scale::FeetScale,
 > for dim::Resistance {
-    type Output = scale::MilliohmsPerFootScale;
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3636,7 +6845,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<6>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<6>;
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3787,7 +6998,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<6>,
     scale::FeetScale,
 > for dim::Resistance {
-    type Output = scale::MicroohmsPerFootScale;
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::DivScale<scale::FeetScale>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3803,7 +7016,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<9>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<9>;
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -3972,7 +7187,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<12>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<12>;
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -4141,7 +7358,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<15>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<15>;
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -4310,7 +7529,9 @@ impl crate::internal::DivScaleOf<
     crate::internal::ExpNeg<18>,
     crate::internal::Exp<0>,
 > for dim::Resistance {
-    type Output = crate::internal::ExpNeg<18>;
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::DivScale<crate::internal::Exp<0>>>::Output;
 }
 impl crate::internal::DivScaleOf<
     dim::Length,
@@ -4488,6 +7709,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Area>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Resistance {
@@ -4504,6 +7731,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Resistance {
@@ -4518,6 +7751,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Resistance
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Resistance {
     type Output = dim::Length;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4540,6 +7779,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Resistance {
@@ -4557,6 +7802,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4578,6 +7829,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Capacitance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Resistance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Resistance {
@@ -4595,6 +7852,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Resistance {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Resistance {
     type Output = crate::unknown::ops::Div<dim::Resistance, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Resistance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4617,6 +7880,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Power {
     type Output = dim::Current;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Power {
@@ -4631,6 +7900,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Power {
     type Output = dim::Voltage;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4649,6 +7924,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Power {
@@ -4665,6 +7946,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Power {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Power {
@@ -4675,6 +7962,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Time>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4693,6 +7986,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Power {
@@ -4707,6 +8006,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4728,6 +8033,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Power {
@@ -4742,6 +8053,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4760,6 +8077,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Power {
     type Output = dim::Force;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Power {
@@ -4774,6 +8097,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4796,6 +8125,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Power {
@@ -4815,6 +8150,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Power {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Power {
@@ -4829,6 +8170,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Power {
     type Output = crate::unknown::ops::Div<dim::Power, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4848,6 +8195,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Power {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Power {
     type Output = dim::Speed;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Power {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4870,6 +8223,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Time {
@@ -4884,6 +8243,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4902,6 +8267,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Time {
     type Output = dim::Capacitance;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Time {
@@ -4916,6 +8287,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4934,6 +8311,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Time {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Time {
@@ -4944,6 +8327,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4962,6 +8351,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Time {
@@ -4976,6 +8371,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Length>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -4994,6 +8395,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Area>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Time {
@@ -5010,6 +8417,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Time {
@@ -5024,6 +8437,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5046,6 +8465,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Time {
@@ -5060,6 +8485,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5078,6 +8509,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Time {
     type Output = dim::Resistance;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Time {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Time {
@@ -5092,6 +8529,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Time {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Time {
     type Output = crate::unknown::ops::Div<dim::Time, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Time {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5114,6 +8557,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Charge {
     type Output = dim::Capacitance;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Charge {
@@ -5130,6 +8579,12 @@ impl crate::internal::DivDimension<dim::Current> for dim::Charge {
     type Output = dim::Time;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Current, A, B> for dim::Charge {
@@ -5144,6 +8599,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Resistance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5165,6 +8626,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Power>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Charge {
@@ -5179,6 +8646,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Charge {
     type Output = dim::Current;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5197,6 +8670,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Charge {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Charge {
@@ -5207,6 +8686,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5228,6 +8713,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Charge {
@@ -5242,6 +8733,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5260,6 +8757,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Charge {
@@ -5274,6 +8777,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5296,6 +8805,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Charge {
@@ -5315,6 +8830,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Charge {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Charge {
@@ -5329,6 +8850,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Charge {
     type Output = dim::Voltage;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5348,6 +8875,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Charge {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Charge {
     type Output = crate::unknown::ops::Div<dim::Charge, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Charge {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5373,6 +8906,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Temperature {
@@ -5390,6 +8929,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5411,6 +8956,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Temperature {
@@ -5428,6 +8979,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5449,6 +9006,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Temperature {
@@ -5463,6 +9026,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5484,6 +9053,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Temperature {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Temperature {
@@ -5494,6 +9069,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Length>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5515,6 +9096,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Area>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Temperature {
@@ -5529,6 +9116,12 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Speed>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5548,6 +9141,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Temperatur
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5570,6 +9169,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Temperature {
@@ -5587,6 +9192,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5608,6 +9219,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Capacitance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Temperature {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Temperature {
@@ -5625,6 +9242,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Temperature {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Temperature {
     type Output = crate::unknown::ops::Div<dim::Temperature, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Temperature {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5650,6 +9273,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Length {
@@ -5666,6 +9295,12 @@ impl crate::internal::DivDimension<dim::Current> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Current>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Current, A, B> for dim::Length {
@@ -5680,6 +9315,2911 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Resistance>;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<0>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        0,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::Exp<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::Exp<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<1>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        1,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<2>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        2,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = scale::OhmMillimetersScale;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<3>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        3,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<6>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        6,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<9>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        9,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<12>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        12,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<15>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        15,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<0>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::Exp<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<1>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<2>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<3>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<6>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<9>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<12>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<15>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    crate::internal::ExpNeg<18>,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <crate::internal::ExpNeg<
+        18,
+    > as crate::internal::MulScale<crate::internal::ExpNeg<18>>>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<0>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<18>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<15>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<12>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<9>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<6>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<3>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<2>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::Exp<1>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<1>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<2>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<3>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<6>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<9>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<12>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<15>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::FeetScale,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <scale::FeetScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<18>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<0>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<0>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<18>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<18>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<15>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<15>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<12>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<12>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<9>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<9>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<6>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<6>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<3>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<3>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<2>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<2>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::Exp<1>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::Exp<1>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<1>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<1>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<2>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<2>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<3>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<3>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<6>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<6>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<9>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<9>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<12>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<12>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<15>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<15>,
+    >>::Output;
+}
+impl crate::internal::MulScaleOf<
+    dim::Resistance,
+    scale::MilesScale,
+    crate::internal::ExpNeg<18>,
+> for dim::Length {
+    type Output = <scale::MilesScale as crate::internal::MulScale<
+        crate::internal::ExpNeg<18>,
+    >>::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5701,6 +12241,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Power>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Length {
@@ -5715,6 +12261,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Length {
     type Output = dim::Speed;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5733,6 +12285,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Length {
@@ -5747,6 +12305,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5768,6 +12332,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Length {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Length {
@@ -5778,6 +12348,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5796,6 +12372,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Length {
     type Output = dim::Time;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Length {
@@ -5810,6 +12392,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5832,6 +12420,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Length {
@@ -5851,6 +12445,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Length {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Length {
@@ -5865,6 +12465,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5884,6 +12490,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Length {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Length {
     type Output = crate::unknown::ops::Div<dim::Length, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Length {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5906,6 +12518,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Area {
@@ -5920,6 +12538,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5938,6 +12562,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Area {
@@ -5952,6 +12582,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -5970,6 +12606,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Area {
@@ -5984,6 +12626,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6002,6 +12650,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Area {
@@ -6016,6 +12670,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Area {
     type Output = dim::Length;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6034,6 +12694,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Area {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Area {
@@ -6044,6 +12710,12 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Speed>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6060,6 +12732,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6082,6 +12760,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Area {
@@ -6096,6 +12780,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6114,6 +12804,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Capacitance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Area {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Area {
@@ -6128,6 +12824,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Area {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Area {
     type Output = crate::unknown::ops::Div<dim::Area, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Area {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6150,6 +12852,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Speed {
@@ -6164,6 +12872,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6182,6 +12896,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Speed {
@@ -6196,6 +12916,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6214,6 +12940,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Speed {
@@ -6230,6 +12962,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Speed {
@@ -6244,6 +12982,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6265,6 +13009,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Speed {
@@ -6279,6 +13029,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6297,6 +13053,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Speed {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Speed {
@@ -6307,6 +13069,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6329,6 +13097,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Speed {
@@ -6348,6 +13122,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Speed {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Speed {
@@ -6362,6 +13142,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6381,6 +13167,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Speed {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Speed {
     type Output = crate::unknown::ops::Div<dim::Speed, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Speed {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6406,6 +13198,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::ResistancePerLength {
@@ -6423,6 +13221,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6444,6 +13248,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::ResistancePerLength
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::ResistancePerLength {
@@ -6461,6 +13271,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6482,6 +13298,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::ResistancePerLength {
@@ -6499,6 +13321,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6520,6 +13348,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::ResistancePerLengt
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::ResistancePerLength {
@@ -6537,6 +13371,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Length>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6558,6 +13398,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Area>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::ResistancePerLength {
@@ -6575,6 +13421,12 @@ impl crate::internal::MulDimension<dim::Speed> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Speed>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6601,6 +13453,13 @@ for dim::ResistancePerLength {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B>
+for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::ResistancePerLength, A, B>
@@ -6612,6 +13471,12 @@ impl crate::internal::MulDimension<dim::Resistivity> for dim::ResistancePerLengt
 }
 impl crate::internal::DivDimension<dim::Resistivity> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Resistivity>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6633,6 +13498,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::ResistancePerLength {
@@ -6652,6 +13523,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::ResistancePerLengt
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Capacitance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::ResistancePerLength {
@@ -6669,6 +13546,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::ResistancePerLength {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::ResistancePerLength {
     type Output = crate::unknown::ops::Div<dim::ResistancePerLength, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::ResistancePerLength {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6697,6 +13580,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Resistivity {
@@ -6714,6 +13603,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6735,6 +13630,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Resistivity {
     type Output = dim::Length;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Resistivity {
@@ -6752,6 +13653,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6773,6 +13680,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Resistivity {
@@ -6787,6 +13700,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6808,6 +13727,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Resistivity {
@@ -6825,6 +13750,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Resistivity {
     type Output = dim::Resistance;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6846,6 +13777,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Resistivity {
     type Output = dim::ResistancePerLength;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Resistivity {
@@ -6860,6 +13797,12 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Speed>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6879,6 +13822,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Resistivit
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Resistivity {
     type Output = dim::Area;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6901,6 +13850,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Resistivity {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Resistivity {
@@ -6911,6 +13866,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6932,6 +13893,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Capacitance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Resistivity {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Resistivity {
@@ -6949,6 +13916,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Resistivity {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Resistivity {
     type Output = crate::unknown::ops::Div<dim::Resistivity, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Resistivity {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -6974,6 +13947,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Energy {
     type Output = dim::Charge;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Energy {
@@ -6990,6 +13969,12 @@ impl crate::internal::DivDimension<dim::Current> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Current>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Current, A, B> for dim::Energy {
@@ -7004,6 +13989,12 @@ impl crate::internal::MulDimension<dim::Resistance> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Resistance> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Resistance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7025,6 +14016,12 @@ impl crate::internal::DivDimension<dim::Power> for dim::Energy {
     type Output = dim::Time;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Power, A, B> for dim::Energy {
@@ -7039,6 +14036,12 @@ impl crate::internal::MulDimension<dim::Time> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Time> for dim::Energy {
     type Output = dim::Power;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7057,6 +14060,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Energy {
     type Output = dim::Voltage;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Energy {
@@ -7071,6 +14080,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7092,6 +14107,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Energy {
     type Output = dim::Force;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Energy {
@@ -7106,6 +14127,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7124,6 +14151,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Energy {
@@ -7138,6 +14171,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7160,6 +14199,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Energy {
@@ -7179,6 +14224,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Energy {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Energy {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Energy {
@@ -7189,6 +14240,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Energy {
     type Output = crate::unknown::ops::Div<dim::Energy, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7208,6 +14265,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Energy {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Energy {
     type Output = dim::Length;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Energy {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7233,6 +14296,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Capacitance {
@@ -7250,6 +14319,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7271,6 +14346,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Capacitance {
@@ -7288,6 +14369,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7309,6 +14396,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Capacitance {
@@ -7323,6 +14416,12 @@ impl crate::internal::MulDimension<dim::Charge> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Charge> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Charge>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7344,6 +14443,12 @@ impl crate::internal::DivDimension<dim::Temperature> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Temperature>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Temperature, A, B> for dim::Capacitance {
@@ -7361,6 +14466,12 @@ impl crate::internal::MulDimension<dim::Length> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Length> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Length>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7382,6 +14493,12 @@ impl crate::internal::DivDimension<dim::Area> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Area>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Area, A, B> for dim::Capacitance {
@@ -7396,6 +14513,12 @@ impl crate::internal::MulDimension<dim::Speed> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Speed> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Speed>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7415,6 +14538,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Capacitanc
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7437,6 +14566,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Capacitance {
@@ -7454,6 +14589,12 @@ impl crate::internal::MulDimension<dim::Energy> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Energy> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Energy>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7475,6 +14616,12 @@ impl crate::internal::DivDimension<dim::Capacitance> for dim::Capacitance {
     type Output = dim::Scalar;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Capacitance {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Capacitance, A, B> for dim::Capacitance {
@@ -7485,6 +14632,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Capacitance {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Capacitance {
     type Output = crate::unknown::ops::Div<dim::Capacitance, dim::Force>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Capacitance {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7510,6 +14663,12 @@ impl crate::internal::DivDimension<dim::Voltage> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Voltage>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Voltage, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Voltage, A, B> for dim::Force {
@@ -7524,6 +14683,12 @@ impl crate::internal::MulDimension<dim::Current> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Current> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Current>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Current, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7542,6 +14707,12 @@ impl crate::internal::DivDimension<dim::Resistance> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Resistance>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistance, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistance, A, B> for dim::Force {
@@ -7556,6 +14727,12 @@ impl crate::internal::MulDimension<dim::Power> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Power> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Power>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Power, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7574,6 +14751,12 @@ impl crate::internal::DivDimension<dim::Time> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Time>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Time, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Time, A, B> for dim::Force {
@@ -7590,6 +14773,12 @@ impl crate::internal::DivDimension<dim::Charge> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Charge>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Charge, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Charge, A, B> for dim::Force {
@@ -7604,6 +14793,12 @@ impl crate::internal::MulDimension<dim::Temperature> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Temperature> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Temperature>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Temperature, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7625,6 +14820,12 @@ impl crate::internal::DivDimension<dim::Length> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Length>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Length, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Length, A, B> for dim::Force {
@@ -7639,6 +14840,12 @@ impl crate::internal::MulDimension<dim::Area> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Area> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Area>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Area, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7657,6 +14864,12 @@ impl crate::internal::DivDimension<dim::Speed> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Speed>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Speed, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Speed, A, B> for dim::Force {
@@ -7671,6 +14884,12 @@ impl crate::internal::MulDimension<dim::ResistancePerLength> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::ResistancePerLength> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::ResistancePerLength>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::ResistancePerLength, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7693,6 +14912,12 @@ impl crate::internal::DivDimension<dim::Resistivity> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Resistivity>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Resistivity, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Resistivity, A, B> for dim::Force {
@@ -7712,6 +14937,12 @@ impl crate::internal::DivDimension<dim::Energy> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Energy>;
 }
 impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Energy, A, B> for dim::Force {
+    type Output = A::Output;
+}
+impl<
     A: crate::internal::DivScale<B>,
     B: crate::internal::Scale,
 > crate::internal::DivScaleOf<dim::Energy, A, B> for dim::Force {
@@ -7726,6 +14957,12 @@ impl crate::internal::MulDimension<dim::Capacitance> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Capacitance> for dim::Force {
     type Output = crate::unknown::ops::Div<dim::Force, dim::Capacitance>;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Capacitance, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -7745,6 +14982,12 @@ impl crate::internal::MulDimension<dim::Force> for dim::Force {
 }
 impl crate::internal::DivDimension<dim::Force> for dim::Force {
     type Output = dim::Scalar;
+}
+impl<
+    A: crate::internal::MulScale<B>,
+    B: crate::internal::Scale,
+> crate::internal::MulScaleOf<dim::Force, A, B> for dim::Force {
+    type Output = A::Output;
 }
 impl<
     A: crate::internal::DivScale<B>,
@@ -9064,6 +16307,23 @@ for crate::internal::ExpNeg<18> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<18>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<18> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<18>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<18> {
@@ -10392,6 +17652,23 @@ for crate::internal::ExpNeg<15> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<15> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<15>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<15>,
@@ -11715,6 +18992,23 @@ for crate::internal::ExpNeg<12> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<12> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<12>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<12>,
@@ -12988,6 +20282,23 @@ for crate::internal::ExpNeg<9> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<9>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<9> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<9>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<9> {
@@ -14286,6 +21597,23 @@ for crate::internal::ExpNeg<8> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<8> {
+    type Output = crate::internal::ExpNeg<11>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<8> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<8> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<8>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<8> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<8>,
@@ -15550,6 +22878,23 @@ for crate::internal::ExpNeg<6> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<6>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<6> {
+    type Output = crate::internal::ExpNeg<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<6>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<6> {
@@ -16848,6 +24193,23 @@ for crate::internal::ExpNeg<5> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<5> {
+    type Output = crate::internal::ExpNeg<8>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<5> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<5> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<5>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<5> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<5>,
@@ -18141,6 +25503,23 @@ for crate::internal::ExpNeg<4> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<4> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<4> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<4>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<4>,
@@ -19393,6 +26772,23 @@ for crate::internal::ExpNeg<3> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::ExpNeg<3>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<3>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<3> {
@@ -20688,6 +28084,23 @@ for crate::internal::ExpNeg<2> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<2> {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<2>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<2>,
@@ -21978,6 +29391,23 @@ for crate::internal::ExpNeg<1> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for crate::internal::ExpNeg<1> {
+    type Output = crate::internal::Exp<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::ExpNeg<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::ExpNeg<1>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::ExpNeg<1>,
@@ -23102,6 +30532,21 @@ for crate::internal::Exp<0> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<0>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<0> {
+    type Output = scale::OhmMillimetersScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<0> {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<0> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<0>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<0> {
@@ -24333,6 +31778,21 @@ for crate::internal::Exp<1> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<1>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<1> {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<1> {
+    type Output = crate::internal::Exp<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<1> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<1>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<1> {
@@ -25572,6 +33032,21 @@ for crate::internal::Exp<2> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<2> {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<2> {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<2> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<2>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::Exp<2>,
@@ -26780,6 +34255,21 @@ for crate::internal::Exp<3> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<3>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<3> {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<3> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<3>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<3> {
@@ -27999,6 +35489,21 @@ for crate::internal::Exp<6> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<6>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<6> {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<6> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<6>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<6> {
@@ -29224,6 +36729,21 @@ for crate::internal::Exp<9> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<9>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<9> {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<9> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<9>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<9> {
@@ -30467,6 +37987,21 @@ for crate::internal::Exp<12> {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         crate::internal::Exp<12>,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<12> {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<12> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<12>,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<12> {
@@ -31715,6 +39250,21 @@ for crate::internal::Exp<15> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<15> {
+    type Output = crate::internal::Exp<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<15> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<15>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::Exp<15>,
@@ -32961,6 +40511,21 @@ for crate::internal::Exp<18> {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for crate::internal::Exp<18> {
+    type Output = crate::internal::Exp<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for crate::internal::Exp<18> {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        crate::internal::Exp<18>,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Mul<
         crate::internal::Exp<18>,
@@ -33948,6 +41513,20 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::HoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::HoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::HoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op> for scale::HoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::HoursScale {
@@ -35256,6 +42835,24 @@ for scale::AttoampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::AttoampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::AttoampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttoampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::AttoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::AttoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttoampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::AttoampHoursScale {
@@ -36577,6 +44174,23 @@ for scale::FemtoampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::FemtoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::FemtoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtoampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::FemtoampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::FemtoampHoursScale,
@@ -37871,6 +45485,21 @@ for scale::PicoampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PicoampHoursScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PicoampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::PicoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicoampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::PicoampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::PicoampHoursScale,
@@ -39154,6 +46783,21 @@ for scale::NanoampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::NanoampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::NanoampHoursScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::NanoampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::NanoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanoampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::NanoampHoursScale {
@@ -40445,6 +48089,23 @@ for scale::MicroampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::MicroampHoursScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::MicroampHoursScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MicroampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MicroampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::MicroampHoursScale,
@@ -41714,6 +49375,23 @@ for scale::MilliampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MilliampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::MilliampHoursScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::MilliampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MilliampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MilliampHoursScale {
@@ -43047,6 +50725,26 @@ for scale::CentiampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::CentiampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CentiampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::CentiampHoursScale {
+    type Output = scale::DecaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::CentiampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CentiampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::CentiampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::CentiampHoursScale,
@@ -44356,6 +52054,24 @@ for scale::DeciampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::DeciampHoursScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DeciampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DeciampHoursScale {
+    type Output = scale::HectoampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::DeciampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DeciampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::DeciampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::DeciampHoursScale,
@@ -45663,6 +53379,24 @@ for scale::DecaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::DecaampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::DecaampHoursScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DecaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecaampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::DecaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecaampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::DecaampHoursScale {
@@ -46996,6 +54730,26 @@ for scale::HectoampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::HectoampHoursScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::HectoampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectoampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::HectoampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectoampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::HectoampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::HectoampHoursScale,
@@ -48255,6 +56009,21 @@ for scale::KiloampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::KiloampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::KiloampHoursScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::KiloampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::KiloampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KiloampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::KiloampHoursScale {
@@ -49534,6 +57303,21 @@ for scale::MegaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MegaampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MegaampHoursScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MegaampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MegaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegaampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MegaampHoursScale {
@@ -50825,6 +58609,21 @@ for scale::GigaampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::GigaampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::GigaampHoursScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::GigaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::GigaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigaampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::GigaampHoursScale {
@@ -52128,6 +59927,21 @@ for scale::TeraampHoursScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::TeraampHoursScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::TeraampHoursScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::TeraampHoursScale {
+    type Output = scale::PetaampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::TeraampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeraampHoursScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::TeraampHoursScale {
@@ -53445,6 +61259,24 @@ for scale::PetaampHoursScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PetaampHoursScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PetaampHoursScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetaampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::PetaampHoursScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetaampHoursScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::PetaampHoursScale {
     type Output = crate::unknown::ops::Mul<
         scale::PetaampHoursScale,
@@ -54653,6 +62485,26 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::CelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::CelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op> for scale::CelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::CelsiusScale {
@@ -56016,6 +63868,27 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::ExacelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::ExacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::ExacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::ExacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::ExacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::ExacelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::ExacelsiusScale {
@@ -57408,6 +65281,27 @@ for scale::PetacelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::PetacelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PetacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PetacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PetacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::PetacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PetacelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::PetacelsiusScale {
@@ -58803,6 +66697,27 @@ for scale::TeracelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::TeracelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::TeracelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::TeracelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::TeracelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::TeracelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::TeracelsiusScale,
@@ -60194,6 +68109,27 @@ for scale::GigacelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::GigacelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::GigacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::GigacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::GigacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::GigacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::GigacelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::GigacelsiusScale {
@@ -61589,6 +69525,27 @@ for scale::MegacelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MegacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MegacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MegacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MegacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MegacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::MegacelsiusScale,
@@ -62980,6 +70937,27 @@ for scale::KilocelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::KilocelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::KilocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::KilocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilocelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::KilocelsiusScale {
@@ -64390,6 +72368,27 @@ for scale::HectocelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::HectocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::HectocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::HectocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::HectocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::HectocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::HectocelsiusScale,
@@ -65783,6 +73782,27 @@ for scale::DecacelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DecacelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::DecacelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecacelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::DecacelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::DecacelsiusScale,
@@ -67174,6 +75194,27 @@ for scale::DecicelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::DecicelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::DecicelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DecicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::DecicelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::DecicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::DecicelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::DecicelsiusScale {
@@ -68584,6 +76625,27 @@ for scale::CenticelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::CenticelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::CenticelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::CenticelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::CenticelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::CenticelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::CenticelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::CenticelsiusScale,
@@ -69990,6 +78052,27 @@ for scale::MillicelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MillicelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MillicelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MillicelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MillicelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MillicelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MillicelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MillicelsiusScale {
@@ -71400,6 +79483,27 @@ for scale::MicrocelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicrocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MicrocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MicrocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MicrocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicrocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MicrocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::MicrocelsiusScale,
@@ -72793,6 +80897,27 @@ for scale::NanocelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::NanocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::NanocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::NanocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::NanocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::NanocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::NanocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::NanocelsiusScale,
@@ -74184,6 +82309,27 @@ for scale::PicocelsiusScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::PicocelsiusScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PicocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PicocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PicocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::PicocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PicocelsiusScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::PicocelsiusScale {
@@ -75594,6 +83740,27 @@ for scale::FemtocelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FemtocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::FemtocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FemtocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::FemtocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FemtocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::FemtocelsiusScale,
@@ -76987,6 +85154,27 @@ for scale::AttocelsiusScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::AttocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::AttocelsiusScale {
+    type Output = crate::unknown::ops::Div<
+        scale::AttocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::AttocelsiusScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::AttocelsiusScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Mul<
         scale::AttocelsiusScale,
@@ -78357,6 +86545,27 @@ impl<
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::FahrenheitScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::FahrenheitScale {
+    type Output = crate::unknown::ops::Div<
+        scale::FahrenheitScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::FahrenheitScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FahrenheitScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::FahrenheitScale {
     type Output = crate::unknown::ops::Mul<
         scale::FahrenheitScale,
@@ -79357,6 +87566,20 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::FeetScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Mul<scale::FeetScale, scale::OhmMillimetersScale>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::FeetScale {
+    type Output = crate::unknown::ops::Div<scale::FeetScale, scale::OhmMillimetersScale>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op> for scale::FeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::FeetScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::FeetScale {
@@ -80411,6 +88634,26 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MilesScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MilesScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op> for scale::MilesScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MilesScale {
@@ -81768,6 +90011,27 @@ impl<
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::SquareFeetScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::SquareFeetScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::SquareFeetScale {
+    type Output = crate::unknown::ops::Div<
+        scale::SquareFeetScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::SquareFeetScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::SquareFeetScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::SquareFeetScale {
@@ -83251,6 +91515,29 @@ for scale::KilometersPerHourScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::KilometersPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::KilometersPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::KilometersPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::KilometersPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::KilometersPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale>
 for scale::KilometersPerHourScale {
     type Output = crate::unknown::ops::Mul<
@@ -84658,6 +92945,27 @@ for scale::MilesPerHourScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MilesPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MilesPerHourScale {
+    type Output = crate::unknown::ops::Div<
+        scale::MilesPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MilesPerHourScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilesPerHourScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::MilesPerHourScale {
     type Output = crate::unknown::ops::Mul<
         scale::MilesPerHourScale,
@@ -85988,6 +94296,23 @@ for scale::OhmsPerKilometerScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::OhmsPerKilometerScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::OhmsPerKilometerScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerKilometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerKilometerScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale>
@@ -87366,6 +95691,23 @@ for scale::OhmsPerCentimeterScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::OhmsPerCentimeterScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerCentimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerCentimeterScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale>
 for scale::OhmsPerCentimeterScale {
     type Output = crate::unknown::ops::Mul<
@@ -88710,6 +97052,23 @@ for scale::OhmsPerMillimeterScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::OhmsPerMillimeterScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::OhmsPerMillimeterScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerMillimeterScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMillimeterScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale>
@@ -90068,6 +98427,23 @@ for scale::OhmsPerMicrometerScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::OhmsPerMicrometerScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::OhmsPerMicrometerScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerMicrometerScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMicrometerScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale>
@@ -91430,6 +99806,24 @@ for scale::OhmsPerFootScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::OhmsPerFootScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::OhmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::OhmsPerFootScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerFootScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerFootScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::OhmsPerFootScale {
@@ -92921,6 +101315,23 @@ for scale::MilliohmsPerFootScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::MilliohmsPerFootScale,
         scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::MilliohmsPerFootScale {
+    type Output = scale::OhmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MilliohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MilliohmsPerFootScale,
+        scale::OhmMillimetersScale,
     >;
 }
 impl crate::internal::MulScale<scale::PoundsForceScale>
@@ -94419,6 +102830,26 @@ for scale::MicroohmsPerFootScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::MicroohmsPerFootScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::MicroohmsPerFootScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::MicroohmsPerFootScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::MicroohmsPerFootScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::MicroohmsPerFootScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale>
 for scale::MicroohmsPerFootScale {
     type Output = crate::unknown::ops::Mul<
@@ -95811,6 +104242,27 @@ impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::OhmsPerMileSc
 impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::OhmsPerMileScale {
     type Output = crate::internal::Exp<0>;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmsPerMileScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::OhmsPerMileScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmsPerMileScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::OhmsPerMileScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmsPerMileScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::OhmsPerMileScale {
     type Output = crate::unknown::ops::Mul<
         scale::OhmsPerMileScale,
@@ -95829,6 +104281,1277 @@ impl<
 for scale::OhmsPerMileScale {
     type Output = <Op as crate::internal::CombineOp>::ScaleOf<
         scale::OhmsPerMileScale,
+        scale::PoundsForceScale,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<18>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<18>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<18>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<15>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<12>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<9>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<9>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<9>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<8>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<11>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<8>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<8>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<8>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<6>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<6>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<6>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<5>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<8>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<5>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<5>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<5>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<4>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<7>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<4>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<4>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<4>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<3>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<3>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<3>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<2>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<2>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<2>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::ExpNeg<1>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl crate::internal::DivScale<crate::internal::ExpNeg<1>>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::ExpNeg<1>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::ExpNeg<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<0>> for scale::OhmMillimetersScale {
+    type Output = scale::OhmMillimetersScale;
+}
+impl crate::internal::DivScale<crate::internal::Exp<0>> for scale::OhmMillimetersScale {
+    type Output = scale::OhmMillimetersScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<0>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<0>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<2>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<4>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<1>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<1>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<2>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<2>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<3>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<3>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<6>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<6>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<6>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<12>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<9>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<9>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<9>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<15>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<12>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<12>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<12>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<18>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<15>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<15>,
+    >;
+}
+impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<15>;
+}
+impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<21>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<crate::internal::Exp<18>, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        crate::internal::Exp<18>,
+    >;
+}
+impl crate::internal::MulScale<scale::HoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::MilliampHoursScale;
+}
+impl crate::internal::DivScale<scale::HoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::HoursScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::HoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::HoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttoampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::AttoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtoampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::AttoampHoursScale;
+}
+impl crate::internal::DivScale<scale::FemtoampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtoampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::FemtoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::FemtoampHoursScale;
+}
+impl crate::internal::DivScale<scale::PicoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicoampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::PicoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::PicoampHoursScale;
+}
+impl crate::internal::DivScale<scale::NanoampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanoampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::NanoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::NanoampHoursScale;
+}
+impl crate::internal::DivScale<scale::MicroampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::KilometersPerHourScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MicroampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl crate::internal::DivScale<scale::MilliampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MilliampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CentiampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CentiampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CentiampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::CentiampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DeciampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DeciampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DeciampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::DeciampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::CentiampHoursScale;
+}
+impl crate::internal::DivScale<scale::DecaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecaampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::DecaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectoampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::DeciampHoursScale;
+}
+impl crate::internal::DivScale<scale::HectoampHoursScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectoampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::HectoampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KiloampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::HoursScale;
+}
+impl crate::internal::DivScale<scale::KiloampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KiloampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::KiloampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::KiloampHoursScale;
+}
+impl crate::internal::DivScale<scale::MegaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegaampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MegaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::MegaampHoursScale;
+}
+impl crate::internal::DivScale<scale::GigaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigaampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::GigaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeraampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::GigaampHoursScale;
+}
+impl crate::internal::DivScale<scale::TeraampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeraampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::TeraampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = scale::TeraampHoursScale;
+}
+impl crate::internal::DivScale<scale::PetaampHoursScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetaampHoursScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::PetaampHoursScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::CelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CelsiusScale, Op> for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::CelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::ExacelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::ExacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PetacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PetacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PetacelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::PetacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::TeracelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::TeracelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::TeracelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::TeracelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::GigacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::GigacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::GigacelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::GigacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MegacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MegacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MegacelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MegacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::KilocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::HectocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::HectocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::HectocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::HectocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecacelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecacelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::DecacelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::DecicelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::DecicelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::DecicelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::DecicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::CenticelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::CenticelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::CenticelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::CenticelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MillicelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MillicelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MillicelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MillicelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicrocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicrocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicrocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MicrocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::NanocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::NanocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::NanocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::NanocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::PicocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PicocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PicocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::PicocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FemtocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FemtocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FemtocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::FemtocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::AttocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::DivScale<scale::AttocelsiusScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::AttocelsiusScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::AttocelsiusScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FahrenheitScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::DivScale<scale::FahrenheitScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::FahrenheitScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::FahrenheitScale,
+    >;
+}
+impl crate::internal::MulScale<scale::FeetScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<scale::OhmMillimetersScale, scale::FeetScale>;
+}
+impl crate::internal::DivScale<scale::FeetScale> for scale::OhmMillimetersScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::FeetScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::FeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MilesScale,
+    >;
+}
+impl<Op: crate::internal::CombineOp> crate::internal::CombineScale<scale::MilesScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MilesScale,
+    >;
+}
+impl crate::internal::MulScale<scale::SquareFeetScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::DivScale<scale::SquareFeetScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::SquareFeetScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::SquareFeetScale,
+    >;
+}
+impl crate::internal::MulScale<scale::KilometersPerHourScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::KilometersPerHourScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::MicroampHoursScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::KilometersPerHourScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::KilometersPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilesPerHourScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MilesPerHourScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilesPerHourScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MilesPerHourScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerKilometerScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerKilometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<1>;
+}
+impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<5>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerCentimeterScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerCentimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMillimeterScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerMillimeterScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<3>;
+}
+impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<9>;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMicrometerScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerMicrometerScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerFootScale> for scale::OhmMillimetersScale {
+    type Output = scale::MilliohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::OhmsPerFootScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerFootScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MilliohmsPerFootScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::MicroohmsPerFootScale;
+}
+impl crate::internal::DivScale<scale::MilliohmsPerFootScale>
+for scale::OhmMillimetersScale {
+    type Output = scale::FeetScale;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MilliohmsPerFootScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MilliohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::MicroohmsPerFootScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::DivScale<scale::MicroohmsPerFootScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::MicroohmsPerFootScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::MicroohmsPerFootScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmsPerMileScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmsPerMileScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmsPerMileScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
+        scale::OhmsPerMileScale,
+    >;
+}
+impl crate::internal::MulScale<scale::OhmMillimetersScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::ExpNeg<6>;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale>
+for scale::OhmMillimetersScale {
+    type Output = crate::internal::Exp<0>;
+}
+impl crate::internal::MulScale<scale::PoundsForceScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::OhmMillimetersScale,
+        scale::PoundsForceScale,
+    >;
+}
+impl crate::internal::DivScale<scale::PoundsForceScale> for scale::OhmMillimetersScale {
+    type Output = crate::unknown::ops::Div<
+        scale::OhmMillimetersScale,
+        scale::PoundsForceScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::PoundsForceScale, Op>
+for scale::OhmMillimetersScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::OhmMillimetersScale,
         scale::PoundsForceScale,
     >;
 }
@@ -97213,6 +106936,27 @@ for scale::PoundsForceScale {
         scale::OhmsPerMileScale,
     >;
 }
+impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PoundsForceScale {
+    type Output = crate::unknown::ops::Mul<
+        scale::PoundsForceScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PoundsForceScale {
+    type Output = crate::unknown::ops::Div<
+        scale::PoundsForceScale,
+        scale::OhmMillimetersScale,
+    >;
+}
+impl<
+    Op: crate::internal::CombineOp,
+> crate::internal::CombineScale<scale::OhmMillimetersScale, Op>
+for scale::PoundsForceScale {
+    type Output = <Op as crate::internal::CombineOp>::ScaleOf<
+        scale::PoundsForceScale,
+        scale::OhmMillimetersScale,
+    >;
+}
 impl crate::internal::MulScale<scale::PoundsForceScale> for scale::PoundsForceScale {
     type Output = crate::unknown::ops::Mul<
         scale::PoundsForceScale,
@@ -97537,6 +107281,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Scalar {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Scalar {
     type T = crate::unknown::UnknownUnit<dim::Scalar, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Scalar {
+    type T = crate::unknown::UnknownUnit<dim::Scalar, crate::internal::ExpNeg<3>>;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Scalar {
     type T = crate::unknown::UnknownUnit<dim::Scalar, scale::PoundsForceScale>;
 }
@@ -97836,6 +107583,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Voltage {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Voltage {
     type T = crate::unknown::UnknownUnit<dim::Voltage, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Voltage {
+    type T = crate::Millivolts;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Voltage {
     type T = crate::unknown::UnknownUnit<dim::Voltage, scale::PoundsForceScale>;
@@ -98137,6 +107887,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Current {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Current {
     type T = crate::unknown::UnknownUnit<dim::Current, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Current {
+    type T = crate::Milliamps;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Current {
     type T = crate::unknown::UnknownUnit<dim::Current, scale::PoundsForceScale>;
 }
@@ -98436,6 +108189,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Resistance {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Resistance {
     type T = crate::unknown::UnknownUnit<dim::Resistance, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Resistance {
+    type T = crate::Milliohms;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Resistance {
     type T = crate::unknown::UnknownUnit<dim::Resistance, scale::PoundsForceScale>;
@@ -98752,6 +108508,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Power {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Power {
     type T = crate::unknown::UnknownUnit<dim::Power, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Power {
+    type T = crate::Milliwatts;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Power {
     type T = crate::unknown::UnknownUnit<dim::Power, scale::PoundsForceScale>;
 }
@@ -99049,6 +108808,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Time {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Time {
     type T = crate::unknown::UnknownUnit<dim::Time, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Time {
+    type T = crate::Milliseconds;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Time {
     type T = crate::unknown::UnknownUnit<dim::Time, scale::PoundsForceScale>;
 }
@@ -99301,6 +109063,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Charge {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Charge {
     type T = crate::unknown::UnknownUnit<dim::Charge, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Charge {
+    type T = crate::Millicoulombs;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Charge {
     type T = crate::unknown::UnknownUnit<dim::Charge, scale::PoundsForceScale>;
 }
@@ -99549,6 +109314,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Temperature {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Temperature {
     type T = crate::unknown::UnknownUnit<dim::Temperature, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Temperature {
+    type T = crate::Millikelvin;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Temperature {
     type T = crate::unknown::UnknownUnit<dim::Temperature, scale::PoundsForceScale>;
@@ -99858,6 +109626,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Length {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Length {
     type T = crate::unknown::UnknownUnit<dim::Length, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Length {
+    type T = crate::Millimeters;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Length {
     type T = crate::unknown::UnknownUnit<dim::Length, scale::PoundsForceScale>;
@@ -100194,6 +109965,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Area {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Area {
+    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<3>>;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, scale::PoundsForceScale>;
@@ -100536,6 +110310,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Speed {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Speed {
     type T = crate::unknown::UnknownUnit<dim::Speed, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Speed {
+    type T = crate::unknown::UnknownUnit<dim::Speed, crate::internal::ExpNeg<3>>;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Speed {
     type T = crate::unknown::UnknownUnit<dim::Speed, scale::PoundsForceScale>;
@@ -101043,6 +110820,9 @@ impl crate::internal::Named<scale::MilesPerHourScale> for dim::ResistancePerLeng
         dim::ResistancePerLength,
         scale::MilesPerHourScale,
     >;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::ResistancePerLength {
+    type T = crate::MilliohmsPerMeter;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::ResistancePerLength {
     type T = crate::unknown::UnknownUnit<
@@ -101725,6 +111505,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Energy {
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Energy {
     type T = crate::unknown::UnknownUnit<dim::Energy, scale::OhmsPerMileScale>;
 }
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Energy {
+    type T = crate::Millijoules;
+}
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Energy {
     type T = crate::unknown::UnknownUnit<dim::Energy, scale::PoundsForceScale>;
 }
@@ -102060,6 +111843,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Capacitance {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Capacitance {
     type T = crate::unknown::UnknownUnit<dim::Capacitance, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Capacitance {
+    type T = crate::Millifarads;
 }
 impl crate::internal::Named<scale::PoundsForceScale> for dim::Capacitance {
     type T = crate::unknown::UnknownUnit<dim::Capacitance, scale::PoundsForceScale>;
@@ -102411,6 +112197,9 @@ impl crate::internal::Named<scale::MicroohmsPerFootScale> for dim::Force {
 }
 impl crate::internal::Named<scale::OhmsPerMileScale> for dim::Force {
     type T = crate::unknown::UnknownUnit<dim::Force, scale::OhmsPerMileScale>;
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Force {
+    type T = crate::Millinewtons;
 }
 impl<
     A: crate::internal::Scale,

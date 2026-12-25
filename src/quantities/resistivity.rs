@@ -19,6 +19,8 @@ pub trait Resistivity: ::core::convert::Into<
     > + ::core::convert::Into<
         MilliohmMeters,
     > + ::core::convert::Into<
+        OhmMillimeters,
+    > + ::core::convert::Into<
         MilliohmCentimeters,
     > + ::core::convert::Into<
         MicroohmMeters,
@@ -31,6 +33,8 @@ pub trait Resistivity: ::core::convert::Into<
     fn as_ohm_centimeters(&self) -> OhmCentimeters;
     /// Converts to [`MilliohmMeters`](crate::MilliohmMeters) (`mΩ⋅m`).
     fn as_milliohm_meters(&self) -> MilliohmMeters;
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    fn as_ohm_millimeters(&self) -> OhmMillimeters;
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters;
     /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
@@ -45,6 +49,8 @@ pub trait Resistivity: ::core::convert::Into<
     fn into_ohm_centimeters(self) -> OhmCentimeters;
     /// Converts to [`MilliohmMeters`](crate::MilliohmMeters) (`mΩ⋅m`).
     fn into_milliohm_meters(self) -> MilliohmMeters;
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    fn into_ohm_millimeters(self) -> OhmMillimeters;
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters;
     /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
@@ -126,6 +132,14 @@ impl OhmMeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 * 1000.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self * 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 * 1000.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self * 100000.0`.
@@ -176,6 +190,14 @@ impl OhmMeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 * 1000.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self * 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 * 1000.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -333,6 +355,10 @@ impl Resistivity for OhmMeters {
         OhmMeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         OhmMeters::as_milliohm_centimeters(self)
     }
@@ -359,6 +385,10 @@ impl Resistivity for OhmMeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         OhmMeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -393,6 +423,12 @@ impl ::core::convert::From<OhmMeters> for MilliohmMeters {
     #[inline]
     fn from(value: OhmMeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<OhmMeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: OhmMeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<OhmMeters> for MilliohmCentimeters {
@@ -649,6 +685,14 @@ impl MilliohmMeters {
     pub const fn as_ohm_centimeters(&self) -> OhmCentimeters {
         OhmCentimeters(self.0 / 10.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self * 100.0`.
@@ -699,6 +743,14 @@ impl MilliohmMeters {
     #[must_use]
     pub const fn into_ohm_centimeters(self) -> OhmCentimeters {
         OhmCentimeters(self.0 / 10.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -856,6 +908,10 @@ impl Resistivity for MilliohmMeters {
         *self
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        MilliohmMeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         MilliohmMeters::as_milliohm_centimeters(self)
     }
@@ -882,6 +938,10 @@ impl Resistivity for MilliohmMeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         self
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        MilliohmMeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -916,6 +976,12 @@ impl ::core::convert::From<MilliohmMeters> for OhmCentimeters {
     #[inline]
     fn from(value: MilliohmMeters) -> OhmCentimeters {
         value.into_ohm_centimeters()
+    }
+}
+impl ::core::convert::From<MilliohmMeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: MilliohmMeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<MilliohmMeters> for MilliohmCentimeters {
@@ -1180,6 +1246,14 @@ impl MicroohmMeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 1000.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 1000.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self / 10.0`.
@@ -1230,6 +1304,14 @@ impl MicroohmMeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 1000.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 1000.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -1379,6 +1461,10 @@ impl Resistivity for MicroohmMeters {
         MicroohmMeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        MicroohmMeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         MicroohmMeters::as_milliohm_centimeters(self)
     }
@@ -1405,6 +1491,10 @@ impl Resistivity for MicroohmMeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         MicroohmMeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        MicroohmMeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -1445,6 +1535,12 @@ impl ::core::convert::From<MicroohmMeters> for MilliohmMeters {
     #[inline]
     fn from(value: MicroohmMeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<MicroohmMeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: MicroohmMeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<MicroohmMeters> for MilliohmCentimeters {
@@ -1703,6 +1799,14 @@ impl NanoohmMeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 1000000.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 1000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 1000000.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self / 10000.0`.
@@ -1753,6 +1857,14 @@ impl NanoohmMeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 1000000.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 1000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 1000000.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -1902,6 +2014,10 @@ impl Resistivity for NanoohmMeters {
         NanoohmMeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        NanoohmMeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         NanoohmMeters::as_milliohm_centimeters(self)
     }
@@ -1928,6 +2044,10 @@ impl Resistivity for NanoohmMeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         NanoohmMeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        NanoohmMeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -1968,6 +2088,12 @@ impl ::core::convert::From<NanoohmMeters> for MilliohmMeters {
     #[inline]
     fn from(value: NanoohmMeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<NanoohmMeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: NanoohmMeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<NanoohmMeters> for MilliohmCentimeters {
@@ -2218,6 +2344,14 @@ impl OhmCentimeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 * 10.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self * 10.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 * 10.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self * 1000.0`.
@@ -2268,6 +2402,14 @@ impl OhmCentimeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 * 10.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self * 10.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 * 10.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -2425,6 +2567,10 @@ impl Resistivity for OhmCentimeters {
         OhmCentimeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmCentimeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         OhmCentimeters::as_milliohm_centimeters(self)
     }
@@ -2451,6 +2597,10 @@ impl Resistivity for OhmCentimeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         OhmCentimeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmCentimeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -2485,6 +2635,12 @@ impl ::core::convert::From<OhmCentimeters> for MilliohmMeters {
     #[inline]
     fn from(value: OhmCentimeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<OhmCentimeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: OhmCentimeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<OhmCentimeters> for MilliohmCentimeters {
@@ -2749,6 +2905,14 @@ impl MilliohmCentimeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 100.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 100.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 100.0)
+    }
     /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
     ///
     /// Computes `self * 10.0`.
@@ -2799,6 +2963,14 @@ impl MilliohmCentimeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 100.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 100.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 100.0)
     }
     /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
     ///
@@ -2948,6 +3120,10 @@ impl Resistivity for MilliohmCentimeters {
         MilliohmCentimeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        MilliohmCentimeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         *self
     }
@@ -2974,6 +3150,10 @@ impl Resistivity for MilliohmCentimeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmCentimeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        MilliohmCentimeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -3014,6 +3194,12 @@ impl ::core::convert::From<MilliohmCentimeters> for MilliohmMeters {
     #[inline]
     fn from(value: MilliohmCentimeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<MilliohmCentimeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: MilliohmCentimeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<MilliohmCentimeters> for MicroohmMeters {
@@ -3272,6 +3458,14 @@ impl MicroohmCentimeters {
     pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 100000.0)
     }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 100000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 100000.0)
+    }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
     /// Computes `self / 1000.0`.
@@ -3322,6 +3516,14 @@ impl MicroohmCentimeters {
     #[must_use]
     pub const fn into_milliohm_meters(self) -> MilliohmMeters {
         MilliohmMeters(self.0 / 100000.0)
+    }
+    /// Converts to [`OhmMillimeters`](crate::OhmMillimeters) (`Ω⋅mm`).
+    ///
+    /// Computes `self / 100000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_millimeters(self) -> OhmMillimeters {
+        OhmMillimeters(self.0 / 100000.0)
     }
     /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
     ///
@@ -3471,6 +3673,10 @@ impl Resistivity for MicroohmCentimeters {
         MicroohmCentimeters::as_milliohm_meters(self)
     }
     #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        MicroohmCentimeters::as_ohm_millimeters(self)
+    }
+    #[inline]
     fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
         MicroohmCentimeters::as_milliohm_centimeters(self)
     }
@@ -3497,6 +3703,10 @@ impl Resistivity for MicroohmCentimeters {
     #[inline]
     fn into_milliohm_meters(self) -> MilliohmMeters {
         MicroohmCentimeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        MicroohmCentimeters::into_ohm_millimeters(self)
     }
     #[inline]
     fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
@@ -3537,6 +3747,12 @@ impl ::core::convert::From<MicroohmCentimeters> for MilliohmMeters {
     #[inline]
     fn from(value: MicroohmCentimeters) -> MilliohmMeters {
         value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<MicroohmCentimeters> for OhmMillimeters {
+    #[inline]
+    fn from(value: MicroohmCentimeters) -> OhmMillimeters {
+        value.into_ohm_millimeters()
     }
 }
 impl ::core::convert::From<MicroohmCentimeters> for MilliohmCentimeters {
@@ -3713,5 +3929,558 @@ impl crate::Unit for MicroohmCentimeters {}
 impl ::defmt::Format for MicroohmCentimeters {
     fn format(&self, f: ::defmt::Formatter<'_>) {
         ::defmt::write!(f, "{=f32} {=str}", self.0, "µΩ⋅cm");
+    }
+}
+/// Represents an `f32` in units of ohm millimeters.
+///
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
+///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
+///          will be an [`UnknownUnit`](crate::UnknownUnit).
+///
+/// * No conversions will ever be performed implicitly/under-the-hood for this
+///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
+///          should just be thought of as an `f32`.
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, PartialOrd, Default, Debug)]
+pub struct OhmMillimeters(f32);
+unsafe impl crate::internal::Raw for OhmMillimeters {}
+impl crate::internal::UnitInternal for OhmMillimeters {
+    type Dim = dim::Resistivity;
+    type Scale = scale::OhmMillimetersScale;
+    const SYMBOL: &'static str = "Ω⋅mm";
+}
+impl crate::internal::Named<scale::OhmMillimetersScale> for dim::Resistivity {
+    type T = OhmMillimeters;
+}
+/// Basic methods.
+impl OhmMillimeters {
+    /// Types `value` as ohm millimeters. This is a zero-cost operation.
+    ///
+    /// # Parameters
+    /// * `value` - Raw `f32`. Should be in ohm millimeters.
+    #[inline]
+    #[must_use]
+    pub const fn new(value: f32) -> Self {
+        Self(value)
+    }
+    /// Gets the raw `f32` value (in ohm millimeters).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn as_f32(&self) -> f32 {
+        self.0
+    }
+    /// Gets the raw `f32` value (in ohm millimeters).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn into_f32(self) -> f32 {
+        self.0
+    }
+}
+/// Non-consuming scalers.
+impl OhmMillimeters {
+    /// Converts to [`OhmMeters`](crate::OhmMeters) (`Ω⋅m`).
+    ///
+    /// Computes `self / 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_meters(&self) -> OhmMeters {
+        OhmMeters(self.0 / 1000.0)
+    }
+    /// Converts to [`OhmCentimeters`](crate::OhmCentimeters) (`Ω⋅cm`).
+    ///
+    /// Computes `self / 10.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_ohm_centimeters(&self) -> OhmCentimeters {
+        OhmCentimeters(self.0 / 10.0)
+    }
+    /// Converts to [`MilliohmMeters`](crate::MilliohmMeters) (`mΩ⋅m`).
+    ///
+    /// Computes `self`.
+    #[inline]
+    #[must_use]
+    pub const fn as_milliohm_meters(&self) -> MilliohmMeters {
+        MilliohmMeters(self.0)
+    }
+    /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
+    ///
+    /// Computes `self * 100.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
+        MilliohmCentimeters(self.0 * 100.0)
+    }
+    /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
+    ///
+    /// Computes `self * 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_microohm_meters(&self) -> MicroohmMeters {
+        MicroohmMeters(self.0 * 1000.0)
+    }
+    /// Converts to [`MicroohmCentimeters`](crate::MicroohmCentimeters) (`µΩ⋅cm`).
+    ///
+    /// Computes `self * 100000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_microohm_centimeters(&self) -> MicroohmCentimeters {
+        MicroohmCentimeters(self.0 * 100000.0)
+    }
+    /// Converts to [`NanoohmMeters`](crate::NanoohmMeters) (`nΩ⋅m`).
+    ///
+    /// Computes `self * 1000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_nanoohm_meters(&self) -> NanoohmMeters {
+        NanoohmMeters(self.0 * 1000000.0)
+    }
+}
+/// Consuming scalers.
+impl OhmMillimeters {
+    /// Converts to [`OhmMeters`](crate::OhmMeters) (`Ω⋅m`).
+    ///
+    /// Computes `self / 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_meters(self) -> OhmMeters {
+        OhmMeters(self.0 / 1000.0)
+    }
+    /// Converts to [`OhmCentimeters`](crate::OhmCentimeters) (`Ω⋅cm`).
+    ///
+    /// Computes `self / 10.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_ohm_centimeters(self) -> OhmCentimeters {
+        OhmCentimeters(self.0 / 10.0)
+    }
+    /// Converts to [`MilliohmMeters`](crate::MilliohmMeters) (`mΩ⋅m`).
+    ///
+    /// Computes `self`.
+    #[inline]
+    #[must_use]
+    pub const fn into_milliohm_meters(self) -> MilliohmMeters {
+        MilliohmMeters(self.0)
+    }
+    /// Converts to [`MilliohmCentimeters`](crate::MilliohmCentimeters) (`mΩ⋅cm`).
+    ///
+    /// Computes `self * 100.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
+        MilliohmCentimeters(self.0 * 100.0)
+    }
+    /// Converts to [`MicroohmMeters`](crate::MicroohmMeters) (`µΩ⋅m`).
+    ///
+    /// Computes `self * 1000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_microohm_meters(self) -> MicroohmMeters {
+        MicroohmMeters(self.0 * 1000.0)
+    }
+    /// Converts to [`MicroohmCentimeters`](crate::MicroohmCentimeters) (`µΩ⋅cm`).
+    ///
+    /// Computes `self * 100000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_microohm_centimeters(self) -> MicroohmCentimeters {
+        MicroohmCentimeters(self.0 * 100000.0)
+    }
+    /// Converts to [`NanoohmMeters`](crate::NanoohmMeters) (`nΩ⋅m`).
+    ///
+    /// Computes `self * 1000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_nanoohm_meters(self) -> NanoohmMeters {
+        NanoohmMeters(self.0 * 1000000.0)
+    }
+}
+/// Arithmetic.
+impl OhmMillimeters {
+    /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn add<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+    {
+        crate::internal::add(self, rhs)
+    }
+    /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn sub<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+    {
+        crate::internal::sub(self, rhs)
+    }
+    /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn rem<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+    {
+        crate::internal::rem(self, rhs)
+    }
+    /// `-self` but usable in `const`.
+    #[inline]
+    #[must_use]
+    pub const fn neg(self) -> Self {
+        Self(-self.0)
+    }
+    /// `self * rhs` but usable in `const`.
+    ///
+    /// ### Parameters
+    /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn mul<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::MulBy<R>>::Output
+    where
+        Self: crate::internal::MulBy<R>,
+    {
+        crate::internal::mul(self, rhs)
+    }
+    /// `self / rhs` but usable in `const`.
+    ///
+    /// # Parameters
+    /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn div<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::DivBy<R>>::Output
+    where
+        Self: crate::internal::DivBy<R>,
+    {
+        crate::internal::div(self, rhs)
+    }
+    /// Absolute value.
+    #[inline]
+    #[must_use]
+    pub const fn abs(self) -> Self {
+        Self(self.0.abs())
+    }
+    /// Returns the minimum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn min(self, other: Self) -> Self {
+        Self(self.0.min(other.0))
+    }
+    /// Returns the maximum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn max(self, other: Self) -> Self {
+        Self(self.0.max(other.0))
+    }
+    /// Restrict a value to a certain interval unless it is NaN.
+    ///
+    /// # Panics
+    /// Panics if `min > max`, `min` is NaN, or `max` is NaN.
+    #[inline]
+    #[must_use]
+    pub const fn clamp(self, min: Self, max: Self) -> Self {
+        Self(self.0.clamp(min.0, max.0))
+    }
+}
+/// Unit consts.
+impl OhmMillimeters {
+    /// Zero ohm millimeters.
+    pub const ZERO: Self = Self(0.0_f32);
+    /// The unit symbol.
+    pub const SYMBOL: &'static str = "Ω⋅mm";
+}
+impl Resistivity for OhmMillimeters {
+    #[inline]
+    fn as_ohm_meters(&self) -> OhmMeters {
+        OhmMillimeters::as_ohm_meters(self)
+    }
+    #[inline]
+    fn as_ohm_centimeters(&self) -> OhmCentimeters {
+        OhmMillimeters::as_ohm_centimeters(self)
+    }
+    #[inline]
+    fn as_milliohm_meters(&self) -> MilliohmMeters {
+        OhmMillimeters::as_milliohm_meters(self)
+    }
+    #[inline]
+    fn as_ohm_millimeters(&self) -> OhmMillimeters {
+        *self
+    }
+    #[inline]
+    fn as_milliohm_centimeters(&self) -> MilliohmCentimeters {
+        OhmMillimeters::as_milliohm_centimeters(self)
+    }
+    #[inline]
+    fn as_microohm_meters(&self) -> MicroohmMeters {
+        OhmMillimeters::as_microohm_meters(self)
+    }
+    #[inline]
+    fn as_microohm_centimeters(&self) -> MicroohmCentimeters {
+        OhmMillimeters::as_microohm_centimeters(self)
+    }
+    #[inline]
+    fn as_nanoohm_meters(&self) -> NanoohmMeters {
+        OhmMillimeters::as_nanoohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_meters(self) -> OhmMeters {
+        OhmMillimeters::into_ohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_centimeters(self) -> OhmCentimeters {
+        OhmMillimeters::into_ohm_centimeters(self)
+    }
+    #[inline]
+    fn into_milliohm_meters(self) -> MilliohmMeters {
+        OhmMillimeters::into_milliohm_meters(self)
+    }
+    #[inline]
+    fn into_ohm_millimeters(self) -> OhmMillimeters {
+        self
+    }
+    #[inline]
+    fn into_milliohm_centimeters(self) -> MilliohmCentimeters {
+        OhmMillimeters::into_milliohm_centimeters(self)
+    }
+    #[inline]
+    fn into_microohm_meters(self) -> MicroohmMeters {
+        OhmMillimeters::into_microohm_meters(self)
+    }
+    #[inline]
+    fn into_microohm_centimeters(self) -> MicroohmCentimeters {
+        OhmMillimeters::into_microohm_centimeters(self)
+    }
+    #[inline]
+    fn into_nanoohm_meters(self) -> NanoohmMeters {
+        OhmMillimeters::into_nanoohm_meters(self)
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for f32 {
+    #[inline]
+    fn from(value: OhmMillimeters) -> f32 {
+        value.into_f32()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for OhmMeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> OhmMeters {
+        value.into_ohm_meters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for OhmCentimeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> OhmCentimeters {
+        value.into_ohm_centimeters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for MilliohmMeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> MilliohmMeters {
+        value.into_milliohm_meters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for MilliohmCentimeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> MilliohmCentimeters {
+        value.into_milliohm_centimeters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for MicroohmMeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> MicroohmMeters {
+        value.into_microohm_meters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for MicroohmCentimeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> MicroohmCentimeters {
+        value.into_microohm_centimeters()
+    }
+}
+impl ::core::convert::From<OhmMillimeters> for NanoohmMeters {
+    #[inline]
+    fn from(value: OhmMillimeters) -> NanoohmMeters {
+        value.into_nanoohm_meters()
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for OhmMillimeters
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: R) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for OhmMillimeters
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: R) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for OhmMillimeters
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: R) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Neg for OhmMillimeters {
+    type Output = Self;
+    #[inline]
+    fn neg(self) -> Self {
+        Self(-self.0)
+    }
+}
+impl ::core::ops::AddAssign for OhmMillimeters {
+    #[inline]
+    fn add_assign(&mut self, rhs: Self) {
+        self.0 += rhs.0;
+    }
+}
+impl ::core::ops::SubAssign for OhmMillimeters {
+    #[inline]
+    fn sub_assign(&mut self, rhs: Self) {
+        self.0 -= rhs.0;
+    }
+}
+impl ::core::ops::MulAssign<f32> for OhmMillimeters {
+    #[inline]
+    fn mul_assign(&mut self, rhs: f32) {
+        self.0 *= rhs;
+    }
+}
+impl ::core::ops::DivAssign<f32> for OhmMillimeters {
+    #[inline]
+    fn div_assign(&mut self, rhs: f32) {
+        self.0 /= rhs;
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for OhmMillimeters
+where
+    Self: crate::internal::MulBy<R>,
+{
+    type Output = <Self as crate::internal::MulBy<R>>::Output;
+    #[inline]
+    fn mul(self, rhs: R) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for OhmMillimeters
+where
+    Self: crate::internal::DivBy<R>,
+{
+    type Output = <Self as crate::internal::DivBy<R>>::Output;
+    #[inline]
+    fn div(self, rhs: R) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::ops::Add<OhmMillimeters> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        OhmMillimeters,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: OhmMillimeters) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl ::core::ops::Sub<OhmMillimeters> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        OhmMillimeters,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: OhmMillimeters) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl ::core::ops::Rem<OhmMillimeters> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        OhmMillimeters,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: OhmMillimeters) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Mul<OhmMillimeters> for f32 {
+    type Output = <f32 as crate::internal::MulBy<OhmMillimeters>>::Output;
+    #[inline]
+    fn mul(self, rhs: OhmMillimeters) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl ::core::ops::Div<OhmMillimeters> for f32 {
+    type Output = <f32 as crate::internal::DivBy<OhmMillimeters>>::Output;
+    #[inline]
+    fn div(self, rhs: OhmMillimeters) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::iter::Sum for OhmMillimeters {
+    fn sum<I: ::core::iter::Iterator<Item = Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl<'a> ::core::iter::Sum<&'a OhmMillimeters> for OhmMillimeters {
+    fn sum<I: ::core::iter::Iterator<Item = &'a Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl ::core::fmt::Display for OhmMillimeters {
+    /// Formats as `<value> <symbol>`. Format options (`{:.2}`) apply to the value.
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        ::core::fmt::Display::fmt(&self.0, f)?;
+        f.write_str(" Ω⋅mm")
+    }
+}
+impl crate::Unit for OhmMillimeters {}
+#[cfg(feature = "defmt")]
+impl ::defmt::Format for OhmMillimeters {
+    fn format(&self, f: ::defmt::Formatter<'_>) {
+        ::defmt::write!(f, "{=f32} {=str}", self.0, "Ω⋅mm");
     }
 }

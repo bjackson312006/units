@@ -391,3 +391,68 @@ fn quotient_units_with_the_same_scale_are_different_types() {
     const R: OhmsPerMillimeter = Ohms::new(10.0).div(Millimeters::new(4.0));
     assert_eq!(R, a);
 }
+
+#[test]
+fn product_units_with_the_same_scale_are_different_types() {
+    use crate::dim::{Length, Resistivity, Voltage};
+    use crate::scale::{Exp, ExpNeg, OhmMillimetersScale};
+    use crate::unknown::ops;
+
+    // Checks that the output type follows the specific units being multiplied (in either order), despite the fact that these all have the same scale.
+    let a: OhmMillimeters = Ohms::new(10.0) * Millimeters::new(4.0);
+    let b: MilliohmMeters = Milliohms::new(10.0) * Meters::new(4.0);
+    assert_eq!((a.as_f32(), b.as_f32()), (40.0, 40.0));
+    assert_eq!((format!("{a}"), format!("{b}")), ("40 Ω⋅mm".into(), "40 mΩ⋅m".into()));
+    assert_eq!((format!("{a:?}"), format!("{b:?}")), ("OhmMillimeters(40.0)".into(), "MilliohmMeters(40.0)".into()));
+    let x: OhmMillimeters = Millimeters::new(4.0) * Ohms::new(10.0);
+    assert_eq!(x, a);
+    let x: MilliohmMeters = Meters::new(4.0) * Milliohms::new(10.0);
+    assert_eq!(x, b);
+    let x: MicroohmCentimeters = Centimeters::new(4.0) * Microohms::new(10.0);
+    assert_eq!(x.as_f32(), 40.0);
+
+    // Asserts that if there's no unit for the exact product, it uses the first unit with the right scale.
+    let x: MicroohmMeters = Milliohms::new(10.0) * Millimeters::new(4.0);
+    assert_eq!(x.as_f32(), 40.0);
+
+    // Asserts that converting between units with the same scale doesn't change the value.
+    let x = OhmMillimeters::new(0.1);
+    assert_eq!(x.into_milliohm_meters(), MilliohmMeters::new(0.1));
+    assert_eq!(OhmMillimeters::from(x.into_milliohm_meters()), x);
+    assert_eq!(OhmMillimeters::new(100.0).as_ohm_centimeters(), OhmCentimeters::new(10.0));
+
+    // Asserts that math that isn't a product of two units does not turn it into the other unit.
+    let x: OhmMillimeters = (a + a - a % a) * 2.0 / 4.0;
+    assert_eq!(x, a);
+    let x: OhmMillimeters = 2.0 * a;
+    assert_eq!(x.as_f32(), 80.0);
+    let r: f32 = a / b;
+    assert_eq!(r, 1.0);
+
+    // Tests going back to the units a unit is made of.
+    let r: Ohms = a / Millimeters::new(4.0);
+    assert_eq!(r.as_f32(), 10.0);
+    let r: Milliohms = a / Meters::new(4.0);
+    assert_eq!(r.as_f32(), 10.0);
+    let l: Millimeters = a / Ohms::new(10.0);
+    assert_eq!(l.as_f32(), 4.0);
+    let l: Meters = a / Milliohms::new(10.0);
+    assert_eq!(l.as_f32(), 4.0);
+    let r: KiloohmsPerMeter = a / SquareMillimeters::new(4.0);
+    assert_eq!(r.as_f32(), 10.0);
+
+    // Tests that other quantities with that scale aren't affected.
+    let x: UnknownUnit<ops::Mul<Voltage, Length>, ExpNeg<3>> = Volts::new(10.0) * Millimeters::new(4.0);
+    assert_eq!(x.into_f32(), 40.0);
+    let x: UnknownUnit<ops::Mul<Voltage, Voltage>, Exp<0>> = Volts::new(10.0) * Volts::new(4.0);
+    assert_eq!(x.into_f32(), 40.0);
+
+    // Asserts that mixing the two in a sum still needs an explicit conversion.
+    let x: UnknownUnit<Resistivity, ops::Add<OhmMillimetersScale, ExpNeg<3>>> = a + b;
+    assert_eq!(x.into_f32(), 80.0);
+    let x: MilliohmMeters = a.into_milliohm_meters() + b;
+    assert_eq!(x.as_f32(), 80.0);
+
+    const X: OhmMillimeters = Ohms::new(10.0).mul(Millimeters::new(4.0));
+    assert_eq!(X, a);
+}

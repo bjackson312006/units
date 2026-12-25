@@ -32,7 +32,7 @@ quantity Time {
 /// Electric charge.
 quantity Charge {
     Coulombs "C", prefixes: all;
-    AmpHours "Ah" = x * 3600, prefixes: [atto, femto, pico, nano, micro, milli, centi, deci, deca, hecto, kilo, mega, giga, tera, peta];
+    AmpHours "Ah" = Amps * Hours, prefixes: [atto, femto, pico, nano, micro, milli, centi, deci, deca, hecto, kilo, mega, giga, tera, peta];
 }
 
 /// Thermodynamic temperature.
@@ -51,18 +51,18 @@ quantity Length {
 
 /// Area.
 quantity Area {
-    SquareMeters "m²";
-    SquareKilometers "km²" = x * 1e6;
-    SquareCentimeters "cm²" = x * 1e-4;
-    SquareMillimeters "mm²" = x * 1e-6;
-    SquareFeet "ft²" = x * 0.09290304;
+    SquareMeters "m²" = Meters * Meters;
+    SquareKilometers "km²" = Kilometers * Kilometers;
+    SquareCentimeters "cm²" = Centimeters * Centimeters;
+    SquareMillimeters "mm²" = Millimeters * Millimeters;
+    SquareFeet "ft²" = Feet * Feet;
 }
 
 /// Speed.
 quantity Speed {
-    MetersPerSecond "m/s";
-    KilometersPerHour "km/h" = x / 3.6;
-    MilesPerHour "mph" = x * 0.44704;
+    MetersPerSecond "m/s" = Meters / Seconds;
+    KilometersPerHour "km/h" = Kilometers / Hours;
+    MilesPerHour "mph" = Miles / Hours;
 }
 
 /// Electrical resistance per unit length.
@@ -78,14 +78,15 @@ quantity ResistancePerLength {
 
 /// Electrical resistivity.
 quantity Resistivity {
-    OhmMeters "Ω⋅m", prefixes: [milli, micro, nano];
-    OhmCentimeters "Ω⋅cm" = x * 1e-2, prefixes: [milli, micro];
+    OhmMeters "Ω⋅m" = Ohms * Meters, prefixes: [milli, micro, nano];
+    OhmCentimeters "Ω⋅cm" = Ohms * Centimeters, prefixes: [milli, micro];
+    OhmMillimeters "Ω⋅mm" = Ohms * Millimeters;
 }
 
 /// Energy.
 quantity Energy {
     Joules "J", prefixes: [giga, mega, kilo, milli, micro, nano];
-    WattHours "Wh" = x * 3600, prefixes: [giga, mega, kilo, milli];
+    WattHours "Wh" = Watts * Hours, prefixes: [giga, mega, kilo, milli];
 }
 
 /// Capacitance.

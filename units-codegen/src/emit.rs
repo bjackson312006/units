@@ -73,39 +73,49 @@ fn dim_path(m: &Model, q: Option<usize>) -> TokenStream {
     }
 }
 
-/// Generate `DivScaleOf` for `l / r`.
+/// Generate `MulScaleOf`/`DivScaleOf` for `l op r`. `rows` must be every row in `Model::scale_rows`.
 ///
-/// If any units are defined as a quotient of these two quantities, this looks at the exact units being divided.
-fn div_scale_tokens(m: &Model, l: Option<usize>, r: usize) -> TokenStream {
+/// If any units are defined as a product/quotient of these two quantities, this looks at the exact units being combined. If that wouldn't
+/// change anything (because all of the units already have the scale you'd normally get), this just forwards to `MulScale`/`DivScale`.
+fn scale_of_tokens(m: &Model, rows: &HashMap<(Op, ScaleRef, ScaleRef), ScaleRef>, op: Op, l: Option<usize>, r: usize) -> TokenStream {
     let (lp, rp) = (dim_path(m, l), dim_path(m, Some(r)));
-    let quotients: HashMap<(usize, usize), ScaleRef> = m.units.iter().filter_map(|u| {
-        let (num, den) = u.quotient?;
-        (Some(m.units[num].quantity) == l && m.units[den].quantity == r).then_some(((num, den), u.scale))
-    }).collect();
-    let Some(l) = l.filter(|_| !quotients.is_empty()) else {
+    let (scale_of, by_scale) = match op {
+        Op::Mul => (quote!(crate::internal::MulScaleOf), quote!(crate::internal::MulScale)),
+        Op::Div => (quote!(crate::internal::DivScaleOf), quote!(crate::internal::DivScale)),
+    };
+    let exact: HashMap<(usize, usize), ScaleRef> = m.units.iter()
+        .filter_map(|u| Some((u.compound.filter(|c| c.op == op)?, u.scale)))
+        .flat_map(|(compound, scale)| compound.operands().map(move |operands| (operands, scale)))
+        .filter(|&((a, b), scale)| {
+            let (a, b) = (&m.units[a], &m.units[b]);
+            Some(a.quantity) == l && b.quantity == r && rows.get(&(op, a.scale, b.scale)) != Some(&scale)
+        })
+        .collect();
+    let Some(l) = l.filter(|_| !exact.is_empty()) else {
         return quote! {
-            impl<A: crate::internal::DivScale<B>, B: crate::internal::Scale> crate::internal::DivScaleOf<#rp, A, B> for #lp { type Output = A::Output; }
+            impl<A: #by_scale<B>, B: crate::internal::Scale> #scale_of<#rp, A, B> for #lp { type Output = A::Output; }
         };
     };
     let mut out = TokenStream::new();
-    for &num in &m.quantities[l].units {
-        for &den in &m.quantities[r].units {
-            let (a, b) = (scale_path(m, m.units[num].scale), scale_path(m, m.units[den].scale));
-            let scale = quotients.get(&(num, den)).map_or_else(
-                || quote!(<#a as crate::internal::DivScale<#b>>::Output),
+    for &lhs in &m.quantities[l].units {
+        for &rhs in &m.quantities[r].units {
+            let (a, b) = (scale_path(m, m.units[lhs].scale), scale_path(m, m.units[rhs].scale));
+            let scale = exact.get(&(lhs, rhs)).map_or_else(
+                || quote!(<#a as #by_scale<#b>>::Output),
                 |&s| scale_path(m, s),
             );
             out.extend(quote! {
-                impl crate::internal::DivScaleOf<#rp, #a, #b> for #lp { type Output = #scale; }
+                impl #scale_of<#rp, #a, #b> for #lp { type Output = #scale; }
             });
         }
     }
     out
 }
 
-/// Generate `MulDimension`, `DivDimension`, `DivScaleOf`, and `CombineDim` for every pair of operand quantities.
+/// Generate `MulDimension`, `DivDimension`, `MulScaleOf`, `DivScaleOf`, and `CombineDim` for every pair of operand quantities.
 fn dim_table_tokens(m: &Model) -> TokenStream {
     let rules: HashMap<(Op, usize, usize), Option<usize>> = m.dim_rules.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect();
+    let rows = scale_rows(m);
     let mut out = TokenStream::new();
     for l in operand_dims(m) {
         for r in operand_dims(m) {
@@ -128,7 +138,8 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
                     impl crate::internal::MulDimension<#rp> for #lp { type Output = #mul; }
                     impl crate::internal::DivDimension<#rp> for #lp { type Output = #div; }
                 });
-                out.extend(div_scale_tokens(m, l, b));
+                out.extend(scale_of_tokens(m, &rows, Op::Mul, l, b));
+                out.extend(scale_of_tokens(m, &rows, Op::Div, l, b));
             }
             if l != r {
                 out.extend(quote! {
@@ -142,9 +153,14 @@ fn dim_table_tokens(m: &Model) -> TokenStream {
     out
 }
 
+/// Returns `Model::scale_rows` as a map of `(op, lhs, rhs)` to `out`.
+fn scale_rows(m: &Model) -> HashMap<(Op, ScaleRef, ScaleRef), ScaleRef> {
+    m.scale_rows.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect()
+}
+
 /// Generate `MulScale`, `DivScale`, and `CombineScale` for every pair of operand scales.
 fn scale_table_tokens(m: &Model) -> TokenStream {
-    let rows: HashMap<(Op, ScaleRef, ScaleRef), ScaleRef> = m.scale_rows.iter().map(|r| ((r.op, r.lhs, r.rhs), r.out)).collect();
+    let rows = scale_rows(m);
     let mut out = TokenStream::new();
     for &l in &m.operand_scales {
         for &r in &m.operand_scales {
