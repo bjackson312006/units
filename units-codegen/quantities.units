@@ -100,6 +100,19 @@ quantity Force {
     PoundsForce "lbf" = x * 4.4482216152605;
 }
 
+/// Mass.
+quantity Mass {
+    Grams "g" = x * 1e-3, prefixes: all;    // The SI base unit is kilograms (not grams). so that is why this is like this
+    Ounces "oz" = x * 0.028349523125;
+    Pounds "lb" = x * 0.45359237;
+}
+
+/// Acceleration.
+quantity Acceleration {
+    MetersPerSecondSquared "m/s²" = MetersPerSecond / Seconds;
+    StandardGravities "g₀" = x * 9.80665;
+}
+
 relation Voltage = Current * Resistance;
 relation Energy = Charge * Voltage;
 relation Time = Capacitance * Resistance;
@@ -114,3 +127,5 @@ relation Speed = Length / Time;
 relation ResistancePerLength = Resistance / Length;
 relation Resistivity = Resistance * Length;
 relation Resistivity = ResistancePerLength * Area;
+relation Acceleration = Speed / Time;
+relation Force = Mass * Acceleration;
