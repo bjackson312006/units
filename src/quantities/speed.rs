@@ -17,15 +17,15 @@ pub trait Speed: ::core::convert::Into<
     > + ::core::convert::Into<MilesPerHour> + ::core::convert::Into<KilometersPerHour> {
     /// Converts to [`MetersPerSecond`](crate::MetersPerSecond) (`m/s`).
     fn as_meters_per_second(&self) -> MetersPerSecond;
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     fn as_miles_per_hour(&self) -> MilesPerHour;
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     fn as_kilometers_per_hour(&self) -> KilometersPerHour;
     /// Converts to [`MetersPerSecond`](crate::MetersPerSecond) (`m/s`).
     fn into_meters_per_second(self) -> MetersPerSecond;
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     fn into_miles_per_hour(self) -> MilesPerHour;
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     fn into_kilometers_per_hour(self) -> KilometersPerHour;
 }
 /// Represents an `f32` in units of meters per second.
@@ -81,7 +81,7 @@ impl MetersPerSecond {
 }
 /// Non-consuming scalers.
 impl MetersPerSecond {
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     ///
     /// Computes `self * 2.2369363`.
     #[inline]
@@ -89,7 +89,7 @@ impl MetersPerSecond {
     pub const fn as_miles_per_hour(&self) -> MilesPerHour {
         MilesPerHour(self.0 * 2.2369363)
     }
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -100,7 +100,7 @@ impl MetersPerSecond {
 }
 /// Consuming scalers.
 impl MetersPerSecond {
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     ///
     /// Computes `self * 2.2369363`.
     #[inline]
@@ -108,7 +108,7 @@ impl MetersPerSecond {
     pub const fn into_miles_per_hour(self) -> MilesPerHour {
         MilesPerHour(self.0 * 2.2369363)
     }
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -489,7 +489,7 @@ impl KilometersPerHour {
     pub const fn as_meters_per_second(&self) -> MetersPerSecond {
         MetersPerSecond(self.0 * 0.2777778)
     }
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     ///
     /// Computes `self * 0.6213712`.
     #[inline]
@@ -508,7 +508,7 @@ impl KilometersPerHour {
     pub const fn into_meters_per_second(self) -> MetersPerSecond {
         MetersPerSecond(self.0 * 0.2777778)
     }
-    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`, aka MilesPerHour⋅0.44704).
+    /// Converts to [`MilesPerHour`](crate::MilesPerHour) (`mph`).
     ///
     /// Computes `self * 0.6213712`.
     #[inline]
@@ -889,7 +889,7 @@ impl MilesPerHour {
     pub const fn as_meters_per_second(&self) -> MetersPerSecond {
         MetersPerSecond(self.0 * 0.44704)
     }
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     ///
     /// Computes `self * 1.609344`.
     #[inline]
@@ -908,7 +908,7 @@ impl MilesPerHour {
     pub const fn into_meters_per_second(self) -> MetersPerSecond {
         MetersPerSecond(self.0 * 0.44704)
     }
-    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`, aka KilometersPerHour⋅5/18).
+    /// Converts to [`KilometersPerHour`](crate::KilometersPerHour) (`km/h`).
     ///
     /// Computes `self * 1.609344`.
     #[inline]

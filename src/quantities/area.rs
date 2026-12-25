@@ -21,25 +21,25 @@ pub trait Area: ::core::convert::Into<
     > + ::core::convert::Into<
         SquareCentimeters,
     > + ::core::convert::Into<SquareMillimeters> {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     fn as_square_kilometers(&self) -> SquareKilometers;
     /// Converts to [`SquareMeters`](crate::SquareMeters) (`m²`).
     fn as_square_meters(&self) -> SquareMeters;
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     fn as_square_feet(&self) -> SquareFeet;
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     fn as_square_centimeters(&self) -> SquareCentimeters;
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     fn as_square_millimeters(&self) -> SquareMillimeters;
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     fn into_square_kilometers(self) -> SquareKilometers;
     /// Converts to [`SquareMeters`](crate::SquareMeters) (`m²`).
     fn into_square_meters(self) -> SquareMeters;
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     fn into_square_feet(self) -> SquareFeet;
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     fn into_square_centimeters(self) -> SquareCentimeters;
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     fn into_square_millimeters(self) -> SquareMillimeters;
 }
 /// Represents an `f32` in units of square meters.
@@ -95,7 +95,7 @@ impl SquareMeters {
 }
 /// Non-consuming scalers.
 impl SquareMeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -103,7 +103,7 @@ impl SquareMeters {
     pub const fn as_square_kilometers(&self) -> SquareKilometers {
         SquareKilometers(self.0 / 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 10.76391`.
     #[inline]
@@ -111,7 +111,7 @@ impl SquareMeters {
     pub const fn as_square_feet(&self) -> SquareFeet {
         SquareFeet(self.0 * 10.76391)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -119,7 +119,7 @@ impl SquareMeters {
     pub const fn as_square_centimeters(&self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 10000.0)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -130,7 +130,7 @@ impl SquareMeters {
 }
 /// Consuming scalers.
 impl SquareMeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -138,7 +138,7 @@ impl SquareMeters {
     pub const fn into_square_kilometers(self) -> SquareKilometers {
         SquareKilometers(self.0 / 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 10.76391`.
     #[inline]
@@ -146,7 +146,7 @@ impl SquareMeters {
     pub const fn into_square_feet(self) -> SquareFeet {
         SquareFeet(self.0 * 10.76391)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -154,7 +154,7 @@ impl SquareMeters {
     pub const fn into_square_centimeters(self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 10000.0)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -563,7 +563,7 @@ impl SquareKilometers {
     pub const fn as_square_meters(&self) -> SquareMeters {
         SquareMeters(self.0 * 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 10763910.0`.
     #[inline]
@@ -571,7 +571,7 @@ impl SquareKilometers {
     pub const fn as_square_feet(&self) -> SquareFeet {
         SquareFeet(self.0 * 10763910.0)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -579,7 +579,7 @@ impl SquareKilometers {
     pub const fn as_square_centimeters(&self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 10000000000.0)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -598,7 +598,7 @@ impl SquareKilometers {
     pub const fn into_square_meters(self) -> SquareMeters {
         SquareMeters(self.0 * 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 10763910.0`.
     #[inline]
@@ -606,7 +606,7 @@ impl SquareKilometers {
     pub const fn into_square_feet(self) -> SquareFeet {
         SquareFeet(self.0 * 10763910.0)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -614,7 +614,7 @@ impl SquareKilometers {
     pub const fn into_square_centimeters(self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 10000000000.0)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1015,7 +1015,7 @@ impl SquareCentimeters {
 }
 /// Non-consuming scalers.
 impl SquareCentimeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -1031,7 +1031,7 @@ impl SquareCentimeters {
     pub const fn as_square_meters(&self) -> SquareMeters {
         SquareMeters(self.0 / 10000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 0.0010763911`.
     #[inline]
@@ -1039,7 +1039,7 @@ impl SquareCentimeters {
     pub const fn as_square_feet(&self) -> SquareFeet {
         SquareFeet(self.0 * 0.0010763911)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -1050,7 +1050,7 @@ impl SquareCentimeters {
 }
 /// Consuming scalers.
 impl SquareCentimeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -1066,7 +1066,7 @@ impl SquareCentimeters {
     pub const fn into_square_meters(self) -> SquareMeters {
         SquareMeters(self.0 / 10000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 0.0010763911`.
     #[inline]
@@ -1074,7 +1074,7 @@ impl SquareCentimeters {
     pub const fn into_square_feet(self) -> SquareFeet {
         SquareFeet(self.0 * 0.0010763911)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -1475,7 +1475,7 @@ impl SquareMillimeters {
 }
 /// Non-consuming scalers.
 impl SquareMillimeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -1491,7 +1491,7 @@ impl SquareMillimeters {
     pub const fn as_square_meters(&self) -> SquareMeters {
         SquareMeters(self.0 / 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 1.0763911e-5`.
     #[inline]
@@ -1499,7 +1499,7 @@ impl SquareMillimeters {
     pub const fn as_square_feet(&self) -> SquareFeet {
         SquareFeet(self.0 * 1.0763911e-5)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -1510,7 +1510,7 @@ impl SquareMillimeters {
 }
 /// Consuming scalers.
 impl SquareMillimeters {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -1526,7 +1526,7 @@ impl SquareMillimeters {
     pub const fn into_square_meters(self) -> SquareMeters {
         SquareMeters(self.0 / 1000000.0)
     }
-    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`, aka SquareFeet⋅0.09290304).
+    /// Converts to [`SquareFeet`](crate::SquareFeet) (`ft²`).
     ///
     /// Computes `self * 1.0763911e-5`.
     #[inline]
@@ -1534,7 +1534,7 @@ impl SquareMillimeters {
     pub const fn into_square_feet(self) -> SquareFeet {
         SquareFeet(self.0 * 1.0763911e-5)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -1935,7 +1935,7 @@ impl SquareFeet {
 }
 /// Non-consuming scalers.
 impl SquareFeet {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self * 9.290304e-8`.
     #[inline]
@@ -1951,7 +1951,7 @@ impl SquareFeet {
     pub const fn as_square_meters(&self) -> SquareMeters {
         SquareMeters(self.0 * 0.09290304)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 929.0304`.
     #[inline]
@@ -1959,7 +1959,7 @@ impl SquareFeet {
     pub const fn as_square_centimeters(&self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 929.0304)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 92903.04`.
     #[inline]
@@ -1970,7 +1970,7 @@ impl SquareFeet {
 }
 /// Consuming scalers.
 impl SquareFeet {
-    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`, aka SquareKilometers⋅10⁶).
+    /// Converts to [`SquareKilometers`](crate::SquareKilometers) (`km²`).
     ///
     /// Computes `self * 9.290304e-8`.
     #[inline]
@@ -1986,7 +1986,7 @@ impl SquareFeet {
     pub const fn into_square_meters(self) -> SquareMeters {
         SquareMeters(self.0 * 0.09290304)
     }
-    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`, aka SquareCentimeters⋅10⁻⁴).
+    /// Converts to [`SquareCentimeters`](crate::SquareCentimeters) (`cm²`).
     ///
     /// Computes `self * 929.0304`.
     #[inline]
@@ -1994,7 +1994,7 @@ impl SquareFeet {
     pub const fn into_square_centimeters(self) -> SquareCentimeters {
         SquareCentimeters(self.0 * 929.0304)
     }
-    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`, aka SquareMillimeters⋅10⁻⁶).
+    /// Converts to [`SquareMillimeters`](crate::SquareMillimeters) (`mm²`).
     ///
     /// Computes `self * 92903.04`.
     #[inline]

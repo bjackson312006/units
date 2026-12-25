@@ -45,77 +45,77 @@ pub trait Time: ::core::convert::Into<
     > + ::core::convert::Into<
         Picoseconds,
     > + ::core::convert::Into<Femtoseconds> + ::core::convert::Into<Attoseconds> {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     fn as_exaseconds(&self) -> Exaseconds;
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     fn as_petaseconds(&self) -> Petaseconds;
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     fn as_teraseconds(&self) -> Teraseconds;
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     fn as_gigaseconds(&self) -> Gigaseconds;
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     fn as_megaseconds(&self) -> Megaseconds;
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     fn as_hours(&self) -> Hours;
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     fn as_kiloseconds(&self) -> Kiloseconds;
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     fn as_hectoseconds(&self) -> Hectoseconds;
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     fn as_decaseconds(&self) -> Decaseconds;
     /// Converts to [`Seconds`](crate::Seconds) (`s`).
     fn as_seconds(&self) -> Seconds;
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     fn as_deciseconds(&self) -> Deciseconds;
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     fn as_centiseconds(&self) -> Centiseconds;
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     fn as_milliseconds(&self) -> Milliseconds;
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     fn as_microseconds(&self) -> Microseconds;
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     fn as_nanoseconds(&self) -> Nanoseconds;
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     fn as_picoseconds(&self) -> Picoseconds;
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     fn as_femtoseconds(&self) -> Femtoseconds;
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     fn as_attoseconds(&self) -> Attoseconds;
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     fn into_exaseconds(self) -> Exaseconds;
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     fn into_petaseconds(self) -> Petaseconds;
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     fn into_teraseconds(self) -> Teraseconds;
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     fn into_gigaseconds(self) -> Gigaseconds;
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     fn into_megaseconds(self) -> Megaseconds;
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     fn into_hours(self) -> Hours;
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     fn into_kiloseconds(self) -> Kiloseconds;
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     fn into_hectoseconds(self) -> Hectoseconds;
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     fn into_decaseconds(self) -> Decaseconds;
     /// Converts to [`Seconds`](crate::Seconds) (`s`).
     fn into_seconds(self) -> Seconds;
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     fn into_deciseconds(self) -> Deciseconds;
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     fn into_centiseconds(self) -> Centiseconds;
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     fn into_milliseconds(self) -> Milliseconds;
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     fn into_microseconds(self) -> Microseconds;
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     fn into_nanoseconds(self) -> Nanoseconds;
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     fn into_picoseconds(self) -> Picoseconds;
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     fn into_femtoseconds(self) -> Femtoseconds;
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     fn into_attoseconds(self) -> Attoseconds;
 }
 /// Represents an `f32` in units of seconds.
@@ -171,7 +171,7 @@ impl Seconds {
 }
 /// Non-consuming scalers.
 impl Seconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -179,7 +179,7 @@ impl Seconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -187,7 +187,7 @@ impl Seconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -195,7 +195,7 @@ impl Seconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -203,7 +203,7 @@ impl Seconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -211,7 +211,7 @@ impl Seconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -219,7 +219,7 @@ impl Seconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3600.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -227,7 +227,7 @@ impl Seconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -235,7 +235,7 @@ impl Seconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 100.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -243,7 +243,7 @@ impl Seconds {
     pub const fn as_decaseconds(&self) -> Decaseconds {
         Decaseconds(self.0 / 10.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -251,7 +251,7 @@ impl Seconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 10.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -259,7 +259,7 @@ impl Seconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 100.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -267,7 +267,7 @@ impl Seconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -275,7 +275,7 @@ impl Seconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -283,7 +283,7 @@ impl Seconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -291,7 +291,7 @@ impl Seconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -299,7 +299,7 @@ impl Seconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -310,7 +310,7 @@ impl Seconds {
 }
 /// Consuming scalers.
 impl Seconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -318,7 +318,7 @@ impl Seconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -326,7 +326,7 @@ impl Seconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -334,7 +334,7 @@ impl Seconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -342,7 +342,7 @@ impl Seconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -350,7 +350,7 @@ impl Seconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -358,7 +358,7 @@ impl Seconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3600.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -366,7 +366,7 @@ impl Seconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -374,7 +374,7 @@ impl Seconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 100.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -382,7 +382,7 @@ impl Seconds {
     pub const fn into_decaseconds(self) -> Decaseconds {
         Decaseconds(self.0 / 10.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -390,7 +390,7 @@ impl Seconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 10.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -398,7 +398,7 @@ impl Seconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 100.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -406,7 +406,7 @@ impl Seconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -414,7 +414,7 @@ impl Seconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -422,7 +422,7 @@ impl Seconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -430,7 +430,7 @@ impl Seconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -438,7 +438,7 @@ impl Seconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -1021,7 +1021,7 @@ impl Exaseconds {
 }
 /// Non-consuming scalers.
 impl Exaseconds {
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1029,7 +1029,7 @@ impl Exaseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1037,7 +1037,7 @@ impl Exaseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1045,7 +1045,7 @@ impl Exaseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1053,7 +1053,7 @@ impl Exaseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -1061,7 +1061,7 @@ impl Exaseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1069,7 +1069,7 @@ impl Exaseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1077,7 +1077,7 @@ impl Exaseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 1e16)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1093,7 +1093,7 @@ impl Exaseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1e18)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1101,7 +1101,7 @@ impl Exaseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 1e19)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1109,7 +1109,7 @@ impl Exaseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 1e20)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1117,7 +1117,7 @@ impl Exaseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1e21)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1125,7 +1125,7 @@ impl Exaseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1e24)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1133,7 +1133,7 @@ impl Exaseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1141,7 +1141,7 @@ impl Exaseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1e30)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1149,7 +1149,7 @@ impl Exaseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e33)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1160,7 +1160,7 @@ impl Exaseconds {
 }
 /// Consuming scalers.
 impl Exaseconds {
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1168,7 +1168,7 @@ impl Exaseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1176,7 +1176,7 @@ impl Exaseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1184,7 +1184,7 @@ impl Exaseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1192,7 +1192,7 @@ impl Exaseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -1200,7 +1200,7 @@ impl Exaseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1208,7 +1208,7 @@ impl Exaseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1216,7 +1216,7 @@ impl Exaseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 1e16)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1232,7 +1232,7 @@ impl Exaseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1e18)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1240,7 +1240,7 @@ impl Exaseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 1e19)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1248,7 +1248,7 @@ impl Exaseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 1e20)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1256,7 +1256,7 @@ impl Exaseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1e21)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1264,7 +1264,7 @@ impl Exaseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1e24)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1272,7 +1272,7 @@ impl Exaseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1280,7 +1280,7 @@ impl Exaseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1e30)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1288,7 +1288,7 @@ impl Exaseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e33)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1871,7 +1871,7 @@ impl Petaseconds {
 }
 /// Non-consuming scalers.
 impl Petaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -1879,7 +1879,7 @@ impl Petaseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1887,7 +1887,7 @@ impl Petaseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1895,7 +1895,7 @@ impl Petaseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1903,7 +1903,7 @@ impl Petaseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -1911,7 +1911,7 @@ impl Petaseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1919,7 +1919,7 @@ impl Petaseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -1927,7 +1927,7 @@ impl Petaseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -1943,7 +1943,7 @@ impl Petaseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1951,7 +1951,7 @@ impl Petaseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 1e16)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1959,7 +1959,7 @@ impl Petaseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 1e17)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -1967,7 +1967,7 @@ impl Petaseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1e18)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1975,7 +1975,7 @@ impl Petaseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1e21)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1983,7 +1983,7 @@ impl Petaseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1991,7 +1991,7 @@ impl Petaseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1999,7 +1999,7 @@ impl Petaseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e30)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2010,7 +2010,7 @@ impl Petaseconds {
 }
 /// Consuming scalers.
 impl Petaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2018,7 +2018,7 @@ impl Petaseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2026,7 +2026,7 @@ impl Petaseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2034,7 +2034,7 @@ impl Petaseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2042,7 +2042,7 @@ impl Petaseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -2050,7 +2050,7 @@ impl Petaseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -2058,7 +2058,7 @@ impl Petaseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2066,7 +2066,7 @@ impl Petaseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2082,7 +2082,7 @@ impl Petaseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -2090,7 +2090,7 @@ impl Petaseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 1e16)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -2098,7 +2098,7 @@ impl Petaseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 1e17)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2106,7 +2106,7 @@ impl Petaseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1e18)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2114,7 +2114,7 @@ impl Petaseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1e21)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2122,7 +2122,7 @@ impl Petaseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2130,7 +2130,7 @@ impl Petaseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2138,7 +2138,7 @@ impl Petaseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e30)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2721,7 +2721,7 @@ impl Teraseconds {
 }
 /// Non-consuming scalers.
 impl Teraseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2729,7 +2729,7 @@ impl Teraseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2737,7 +2737,7 @@ impl Teraseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2745,7 +2745,7 @@ impl Teraseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2753,7 +2753,7 @@ impl Teraseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -2761,7 +2761,7 @@ impl Teraseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 277777800.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2769,7 +2769,7 @@ impl Teraseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -2777,7 +2777,7 @@ impl Teraseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -2793,7 +2793,7 @@ impl Teraseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2801,7 +2801,7 @@ impl Teraseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2809,7 +2809,7 @@ impl Teraseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -2817,7 +2817,7 @@ impl Teraseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2825,7 +2825,7 @@ impl Teraseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1e18)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2833,7 +2833,7 @@ impl Teraseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2841,7 +2841,7 @@ impl Teraseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2849,7 +2849,7 @@ impl Teraseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2860,7 +2860,7 @@ impl Teraseconds {
 }
 /// Consuming scalers.
 impl Teraseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2868,7 +2868,7 @@ impl Teraseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2876,7 +2876,7 @@ impl Teraseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2884,7 +2884,7 @@ impl Teraseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2892,7 +2892,7 @@ impl Teraseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -2900,7 +2900,7 @@ impl Teraseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 277777800.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2908,7 +2908,7 @@ impl Teraseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -2916,7 +2916,7 @@ impl Teraseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -2932,7 +2932,7 @@ impl Teraseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2940,7 +2940,7 @@ impl Teraseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2948,7 +2948,7 @@ impl Teraseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -2956,7 +2956,7 @@ impl Teraseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2964,7 +2964,7 @@ impl Teraseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1e18)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2972,7 +2972,7 @@ impl Teraseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2980,7 +2980,7 @@ impl Teraseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2988,7 +2988,7 @@ impl Teraseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e27)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3571,7 +3571,7 @@ impl Gigaseconds {
 }
 /// Non-consuming scalers.
 impl Gigaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3579,7 +3579,7 @@ impl Gigaseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3587,7 +3587,7 @@ impl Gigaseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3595,7 +3595,7 @@ impl Gigaseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3603,7 +3603,7 @@ impl Gigaseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -3611,7 +3611,7 @@ impl Gigaseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 277777.78)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3619,7 +3619,7 @@ impl Gigaseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3627,7 +3627,7 @@ impl Gigaseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3643,7 +3643,7 @@ impl Gigaseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3651,7 +3651,7 @@ impl Gigaseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3659,7 +3659,7 @@ impl Gigaseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3667,7 +3667,7 @@ impl Gigaseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3675,7 +3675,7 @@ impl Gigaseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3683,7 +3683,7 @@ impl Gigaseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3691,7 +3691,7 @@ impl Gigaseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3699,7 +3699,7 @@ impl Gigaseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3710,7 +3710,7 @@ impl Gigaseconds {
 }
 /// Consuming scalers.
 impl Gigaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3718,7 +3718,7 @@ impl Gigaseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3726,7 +3726,7 @@ impl Gigaseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3734,7 +3734,7 @@ impl Gigaseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3742,7 +3742,7 @@ impl Gigaseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -3750,7 +3750,7 @@ impl Gigaseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 277777.78)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3758,7 +3758,7 @@ impl Gigaseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3766,7 +3766,7 @@ impl Gigaseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3782,7 +3782,7 @@ impl Gigaseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3790,7 +3790,7 @@ impl Gigaseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3798,7 +3798,7 @@ impl Gigaseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3806,7 +3806,7 @@ impl Gigaseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3814,7 +3814,7 @@ impl Gigaseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3822,7 +3822,7 @@ impl Gigaseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3830,7 +3830,7 @@ impl Gigaseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3838,7 +3838,7 @@ impl Gigaseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e24)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4421,7 +4421,7 @@ impl Megaseconds {
 }
 /// Non-consuming scalers.
 impl Megaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4429,7 +4429,7 @@ impl Megaseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4437,7 +4437,7 @@ impl Megaseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4445,7 +4445,7 @@ impl Megaseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4453,7 +4453,7 @@ impl Megaseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -4461,7 +4461,7 @@ impl Megaseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 277.77777)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4469,7 +4469,7 @@ impl Megaseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4477,7 +4477,7 @@ impl Megaseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4493,7 +4493,7 @@ impl Megaseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4501,7 +4501,7 @@ impl Megaseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4509,7 +4509,7 @@ impl Megaseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4517,7 +4517,7 @@ impl Megaseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4525,7 +4525,7 @@ impl Megaseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4533,7 +4533,7 @@ impl Megaseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4541,7 +4541,7 @@ impl Megaseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4549,7 +4549,7 @@ impl Megaseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4560,7 +4560,7 @@ impl Megaseconds {
 }
 /// Consuming scalers.
 impl Megaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4568,7 +4568,7 @@ impl Megaseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4576,7 +4576,7 @@ impl Megaseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4584,7 +4584,7 @@ impl Megaseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4592,7 +4592,7 @@ impl Megaseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -4600,7 +4600,7 @@ impl Megaseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 277.77777)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4608,7 +4608,7 @@ impl Megaseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4616,7 +4616,7 @@ impl Megaseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4632,7 +4632,7 @@ impl Megaseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4640,7 +4640,7 @@ impl Megaseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4648,7 +4648,7 @@ impl Megaseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4656,7 +4656,7 @@ impl Megaseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4664,7 +4664,7 @@ impl Megaseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4672,7 +4672,7 @@ impl Megaseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4680,7 +4680,7 @@ impl Megaseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4688,7 +4688,7 @@ impl Megaseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e21)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5271,7 +5271,7 @@ impl Kiloseconds {
 }
 /// Non-consuming scalers.
 impl Kiloseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5279,7 +5279,7 @@ impl Kiloseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5287,7 +5287,7 @@ impl Kiloseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5295,7 +5295,7 @@ impl Kiloseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5303,7 +5303,7 @@ impl Kiloseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5311,7 +5311,7 @@ impl Kiloseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -5319,7 +5319,7 @@ impl Kiloseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 * 0.2777778)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5327,7 +5327,7 @@ impl Kiloseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 10.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5343,7 +5343,7 @@ impl Kiloseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 1000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5351,7 +5351,7 @@ impl Kiloseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5359,7 +5359,7 @@ impl Kiloseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5367,7 +5367,7 @@ impl Kiloseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5375,7 +5375,7 @@ impl Kiloseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5383,7 +5383,7 @@ impl Kiloseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5391,7 +5391,7 @@ impl Kiloseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5399,7 +5399,7 @@ impl Kiloseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5410,7 +5410,7 @@ impl Kiloseconds {
 }
 /// Consuming scalers.
 impl Kiloseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5418,7 +5418,7 @@ impl Kiloseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5426,7 +5426,7 @@ impl Kiloseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5434,7 +5434,7 @@ impl Kiloseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5442,7 +5442,7 @@ impl Kiloseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5450,7 +5450,7 @@ impl Kiloseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -5458,7 +5458,7 @@ impl Kiloseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 * 0.2777778)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5466,7 +5466,7 @@ impl Kiloseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 10.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5482,7 +5482,7 @@ impl Kiloseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 1000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5490,7 +5490,7 @@ impl Kiloseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5498,7 +5498,7 @@ impl Kiloseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5506,7 +5506,7 @@ impl Kiloseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5514,7 +5514,7 @@ impl Kiloseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5522,7 +5522,7 @@ impl Kiloseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5530,7 +5530,7 @@ impl Kiloseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5538,7 +5538,7 @@ impl Kiloseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e18)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -6121,7 +6121,7 @@ impl Hectoseconds {
 }
 /// Non-consuming scalers.
 impl Hectoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -6129,7 +6129,7 @@ impl Hectoseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e16)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -6137,7 +6137,7 @@ impl Hectoseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -6145,7 +6145,7 @@ impl Hectoseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -6153,7 +6153,7 @@ impl Hectoseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -6161,7 +6161,7 @@ impl Hectoseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -6169,7 +6169,7 @@ impl Hectoseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 36.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6177,7 +6177,7 @@ impl Hectoseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 10.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -6193,7 +6193,7 @@ impl Hectoseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 100.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6201,7 +6201,7 @@ impl Hectoseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6209,7 +6209,7 @@ impl Hectoseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6217,7 +6217,7 @@ impl Hectoseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6225,7 +6225,7 @@ impl Hectoseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6233,7 +6233,7 @@ impl Hectoseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6241,7 +6241,7 @@ impl Hectoseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6249,7 +6249,7 @@ impl Hectoseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e17)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -6260,7 +6260,7 @@ impl Hectoseconds {
 }
 /// Consuming scalers.
 impl Hectoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -6268,7 +6268,7 @@ impl Hectoseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e16)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -6276,7 +6276,7 @@ impl Hectoseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -6284,7 +6284,7 @@ impl Hectoseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -6292,7 +6292,7 @@ impl Hectoseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -6300,7 +6300,7 @@ impl Hectoseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -6308,7 +6308,7 @@ impl Hectoseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 36.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6316,7 +6316,7 @@ impl Hectoseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 10.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -6332,7 +6332,7 @@ impl Hectoseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 100.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6340,7 +6340,7 @@ impl Hectoseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6348,7 +6348,7 @@ impl Hectoseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6356,7 +6356,7 @@ impl Hectoseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6364,7 +6364,7 @@ impl Hectoseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6372,7 +6372,7 @@ impl Hectoseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6380,7 +6380,7 @@ impl Hectoseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6388,7 +6388,7 @@ impl Hectoseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e17)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -6971,7 +6971,7 @@ impl Decaseconds {
 }
 /// Non-consuming scalers.
 impl Decaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -6979,7 +6979,7 @@ impl Decaseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e17)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -6987,7 +6987,7 @@ impl Decaseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -6995,7 +6995,7 @@ impl Decaseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -7003,7 +7003,7 @@ impl Decaseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -7011,7 +7011,7 @@ impl Decaseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -7019,7 +7019,7 @@ impl Decaseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 360.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7027,7 +7027,7 @@ impl Decaseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 100.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -7043,7 +7043,7 @@ impl Decaseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 10.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7051,7 +7051,7 @@ impl Decaseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 100.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7059,7 +7059,7 @@ impl Decaseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7067,7 +7067,7 @@ impl Decaseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7075,7 +7075,7 @@ impl Decaseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -7083,7 +7083,7 @@ impl Decaseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -7091,7 +7091,7 @@ impl Decaseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -7099,7 +7099,7 @@ impl Decaseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e16)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -7110,7 +7110,7 @@ impl Decaseconds {
 }
 /// Consuming scalers.
 impl Decaseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -7118,7 +7118,7 @@ impl Decaseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e17)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -7126,7 +7126,7 @@ impl Decaseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -7134,7 +7134,7 @@ impl Decaseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -7142,7 +7142,7 @@ impl Decaseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -7150,7 +7150,7 @@ impl Decaseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -7158,7 +7158,7 @@ impl Decaseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 360.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7166,7 +7166,7 @@ impl Decaseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 100.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -7182,7 +7182,7 @@ impl Decaseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 10.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7190,7 +7190,7 @@ impl Decaseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 100.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7198,7 +7198,7 @@ impl Decaseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7206,7 +7206,7 @@ impl Decaseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7214,7 +7214,7 @@ impl Decaseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -7222,7 +7222,7 @@ impl Decaseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -7230,7 +7230,7 @@ impl Decaseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -7238,7 +7238,7 @@ impl Decaseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1e16)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -7821,7 +7821,7 @@ impl Deciseconds {
 }
 /// Non-consuming scalers.
 impl Deciseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -7829,7 +7829,7 @@ impl Deciseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e19)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -7837,7 +7837,7 @@ impl Deciseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e16)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -7845,7 +7845,7 @@ impl Deciseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -7853,7 +7853,7 @@ impl Deciseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -7861,7 +7861,7 @@ impl Deciseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -7869,7 +7869,7 @@ impl Deciseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 36000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -7877,7 +7877,7 @@ impl Deciseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7885,7 +7885,7 @@ impl Deciseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7901,7 +7901,7 @@ impl Deciseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 10.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -7909,7 +7909,7 @@ impl Deciseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 10.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7917,7 +7917,7 @@ impl Deciseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 100.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7925,7 +7925,7 @@ impl Deciseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7933,7 +7933,7 @@ impl Deciseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -7941,7 +7941,7 @@ impl Deciseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -7949,7 +7949,7 @@ impl Deciseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -7960,7 +7960,7 @@ impl Deciseconds {
 }
 /// Consuming scalers.
 impl Deciseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -7968,7 +7968,7 @@ impl Deciseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e19)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -7976,7 +7976,7 @@ impl Deciseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e16)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -7984,7 +7984,7 @@ impl Deciseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -7992,7 +7992,7 @@ impl Deciseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -8000,7 +8000,7 @@ impl Deciseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -8008,7 +8008,7 @@ impl Deciseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 36000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8016,7 +8016,7 @@ impl Deciseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8024,7 +8024,7 @@ impl Deciseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -8040,7 +8040,7 @@ impl Deciseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 10.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8048,7 +8048,7 @@ impl Deciseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 10.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8056,7 +8056,7 @@ impl Deciseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 100.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8064,7 +8064,7 @@ impl Deciseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 100000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -8072,7 +8072,7 @@ impl Deciseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 100000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -8080,7 +8080,7 @@ impl Deciseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -8088,7 +8088,7 @@ impl Deciseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -8671,7 +8671,7 @@ impl Centiseconds {
 }
 /// Non-consuming scalers.
 impl Centiseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -8679,7 +8679,7 @@ impl Centiseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e20)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -8687,7 +8687,7 @@ impl Centiseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e17)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -8695,7 +8695,7 @@ impl Centiseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -8703,7 +8703,7 @@ impl Centiseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -8711,7 +8711,7 @@ impl Centiseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -8719,7 +8719,7 @@ impl Centiseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 360000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -8727,7 +8727,7 @@ impl Centiseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8735,7 +8735,7 @@ impl Centiseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8751,7 +8751,7 @@ impl Centiseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 100.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -8759,7 +8759,7 @@ impl Centiseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 10.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8767,7 +8767,7 @@ impl Centiseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 10.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8775,7 +8775,7 @@ impl Centiseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -8783,7 +8783,7 @@ impl Centiseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -8791,7 +8791,7 @@ impl Centiseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -8799,7 +8799,7 @@ impl Centiseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -8810,7 +8810,7 @@ impl Centiseconds {
 }
 /// Consuming scalers.
 impl Centiseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -8818,7 +8818,7 @@ impl Centiseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e20)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -8826,7 +8826,7 @@ impl Centiseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e17)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -8834,7 +8834,7 @@ impl Centiseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -8842,7 +8842,7 @@ impl Centiseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -8850,7 +8850,7 @@ impl Centiseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -8858,7 +8858,7 @@ impl Centiseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 360000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -8866,7 +8866,7 @@ impl Centiseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8874,7 +8874,7 @@ impl Centiseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8890,7 +8890,7 @@ impl Centiseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 100.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -8898,7 +8898,7 @@ impl Centiseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 10.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8906,7 +8906,7 @@ impl Centiseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 10.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8914,7 +8914,7 @@ impl Centiseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 10000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -8922,7 +8922,7 @@ impl Centiseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 10000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -8930,7 +8930,7 @@ impl Centiseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -8938,7 +8938,7 @@ impl Centiseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -9521,7 +9521,7 @@ impl Milliseconds {
 }
 /// Non-consuming scalers.
 impl Milliseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -9529,7 +9529,7 @@ impl Milliseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -9537,7 +9537,7 @@ impl Milliseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -9545,7 +9545,7 @@ impl Milliseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -9553,7 +9553,7 @@ impl Milliseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -9561,7 +9561,7 @@ impl Milliseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -9569,7 +9569,7 @@ impl Milliseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3600000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -9577,7 +9577,7 @@ impl Milliseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9585,7 +9585,7 @@ impl Milliseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9601,7 +9601,7 @@ impl Milliseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -9609,7 +9609,7 @@ impl Milliseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 100.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9617,7 +9617,7 @@ impl Milliseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 10.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9625,7 +9625,7 @@ impl Milliseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -9633,7 +9633,7 @@ impl Milliseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -9641,7 +9641,7 @@ impl Milliseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -9649,7 +9649,7 @@ impl Milliseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -9660,7 +9660,7 @@ impl Milliseconds {
 }
 /// Consuming scalers.
 impl Milliseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -9668,7 +9668,7 @@ impl Milliseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -9676,7 +9676,7 @@ impl Milliseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -9684,7 +9684,7 @@ impl Milliseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -9692,7 +9692,7 @@ impl Milliseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -9700,7 +9700,7 @@ impl Milliseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -9708,7 +9708,7 @@ impl Milliseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3600000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -9716,7 +9716,7 @@ impl Milliseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9724,7 +9724,7 @@ impl Milliseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9740,7 +9740,7 @@ impl Milliseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -9748,7 +9748,7 @@ impl Milliseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 100.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9756,7 +9756,7 @@ impl Milliseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 10.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9764,7 +9764,7 @@ impl Milliseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -9772,7 +9772,7 @@ impl Milliseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -9780,7 +9780,7 @@ impl Milliseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -9788,7 +9788,7 @@ impl Milliseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -10371,7 +10371,7 @@ impl Microseconds {
 }
 /// Non-consuming scalers.
 impl Microseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10379,7 +10379,7 @@ impl Microseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10387,7 +10387,7 @@ impl Microseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10395,7 +10395,7 @@ impl Microseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1e18)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10403,7 +10403,7 @@ impl Microseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10411,7 +10411,7 @@ impl Microseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -10419,7 +10419,7 @@ impl Microseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10427,7 +10427,7 @@ impl Microseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10435,7 +10435,7 @@ impl Microseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10451,7 +10451,7 @@ impl Microseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10459,7 +10459,7 @@ impl Microseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10467,7 +10467,7 @@ impl Microseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10475,7 +10475,7 @@ impl Microseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10483,7 +10483,7 @@ impl Microseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10491,7 +10491,7 @@ impl Microseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10499,7 +10499,7 @@ impl Microseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -10510,7 +10510,7 @@ impl Microseconds {
 }
 /// Consuming scalers.
 impl Microseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10518,7 +10518,7 @@ impl Microseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10526,7 +10526,7 @@ impl Microseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10534,7 +10534,7 @@ impl Microseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1e18)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10542,7 +10542,7 @@ impl Microseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10550,7 +10550,7 @@ impl Microseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -10558,7 +10558,7 @@ impl Microseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10566,7 +10566,7 @@ impl Microseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10574,7 +10574,7 @@ impl Microseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10590,7 +10590,7 @@ impl Microseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10598,7 +10598,7 @@ impl Microseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 100000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10606,7 +10606,7 @@ impl Microseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 10000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10614,7 +10614,7 @@ impl Microseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10622,7 +10622,7 @@ impl Microseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10630,7 +10630,7 @@ impl Microseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10638,7 +10638,7 @@ impl Microseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -11221,7 +11221,7 @@ impl Nanoseconds {
 }
 /// Non-consuming scalers.
 impl Nanoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11229,7 +11229,7 @@ impl Nanoseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11237,7 +11237,7 @@ impl Nanoseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11245,7 +11245,7 @@ impl Nanoseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1e21)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11253,7 +11253,7 @@ impl Nanoseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11261,7 +11261,7 @@ impl Nanoseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -11269,7 +11269,7 @@ impl Nanoseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -11277,7 +11277,7 @@ impl Nanoseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11285,7 +11285,7 @@ impl Nanoseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11301,7 +11301,7 @@ impl Nanoseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11309,7 +11309,7 @@ impl Nanoseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -11317,7 +11317,7 @@ impl Nanoseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11325,7 +11325,7 @@ impl Nanoseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11333,7 +11333,7 @@ impl Nanoseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11341,7 +11341,7 @@ impl Nanoseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11349,7 +11349,7 @@ impl Nanoseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -11360,7 +11360,7 @@ impl Nanoseconds {
 }
 /// Consuming scalers.
 impl Nanoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11368,7 +11368,7 @@ impl Nanoseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11376,7 +11376,7 @@ impl Nanoseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11384,7 +11384,7 @@ impl Nanoseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1e21)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11392,7 +11392,7 @@ impl Nanoseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11400,7 +11400,7 @@ impl Nanoseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -11408,7 +11408,7 @@ impl Nanoseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -11416,7 +11416,7 @@ impl Nanoseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11424,7 +11424,7 @@ impl Nanoseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11440,7 +11440,7 @@ impl Nanoseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11448,7 +11448,7 @@ impl Nanoseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 100000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -11456,7 +11456,7 @@ impl Nanoseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 10000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11464,7 +11464,7 @@ impl Nanoseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11472,7 +11472,7 @@ impl Nanoseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11480,7 +11480,7 @@ impl Nanoseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11488,7 +11488,7 @@ impl Nanoseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -12071,7 +12071,7 @@ impl Picoseconds {
 }
 /// Non-consuming scalers.
 impl Picoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12079,7 +12079,7 @@ impl Picoseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e30)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12087,7 +12087,7 @@ impl Picoseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12095,7 +12095,7 @@ impl Picoseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1e24)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12103,7 +12103,7 @@ impl Picoseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12111,7 +12111,7 @@ impl Picoseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -12119,7 +12119,7 @@ impl Picoseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -12127,7 +12127,7 @@ impl Picoseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12135,7 +12135,7 @@ impl Picoseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12151,7 +12151,7 @@ impl Picoseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -12159,7 +12159,7 @@ impl Picoseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12167,7 +12167,7 @@ impl Picoseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12175,7 +12175,7 @@ impl Picoseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12183,7 +12183,7 @@ impl Picoseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12191,7 +12191,7 @@ impl Picoseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -12199,7 +12199,7 @@ impl Picoseconds {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -12210,7 +12210,7 @@ impl Picoseconds {
 }
 /// Consuming scalers.
 impl Picoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12218,7 +12218,7 @@ impl Picoseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e30)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12226,7 +12226,7 @@ impl Picoseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12234,7 +12234,7 @@ impl Picoseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1e24)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12242,7 +12242,7 @@ impl Picoseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12250,7 +12250,7 @@ impl Picoseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1e18)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -12258,7 +12258,7 @@ impl Picoseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -12266,7 +12266,7 @@ impl Picoseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12274,7 +12274,7 @@ impl Picoseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12290,7 +12290,7 @@ impl Picoseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -12298,7 +12298,7 @@ impl Picoseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12306,7 +12306,7 @@ impl Picoseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 10000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12314,7 +12314,7 @@ impl Picoseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12322,7 +12322,7 @@ impl Picoseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12330,7 +12330,7 @@ impl Picoseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -12338,7 +12338,7 @@ impl Picoseconds {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 1000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -12921,7 +12921,7 @@ impl Femtoseconds {
 }
 /// Non-consuming scalers.
 impl Femtoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -12929,7 +12929,7 @@ impl Femtoseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e33)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12937,7 +12937,7 @@ impl Femtoseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e30)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12945,7 +12945,7 @@ impl Femtoseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1e27)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12953,7 +12953,7 @@ impl Femtoseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12961,7 +12961,7 @@ impl Femtoseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -12969,7 +12969,7 @@ impl Femtoseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3.6e18)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12977,7 +12977,7 @@ impl Femtoseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1e18)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -12985,7 +12985,7 @@ impl Femtoseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 1e17)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13001,7 +13001,7 @@ impl Femtoseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13009,7 +13009,7 @@ impl Femtoseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -13017,7 +13017,7 @@ impl Femtoseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13025,7 +13025,7 @@ impl Femtoseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13033,7 +13033,7 @@ impl Femtoseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13041,7 +13041,7 @@ impl Femtoseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13049,7 +13049,7 @@ impl Femtoseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -13060,7 +13060,7 @@ impl Femtoseconds {
 }
 /// Consuming scalers.
 impl Femtoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13068,7 +13068,7 @@ impl Femtoseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e33)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13076,7 +13076,7 @@ impl Femtoseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e30)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13084,7 +13084,7 @@ impl Femtoseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1e27)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13092,7 +13092,7 @@ impl Femtoseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13100,7 +13100,7 @@ impl Femtoseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1e21)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -13108,7 +13108,7 @@ impl Femtoseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3.6e18)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -13116,7 +13116,7 @@ impl Femtoseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1e18)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13124,7 +13124,7 @@ impl Femtoseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 1e17)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13140,7 +13140,7 @@ impl Femtoseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13148,7 +13148,7 @@ impl Femtoseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -13156,7 +13156,7 @@ impl Femtoseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13164,7 +13164,7 @@ impl Femtoseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13172,7 +13172,7 @@ impl Femtoseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13180,7 +13180,7 @@ impl Femtoseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13188,7 +13188,7 @@ impl Femtoseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 / 1000.0)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -13771,7 +13771,7 @@ impl Attoseconds {
 }
 /// Non-consuming scalers.
 impl Attoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -13779,7 +13779,7 @@ impl Attoseconds {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 / 1e36)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13787,7 +13787,7 @@ impl Attoseconds {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 / 1e33)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13795,7 +13795,7 @@ impl Attoseconds {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 / 1e30)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13803,7 +13803,7 @@ impl Attoseconds {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13811,7 +13811,7 @@ impl Attoseconds {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -13819,7 +13819,7 @@ impl Attoseconds {
     pub const fn as_hours(&self) -> Hours {
         Hours(self.0 / 3.6e21)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13827,7 +13827,7 @@ impl Attoseconds {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 / 1e21)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13835,7 +13835,7 @@ impl Attoseconds {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 / 1e20)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -13851,7 +13851,7 @@ impl Attoseconds {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 / 1e18)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13859,7 +13859,7 @@ impl Attoseconds {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 / 1e17)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13867,7 +13867,7 @@ impl Attoseconds {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 / 1e16)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -13875,7 +13875,7 @@ impl Attoseconds {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13883,7 +13883,7 @@ impl Attoseconds {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13891,7 +13891,7 @@ impl Attoseconds {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13899,7 +13899,7 @@ impl Attoseconds {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13910,7 +13910,7 @@ impl Attoseconds {
 }
 /// Consuming scalers.
 impl Attoseconds {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -13918,7 +13918,7 @@ impl Attoseconds {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 / 1e36)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13926,7 +13926,7 @@ impl Attoseconds {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 / 1e33)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13934,7 +13934,7 @@ impl Attoseconds {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 / 1e30)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13942,7 +13942,7 @@ impl Attoseconds {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 / 1e27)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13950,7 +13950,7 @@ impl Attoseconds {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 / 1e24)
     }
-    /// Converts to [`Hours`](crate::Hours) (`h`, aka Hours⋅3600).
+    /// Converts to [`Hours`](crate::Hours) (`h`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -13958,7 +13958,7 @@ impl Attoseconds {
     pub const fn into_hours(self) -> Hours {
         Hours(self.0 / 3.6e21)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13966,7 +13966,7 @@ impl Attoseconds {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 / 1e21)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13974,7 +13974,7 @@ impl Attoseconds {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 / 1e20)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -13990,7 +13990,7 @@ impl Attoseconds {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 / 1e18)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13998,7 +13998,7 @@ impl Attoseconds {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 / 1e17)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -14006,7 +14006,7 @@ impl Attoseconds {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 / 1e16)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -14014,7 +14014,7 @@ impl Attoseconds {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -14022,7 +14022,7 @@ impl Attoseconds {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -14030,7 +14030,7 @@ impl Attoseconds {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -14038,7 +14038,7 @@ impl Attoseconds {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -14621,7 +14621,7 @@ impl Hours {
 }
 /// Non-consuming scalers.
 impl Hours {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -14629,7 +14629,7 @@ impl Hours {
     pub const fn as_exaseconds(&self) -> Exaseconds {
         Exaseconds(self.0 * 3.6e-15)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -14637,7 +14637,7 @@ impl Hours {
     pub const fn as_petaseconds(&self) -> Petaseconds {
         Petaseconds(self.0 * 3.6e-12)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -14645,7 +14645,7 @@ impl Hours {
     pub const fn as_teraseconds(&self) -> Teraseconds {
         Teraseconds(self.0 * 3.6e-9)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -14653,7 +14653,7 @@ impl Hours {
     pub const fn as_gigaseconds(&self) -> Gigaseconds {
         Gigaseconds(self.0 * 3.6e-6)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -14661,7 +14661,7 @@ impl Hours {
     pub const fn as_megaseconds(&self) -> Megaseconds {
         Megaseconds(self.0 * 0.0036)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -14669,7 +14669,7 @@ impl Hours {
     pub const fn as_kiloseconds(&self) -> Kiloseconds {
         Kiloseconds(self.0 * 3.6)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -14677,7 +14677,7 @@ impl Hours {
     pub const fn as_hectoseconds(&self) -> Hectoseconds {
         Hectoseconds(self.0 * 36.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -14693,7 +14693,7 @@ impl Hours {
     pub const fn as_seconds(&self) -> Seconds {
         Seconds(self.0 * 3600.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -14701,7 +14701,7 @@ impl Hours {
     pub const fn as_deciseconds(&self) -> Deciseconds {
         Deciseconds(self.0 * 36000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -14709,7 +14709,7 @@ impl Hours {
     pub const fn as_centiseconds(&self) -> Centiseconds {
         Centiseconds(self.0 * 360000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -14717,7 +14717,7 @@ impl Hours {
     pub const fn as_milliseconds(&self) -> Milliseconds {
         Milliseconds(self.0 * 3600000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -14725,7 +14725,7 @@ impl Hours {
     pub const fn as_microseconds(&self) -> Microseconds {
         Microseconds(self.0 * 3600000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -14733,7 +14733,7 @@ impl Hours {
     pub const fn as_nanoseconds(&self) -> Nanoseconds {
         Nanoseconds(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -14741,7 +14741,7 @@ impl Hours {
     pub const fn as_picoseconds(&self) -> Picoseconds {
         Picoseconds(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -14749,7 +14749,7 @@ impl Hours {
     pub const fn as_femtoseconds(&self) -> Femtoseconds {
         Femtoseconds(self.0 * 3.6e18)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -14760,7 +14760,7 @@ impl Hours {
 }
 /// Consuming scalers.
 impl Hours {
-    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`, aka Seconds⋅10¹⁸).
+    /// Converts to [`Exaseconds`](crate::Exaseconds) (`Es`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -14768,7 +14768,7 @@ impl Hours {
     pub const fn into_exaseconds(self) -> Exaseconds {
         Exaseconds(self.0 * 3.6e-15)
     }
-    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`, aka Seconds⋅10¹⁵).
+    /// Converts to [`Petaseconds`](crate::Petaseconds) (`Ps`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -14776,7 +14776,7 @@ impl Hours {
     pub const fn into_petaseconds(self) -> Petaseconds {
         Petaseconds(self.0 * 3.6e-12)
     }
-    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`, aka Seconds⋅10¹²).
+    /// Converts to [`Teraseconds`](crate::Teraseconds) (`Ts`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -14784,7 +14784,7 @@ impl Hours {
     pub const fn into_teraseconds(self) -> Teraseconds {
         Teraseconds(self.0 * 3.6e-9)
     }
-    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`, aka Seconds⋅10⁹).
+    /// Converts to [`Gigaseconds`](crate::Gigaseconds) (`Gs`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -14792,7 +14792,7 @@ impl Hours {
     pub const fn into_gigaseconds(self) -> Gigaseconds {
         Gigaseconds(self.0 * 3.6e-6)
     }
-    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`, aka Seconds⋅10⁶).
+    /// Converts to [`Megaseconds`](crate::Megaseconds) (`Ms`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -14800,7 +14800,7 @@ impl Hours {
     pub const fn into_megaseconds(self) -> Megaseconds {
         Megaseconds(self.0 * 0.0036)
     }
-    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`, aka Seconds⋅10³).
+    /// Converts to [`Kiloseconds`](crate::Kiloseconds) (`ks`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -14808,7 +14808,7 @@ impl Hours {
     pub const fn into_kiloseconds(self) -> Kiloseconds {
         Kiloseconds(self.0 * 3.6)
     }
-    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`, aka Seconds⋅10²).
+    /// Converts to [`Hectoseconds`](crate::Hectoseconds) (`hs`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -14816,7 +14816,7 @@ impl Hours {
     pub const fn into_hectoseconds(self) -> Hectoseconds {
         Hectoseconds(self.0 * 36.0)
     }
-    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`, aka Seconds⋅10¹).
+    /// Converts to [`Decaseconds`](crate::Decaseconds) (`das`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -14832,7 +14832,7 @@ impl Hours {
     pub const fn into_seconds(self) -> Seconds {
         Seconds(self.0 * 3600.0)
     }
-    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`, aka Seconds⋅10⁻¹).
+    /// Converts to [`Deciseconds`](crate::Deciseconds) (`ds`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -14840,7 +14840,7 @@ impl Hours {
     pub const fn into_deciseconds(self) -> Deciseconds {
         Deciseconds(self.0 * 36000.0)
     }
-    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`, aka Seconds⋅10⁻²).
+    /// Converts to [`Centiseconds`](crate::Centiseconds) (`cs`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -14848,7 +14848,7 @@ impl Hours {
     pub const fn into_centiseconds(self) -> Centiseconds {
         Centiseconds(self.0 * 360000.0)
     }
-    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`, aka Seconds⋅10⁻³).
+    /// Converts to [`Milliseconds`](crate::Milliseconds) (`ms`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -14856,7 +14856,7 @@ impl Hours {
     pub const fn into_milliseconds(self) -> Milliseconds {
         Milliseconds(self.0 * 3600000.0)
     }
-    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`, aka Seconds⋅10⁻⁶).
+    /// Converts to [`Microseconds`](crate::Microseconds) (`µs`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -14864,7 +14864,7 @@ impl Hours {
     pub const fn into_microseconds(self) -> Microseconds {
         Microseconds(self.0 * 3600000000.0)
     }
-    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`, aka Seconds⋅10⁻⁹).
+    /// Converts to [`Nanoseconds`](crate::Nanoseconds) (`ns`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -14872,7 +14872,7 @@ impl Hours {
     pub const fn into_nanoseconds(self) -> Nanoseconds {
         Nanoseconds(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`, aka Seconds⋅10⁻¹²).
+    /// Converts to [`Picoseconds`](crate::Picoseconds) (`ps`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -14880,7 +14880,7 @@ impl Hours {
     pub const fn into_picoseconds(self) -> Picoseconds {
         Picoseconds(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`, aka Seconds⋅10⁻¹⁵).
+    /// Converts to [`Femtoseconds`](crate::Femtoseconds) (`fs`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -14888,7 +14888,7 @@ impl Hours {
     pub const fn into_femtoseconds(self) -> Femtoseconds {
         Femtoseconds(self.0 * 3.6e18)
     }
-    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`, aka Seconds⋅10⁻¹⁸).
+    /// Converts to [`Attoseconds`](crate::Attoseconds) (`as`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]

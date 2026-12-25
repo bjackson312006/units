@@ -205,24 +205,26 @@ fn conversion_names(u: &Unit) -> (Ident, Ident) {
 }
 
 /// Returns rustdoc for conversion to unit `u`.
-fn conversion_doc(u: &Unit) -> String {
-    let factor = u.factor.describe();
-    if factor == "1" {
-        format!("Converts to [`{0}`](crate::{0}) (`{1}`).", u.name, u.symbol)
-    } else {
-        format!("Converts to [`{0}`](crate::{0}) (`{1}`, aka {2}⋅{3}).", u.name, u.symbol, u.base, factor)
-    }
+fn conversion_doc(_m: &Model, u: &Unit) -> String {
+    format!("Converts to [`{0}`](crate::{0}) (`{1}`).", u.name, u.symbol)
+
+    // old more fancy doc generaiton that i think i don't want to use because it overloads u with information
+    // if u.scale == ScaleRef::Exp(0) {
+    //     format!("Converts to [`{0}`](crate::{0}) (`{1}`).", u.name, u.symbol)
+    // } else {
+    //     format!("Converts to [`{0}`](crate::{0}) (`{1}`). {2}.", u.name, u.symbol, definition(m, u))
+    // }
 }
 
 /// Generates the body and rustdocs for the conversion method between `from` to `to`.
-fn conversion_body(from: &Unit, to: &Unit) -> (TokenStream, String) {
+fn conversion_body(m: &Model, from: &Unit, to: &Unit) -> (TokenStream, String) {
     let ty = &to.name;
     match conversion_expr(from, to, quote!(self.0)) {
         Ok((expr, text)) => (
             quote!(#ty(#expr)),
             format!(
                 "{}\n\nComputes `{text}`.",
-                conversion_doc(to)
+                conversion_doc(m, to)
             ),
         ),
         Err(msg) => (quote!(::core::compile_error!(#msg)), msg),
@@ -308,7 +310,7 @@ fn quantity_trait_tokens(m: &Model, qi: usize, units: &[usize]) -> TokenStream {
     let as_fns = units.iter().map(|&ui| {
         let target = &m.units[ui];
         let (as_name, _) = conversion_names(target);
-        let (ty, doc) = (&target.name, conversion_doc(target));
+        let (ty, doc) = (&target.name, conversion_doc(m, target));
         quote! {
             #[doc = #doc]
             fn #as_name(&self) -> #ty;
@@ -317,7 +319,7 @@ fn quantity_trait_tokens(m: &Model, qi: usize, units: &[usize]) -> TokenStream {
     let into_fns = units.iter().map(|&ui| {
         let target = &m.units[ui];
         let (_, into_name) = conversion_names(target);
-        let (ty, doc) = (&target.name, conversion_doc(target));
+        let (ty, doc) = (&target.name, conversion_doc(m, target));
         quote! {
             #[doc = #doc]
             fn #into_name(self) -> #ty;
@@ -480,7 +482,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let as_methods = others.iter().map(|target| {
         let (as_name, _) = conversion_names(target);
         let ty = &target.name;
-        let (body, doc) = conversion_body(u, target);
+        let (body, doc) = conversion_body(m, u, target);
         quote! {
             #[doc = #doc]
             #[inline]
@@ -493,7 +495,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let into_methods = others.iter().map(|target| {
         let (_, into_name) = conversion_names(target);
         let ty = &target.name;
-        let (body, doc) = conversion_body(u, target);
+        let (body, doc) = conversion_body(m, u, target);
         quote! {
             #[doc = #doc]
             #[inline]

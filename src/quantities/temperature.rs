@@ -79,145 +79,145 @@ pub trait Temperature: ::core::convert::Into<
     > + ::core::convert::Into<
         Femtocelsius,
     > + ::core::convert::Into<Attokelvin> + ::core::convert::Into<Attocelsius> {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     fn as_exakelvin(&self) -> Exakelvin;
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     fn as_exacelsius(&self) -> Exacelsius;
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     fn as_petakelvin(&self) -> Petakelvin;
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     fn as_petacelsius(&self) -> Petacelsius;
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     fn as_terakelvin(&self) -> Terakelvin;
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     fn as_teracelsius(&self) -> Teracelsius;
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     fn as_gigakelvin(&self) -> Gigakelvin;
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     fn as_gigacelsius(&self) -> Gigacelsius;
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     fn as_megakelvin(&self) -> Megakelvin;
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     fn as_megacelsius(&self) -> Megacelsius;
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     fn as_kilokelvin(&self) -> Kilokelvin;
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     fn as_kilocelsius(&self) -> Kilocelsius;
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     fn as_hectokelvin(&self) -> Hectokelvin;
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     fn as_hectocelsius(&self) -> Hectocelsius;
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     fn as_decakelvin(&self) -> Decakelvin;
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     fn as_decacelsius(&self) -> Decacelsius;
     /// Converts to [`Kelvin`](crate::Kelvin) (`K`).
     fn as_kelvin(&self) -> Kelvin;
     /// Converts to [`Celsius`](crate::Celsius) (`°C`).
     fn as_celsius(&self) -> Celsius;
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     fn as_fahrenheit(&self) -> Fahrenheit;
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     fn as_decikelvin(&self) -> Decikelvin;
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     fn as_decicelsius(&self) -> Decicelsius;
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     fn as_centikelvin(&self) -> Centikelvin;
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     fn as_centicelsius(&self) -> Centicelsius;
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     fn as_millikelvin(&self) -> Millikelvin;
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     fn as_millicelsius(&self) -> Millicelsius;
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     fn as_microkelvin(&self) -> Microkelvin;
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     fn as_microcelsius(&self) -> Microcelsius;
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     fn as_nanokelvin(&self) -> Nanokelvin;
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     fn as_nanocelsius(&self) -> Nanocelsius;
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     fn as_picokelvin(&self) -> Picokelvin;
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     fn as_picocelsius(&self) -> Picocelsius;
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     fn as_femtokelvin(&self) -> Femtokelvin;
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     fn as_femtocelsius(&self) -> Femtocelsius;
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     fn as_attokelvin(&self) -> Attokelvin;
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     fn as_attocelsius(&self) -> Attocelsius;
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     fn into_exakelvin(self) -> Exakelvin;
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     fn into_exacelsius(self) -> Exacelsius;
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     fn into_petakelvin(self) -> Petakelvin;
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     fn into_petacelsius(self) -> Petacelsius;
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     fn into_terakelvin(self) -> Terakelvin;
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     fn into_teracelsius(self) -> Teracelsius;
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     fn into_gigakelvin(self) -> Gigakelvin;
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     fn into_gigacelsius(self) -> Gigacelsius;
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     fn into_megakelvin(self) -> Megakelvin;
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     fn into_megacelsius(self) -> Megacelsius;
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     fn into_kilokelvin(self) -> Kilokelvin;
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     fn into_kilocelsius(self) -> Kilocelsius;
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     fn into_hectokelvin(self) -> Hectokelvin;
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     fn into_hectocelsius(self) -> Hectocelsius;
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     fn into_decakelvin(self) -> Decakelvin;
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     fn into_decacelsius(self) -> Decacelsius;
     /// Converts to [`Kelvin`](crate::Kelvin) (`K`).
     fn into_kelvin(self) -> Kelvin;
     /// Converts to [`Celsius`](crate::Celsius) (`°C`).
     fn into_celsius(self) -> Celsius;
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     fn into_fahrenheit(self) -> Fahrenheit;
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     fn into_decikelvin(self) -> Decikelvin;
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     fn into_decicelsius(self) -> Decicelsius;
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     fn into_centikelvin(self) -> Centikelvin;
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     fn into_centicelsius(self) -> Centicelsius;
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     fn into_millikelvin(self) -> Millikelvin;
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     fn into_millicelsius(self) -> Millicelsius;
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     fn into_microkelvin(self) -> Microkelvin;
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     fn into_microcelsius(self) -> Microcelsius;
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     fn into_nanokelvin(self) -> Nanokelvin;
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     fn into_nanocelsius(self) -> Nanocelsius;
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     fn into_picokelvin(self) -> Picokelvin;
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     fn into_picocelsius(self) -> Picocelsius;
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     fn into_femtokelvin(self) -> Femtokelvin;
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     fn into_femtocelsius(self) -> Femtocelsius;
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     fn into_attokelvin(self) -> Attokelvin;
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     fn into_attocelsius(self) -> Attocelsius;
 }
 /// Represents an `f32` in units of kelvin.
@@ -273,7 +273,7 @@ impl Kelvin {
 }
 /// Non-consuming scalers.
 impl Kelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -281,7 +281,7 @@ impl Kelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-16`.
     #[inline]
@@ -289,7 +289,7 @@ impl Kelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e18 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -297,7 +297,7 @@ impl Kelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -305,7 +305,7 @@ impl Kelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -313,7 +313,7 @@ impl Kelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-10`.
     #[inline]
@@ -321,7 +321,7 @@ impl Kelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -329,7 +329,7 @@ impl Kelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-7`.
     #[inline]
@@ -337,7 +337,7 @@ impl Kelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -345,7 +345,7 @@ impl Kelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000.0 - 0.00027315`.
     #[inline]
@@ -353,7 +353,7 @@ impl Kelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -361,7 +361,7 @@ impl Kelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000.0 - 0.27315`.
     #[inline]
@@ -369,7 +369,7 @@ impl Kelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -377,7 +377,7 @@ impl Kelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100.0 - 2.7315`.
     #[inline]
@@ -385,7 +385,7 @@ impl Kelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -393,7 +393,7 @@ impl Kelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10.0 - 27.315`.
     #[inline]
@@ -409,7 +409,7 @@ impl Kelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8 - 459.67`.
     #[inline]
@@ -417,7 +417,7 @@ impl Kelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -425,7 +425,7 @@ impl Kelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10.0 - 2731.5`.
     #[inline]
@@ -433,7 +433,7 @@ impl Kelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -441,7 +441,7 @@ impl Kelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100.0 - 27315.0`.
     #[inline]
@@ -449,7 +449,7 @@ impl Kelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -457,7 +457,7 @@ impl Kelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000.0 - 273150.0`.
     #[inline]
@@ -465,7 +465,7 @@ impl Kelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -473,7 +473,7 @@ impl Kelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000.0 - 273150000.0`.
     #[inline]
@@ -481,7 +481,7 @@ impl Kelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -489,7 +489,7 @@ impl Kelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150000000.0`.
     #[inline]
@@ -497,7 +497,7 @@ impl Kelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -505,7 +505,7 @@ impl Kelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -513,7 +513,7 @@ impl Kelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -521,7 +521,7 @@ impl Kelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 2.7315e17`.
     #[inline]
@@ -529,7 +529,7 @@ impl Kelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -537,7 +537,7 @@ impl Kelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e18 - 2.7315e20`.
     #[inline]
@@ -548,7 +548,7 @@ impl Kelvin {
 }
 /// Consuming scalers.
 impl Kelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -556,7 +556,7 @@ impl Kelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-16`.
     #[inline]
@@ -564,7 +564,7 @@ impl Kelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e18 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -572,7 +572,7 @@ impl Kelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -580,7 +580,7 @@ impl Kelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -588,7 +588,7 @@ impl Kelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-10`.
     #[inline]
@@ -596,7 +596,7 @@ impl Kelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -604,7 +604,7 @@ impl Kelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-7`.
     #[inline]
@@ -612,7 +612,7 @@ impl Kelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -620,7 +620,7 @@ impl Kelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000.0 - 0.00027315`.
     #[inline]
@@ -628,7 +628,7 @@ impl Kelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -636,7 +636,7 @@ impl Kelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000.0 - 0.27315`.
     #[inline]
@@ -644,7 +644,7 @@ impl Kelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -652,7 +652,7 @@ impl Kelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100.0 - 2.7315`.
     #[inline]
@@ -660,7 +660,7 @@ impl Kelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -668,7 +668,7 @@ impl Kelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10.0 - 27.315`.
     #[inline]
@@ -684,7 +684,7 @@ impl Kelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8 - 459.67`.
     #[inline]
@@ -692,7 +692,7 @@ impl Kelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -700,7 +700,7 @@ impl Kelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10.0 - 2731.5`.
     #[inline]
@@ -708,7 +708,7 @@ impl Kelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -716,7 +716,7 @@ impl Kelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100.0 - 27315.0`.
     #[inline]
@@ -724,7 +724,7 @@ impl Kelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -732,7 +732,7 @@ impl Kelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000.0 - 273150.0`.
     #[inline]
@@ -740,7 +740,7 @@ impl Kelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -748,7 +748,7 @@ impl Kelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000.0 - 273150000.0`.
     #[inline]
@@ -756,7 +756,7 @@ impl Kelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -764,7 +764,7 @@ impl Kelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150000000.0`.
     #[inline]
@@ -772,7 +772,7 @@ impl Kelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -780,7 +780,7 @@ impl Kelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -788,7 +788,7 @@ impl Kelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -796,7 +796,7 @@ impl Kelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 2.7315e17`.
     #[inline]
@@ -804,7 +804,7 @@ impl Kelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -812,7 +812,7 @@ impl Kelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e18 - 2.7315e20`.
     #[inline]
@@ -1633,7 +1633,7 @@ impl Exakelvin {
 }
 /// Non-consuming scalers.
 impl Exakelvin {
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self - 2.7315e-16`.
     #[inline]
@@ -1641,7 +1641,7 @@ impl Exakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1649,7 +1649,7 @@ impl Exakelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-13`.
     #[inline]
@@ -1657,7 +1657,7 @@ impl Exakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 * 1000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1665,7 +1665,7 @@ impl Exakelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e-10`.
     #[inline]
@@ -1673,7 +1673,7 @@ impl Exakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 * 1000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1681,7 +1681,7 @@ impl Exakelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e-7`.
     #[inline]
@@ -1689,7 +1689,7 @@ impl Exakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1697,7 +1697,7 @@ impl Exakelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000000.0 - 0.00027315`.
     #[inline]
@@ -1705,7 +1705,7 @@ impl Exakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1713,7 +1713,7 @@ impl Exakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 0.27315`.
     #[inline]
@@ -1721,7 +1721,7 @@ impl Exakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1729,7 +1729,7 @@ impl Exakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 1e16 - 2.7315`.
     #[inline]
@@ -1737,7 +1737,7 @@ impl Exakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 1e16 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1745,7 +1745,7 @@ impl Exakelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 1e17)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 1e17 - 27.315`.
     #[inline]
@@ -1769,7 +1769,7 @@ impl Exakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1e18 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e18 - 459.67`.
     #[inline]
@@ -1777,7 +1777,7 @@ impl Exakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e18 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1785,7 +1785,7 @@ impl Exakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1e19)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e19 - 2731.5`.
     #[inline]
@@ -1793,7 +1793,7 @@ impl Exakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1e19 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1801,7 +1801,7 @@ impl Exakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1e20)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e20 - 27315.0`.
     #[inline]
@@ -1809,7 +1809,7 @@ impl Exakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1e20 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1817,7 +1817,7 @@ impl Exakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1e21)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e21 - 273150.0`.
     #[inline]
@@ -1825,7 +1825,7 @@ impl Exakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1e21 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1833,7 +1833,7 @@ impl Exakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e24)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e24 - 273150000.0`.
     #[inline]
@@ -1841,7 +1841,7 @@ impl Exakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e24 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1849,7 +1849,7 @@ impl Exakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e27 - 273150000000.0`.
     #[inline]
@@ -1857,7 +1857,7 @@ impl Exakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e27 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1865,7 +1865,7 @@ impl Exakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e30 - 273150000000000.0`.
     #[inline]
@@ -1873,7 +1873,7 @@ impl Exakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e30 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1881,7 +1881,7 @@ impl Exakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e33)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e33 - 2.7315e17`.
     #[inline]
@@ -1889,7 +1889,7 @@ impl Exakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e33 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1897,7 +1897,7 @@ impl Exakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e36)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e36 - 2.7315e20`.
     #[inline]
@@ -1908,7 +1908,7 @@ impl Exakelvin {
 }
 /// Consuming scalers.
 impl Exakelvin {
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self - 2.7315e-16`.
     #[inline]
@@ -1916,7 +1916,7 @@ impl Exakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1924,7 +1924,7 @@ impl Exakelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-13`.
     #[inline]
@@ -1932,7 +1932,7 @@ impl Exakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 * 1000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1940,7 +1940,7 @@ impl Exakelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e-10`.
     #[inline]
@@ -1948,7 +1948,7 @@ impl Exakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 * 1000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1956,7 +1956,7 @@ impl Exakelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e-7`.
     #[inline]
@@ -1964,7 +1964,7 @@ impl Exakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1972,7 +1972,7 @@ impl Exakelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000000.0 - 0.00027315`.
     #[inline]
@@ -1980,7 +1980,7 @@ impl Exakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1988,7 +1988,7 @@ impl Exakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 0.27315`.
     #[inline]
@@ -1996,7 +1996,7 @@ impl Exakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -2004,7 +2004,7 @@ impl Exakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 1e16 - 2.7315`.
     #[inline]
@@ -2012,7 +2012,7 @@ impl Exakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 1e16 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -2020,7 +2020,7 @@ impl Exakelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 1e17)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 1e17 - 27.315`.
     #[inline]
@@ -2044,7 +2044,7 @@ impl Exakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1e18 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e18 - 459.67`.
     #[inline]
@@ -2052,7 +2052,7 @@ impl Exakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e18 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -2060,7 +2060,7 @@ impl Exakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1e19)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e19 - 2731.5`.
     #[inline]
@@ -2068,7 +2068,7 @@ impl Exakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1e19 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -2076,7 +2076,7 @@ impl Exakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1e20)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e20 - 27315.0`.
     #[inline]
@@ -2084,7 +2084,7 @@ impl Exakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1e20 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2092,7 +2092,7 @@ impl Exakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1e21)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e21 - 273150.0`.
     #[inline]
@@ -2100,7 +2100,7 @@ impl Exakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1e21 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2108,7 +2108,7 @@ impl Exakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e24)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e24 - 273150000.0`.
     #[inline]
@@ -2116,7 +2116,7 @@ impl Exakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e24 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2124,7 +2124,7 @@ impl Exakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e27 - 273150000000.0`.
     #[inline]
@@ -2132,7 +2132,7 @@ impl Exakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e27 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2140,7 +2140,7 @@ impl Exakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e30 - 273150000000000.0`.
     #[inline]
@@ -2148,7 +2148,7 @@ impl Exakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e30 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2156,7 +2156,7 @@ impl Exakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e33)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e33 - 2.7315e17`.
     #[inline]
@@ -2164,7 +2164,7 @@ impl Exakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e33 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -2172,7 +2172,7 @@ impl Exakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e36)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e36 - 2.7315e20`.
     #[inline]
@@ -2993,7 +2993,7 @@ impl Petakelvin {
 }
 /// Non-consuming scalers.
 impl Petakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3001,7 +3001,7 @@ impl Petakelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-16`.
     #[inline]
@@ -3009,7 +3009,7 @@ impl Petakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self - 2.7315e-13`.
     #[inline]
@@ -3017,7 +3017,7 @@ impl Petakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3025,7 +3025,7 @@ impl Petakelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-10`.
     #[inline]
@@ -3033,7 +3033,7 @@ impl Petakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 * 1000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3041,7 +3041,7 @@ impl Petakelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e-7`.
     #[inline]
@@ -3049,7 +3049,7 @@ impl Petakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -3057,7 +3057,7 @@ impl Petakelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000.0 - 0.00027315`.
     #[inline]
@@ -3065,7 +3065,7 @@ impl Petakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3073,7 +3073,7 @@ impl Petakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000.0 - 0.27315`.
     #[inline]
@@ -3081,7 +3081,7 @@ impl Petakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -3089,7 +3089,7 @@ impl Petakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000000.0 - 2.7315`.
     #[inline]
@@ -3097,7 +3097,7 @@ impl Petakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -3105,7 +3105,7 @@ impl Petakelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000000.0 - 27.315`.
     #[inline]
@@ -3129,7 +3129,7 @@ impl Petakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000000.0 - 459.67`.
     #[inline]
@@ -3137,7 +3137,7 @@ impl Petakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -3145,7 +3145,7 @@ impl Petakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1e16)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e16 - 2731.5`.
     #[inline]
@@ -3153,7 +3153,7 @@ impl Petakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1e16 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -3161,7 +3161,7 @@ impl Petakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1e17)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e17 - 27315.0`.
     #[inline]
@@ -3169,7 +3169,7 @@ impl Petakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1e17 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3177,7 +3177,7 @@ impl Petakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1e18)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e18 - 273150.0`.
     #[inline]
@@ -3185,7 +3185,7 @@ impl Petakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1e18 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3193,7 +3193,7 @@ impl Petakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e21)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e21 - 273150000.0`.
     #[inline]
@@ -3201,7 +3201,7 @@ impl Petakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e21 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3209,7 +3209,7 @@ impl Petakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e24 - 273150000000.0`.
     #[inline]
@@ -3217,7 +3217,7 @@ impl Petakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e24 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3225,7 +3225,7 @@ impl Petakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e27 - 273150000000000.0`.
     #[inline]
@@ -3233,7 +3233,7 @@ impl Petakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e27 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3241,7 +3241,7 @@ impl Petakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e30 - 2.7315e17`.
     #[inline]
@@ -3249,7 +3249,7 @@ impl Petakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e30 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -3257,7 +3257,7 @@ impl Petakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e33)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e33 - 2.7315e20`.
     #[inline]
@@ -3268,7 +3268,7 @@ impl Petakelvin {
 }
 /// Consuming scalers.
 impl Petakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3276,7 +3276,7 @@ impl Petakelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-16`.
     #[inline]
@@ -3284,7 +3284,7 @@ impl Petakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self - 2.7315e-13`.
     #[inline]
@@ -3292,7 +3292,7 @@ impl Petakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3300,7 +3300,7 @@ impl Petakelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-10`.
     #[inline]
@@ -3308,7 +3308,7 @@ impl Petakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 * 1000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3316,7 +3316,7 @@ impl Petakelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e-7`.
     #[inline]
@@ -3324,7 +3324,7 @@ impl Petakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -3332,7 +3332,7 @@ impl Petakelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000.0 - 0.00027315`.
     #[inline]
@@ -3340,7 +3340,7 @@ impl Petakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3348,7 +3348,7 @@ impl Petakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000.0 - 0.27315`.
     #[inline]
@@ -3356,7 +3356,7 @@ impl Petakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -3364,7 +3364,7 @@ impl Petakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000000.0 - 2.7315`.
     #[inline]
@@ -3372,7 +3372,7 @@ impl Petakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -3380,7 +3380,7 @@ impl Petakelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000000.0 - 27.315`.
     #[inline]
@@ -3404,7 +3404,7 @@ impl Petakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000000.0 - 459.67`.
     #[inline]
@@ -3412,7 +3412,7 @@ impl Petakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -3420,7 +3420,7 @@ impl Petakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1e16)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e16 - 2731.5`.
     #[inline]
@@ -3428,7 +3428,7 @@ impl Petakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1e16 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -3436,7 +3436,7 @@ impl Petakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1e17)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e17 - 27315.0`.
     #[inline]
@@ -3444,7 +3444,7 @@ impl Petakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1e17 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3452,7 +3452,7 @@ impl Petakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1e18)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e18 - 273150.0`.
     #[inline]
@@ -3460,7 +3460,7 @@ impl Petakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1e18 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3468,7 +3468,7 @@ impl Petakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e21)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e21 - 273150000.0`.
     #[inline]
@@ -3476,7 +3476,7 @@ impl Petakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e21 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3484,7 +3484,7 @@ impl Petakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e24 - 273150000000.0`.
     #[inline]
@@ -3492,7 +3492,7 @@ impl Petakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e24 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3500,7 +3500,7 @@ impl Petakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e27 - 273150000000000.0`.
     #[inline]
@@ -3508,7 +3508,7 @@ impl Petakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e27 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3516,7 +3516,7 @@ impl Petakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e30 - 2.7315e17`.
     #[inline]
@@ -3524,7 +3524,7 @@ impl Petakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e30 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -3532,7 +3532,7 @@ impl Petakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e33)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e33 - 2.7315e20`.
     #[inline]
@@ -4353,7 +4353,7 @@ impl Terakelvin {
 }
 /// Non-consuming scalers.
 impl Terakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4361,7 +4361,7 @@ impl Terakelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-16`.
     #[inline]
@@ -4369,7 +4369,7 @@ impl Terakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4377,7 +4377,7 @@ impl Terakelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-13`.
     #[inline]
@@ -4385,7 +4385,7 @@ impl Terakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000.0 - 2.7315e-13)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self - 2.7315e-10`.
     #[inline]
@@ -4393,7 +4393,7 @@ impl Terakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4401,7 +4401,7 @@ impl Terakelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-7`.
     #[inline]
@@ -4409,7 +4409,7 @@ impl Terakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -4417,7 +4417,7 @@ impl Terakelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000.0 - 0.00027315`.
     #[inline]
@@ -4425,7 +4425,7 @@ impl Terakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4433,7 +4433,7 @@ impl Terakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000.0 - 0.27315`.
     #[inline]
@@ -4441,7 +4441,7 @@ impl Terakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -4449,7 +4449,7 @@ impl Terakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000.0 - 2.7315`.
     #[inline]
@@ -4457,7 +4457,7 @@ impl Terakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -4465,7 +4465,7 @@ impl Terakelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000.0 - 27.315`.
     #[inline]
@@ -4489,7 +4489,7 @@ impl Terakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000.0 - 459.67`.
     #[inline]
@@ -4497,7 +4497,7 @@ impl Terakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -4505,7 +4505,7 @@ impl Terakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000000.0 - 2731.5`.
     #[inline]
@@ -4513,7 +4513,7 @@ impl Terakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -4521,7 +4521,7 @@ impl Terakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000000.0 - 27315.0`.
     #[inline]
@@ -4529,7 +4529,7 @@ impl Terakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4537,7 +4537,7 @@ impl Terakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150.0`.
     #[inline]
@@ -4545,7 +4545,7 @@ impl Terakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4553,7 +4553,7 @@ impl Terakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e18)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e18 - 273150000.0`.
     #[inline]
@@ -4561,7 +4561,7 @@ impl Terakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e18 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4569,7 +4569,7 @@ impl Terakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e21 - 273150000000.0`.
     #[inline]
@@ -4577,7 +4577,7 @@ impl Terakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e21 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4585,7 +4585,7 @@ impl Terakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e24 - 273150000000000.0`.
     #[inline]
@@ -4593,7 +4593,7 @@ impl Terakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e24 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4601,7 +4601,7 @@ impl Terakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e27 - 2.7315e17`.
     #[inline]
@@ -4609,7 +4609,7 @@ impl Terakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e27 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -4617,7 +4617,7 @@ impl Terakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e30 - 2.7315e20`.
     #[inline]
@@ -4628,7 +4628,7 @@ impl Terakelvin {
 }
 /// Consuming scalers.
 impl Terakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4636,7 +4636,7 @@ impl Terakelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-16`.
     #[inline]
@@ -4644,7 +4644,7 @@ impl Terakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4652,7 +4652,7 @@ impl Terakelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-13`.
     #[inline]
@@ -4660,7 +4660,7 @@ impl Terakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000.0 - 2.7315e-13)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self - 2.7315e-10`.
     #[inline]
@@ -4668,7 +4668,7 @@ impl Terakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4676,7 +4676,7 @@ impl Terakelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e-7`.
     #[inline]
@@ -4684,7 +4684,7 @@ impl Terakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -4692,7 +4692,7 @@ impl Terakelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000.0 - 0.00027315`.
     #[inline]
@@ -4700,7 +4700,7 @@ impl Terakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4708,7 +4708,7 @@ impl Terakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000.0 - 0.27315`.
     #[inline]
@@ -4716,7 +4716,7 @@ impl Terakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -4724,7 +4724,7 @@ impl Terakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000.0 - 2.7315`.
     #[inline]
@@ -4732,7 +4732,7 @@ impl Terakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -4740,7 +4740,7 @@ impl Terakelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000.0 - 27.315`.
     #[inline]
@@ -4764,7 +4764,7 @@ impl Terakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000.0 - 459.67`.
     #[inline]
@@ -4772,7 +4772,7 @@ impl Terakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -4780,7 +4780,7 @@ impl Terakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000000.0 - 2731.5`.
     #[inline]
@@ -4788,7 +4788,7 @@ impl Terakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -4796,7 +4796,7 @@ impl Terakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000000.0 - 27315.0`.
     #[inline]
@@ -4804,7 +4804,7 @@ impl Terakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4812,7 +4812,7 @@ impl Terakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150.0`.
     #[inline]
@@ -4820,7 +4820,7 @@ impl Terakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4828,7 +4828,7 @@ impl Terakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e18)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e18 - 273150000.0`.
     #[inline]
@@ -4836,7 +4836,7 @@ impl Terakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e18 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4844,7 +4844,7 @@ impl Terakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e21 - 273150000000.0`.
     #[inline]
@@ -4852,7 +4852,7 @@ impl Terakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e21 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4860,7 +4860,7 @@ impl Terakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e24 - 273150000000000.0`.
     #[inline]
@@ -4868,7 +4868,7 @@ impl Terakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e24 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4876,7 +4876,7 @@ impl Terakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e27 - 2.7315e17`.
     #[inline]
@@ -4884,7 +4884,7 @@ impl Terakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e27 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -4892,7 +4892,7 @@ impl Terakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e30)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e30 - 2.7315e20`.
     #[inline]
@@ -5713,7 +5713,7 @@ impl Gigakelvin {
 }
 /// Non-consuming scalers.
 impl Gigakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5721,7 +5721,7 @@ impl Gigakelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-16`.
     #[inline]
@@ -5729,7 +5729,7 @@ impl Gigakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5737,7 +5737,7 @@ impl Gigakelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-13`.
     #[inline]
@@ -5745,7 +5745,7 @@ impl Gigakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5753,7 +5753,7 @@ impl Gigakelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-10`.
     #[inline]
@@ -5761,7 +5761,7 @@ impl Gigakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self - 2.7315e-7`.
     #[inline]
@@ -5769,7 +5769,7 @@ impl Gigakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -5777,7 +5777,7 @@ impl Gigakelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000.0 - 0.00027315`.
     #[inline]
@@ -5785,7 +5785,7 @@ impl Gigakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5793,7 +5793,7 @@ impl Gigakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000.0 - 0.27315`.
     #[inline]
@@ -5801,7 +5801,7 @@ impl Gigakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -5809,7 +5809,7 @@ impl Gigakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000.0 - 2.7315`.
     #[inline]
@@ -5817,7 +5817,7 @@ impl Gigakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -5825,7 +5825,7 @@ impl Gigakelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000.0 - 27.315`.
     #[inline]
@@ -5849,7 +5849,7 @@ impl Gigakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000.0 - 459.67`.
     #[inline]
@@ -5857,7 +5857,7 @@ impl Gigakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -5865,7 +5865,7 @@ impl Gigakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000.0 - 2731.5`.
     #[inline]
@@ -5873,7 +5873,7 @@ impl Gigakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -5881,7 +5881,7 @@ impl Gigakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000.0 - 27315.0`.
     #[inline]
@@ -5889,7 +5889,7 @@ impl Gigakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5897,7 +5897,7 @@ impl Gigakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150.0`.
     #[inline]
@@ -5905,7 +5905,7 @@ impl Gigakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5913,7 +5913,7 @@ impl Gigakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000.0`.
     #[inline]
@@ -5921,7 +5921,7 @@ impl Gigakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5929,7 +5929,7 @@ impl Gigakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e18 - 273150000000.0`.
     #[inline]
@@ -5937,7 +5937,7 @@ impl Gigakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e18 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5945,7 +5945,7 @@ impl Gigakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e21 - 273150000000000.0`.
     #[inline]
@@ -5953,7 +5953,7 @@ impl Gigakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e21 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5961,7 +5961,7 @@ impl Gigakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e24 - 2.7315e17`.
     #[inline]
@@ -5969,7 +5969,7 @@ impl Gigakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e24 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -5977,7 +5977,7 @@ impl Gigakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e27 - 2.7315e20`.
     #[inline]
@@ -5988,7 +5988,7 @@ impl Gigakelvin {
 }
 /// Consuming scalers.
 impl Gigakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5996,7 +5996,7 @@ impl Gigakelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-16`.
     #[inline]
@@ -6004,7 +6004,7 @@ impl Gigakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -6012,7 +6012,7 @@ impl Gigakelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-13`.
     #[inline]
@@ -6020,7 +6020,7 @@ impl Gigakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -6028,7 +6028,7 @@ impl Gigakelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-10`.
     #[inline]
@@ -6036,7 +6036,7 @@ impl Gigakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self - 2.7315e-7`.
     #[inline]
@@ -6044,7 +6044,7 @@ impl Gigakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6052,7 +6052,7 @@ impl Gigakelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000.0 - 0.00027315`.
     #[inline]
@@ -6060,7 +6060,7 @@ impl Gigakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -6068,7 +6068,7 @@ impl Gigakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000.0 - 0.27315`.
     #[inline]
@@ -6076,7 +6076,7 @@ impl Gigakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -6084,7 +6084,7 @@ impl Gigakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000.0 - 2.7315`.
     #[inline]
@@ -6092,7 +6092,7 @@ impl Gigakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6100,7 +6100,7 @@ impl Gigakelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000.0 - 27.315`.
     #[inline]
@@ -6124,7 +6124,7 @@ impl Gigakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000.0 - 459.67`.
     #[inline]
@@ -6132,7 +6132,7 @@ impl Gigakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -6140,7 +6140,7 @@ impl Gigakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000.0 - 2731.5`.
     #[inline]
@@ -6148,7 +6148,7 @@ impl Gigakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6156,7 +6156,7 @@ impl Gigakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000.0 - 27315.0`.
     #[inline]
@@ -6164,7 +6164,7 @@ impl Gigakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -6172,7 +6172,7 @@ impl Gigakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150.0`.
     #[inline]
@@ -6180,7 +6180,7 @@ impl Gigakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -6188,7 +6188,7 @@ impl Gigakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000.0`.
     #[inline]
@@ -6196,7 +6196,7 @@ impl Gigakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -6204,7 +6204,7 @@ impl Gigakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e18 - 273150000000.0`.
     #[inline]
@@ -6212,7 +6212,7 @@ impl Gigakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e18 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -6220,7 +6220,7 @@ impl Gigakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e21 - 273150000000000.0`.
     #[inline]
@@ -6228,7 +6228,7 @@ impl Gigakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e21 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -6236,7 +6236,7 @@ impl Gigakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e24 - 2.7315e17`.
     #[inline]
@@ -6244,7 +6244,7 @@ impl Gigakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e24 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -6252,7 +6252,7 @@ impl Gigakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e27)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e27 - 2.7315e20`.
     #[inline]
@@ -7073,7 +7073,7 @@ impl Megakelvin {
 }
 /// Non-consuming scalers.
 impl Megakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -7081,7 +7081,7 @@ impl Megakelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-16`.
     #[inline]
@@ -7089,7 +7089,7 @@ impl Megakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -7097,7 +7097,7 @@ impl Megakelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-13`.
     #[inline]
@@ -7105,7 +7105,7 @@ impl Megakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -7113,7 +7113,7 @@ impl Megakelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-10`.
     #[inline]
@@ -7121,7 +7121,7 @@ impl Megakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7129,7 +7129,7 @@ impl Megakelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-7`.
     #[inline]
@@ -7137,7 +7137,7 @@ impl Megakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self - 0.00027315`.
     #[inline]
@@ -7145,7 +7145,7 @@ impl Megakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7153,7 +7153,7 @@ impl Megakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000.0 - 0.27315`.
     #[inline]
@@ -7161,7 +7161,7 @@ impl Megakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7169,7 +7169,7 @@ impl Megakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000.0 - 2.7315`.
     #[inline]
@@ -7177,7 +7177,7 @@ impl Megakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7185,7 +7185,7 @@ impl Megakelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000.0 - 27.315`.
     #[inline]
@@ -7209,7 +7209,7 @@ impl Megakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000.0 - 459.67`.
     #[inline]
@@ -7217,7 +7217,7 @@ impl Megakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7225,7 +7225,7 @@ impl Megakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000.0 - 2731.5`.
     #[inline]
@@ -7233,7 +7233,7 @@ impl Megakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7241,7 +7241,7 @@ impl Megakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000.0 - 27315.0`.
     #[inline]
@@ -7249,7 +7249,7 @@ impl Megakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -7257,7 +7257,7 @@ impl Megakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150.0`.
     #[inline]
@@ -7265,7 +7265,7 @@ impl Megakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -7273,7 +7273,7 @@ impl Megakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000.0`.
     #[inline]
@@ -7281,7 +7281,7 @@ impl Megakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -7289,7 +7289,7 @@ impl Megakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000000.0`.
     #[inline]
@@ -7297,7 +7297,7 @@ impl Megakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -7305,7 +7305,7 @@ impl Megakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e18 - 273150000000000.0`.
     #[inline]
@@ -7313,7 +7313,7 @@ impl Megakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e18 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -7321,7 +7321,7 @@ impl Megakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e21 - 2.7315e17`.
     #[inline]
@@ -7329,7 +7329,7 @@ impl Megakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e21 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -7337,7 +7337,7 @@ impl Megakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e24 - 2.7315e20`.
     #[inline]
@@ -7348,7 +7348,7 @@ impl Megakelvin {
 }
 /// Consuming scalers.
 impl Megakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -7356,7 +7356,7 @@ impl Megakelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-16`.
     #[inline]
@@ -7364,7 +7364,7 @@ impl Megakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -7372,7 +7372,7 @@ impl Megakelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-13`.
     #[inline]
@@ -7380,7 +7380,7 @@ impl Megakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -7388,7 +7388,7 @@ impl Megakelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-10`.
     #[inline]
@@ -7396,7 +7396,7 @@ impl Megakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7404,7 +7404,7 @@ impl Megakelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e-7`.
     #[inline]
@@ -7412,7 +7412,7 @@ impl Megakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self - 0.00027315`.
     #[inline]
@@ -7420,7 +7420,7 @@ impl Megakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7428,7 +7428,7 @@ impl Megakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000.0 - 0.27315`.
     #[inline]
@@ -7436,7 +7436,7 @@ impl Megakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7444,7 +7444,7 @@ impl Megakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000.0 - 2.7315`.
     #[inline]
@@ -7452,7 +7452,7 @@ impl Megakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7460,7 +7460,7 @@ impl Megakelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000.0 - 27.315`.
     #[inline]
@@ -7484,7 +7484,7 @@ impl Megakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000.0 - 459.67`.
     #[inline]
@@ -7492,7 +7492,7 @@ impl Megakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7500,7 +7500,7 @@ impl Megakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000.0 - 2731.5`.
     #[inline]
@@ -7508,7 +7508,7 @@ impl Megakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7516,7 +7516,7 @@ impl Megakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000.0 - 27315.0`.
     #[inline]
@@ -7524,7 +7524,7 @@ impl Megakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -7532,7 +7532,7 @@ impl Megakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150.0`.
     #[inline]
@@ -7540,7 +7540,7 @@ impl Megakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -7548,7 +7548,7 @@ impl Megakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000.0`.
     #[inline]
@@ -7556,7 +7556,7 @@ impl Megakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -7564,7 +7564,7 @@ impl Megakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000000.0`.
     #[inline]
@@ -7572,7 +7572,7 @@ impl Megakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -7580,7 +7580,7 @@ impl Megakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e18 - 273150000000000.0`.
     #[inline]
@@ -7588,7 +7588,7 @@ impl Megakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e18 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -7596,7 +7596,7 @@ impl Megakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e21 - 2.7315e17`.
     #[inline]
@@ -7604,7 +7604,7 @@ impl Megakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e21 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -7612,7 +7612,7 @@ impl Megakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e24)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e24 - 2.7315e20`.
     #[inline]
@@ -8433,7 +8433,7 @@ impl Kilokelvin {
 }
 /// Non-consuming scalers.
 impl Kilokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -8441,7 +8441,7 @@ impl Kilokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-16`.
     #[inline]
@@ -8449,7 +8449,7 @@ impl Kilokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -8457,7 +8457,7 @@ impl Kilokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -8465,7 +8465,7 @@ impl Kilokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -8473,7 +8473,7 @@ impl Kilokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-10`.
     #[inline]
@@ -8481,7 +8481,7 @@ impl Kilokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -8489,7 +8489,7 @@ impl Kilokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-7`.
     #[inline]
@@ -8497,7 +8497,7 @@ impl Kilokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8505,7 +8505,7 @@ impl Kilokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000.0 - 0.00027315`.
     #[inline]
@@ -8513,7 +8513,7 @@ impl Kilokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000.0 - 0.00027315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self - 0.27315`.
     #[inline]
@@ -8521,7 +8521,7 @@ impl Kilokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8529,7 +8529,7 @@ impl Kilokelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10.0 - 2.7315`.
     #[inline]
@@ -8537,7 +8537,7 @@ impl Kilokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8545,7 +8545,7 @@ impl Kilokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100.0 - 27.315`.
     #[inline]
@@ -8569,7 +8569,7 @@ impl Kilokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800.0 - 459.67`.
     #[inline]
@@ -8577,7 +8577,7 @@ impl Kilokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8585,7 +8585,7 @@ impl Kilokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000.0 - 2731.5`.
     #[inline]
@@ -8593,7 +8593,7 @@ impl Kilokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8601,7 +8601,7 @@ impl Kilokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000.0 - 27315.0`.
     #[inline]
@@ -8609,7 +8609,7 @@ impl Kilokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -8617,7 +8617,7 @@ impl Kilokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000.0 - 273150.0`.
     #[inline]
@@ -8625,7 +8625,7 @@ impl Kilokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -8633,7 +8633,7 @@ impl Kilokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150000.0`.
     #[inline]
@@ -8641,7 +8641,7 @@ impl Kilokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -8649,7 +8649,7 @@ impl Kilokelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000000.0`.
     #[inline]
@@ -8657,7 +8657,7 @@ impl Kilokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -8665,7 +8665,7 @@ impl Kilokelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -8673,7 +8673,7 @@ impl Kilokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -8681,7 +8681,7 @@ impl Kilokelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e18 - 2.7315e17`.
     #[inline]
@@ -8689,7 +8689,7 @@ impl Kilokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e18 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -8697,7 +8697,7 @@ impl Kilokelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e21 - 2.7315e20`.
     #[inline]
@@ -8708,7 +8708,7 @@ impl Kilokelvin {
 }
 /// Consuming scalers.
 impl Kilokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -8716,7 +8716,7 @@ impl Kilokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-16`.
     #[inline]
@@ -8724,7 +8724,7 @@ impl Kilokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000000.0 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -8732,7 +8732,7 @@ impl Kilokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -8740,7 +8740,7 @@ impl Kilokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -8748,7 +8748,7 @@ impl Kilokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000.0 - 2.7315e-10`.
     #[inline]
@@ -8756,7 +8756,7 @@ impl Kilokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -8764,7 +8764,7 @@ impl Kilokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000.0 - 2.7315e-7`.
     #[inline]
@@ -8772,7 +8772,7 @@ impl Kilokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8780,7 +8780,7 @@ impl Kilokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000.0 - 0.00027315`.
     #[inline]
@@ -8788,7 +8788,7 @@ impl Kilokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000.0 - 0.00027315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self - 0.27315`.
     #[inline]
@@ -8796,7 +8796,7 @@ impl Kilokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8804,7 +8804,7 @@ impl Kilokelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10.0 - 2.7315`.
     #[inline]
@@ -8812,7 +8812,7 @@ impl Kilokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8820,7 +8820,7 @@ impl Kilokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100.0 - 27.315`.
     #[inline]
@@ -8844,7 +8844,7 @@ impl Kilokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800.0 - 459.67`.
     #[inline]
@@ -8852,7 +8852,7 @@ impl Kilokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8860,7 +8860,7 @@ impl Kilokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000.0 - 2731.5`.
     #[inline]
@@ -8868,7 +8868,7 @@ impl Kilokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8876,7 +8876,7 @@ impl Kilokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000.0 - 27315.0`.
     #[inline]
@@ -8884,7 +8884,7 @@ impl Kilokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -8892,7 +8892,7 @@ impl Kilokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000.0 - 273150.0`.
     #[inline]
@@ -8900,7 +8900,7 @@ impl Kilokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -8908,7 +8908,7 @@ impl Kilokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000.0 - 273150000.0`.
     #[inline]
@@ -8916,7 +8916,7 @@ impl Kilokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -8924,7 +8924,7 @@ impl Kilokelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000.0 - 273150000000.0`.
     #[inline]
@@ -8932,7 +8932,7 @@ impl Kilokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -8940,7 +8940,7 @@ impl Kilokelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -8948,7 +8948,7 @@ impl Kilokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -8956,7 +8956,7 @@ impl Kilokelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e18)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e18 - 2.7315e17`.
     #[inline]
@@ -8964,7 +8964,7 @@ impl Kilokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e18 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -8972,7 +8972,7 @@ impl Kilokelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e21)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e21 - 2.7315e20`.
     #[inline]
@@ -9793,7 +9793,7 @@ impl Hectokelvin {
 }
 /// Non-consuming scalers.
 impl Hectokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -9801,7 +9801,7 @@ impl Hectokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e16 - 2.7315e-16`.
     #[inline]
@@ -9809,7 +9809,7 @@ impl Hectokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e16 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -9817,7 +9817,7 @@ impl Hectokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 10000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -9825,7 +9825,7 @@ impl Hectokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 10000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -9833,7 +9833,7 @@ impl Hectokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000.0 - 2.7315e-10`.
     #[inline]
@@ -9841,7 +9841,7 @@ impl Hectokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -9849,7 +9849,7 @@ impl Hectokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000.0 - 2.7315e-7`.
     #[inline]
@@ -9857,7 +9857,7 @@ impl Hectokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9865,7 +9865,7 @@ impl Hectokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000.0 - 0.00027315`.
     #[inline]
@@ -9873,7 +9873,7 @@ impl Hectokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 10000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9881,7 +9881,7 @@ impl Hectokelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 10.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10.0 - 0.27315`.
     #[inline]
@@ -9889,7 +9889,7 @@ impl Hectokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 10.0 - 0.27315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self - 2.7315`.
     #[inline]
@@ -9897,7 +9897,7 @@ impl Hectokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -9905,7 +9905,7 @@ impl Hectokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 10.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 10.0 - 27.315`.
     #[inline]
@@ -9929,7 +9929,7 @@ impl Hectokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 100.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 180.0 - 459.67`.
     #[inline]
@@ -9937,7 +9937,7 @@ impl Hectokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 180.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9945,7 +9945,7 @@ impl Hectokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1000.0 - 2731.5`.
     #[inline]
@@ -9953,7 +9953,7 @@ impl Hectokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -9961,7 +9961,7 @@ impl Hectokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10000.0 - 27315.0`.
     #[inline]
@@ -9969,7 +9969,7 @@ impl Hectokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 10000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -9977,7 +9977,7 @@ impl Hectokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100000.0 - 273150.0`.
     #[inline]
@@ -9985,7 +9985,7 @@ impl Hectokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 100000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -9993,7 +9993,7 @@ impl Hectokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000000.0 - 273150000.0`.
     #[inline]
@@ -10001,7 +10001,7 @@ impl Hectokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 100000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -10009,7 +10009,7 @@ impl Hectokelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000000.0 - 273150000000.0`.
     #[inline]
@@ -10017,7 +10017,7 @@ impl Hectokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -10025,7 +10025,7 @@ impl Hectokelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -10033,7 +10033,7 @@ impl Hectokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -10041,7 +10041,7 @@ impl Hectokelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e17 - 2.7315e17`.
     #[inline]
@@ -10049,7 +10049,7 @@ impl Hectokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e17 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -10057,7 +10057,7 @@ impl Hectokelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e20 - 2.7315e20`.
     #[inline]
@@ -10068,7 +10068,7 @@ impl Hectokelvin {
 }
 /// Consuming scalers.
 impl Hectokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -10076,7 +10076,7 @@ impl Hectokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e16 - 2.7315e-16`.
     #[inline]
@@ -10084,7 +10084,7 @@ impl Hectokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e16 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -10092,7 +10092,7 @@ impl Hectokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 10000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -10100,7 +10100,7 @@ impl Hectokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 10000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -10108,7 +10108,7 @@ impl Hectokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000.0 - 2.7315e-10`.
     #[inline]
@@ -10116,7 +10116,7 @@ impl Hectokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10124,7 +10124,7 @@ impl Hectokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000.0 - 2.7315e-7`.
     #[inline]
@@ -10132,7 +10132,7 @@ impl Hectokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10140,7 +10140,7 @@ impl Hectokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000.0 - 0.00027315`.
     #[inline]
@@ -10148,7 +10148,7 @@ impl Hectokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 10000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -10156,7 +10156,7 @@ impl Hectokelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 10.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10.0 - 0.27315`.
     #[inline]
@@ -10164,7 +10164,7 @@ impl Hectokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 10.0 - 0.27315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self - 2.7315`.
     #[inline]
@@ -10172,7 +10172,7 @@ impl Hectokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -10180,7 +10180,7 @@ impl Hectokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 10.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 10.0 - 27.315`.
     #[inline]
@@ -10204,7 +10204,7 @@ impl Hectokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 100.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 180.0 - 459.67`.
     #[inline]
@@ -10212,7 +10212,7 @@ impl Hectokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 180.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10220,7 +10220,7 @@ impl Hectokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1000.0 - 2731.5`.
     #[inline]
@@ -10228,7 +10228,7 @@ impl Hectokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -10236,7 +10236,7 @@ impl Hectokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10000.0 - 27315.0`.
     #[inline]
@@ -10244,7 +10244,7 @@ impl Hectokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 10000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -10252,7 +10252,7 @@ impl Hectokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100000.0 - 273150.0`.
     #[inline]
@@ -10260,7 +10260,7 @@ impl Hectokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 100000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -10268,7 +10268,7 @@ impl Hectokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000000.0 - 273150000.0`.
     #[inline]
@@ -10276,7 +10276,7 @@ impl Hectokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 100000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -10284,7 +10284,7 @@ impl Hectokelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000000.0 - 273150000000.0`.
     #[inline]
@@ -10292,7 +10292,7 @@ impl Hectokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -10300,7 +10300,7 @@ impl Hectokelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -10308,7 +10308,7 @@ impl Hectokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -10316,7 +10316,7 @@ impl Hectokelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e17 - 2.7315e17`.
     #[inline]
@@ -10324,7 +10324,7 @@ impl Hectokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e17 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -10332,7 +10332,7 @@ impl Hectokelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e20 - 2.7315e20`.
     #[inline]
@@ -11153,7 +11153,7 @@ impl Decakelvin {
 }
 /// Non-consuming scalers.
 impl Decakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -11161,7 +11161,7 @@ impl Decakelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e17)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e17 - 2.7315e-16`.
     #[inline]
@@ -11169,7 +11169,7 @@ impl Decakelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e17 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -11177,7 +11177,7 @@ impl Decakelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -11185,7 +11185,7 @@ impl Decakelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 100000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11193,7 +11193,7 @@ impl Decakelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000.0 - 2.7315e-10`.
     #[inline]
@@ -11201,7 +11201,7 @@ impl Decakelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11209,7 +11209,7 @@ impl Decakelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000.0 - 2.7315e-7`.
     #[inline]
@@ -11217,7 +11217,7 @@ impl Decakelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -11225,7 +11225,7 @@ impl Decakelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000.0 - 0.00027315`.
     #[inline]
@@ -11233,7 +11233,7 @@ impl Decakelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 100000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -11241,7 +11241,7 @@ impl Decakelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 100.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100.0 - 0.27315`.
     #[inline]
@@ -11249,7 +11249,7 @@ impl Decakelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 100.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -11257,7 +11257,7 @@ impl Decakelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 10.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10.0 - 2.7315`.
     #[inline]
@@ -11265,7 +11265,7 @@ impl Decakelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 10.0 - 2.7315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self - 27.315`.
     #[inline]
@@ -11289,7 +11289,7 @@ impl Decakelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 10.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 18.0 - 459.67`.
     #[inline]
@@ -11297,7 +11297,7 @@ impl Decakelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 18.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -11305,7 +11305,7 @@ impl Decakelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 100.0 - 2731.5`.
     #[inline]
@@ -11313,7 +11313,7 @@ impl Decakelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 100.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11321,7 +11321,7 @@ impl Decakelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1000.0 - 27315.0`.
     #[inline]
@@ -11329,7 +11329,7 @@ impl Decakelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -11337,7 +11337,7 @@ impl Decakelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10000.0 - 273150.0`.
     #[inline]
@@ -11345,7 +11345,7 @@ impl Decakelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 10000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -11353,7 +11353,7 @@ impl Decakelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000000.0 - 273150000.0`.
     #[inline]
@@ -11361,7 +11361,7 @@ impl Decakelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 10000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -11369,7 +11369,7 @@ impl Decakelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000000.0 - 273150000000.0`.
     #[inline]
@@ -11377,7 +11377,7 @@ impl Decakelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -11385,7 +11385,7 @@ impl Decakelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -11393,7 +11393,7 @@ impl Decakelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -11401,7 +11401,7 @@ impl Decakelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e16 - 2.7315e17`.
     #[inline]
@@ -11409,7 +11409,7 @@ impl Decakelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e16 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -11417,7 +11417,7 @@ impl Decakelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e19)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e19 - 2.7315e20`.
     #[inline]
@@ -11428,7 +11428,7 @@ impl Decakelvin {
 }
 /// Consuming scalers.
 impl Decakelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -11436,7 +11436,7 @@ impl Decakelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e17)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e17 - 2.7315e-16`.
     #[inline]
@@ -11444,7 +11444,7 @@ impl Decakelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e17 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -11452,7 +11452,7 @@ impl Decakelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2.7315e-13`.
     #[inline]
@@ -11460,7 +11460,7 @@ impl Decakelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 100000000000000.0 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11468,7 +11468,7 @@ impl Decakelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000.0 - 2.7315e-10`.
     #[inline]
@@ -11476,7 +11476,7 @@ impl Decakelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000.0 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11484,7 +11484,7 @@ impl Decakelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000.0 - 2.7315e-7`.
     #[inline]
@@ -11492,7 +11492,7 @@ impl Decakelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -11500,7 +11500,7 @@ impl Decakelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000.0 - 0.00027315`.
     #[inline]
@@ -11508,7 +11508,7 @@ impl Decakelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 100000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -11516,7 +11516,7 @@ impl Decakelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 100.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100.0 - 0.27315`.
     #[inline]
@@ -11524,7 +11524,7 @@ impl Decakelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 100.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -11532,7 +11532,7 @@ impl Decakelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 10.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10.0 - 2.7315`.
     #[inline]
@@ -11540,7 +11540,7 @@ impl Decakelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 10.0 - 2.7315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self - 27.315`.
     #[inline]
@@ -11564,7 +11564,7 @@ impl Decakelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 10.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 18.0 - 459.67`.
     #[inline]
@@ -11572,7 +11572,7 @@ impl Decakelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 18.0 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -11580,7 +11580,7 @@ impl Decakelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 100.0 - 2731.5`.
     #[inline]
@@ -11588,7 +11588,7 @@ impl Decakelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 100.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11596,7 +11596,7 @@ impl Decakelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1000.0 - 27315.0`.
     #[inline]
@@ -11604,7 +11604,7 @@ impl Decakelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -11612,7 +11612,7 @@ impl Decakelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10000.0 - 273150.0`.
     #[inline]
@@ -11620,7 +11620,7 @@ impl Decakelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 10000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -11628,7 +11628,7 @@ impl Decakelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000000.0 - 273150000.0`.
     #[inline]
@@ -11636,7 +11636,7 @@ impl Decakelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 10000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -11644,7 +11644,7 @@ impl Decakelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000000.0 - 273150000000.0`.
     #[inline]
@@ -11652,7 +11652,7 @@ impl Decakelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -11660,7 +11660,7 @@ impl Decakelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000000.0 - 273150000000000.0`.
     #[inline]
@@ -11668,7 +11668,7 @@ impl Decakelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -11676,7 +11676,7 @@ impl Decakelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e16 - 2.7315e17`.
     #[inline]
@@ -11684,7 +11684,7 @@ impl Decakelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e16 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -11692,7 +11692,7 @@ impl Decakelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e19)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e19 - 2.7315e20`.
     #[inline]
@@ -12513,7 +12513,7 @@ impl Decikelvin {
 }
 /// Non-consuming scalers.
 impl Decikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -12521,7 +12521,7 @@ impl Decikelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e19)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 2731.5) / 1e19`.
     #[inline]
@@ -12529,7 +12529,7 @@ impl Decikelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius((self.0 - 2731.5) / 1e19)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -12537,7 +12537,7 @@ impl Decikelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 2731.5) / 1e16`.
     #[inline]
@@ -12545,7 +12545,7 @@ impl Decikelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius((self.0 - 2731.5) / 1e16)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12553,7 +12553,7 @@ impl Decikelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000000000.0`.
     #[inline]
@@ -12561,7 +12561,7 @@ impl Decikelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius((self.0 - 2731.5) / 10000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12569,7 +12569,7 @@ impl Decikelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000000.0`.
     #[inline]
@@ -12577,7 +12577,7 @@ impl Decikelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius((self.0 - 2731.5) / 10000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -12585,7 +12585,7 @@ impl Decikelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000.0`.
     #[inline]
@@ -12593,7 +12593,7 @@ impl Decikelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius((self.0 - 2731.5) / 10000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -12601,7 +12601,7 @@ impl Decikelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 2731.5) / 10000.0`.
     #[inline]
@@ -12609,7 +12609,7 @@ impl Decikelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius((self.0 - 2731.5) / 10000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12617,7 +12617,7 @@ impl Decikelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 2731.5) / 1000.0`.
     #[inline]
@@ -12625,7 +12625,7 @@ impl Decikelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius((self.0 - 2731.5) / 1000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -12633,7 +12633,7 @@ impl Decikelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 2731.5) / 100.0`.
     #[inline]
@@ -12657,7 +12657,7 @@ impl Decikelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius((self.0 - 2731.5) / 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.18 - 459.67`.
     #[inline]
@@ -12665,7 +12665,7 @@ impl Decikelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.18 - 459.67)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self - 2731.5`.
     #[inline]
@@ -12673,7 +12673,7 @@ impl Decikelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -12681,7 +12681,7 @@ impl Decikelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 2731.5) * 10.0`.
     #[inline]
@@ -12689,7 +12689,7 @@ impl Decikelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius((self.0 - 2731.5) * 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -12697,7 +12697,7 @@ impl Decikelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 2731.5) * 100.0`.
     #[inline]
@@ -12705,7 +12705,7 @@ impl Decikelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius((self.0 - 2731.5) * 100.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -12713,7 +12713,7 @@ impl Decikelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 2731.5) * 100000.0`.
     #[inline]
@@ -12721,7 +12721,7 @@ impl Decikelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius((self.0 - 2731.5) * 100000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -12729,7 +12729,7 @@ impl Decikelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000.0`.
     #[inline]
@@ -12737,7 +12737,7 @@ impl Decikelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius((self.0 - 2731.5) * 100000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -12745,7 +12745,7 @@ impl Decikelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000000.0`.
     #[inline]
@@ -12753,7 +12753,7 @@ impl Decikelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius((self.0 - 2731.5) * 100000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -12761,7 +12761,7 @@ impl Decikelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000000000.0`.
     #[inline]
@@ -12769,7 +12769,7 @@ impl Decikelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius((self.0 - 2731.5) * 100000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -12777,7 +12777,7 @@ impl Decikelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 2731.5) * 1e17`.
     #[inline]
@@ -12788,7 +12788,7 @@ impl Decikelvin {
 }
 /// Consuming scalers.
 impl Decikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -12796,7 +12796,7 @@ impl Decikelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e19)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 2731.5) / 1e19`.
     #[inline]
@@ -12804,7 +12804,7 @@ impl Decikelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius((self.0 - 2731.5) / 1e19)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -12812,7 +12812,7 @@ impl Decikelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 2731.5) / 1e16`.
     #[inline]
@@ -12820,7 +12820,7 @@ impl Decikelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius((self.0 - 2731.5) / 1e16)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12828,7 +12828,7 @@ impl Decikelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000000000.0`.
     #[inline]
@@ -12836,7 +12836,7 @@ impl Decikelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius((self.0 - 2731.5) / 10000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12844,7 +12844,7 @@ impl Decikelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000000.0`.
     #[inline]
@@ -12852,7 +12852,7 @@ impl Decikelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius((self.0 - 2731.5) / 10000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -12860,7 +12860,7 @@ impl Decikelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 2731.5) / 10000000.0`.
     #[inline]
@@ -12868,7 +12868,7 @@ impl Decikelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius((self.0 - 2731.5) / 10000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -12876,7 +12876,7 @@ impl Decikelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 2731.5) / 10000.0`.
     #[inline]
@@ -12884,7 +12884,7 @@ impl Decikelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius((self.0 - 2731.5) / 10000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12892,7 +12892,7 @@ impl Decikelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 2731.5) / 1000.0`.
     #[inline]
@@ -12900,7 +12900,7 @@ impl Decikelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius((self.0 - 2731.5) / 1000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -12908,7 +12908,7 @@ impl Decikelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 2731.5) / 100.0`.
     #[inline]
@@ -12932,7 +12932,7 @@ impl Decikelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius((self.0 - 2731.5) / 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.18 - 459.67`.
     #[inline]
@@ -12940,7 +12940,7 @@ impl Decikelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.18 - 459.67)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self - 2731.5`.
     #[inline]
@@ -12948,7 +12948,7 @@ impl Decikelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -12956,7 +12956,7 @@ impl Decikelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 2731.5) * 10.0`.
     #[inline]
@@ -12964,7 +12964,7 @@ impl Decikelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius((self.0 - 2731.5) * 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -12972,7 +12972,7 @@ impl Decikelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 100.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 2731.5) * 100.0`.
     #[inline]
@@ -12980,7 +12980,7 @@ impl Decikelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius((self.0 - 2731.5) * 100.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -12988,7 +12988,7 @@ impl Decikelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 100000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 2731.5) * 100000.0`.
     #[inline]
@@ -12996,7 +12996,7 @@ impl Decikelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius((self.0 - 2731.5) * 100000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -13004,7 +13004,7 @@ impl Decikelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000.0`.
     #[inline]
@@ -13012,7 +13012,7 @@ impl Decikelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius((self.0 - 2731.5) * 100000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -13020,7 +13020,7 @@ impl Decikelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000000.0`.
     #[inline]
@@ -13028,7 +13028,7 @@ impl Decikelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius((self.0 - 2731.5) * 100000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -13036,7 +13036,7 @@ impl Decikelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 2731.5) * 100000000000000.0`.
     #[inline]
@@ -13044,7 +13044,7 @@ impl Decikelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius((self.0 - 2731.5) * 100000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -13052,7 +13052,7 @@ impl Decikelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 2731.5) * 1e17`.
     #[inline]
@@ -13873,7 +13873,7 @@ impl Centikelvin {
 }
 /// Non-consuming scalers.
 impl Centikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13881,7 +13881,7 @@ impl Centikelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e20)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 27315.0) / 1e20`.
     #[inline]
@@ -13889,7 +13889,7 @@ impl Centikelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius((self.0 - 27315.0) / 1e20)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13897,7 +13897,7 @@ impl Centikelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e17)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 27315.0) / 1e17`.
     #[inline]
@@ -13905,7 +13905,7 @@ impl Centikelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius((self.0 - 27315.0) / 1e17)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13913,7 +13913,7 @@ impl Centikelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000000000.0`.
     #[inline]
@@ -13921,7 +13921,7 @@ impl Centikelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius((self.0 - 27315.0) / 100000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -13929,7 +13929,7 @@ impl Centikelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000000.0`.
     #[inline]
@@ -13937,7 +13937,7 @@ impl Centikelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius((self.0 - 27315.0) / 100000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -13945,7 +13945,7 @@ impl Centikelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000.0`.
     #[inline]
@@ -13953,7 +13953,7 @@ impl Centikelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius((self.0 - 27315.0) / 100000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -13961,7 +13961,7 @@ impl Centikelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 27315.0) / 100000.0`.
     #[inline]
@@ -13969,7 +13969,7 @@ impl Centikelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius((self.0 - 27315.0) / 100000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -13977,7 +13977,7 @@ impl Centikelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 27315.0) / 10000.0`.
     #[inline]
@@ -13985,7 +13985,7 @@ impl Centikelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius((self.0 - 27315.0) / 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13993,7 +13993,7 @@ impl Centikelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 27315.0) / 1000.0`.
     #[inline]
@@ -14017,7 +14017,7 @@ impl Centikelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius((self.0 - 27315.0) / 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.018 - 459.67`.
     #[inline]
@@ -14025,7 +14025,7 @@ impl Centikelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.018 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -14033,7 +14033,7 @@ impl Centikelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 27315.0) / 10.0`.
     #[inline]
@@ -14041,7 +14041,7 @@ impl Centikelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius((self.0 - 27315.0) / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self - 27315.0`.
     #[inline]
@@ -14049,7 +14049,7 @@ impl Centikelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -14057,7 +14057,7 @@ impl Centikelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 27315.0) * 10.0`.
     #[inline]
@@ -14065,7 +14065,7 @@ impl Centikelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius((self.0 - 27315.0) * 10.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -14073,7 +14073,7 @@ impl Centikelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 27315.0) * 10000.0`.
     #[inline]
@@ -14081,7 +14081,7 @@ impl Centikelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius((self.0 - 27315.0) * 10000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -14089,7 +14089,7 @@ impl Centikelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000.0`.
     #[inline]
@@ -14097,7 +14097,7 @@ impl Centikelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius((self.0 - 27315.0) * 10000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -14105,7 +14105,7 @@ impl Centikelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000000.0`.
     #[inline]
@@ -14113,7 +14113,7 @@ impl Centikelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius((self.0 - 27315.0) * 10000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -14121,7 +14121,7 @@ impl Centikelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000000000.0`.
     #[inline]
@@ -14129,7 +14129,7 @@ impl Centikelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius((self.0 - 27315.0) * 10000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -14137,7 +14137,7 @@ impl Centikelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 27315.0) * 1e16`.
     #[inline]
@@ -14148,7 +14148,7 @@ impl Centikelvin {
 }
 /// Consuming scalers.
 impl Centikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -14156,7 +14156,7 @@ impl Centikelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e20)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 27315.0) / 1e20`.
     #[inline]
@@ -14164,7 +14164,7 @@ impl Centikelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius((self.0 - 27315.0) / 1e20)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -14172,7 +14172,7 @@ impl Centikelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e17)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 27315.0) / 1e17`.
     #[inline]
@@ -14180,7 +14180,7 @@ impl Centikelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius((self.0 - 27315.0) / 1e17)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -14188,7 +14188,7 @@ impl Centikelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000000000.0`.
     #[inline]
@@ -14196,7 +14196,7 @@ impl Centikelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius((self.0 - 27315.0) / 100000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -14204,7 +14204,7 @@ impl Centikelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000000.0`.
     #[inline]
@@ -14212,7 +14212,7 @@ impl Centikelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius((self.0 - 27315.0) / 100000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -14220,7 +14220,7 @@ impl Centikelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 27315.0) / 100000000.0`.
     #[inline]
@@ -14228,7 +14228,7 @@ impl Centikelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius((self.0 - 27315.0) / 100000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -14236,7 +14236,7 @@ impl Centikelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 27315.0) / 100000.0`.
     #[inline]
@@ -14244,7 +14244,7 @@ impl Centikelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius((self.0 - 27315.0) / 100000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -14252,7 +14252,7 @@ impl Centikelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 27315.0) / 10000.0`.
     #[inline]
@@ -14260,7 +14260,7 @@ impl Centikelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius((self.0 - 27315.0) / 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -14268,7 +14268,7 @@ impl Centikelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 27315.0) / 1000.0`.
     #[inline]
@@ -14292,7 +14292,7 @@ impl Centikelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius((self.0 - 27315.0) / 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.018 - 459.67`.
     #[inline]
@@ -14300,7 +14300,7 @@ impl Centikelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.018 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -14308,7 +14308,7 @@ impl Centikelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 27315.0) / 10.0`.
     #[inline]
@@ -14316,7 +14316,7 @@ impl Centikelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius((self.0 - 27315.0) / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self - 27315.0`.
     #[inline]
@@ -14324,7 +14324,7 @@ impl Centikelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -14332,7 +14332,7 @@ impl Centikelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 27315.0) * 10.0`.
     #[inline]
@@ -14340,7 +14340,7 @@ impl Centikelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius((self.0 - 27315.0) * 10.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -14348,7 +14348,7 @@ impl Centikelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 10000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 27315.0) * 10000.0`.
     #[inline]
@@ -14356,7 +14356,7 @@ impl Centikelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius((self.0 - 27315.0) * 10000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -14364,7 +14364,7 @@ impl Centikelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000.0`.
     #[inline]
@@ -14372,7 +14372,7 @@ impl Centikelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius((self.0 - 27315.0) * 10000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -14380,7 +14380,7 @@ impl Centikelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000000.0`.
     #[inline]
@@ -14388,7 +14388,7 @@ impl Centikelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius((self.0 - 27315.0) * 10000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -14396,7 +14396,7 @@ impl Centikelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 27315.0) * 10000000000000.0`.
     #[inline]
@@ -14404,7 +14404,7 @@ impl Centikelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius((self.0 - 27315.0) * 10000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -14412,7 +14412,7 @@ impl Centikelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e16)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 27315.0) * 1e16`.
     #[inline]
@@ -15233,7 +15233,7 @@ impl Millikelvin {
 }
 /// Non-consuming scalers.
 impl Millikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -15241,7 +15241,7 @@ impl Millikelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 273150.0) / 1e21`.
     #[inline]
@@ -15249,7 +15249,7 @@ impl Millikelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius((self.0 - 273150.0) / 1e21)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -15257,7 +15257,7 @@ impl Millikelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 273150.0) / 1e18`.
     #[inline]
@@ -15265,7 +15265,7 @@ impl Millikelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius((self.0 - 273150.0) / 1e18)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -15273,7 +15273,7 @@ impl Millikelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000000000.0`.
     #[inline]
@@ -15281,7 +15281,7 @@ impl Millikelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius((self.0 - 273150.0) / 1000000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -15289,7 +15289,7 @@ impl Millikelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000000.0`.
     #[inline]
@@ -15297,7 +15297,7 @@ impl Millikelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius((self.0 - 273150.0) / 1000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -15305,7 +15305,7 @@ impl Millikelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000.0`.
     #[inline]
@@ -15313,7 +15313,7 @@ impl Millikelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius((self.0 - 273150.0) / 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -15321,7 +15321,7 @@ impl Millikelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000.0`.
     #[inline]
@@ -15329,7 +15329,7 @@ impl Millikelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius((self.0 - 273150.0) / 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -15337,7 +15337,7 @@ impl Millikelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 273150.0) / 100000.0`.
     #[inline]
@@ -15345,7 +15345,7 @@ impl Millikelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius((self.0 - 273150.0) / 100000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -15353,7 +15353,7 @@ impl Millikelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 273150.0) / 10000.0`.
     #[inline]
@@ -15377,7 +15377,7 @@ impl Millikelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius((self.0 - 273150.0) / 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.0018 - 459.67`.
     #[inline]
@@ -15385,7 +15385,7 @@ impl Millikelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.0018 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -15393,7 +15393,7 @@ impl Millikelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 273150.0) / 100.0`.
     #[inline]
@@ -15401,7 +15401,7 @@ impl Millikelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius((self.0 - 273150.0) / 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -15409,7 +15409,7 @@ impl Millikelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 273150.0) / 10.0`.
     #[inline]
@@ -15417,7 +15417,7 @@ impl Millikelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius((self.0 - 273150.0) / 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self - 273150.0`.
     #[inline]
@@ -15425,7 +15425,7 @@ impl Millikelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -15433,7 +15433,7 @@ impl Millikelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 273150.0) * 1000.0`.
     #[inline]
@@ -15441,7 +15441,7 @@ impl Millikelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius((self.0 - 273150.0) * 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -15449,7 +15449,7 @@ impl Millikelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000.0`.
     #[inline]
@@ -15457,7 +15457,7 @@ impl Millikelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius((self.0 - 273150.0) * 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -15465,7 +15465,7 @@ impl Millikelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000.0`.
     #[inline]
@@ -15473,7 +15473,7 @@ impl Millikelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius((self.0 - 273150.0) * 1000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -15481,7 +15481,7 @@ impl Millikelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000000.0`.
     #[inline]
@@ -15489,7 +15489,7 @@ impl Millikelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius((self.0 - 273150.0) * 1000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -15497,7 +15497,7 @@ impl Millikelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000000000.0`.
     #[inline]
@@ -15508,7 +15508,7 @@ impl Millikelvin {
 }
 /// Consuming scalers.
 impl Millikelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -15516,7 +15516,7 @@ impl Millikelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 273150.0) / 1e21`.
     #[inline]
@@ -15524,7 +15524,7 @@ impl Millikelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius((self.0 - 273150.0) / 1e21)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -15532,7 +15532,7 @@ impl Millikelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 273150.0) / 1e18`.
     #[inline]
@@ -15540,7 +15540,7 @@ impl Millikelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius((self.0 - 273150.0) / 1e18)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -15548,7 +15548,7 @@ impl Millikelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000000000.0`.
     #[inline]
@@ -15556,7 +15556,7 @@ impl Millikelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius((self.0 - 273150.0) / 1000000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -15564,7 +15564,7 @@ impl Millikelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000000.0`.
     #[inline]
@@ -15572,7 +15572,7 @@ impl Millikelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius((self.0 - 273150.0) / 1000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -15580,7 +15580,7 @@ impl Millikelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000000.0`.
     #[inline]
@@ -15588,7 +15588,7 @@ impl Millikelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius((self.0 - 273150.0) / 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -15596,7 +15596,7 @@ impl Millikelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 273150.0) / 1000000.0`.
     #[inline]
@@ -15604,7 +15604,7 @@ impl Millikelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius((self.0 - 273150.0) / 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -15612,7 +15612,7 @@ impl Millikelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 273150.0) / 100000.0`.
     #[inline]
@@ -15620,7 +15620,7 @@ impl Millikelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius((self.0 - 273150.0) / 100000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -15628,7 +15628,7 @@ impl Millikelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 273150.0) / 10000.0`.
     #[inline]
@@ -15652,7 +15652,7 @@ impl Millikelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius((self.0 - 273150.0) / 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.0018 - 459.67`.
     #[inline]
@@ -15660,7 +15660,7 @@ impl Millikelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.0018 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -15668,7 +15668,7 @@ impl Millikelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 273150.0) / 100.0`.
     #[inline]
@@ -15676,7 +15676,7 @@ impl Millikelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius((self.0 - 273150.0) / 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -15684,7 +15684,7 @@ impl Millikelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 273150.0) / 10.0`.
     #[inline]
@@ -15692,7 +15692,7 @@ impl Millikelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius((self.0 - 273150.0) / 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self - 273150.0`.
     #[inline]
@@ -15700,7 +15700,7 @@ impl Millikelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -15708,7 +15708,7 @@ impl Millikelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 273150.0) * 1000.0`.
     #[inline]
@@ -15716,7 +15716,7 @@ impl Millikelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius((self.0 - 273150.0) * 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -15724,7 +15724,7 @@ impl Millikelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000.0`.
     #[inline]
@@ -15732,7 +15732,7 @@ impl Millikelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius((self.0 - 273150.0) * 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -15740,7 +15740,7 @@ impl Millikelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000.0`.
     #[inline]
@@ -15748,7 +15748,7 @@ impl Millikelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius((self.0 - 273150.0) * 1000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -15756,7 +15756,7 @@ impl Millikelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000000.0`.
     #[inline]
@@ -15764,7 +15764,7 @@ impl Millikelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius((self.0 - 273150.0) * 1000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -15772,7 +15772,7 @@ impl Millikelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 273150.0) * 1000000000000000.0`.
     #[inline]
@@ -16593,7 +16593,7 @@ impl Microkelvin {
 }
 /// Non-consuming scalers.
 impl Microkelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -16601,7 +16601,7 @@ impl Microkelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-16`.
     #[inline]
@@ -16609,7 +16609,7 @@ impl Microkelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e24 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -16617,7 +16617,7 @@ impl Microkelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-13`.
     #[inline]
@@ -16625,7 +16625,7 @@ impl Microkelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e21 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -16633,7 +16633,7 @@ impl Microkelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-10`.
     #[inline]
@@ -16641,7 +16641,7 @@ impl Microkelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e18 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -16649,7 +16649,7 @@ impl Microkelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-7`.
     #[inline]
@@ -16657,7 +16657,7 @@ impl Microkelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -16665,7 +16665,7 @@ impl Microkelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000.0 - 0.00027315`.
     #[inline]
@@ -16673,7 +16673,7 @@ impl Microkelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -16681,7 +16681,7 @@ impl Microkelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000.0 - 0.27315`.
     #[inline]
@@ -16689,7 +16689,7 @@ impl Microkelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -16697,7 +16697,7 @@ impl Microkelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000.0 - 2.7315`.
     #[inline]
@@ -16705,7 +16705,7 @@ impl Microkelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -16713,7 +16713,7 @@ impl Microkelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000.0 - 27.315`.
     #[inline]
@@ -16737,7 +16737,7 @@ impl Microkelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-6 - 459.67`.
     #[inline]
@@ -16745,7 +16745,7 @@ impl Microkelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-6 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -16753,7 +16753,7 @@ impl Microkelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000.0 - 2731.5`.
     #[inline]
@@ -16761,7 +16761,7 @@ impl Microkelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -16769,7 +16769,7 @@ impl Microkelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000.0 - 27315.0`.
     #[inline]
@@ -16777,7 +16777,7 @@ impl Microkelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -16785,7 +16785,7 @@ impl Microkelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000.0 - 273150.0`.
     #[inline]
@@ -16793,7 +16793,7 @@ impl Microkelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000.0 - 273150.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self - 273150000.0`.
     #[inline]
@@ -16801,7 +16801,7 @@ impl Microkelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -16809,7 +16809,7 @@ impl Microkelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000.0 - 273150000000.0`.
     #[inline]
@@ -16817,7 +16817,7 @@ impl Microkelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -16825,7 +16825,7 @@ impl Microkelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000.0 - 273150000000000.0`.
     #[inline]
@@ -16833,7 +16833,7 @@ impl Microkelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -16841,7 +16841,7 @@ impl Microkelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e17`.
     #[inline]
@@ -16849,7 +16849,7 @@ impl Microkelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -16857,7 +16857,7 @@ impl Microkelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000.0 - 2.7315e20`.
     #[inline]
@@ -16868,7 +16868,7 @@ impl Microkelvin {
 }
 /// Consuming scalers.
 impl Microkelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -16876,7 +16876,7 @@ impl Microkelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-16`.
     #[inline]
@@ -16884,7 +16884,7 @@ impl Microkelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e24 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -16892,7 +16892,7 @@ impl Microkelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-13`.
     #[inline]
@@ -16900,7 +16900,7 @@ impl Microkelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e21 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -16908,7 +16908,7 @@ impl Microkelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-10`.
     #[inline]
@@ -16916,7 +16916,7 @@ impl Microkelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e18 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -16924,7 +16924,7 @@ impl Microkelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 2.7315e-7`.
     #[inline]
@@ -16932,7 +16932,7 @@ impl Microkelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000000.0 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -16940,7 +16940,7 @@ impl Microkelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000.0 - 0.00027315`.
     #[inline]
@@ -16948,7 +16948,7 @@ impl Microkelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -16956,7 +16956,7 @@ impl Microkelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000.0 - 0.27315`.
     #[inline]
@@ -16964,7 +16964,7 @@ impl Microkelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -16972,7 +16972,7 @@ impl Microkelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000.0 - 2.7315`.
     #[inline]
@@ -16980,7 +16980,7 @@ impl Microkelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -16988,7 +16988,7 @@ impl Microkelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000.0 - 27.315`.
     #[inline]
@@ -17012,7 +17012,7 @@ impl Microkelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-6 - 459.67`.
     #[inline]
@@ -17020,7 +17020,7 @@ impl Microkelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-6 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -17028,7 +17028,7 @@ impl Microkelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000.0 - 2731.5`.
     #[inline]
@@ -17036,7 +17036,7 @@ impl Microkelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -17044,7 +17044,7 @@ impl Microkelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000.0 - 27315.0`.
     #[inline]
@@ -17052,7 +17052,7 @@ impl Microkelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -17060,7 +17060,7 @@ impl Microkelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000.0 - 273150.0`.
     #[inline]
@@ -17068,7 +17068,7 @@ impl Microkelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000.0 - 273150.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self - 273150000.0`.
     #[inline]
@@ -17076,7 +17076,7 @@ impl Microkelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -17084,7 +17084,7 @@ impl Microkelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000.0 - 273150000000.0`.
     #[inline]
@@ -17092,7 +17092,7 @@ impl Microkelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -17100,7 +17100,7 @@ impl Microkelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000.0 - 273150000000000.0`.
     #[inline]
@@ -17108,7 +17108,7 @@ impl Microkelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -17116,7 +17116,7 @@ impl Microkelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e17`.
     #[inline]
@@ -17124,7 +17124,7 @@ impl Microkelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -17132,7 +17132,7 @@ impl Microkelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000.0 - 2.7315e20`.
     #[inline]
@@ -17953,7 +17953,7 @@ impl Nanokelvin {
 }
 /// Non-consuming scalers.
 impl Nanokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -17961,7 +17961,7 @@ impl Nanokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-16`.
     #[inline]
@@ -17969,7 +17969,7 @@ impl Nanokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e27 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -17977,7 +17977,7 @@ impl Nanokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-13`.
     #[inline]
@@ -17985,7 +17985,7 @@ impl Nanokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e24 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -17993,7 +17993,7 @@ impl Nanokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-10`.
     #[inline]
@@ -18001,7 +18001,7 @@ impl Nanokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e21 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -18009,7 +18009,7 @@ impl Nanokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-7`.
     #[inline]
@@ -18017,7 +18017,7 @@ impl Nanokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e18 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -18025,7 +18025,7 @@ impl Nanokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 0.00027315`.
     #[inline]
@@ -18033,7 +18033,7 @@ impl Nanokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -18041,7 +18041,7 @@ impl Nanokelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000.0 - 0.27315`.
     #[inline]
@@ -18049,7 +18049,7 @@ impl Nanokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -18057,7 +18057,7 @@ impl Nanokelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000.0 - 2.7315`.
     #[inline]
@@ -18065,7 +18065,7 @@ impl Nanokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -18073,7 +18073,7 @@ impl Nanokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000.0 - 27.315`.
     #[inline]
@@ -18097,7 +18097,7 @@ impl Nanokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-9 - 459.67`.
     #[inline]
@@ -18105,7 +18105,7 @@ impl Nanokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-9 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -18113,7 +18113,7 @@ impl Nanokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000.0 - 2731.5`.
     #[inline]
@@ -18121,7 +18121,7 @@ impl Nanokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -18129,7 +18129,7 @@ impl Nanokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000.0 - 27315.0`.
     #[inline]
@@ -18137,7 +18137,7 @@ impl Nanokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -18145,7 +18145,7 @@ impl Nanokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000.0 - 273150.0`.
     #[inline]
@@ -18153,7 +18153,7 @@ impl Nanokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -18161,7 +18161,7 @@ impl Nanokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000.0 - 273150000.0`.
     #[inline]
@@ -18169,7 +18169,7 @@ impl Nanokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000.0 - 273150000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self - 273150000000.0`.
     #[inline]
@@ -18177,7 +18177,7 @@ impl Nanokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -18185,7 +18185,7 @@ impl Nanokelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000.0 - 273150000000000.0`.
     #[inline]
@@ -18193,7 +18193,7 @@ impl Nanokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -18201,7 +18201,7 @@ impl Nanokelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e17`.
     #[inline]
@@ -18209,7 +18209,7 @@ impl Nanokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -18217,7 +18217,7 @@ impl Nanokelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e20`.
     #[inline]
@@ -18228,7 +18228,7 @@ impl Nanokelvin {
 }
 /// Consuming scalers.
 impl Nanokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -18236,7 +18236,7 @@ impl Nanokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-16`.
     #[inline]
@@ -18244,7 +18244,7 @@ impl Nanokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e27 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -18252,7 +18252,7 @@ impl Nanokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-13`.
     #[inline]
@@ -18260,7 +18260,7 @@ impl Nanokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e24 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -18268,7 +18268,7 @@ impl Nanokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-10`.
     #[inline]
@@ -18276,7 +18276,7 @@ impl Nanokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e21 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -18284,7 +18284,7 @@ impl Nanokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e18 - 2.7315e-7`.
     #[inline]
@@ -18292,7 +18292,7 @@ impl Nanokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e18 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -18300,7 +18300,7 @@ impl Nanokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 0.00027315`.
     #[inline]
@@ -18308,7 +18308,7 @@ impl Nanokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000000.0 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -18316,7 +18316,7 @@ impl Nanokelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000.0 - 0.27315`.
     #[inline]
@@ -18324,7 +18324,7 @@ impl Nanokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -18332,7 +18332,7 @@ impl Nanokelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000.0 - 2.7315`.
     #[inline]
@@ -18340,7 +18340,7 @@ impl Nanokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -18348,7 +18348,7 @@ impl Nanokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000.0 - 27.315`.
     #[inline]
@@ -18372,7 +18372,7 @@ impl Nanokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-9 - 459.67`.
     #[inline]
@@ -18380,7 +18380,7 @@ impl Nanokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-9 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -18388,7 +18388,7 @@ impl Nanokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000.0 - 2731.5`.
     #[inline]
@@ -18396,7 +18396,7 @@ impl Nanokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -18404,7 +18404,7 @@ impl Nanokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000.0 - 27315.0`.
     #[inline]
@@ -18412,7 +18412,7 @@ impl Nanokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -18420,7 +18420,7 @@ impl Nanokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000.0 - 273150.0`.
     #[inline]
@@ -18428,7 +18428,7 @@ impl Nanokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -18436,7 +18436,7 @@ impl Nanokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000.0 - 273150000.0`.
     #[inline]
@@ -18444,7 +18444,7 @@ impl Nanokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000.0 - 273150000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self - 273150000000.0`.
     #[inline]
@@ -18452,7 +18452,7 @@ impl Nanokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -18460,7 +18460,7 @@ impl Nanokelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000.0 - 273150000000000.0`.
     #[inline]
@@ -18468,7 +18468,7 @@ impl Nanokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -18476,7 +18476,7 @@ impl Nanokelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e17`.
     #[inline]
@@ -18484,7 +18484,7 @@ impl Nanokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -18492,7 +18492,7 @@ impl Nanokelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000.0 - 2.7315e20`.
     #[inline]
@@ -19313,7 +19313,7 @@ impl Picokelvin {
 }
 /// Non-consuming scalers.
 impl Picokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -19321,7 +19321,7 @@ impl Picokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-16`.
     #[inline]
@@ -19329,7 +19329,7 @@ impl Picokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e30 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -19337,7 +19337,7 @@ impl Picokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-13`.
     #[inline]
@@ -19345,7 +19345,7 @@ impl Picokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e27 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -19353,7 +19353,7 @@ impl Picokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-10`.
     #[inline]
@@ -19361,7 +19361,7 @@ impl Picokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e24 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -19369,7 +19369,7 @@ impl Picokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-7`.
     #[inline]
@@ -19377,7 +19377,7 @@ impl Picokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e21 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -19385,7 +19385,7 @@ impl Picokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e18 - 0.00027315`.
     #[inline]
@@ -19393,7 +19393,7 @@ impl Picokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e18 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -19401,7 +19401,7 @@ impl Picokelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 0.27315`.
     #[inline]
@@ -19409,7 +19409,7 @@ impl Picokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -19417,7 +19417,7 @@ impl Picokelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2.7315`.
     #[inline]
@@ -19425,7 +19425,7 @@ impl Picokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -19433,7 +19433,7 @@ impl Picokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000000.0 - 27.315`.
     #[inline]
@@ -19457,7 +19457,7 @@ impl Picokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-12 - 459.67`.
     #[inline]
@@ -19465,7 +19465,7 @@ impl Picokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-12 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -19473,7 +19473,7 @@ impl Picokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000.0 - 2731.5`.
     #[inline]
@@ -19481,7 +19481,7 @@ impl Picokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -19489,7 +19489,7 @@ impl Picokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000.0 - 27315.0`.
     #[inline]
@@ -19497,7 +19497,7 @@ impl Picokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -19505,7 +19505,7 @@ impl Picokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150.0`.
     #[inline]
@@ -19513,7 +19513,7 @@ impl Picokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -19521,7 +19521,7 @@ impl Picokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000.0`.
     #[inline]
@@ -19529,7 +19529,7 @@ impl Picokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -19537,7 +19537,7 @@ impl Picokelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000.0 - 273150000000.0`.
     #[inline]
@@ -19545,7 +19545,7 @@ impl Picokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000.0 - 273150000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self - 273150000000000.0`.
     #[inline]
@@ -19553,7 +19553,7 @@ impl Picokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -19561,7 +19561,7 @@ impl Picokelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e17`.
     #[inline]
@@ -19569,7 +19569,7 @@ impl Picokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -19577,7 +19577,7 @@ impl Picokelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e20`.
     #[inline]
@@ -19588,7 +19588,7 @@ impl Picokelvin {
 }
 /// Consuming scalers.
 impl Picokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -19596,7 +19596,7 @@ impl Picokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-16`.
     #[inline]
@@ -19604,7 +19604,7 @@ impl Picokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e30 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -19612,7 +19612,7 @@ impl Picokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-13`.
     #[inline]
@@ -19620,7 +19620,7 @@ impl Picokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e27 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -19628,7 +19628,7 @@ impl Picokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-10`.
     #[inline]
@@ -19636,7 +19636,7 @@ impl Picokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e24 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -19644,7 +19644,7 @@ impl Picokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e21 - 2.7315e-7`.
     #[inline]
@@ -19652,7 +19652,7 @@ impl Picokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e21 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -19660,7 +19660,7 @@ impl Picokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e18)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e18 - 0.00027315`.
     #[inline]
@@ -19668,7 +19668,7 @@ impl Picokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e18 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -19676,7 +19676,7 @@ impl Picokelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 0.27315`.
     #[inline]
@@ -19684,7 +19684,7 @@ impl Picokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000000.0 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -19692,7 +19692,7 @@ impl Picokelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2.7315`.
     #[inline]
@@ -19700,7 +19700,7 @@ impl Picokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000000.0 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -19708,7 +19708,7 @@ impl Picokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000000.0 - 27.315`.
     #[inline]
@@ -19732,7 +19732,7 @@ impl Picokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-12 - 459.67`.
     #[inline]
@@ -19740,7 +19740,7 @@ impl Picokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-12 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -19748,7 +19748,7 @@ impl Picokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000.0 - 2731.5`.
     #[inline]
@@ -19756,7 +19756,7 @@ impl Picokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -19764,7 +19764,7 @@ impl Picokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000.0 - 27315.0`.
     #[inline]
@@ -19772,7 +19772,7 @@ impl Picokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -19780,7 +19780,7 @@ impl Picokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150.0`.
     #[inline]
@@ -19788,7 +19788,7 @@ impl Picokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -19796,7 +19796,7 @@ impl Picokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000.0`.
     #[inline]
@@ -19804,7 +19804,7 @@ impl Picokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -19812,7 +19812,7 @@ impl Picokelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000.0 - 273150000000.0`.
     #[inline]
@@ -19820,7 +19820,7 @@ impl Picokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000.0 - 273150000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self - 273150000000000.0`.
     #[inline]
@@ -19828,7 +19828,7 @@ impl Picokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -19836,7 +19836,7 @@ impl Picokelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e17`.
     #[inline]
@@ -19844,7 +19844,7 @@ impl Picokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -19852,7 +19852,7 @@ impl Picokelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000.0 - 2.7315e20`.
     #[inline]
@@ -20673,7 +20673,7 @@ impl Femtokelvin {
 }
 /// Non-consuming scalers.
 impl Femtokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -20681,7 +20681,7 @@ impl Femtokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e33)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e33 - 2.7315e-16`.
     #[inline]
@@ -20689,7 +20689,7 @@ impl Femtokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e33 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -20697,7 +20697,7 @@ impl Femtokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-13`.
     #[inline]
@@ -20705,7 +20705,7 @@ impl Femtokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e30 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -20713,7 +20713,7 @@ impl Femtokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-10`.
     #[inline]
@@ -20721,7 +20721,7 @@ impl Femtokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e27 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -20729,7 +20729,7 @@ impl Femtokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-7`.
     #[inline]
@@ -20737,7 +20737,7 @@ impl Femtokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e24 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -20745,7 +20745,7 @@ impl Femtokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e21 - 0.00027315`.
     #[inline]
@@ -20753,7 +20753,7 @@ impl Femtokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e21 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -20761,7 +20761,7 @@ impl Femtokelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e18)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e18 - 0.27315`.
     #[inline]
@@ -20769,7 +20769,7 @@ impl Femtokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e18 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -20777,7 +20777,7 @@ impl Femtokelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e17)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e17 - 2.7315`.
     #[inline]
@@ -20785,7 +20785,7 @@ impl Femtokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e17 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -20793,7 +20793,7 @@ impl Femtokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e16 - 27.315`.
     #[inline]
@@ -20817,7 +20817,7 @@ impl Femtokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-15 - 459.67`.
     #[inline]
@@ -20825,7 +20825,7 @@ impl Femtokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-15 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -20833,7 +20833,7 @@ impl Femtokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2731.5`.
     #[inline]
@@ -20841,7 +20841,7 @@ impl Femtokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -20849,7 +20849,7 @@ impl Femtokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000000.0 - 27315.0`.
     #[inline]
@@ -20857,7 +20857,7 @@ impl Femtokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -20865,7 +20865,7 @@ impl Femtokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000.0 - 273150.0`.
     #[inline]
@@ -20873,7 +20873,7 @@ impl Femtokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -20881,7 +20881,7 @@ impl Femtokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150000.0`.
     #[inline]
@@ -20889,7 +20889,7 @@ impl Femtokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -20897,7 +20897,7 @@ impl Femtokelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000000.0`.
     #[inline]
@@ -20905,7 +20905,7 @@ impl Femtokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -20913,7 +20913,7 @@ impl Femtokelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000.0 - 273150000000000.0`.
     #[inline]
@@ -20921,7 +20921,7 @@ impl Femtokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 / 1000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self - 2.7315e17`.
     #[inline]
@@ -20929,7 +20929,7 @@ impl Femtokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -20937,7 +20937,7 @@ impl Femtokelvin {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e20`.
     #[inline]
@@ -20948,7 +20948,7 @@ impl Femtokelvin {
 }
 /// Consuming scalers.
 impl Femtokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -20956,7 +20956,7 @@ impl Femtokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e33)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e33 - 2.7315e-16`.
     #[inline]
@@ -20964,7 +20964,7 @@ impl Femtokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e33 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -20972,7 +20972,7 @@ impl Femtokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-13`.
     #[inline]
@@ -20980,7 +20980,7 @@ impl Femtokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e30 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -20988,7 +20988,7 @@ impl Femtokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-10`.
     #[inline]
@@ -20996,7 +20996,7 @@ impl Femtokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e27 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -21004,7 +21004,7 @@ impl Femtokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e24 - 2.7315e-7`.
     #[inline]
@@ -21012,7 +21012,7 @@ impl Femtokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e24 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -21020,7 +21020,7 @@ impl Femtokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e21)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e21 - 0.00027315`.
     #[inline]
@@ -21028,7 +21028,7 @@ impl Femtokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e21 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -21036,7 +21036,7 @@ impl Femtokelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e18)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e18 - 0.27315`.
     #[inline]
@@ -21044,7 +21044,7 @@ impl Femtokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e18 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -21052,7 +21052,7 @@ impl Femtokelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e17)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e17 - 2.7315`.
     #[inline]
@@ -21060,7 +21060,7 @@ impl Femtokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e17 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -21068,7 +21068,7 @@ impl Femtokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 1e16)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e16 - 27.315`.
     #[inline]
@@ -21092,7 +21092,7 @@ impl Femtokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000000000.0 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-15 - 459.67`.
     #[inline]
@@ -21100,7 +21100,7 @@ impl Femtokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-15 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -21108,7 +21108,7 @@ impl Femtokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000000.0 - 2731.5`.
     #[inline]
@@ -21116,7 +21116,7 @@ impl Femtokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000000.0 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -21124,7 +21124,7 @@ impl Femtokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000000.0 - 27315.0`.
     #[inline]
@@ -21132,7 +21132,7 @@ impl Femtokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000000.0 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -21140,7 +21140,7 @@ impl Femtokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000.0 - 273150.0`.
     #[inline]
@@ -21148,7 +21148,7 @@ impl Femtokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -21156,7 +21156,7 @@ impl Femtokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150000.0`.
     #[inline]
@@ -21164,7 +21164,7 @@ impl Femtokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -21172,7 +21172,7 @@ impl Femtokelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000000.0`.
     #[inline]
@@ -21180,7 +21180,7 @@ impl Femtokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -21188,7 +21188,7 @@ impl Femtokelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000.0 - 273150000000000.0`.
     #[inline]
@@ -21196,7 +21196,7 @@ impl Femtokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 / 1000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self - 2.7315e17`.
     #[inline]
@@ -21204,7 +21204,7 @@ impl Femtokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 - 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -21212,7 +21212,7 @@ impl Femtokelvin {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000.0 - 2.7315e20`.
     #[inline]
@@ -22033,7 +22033,7 @@ impl Attokelvin {
 }
 /// Non-consuming scalers.
 impl Attokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -22041,7 +22041,7 @@ impl Attokelvin {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e36)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e36 - 2.7315e-16`.
     #[inline]
@@ -22049,7 +22049,7 @@ impl Attokelvin {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e36 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -22057,7 +22057,7 @@ impl Attokelvin {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e33)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e33 - 2.7315e-13`.
     #[inline]
@@ -22065,7 +22065,7 @@ impl Attokelvin {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e33 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -22073,7 +22073,7 @@ impl Attokelvin {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-10`.
     #[inline]
@@ -22081,7 +22081,7 @@ impl Attokelvin {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e30 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -22089,7 +22089,7 @@ impl Attokelvin {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-7`.
     #[inline]
@@ -22097,7 +22097,7 @@ impl Attokelvin {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e27 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -22105,7 +22105,7 @@ impl Attokelvin {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e24 - 0.00027315`.
     #[inline]
@@ -22113,7 +22113,7 @@ impl Attokelvin {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e24 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -22121,7 +22121,7 @@ impl Attokelvin {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e21)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e21 - 0.27315`.
     #[inline]
@@ -22129,7 +22129,7 @@ impl Attokelvin {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e21 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -22137,7 +22137,7 @@ impl Attokelvin {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e20)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e20 - 2.7315`.
     #[inline]
@@ -22145,7 +22145,7 @@ impl Attokelvin {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e20 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -22153,7 +22153,7 @@ impl Attokelvin {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 1e19)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e19 - 27.315`.
     #[inline]
@@ -22177,7 +22177,7 @@ impl Attokelvin {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1e18 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-18 - 459.67`.
     #[inline]
@@ -22185,7 +22185,7 @@ impl Attokelvin {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-18 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -22193,7 +22193,7 @@ impl Attokelvin {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 1e17)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 1e17 - 2731.5`.
     #[inline]
@@ -22201,7 +22201,7 @@ impl Attokelvin {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 1e17 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -22209,7 +22209,7 @@ impl Attokelvin {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 1e16)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 1e16 - 27315.0`.
     #[inline]
@@ -22217,7 +22217,7 @@ impl Attokelvin {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 1e16 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -22225,7 +22225,7 @@ impl Attokelvin {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 273150.0`.
     #[inline]
@@ -22233,7 +22233,7 @@ impl Attokelvin {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -22241,7 +22241,7 @@ impl Attokelvin {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000000.0 - 273150000.0`.
     #[inline]
@@ -22249,7 +22249,7 @@ impl Attokelvin {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -22257,7 +22257,7 @@ impl Attokelvin {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150000000.0`.
     #[inline]
@@ -22265,7 +22265,7 @@ impl Attokelvin {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -22273,7 +22273,7 @@ impl Attokelvin {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000000000.0`.
     #[inline]
@@ -22281,7 +22281,7 @@ impl Attokelvin {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 / 1000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -22289,7 +22289,7 @@ impl Attokelvin {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e17`.
     #[inline]
@@ -22297,7 +22297,7 @@ impl Attokelvin {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 / 1000.0 - 2.7315e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self - 2.7315e20`.
     #[inline]
@@ -22308,7 +22308,7 @@ impl Attokelvin {
 }
 /// Consuming scalers.
 impl Attokelvin {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -22316,7 +22316,7 @@ impl Attokelvin {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e36)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e36 - 2.7315e-16`.
     #[inline]
@@ -22324,7 +22324,7 @@ impl Attokelvin {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e36 - 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -22332,7 +22332,7 @@ impl Attokelvin {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e33)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e33 - 2.7315e-13`.
     #[inline]
@@ -22340,7 +22340,7 @@ impl Attokelvin {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e33 - 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -22348,7 +22348,7 @@ impl Attokelvin {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e30)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e30 - 2.7315e-10`.
     #[inline]
@@ -22356,7 +22356,7 @@ impl Attokelvin {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e30 - 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -22364,7 +22364,7 @@ impl Attokelvin {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e27)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e27 - 2.7315e-7`.
     #[inline]
@@ -22372,7 +22372,7 @@ impl Attokelvin {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e27 - 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -22380,7 +22380,7 @@ impl Attokelvin {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e24)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e24 - 0.00027315`.
     #[inline]
@@ -22388,7 +22388,7 @@ impl Attokelvin {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e24 - 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -22396,7 +22396,7 @@ impl Attokelvin {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e21)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e21 - 0.27315`.
     #[inline]
@@ -22404,7 +22404,7 @@ impl Attokelvin {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e21 - 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -22412,7 +22412,7 @@ impl Attokelvin {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e20)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e20 - 2.7315`.
     #[inline]
@@ -22420,7 +22420,7 @@ impl Attokelvin {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e20 - 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -22428,7 +22428,7 @@ impl Attokelvin {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 1e19)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e19 - 27.315`.
     #[inline]
@@ -22452,7 +22452,7 @@ impl Attokelvin {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1e18 - 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-18 - 459.67`.
     #[inline]
@@ -22460,7 +22460,7 @@ impl Attokelvin {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-18 - 459.67)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -22468,7 +22468,7 @@ impl Attokelvin {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 1e17)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 1e17 - 2731.5`.
     #[inline]
@@ -22476,7 +22476,7 @@ impl Attokelvin {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 1e17 - 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -22484,7 +22484,7 @@ impl Attokelvin {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 1e16)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 1e16 - 27315.0`.
     #[inline]
@@ -22492,7 +22492,7 @@ impl Attokelvin {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 1e16 - 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -22500,7 +22500,7 @@ impl Attokelvin {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000000.0 - 273150.0`.
     #[inline]
@@ -22508,7 +22508,7 @@ impl Attokelvin {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000000.0 - 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -22516,7 +22516,7 @@ impl Attokelvin {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000000.0 - 273150000.0`.
     #[inline]
@@ -22524,7 +22524,7 @@ impl Attokelvin {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000000.0 - 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -22532,7 +22532,7 @@ impl Attokelvin {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000000.0 - 273150000000.0`.
     #[inline]
@@ -22540,7 +22540,7 @@ impl Attokelvin {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000000.0 - 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -22548,7 +22548,7 @@ impl Attokelvin {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 / 1000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000000.0 - 273150000000000.0`.
     #[inline]
@@ -22556,7 +22556,7 @@ impl Attokelvin {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 / 1000000.0 - 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -22564,7 +22564,7 @@ impl Attokelvin {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 / 1000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self / 1000.0 - 2.7315e17`.
     #[inline]
@@ -22572,7 +22572,7 @@ impl Attokelvin {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 / 1000.0 - 2.7315e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self - 2.7315e20`.
     #[inline]
@@ -23393,7 +23393,7 @@ impl Celsius {
 }
 /// Non-consuming scalers.
 impl Celsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-16`.
     #[inline]
@@ -23401,7 +23401,7 @@ impl Celsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e18 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -23409,7 +23409,7 @@ impl Celsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -23417,7 +23417,7 @@ impl Celsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -23425,7 +23425,7 @@ impl Celsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-10`.
     #[inline]
@@ -23433,7 +23433,7 @@ impl Celsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -23441,7 +23441,7 @@ impl Celsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-7`.
     #[inline]
@@ -23449,7 +23449,7 @@ impl Celsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -23457,7 +23457,7 @@ impl Celsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000.0 + 0.00027315`.
     #[inline]
@@ -23465,7 +23465,7 @@ impl Celsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -23473,7 +23473,7 @@ impl Celsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000.0 + 0.27315`.
     #[inline]
@@ -23481,7 +23481,7 @@ impl Celsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -23489,7 +23489,7 @@ impl Celsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100.0 + 2.7315`.
     #[inline]
@@ -23497,7 +23497,7 @@ impl Celsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -23505,7 +23505,7 @@ impl Celsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10.0 + 27.315`.
     #[inline]
@@ -23513,7 +23513,7 @@ impl Celsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -23529,7 +23529,7 @@ impl Celsius {
     pub const fn as_kelvin(&self) -> Kelvin {
         Kelvin(self.0 + 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8 + 32.0`.
     #[inline]
@@ -23537,7 +23537,7 @@ impl Celsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10.0 + 2731.5`.
     #[inline]
@@ -23545,7 +23545,7 @@ impl Celsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -23553,7 +23553,7 @@ impl Celsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100.0 + 27315.0`.
     #[inline]
@@ -23561,7 +23561,7 @@ impl Celsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -23569,7 +23569,7 @@ impl Celsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000.0 + 273150.0`.
     #[inline]
@@ -23577,7 +23577,7 @@ impl Celsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -23585,7 +23585,7 @@ impl Celsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000.0 + 273150000.0`.
     #[inline]
@@ -23593,7 +23593,7 @@ impl Celsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -23601,7 +23601,7 @@ impl Celsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000.0 + 273150000000.0`.
     #[inline]
@@ -23609,7 +23609,7 @@ impl Celsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -23617,7 +23617,7 @@ impl Celsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -23625,7 +23625,7 @@ impl Celsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -23633,7 +23633,7 @@ impl Celsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000000.0 + 2.7315e17`.
     #[inline]
@@ -23641,7 +23641,7 @@ impl Celsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -23649,7 +23649,7 @@ impl Celsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e18 + 2.7315e20`.
     #[inline]
@@ -23657,7 +23657,7 @@ impl Celsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e18 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -23668,7 +23668,7 @@ impl Celsius {
 }
 /// Consuming scalers.
 impl Celsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-16`.
     #[inline]
@@ -23676,7 +23676,7 @@ impl Celsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e18 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -23684,7 +23684,7 @@ impl Celsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -23692,7 +23692,7 @@ impl Celsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -23700,7 +23700,7 @@ impl Celsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-10`.
     #[inline]
@@ -23708,7 +23708,7 @@ impl Celsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -23716,7 +23716,7 @@ impl Celsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-7`.
     #[inline]
@@ -23724,7 +23724,7 @@ impl Celsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -23732,7 +23732,7 @@ impl Celsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000.0 + 0.00027315`.
     #[inline]
@@ -23740,7 +23740,7 @@ impl Celsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -23748,7 +23748,7 @@ impl Celsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000.0 + 0.27315`.
     #[inline]
@@ -23756,7 +23756,7 @@ impl Celsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -23764,7 +23764,7 @@ impl Celsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100.0 + 2.7315`.
     #[inline]
@@ -23772,7 +23772,7 @@ impl Celsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -23780,7 +23780,7 @@ impl Celsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10.0 + 27.315`.
     #[inline]
@@ -23788,7 +23788,7 @@ impl Celsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -23804,7 +23804,7 @@ impl Celsius {
     pub const fn into_kelvin(self) -> Kelvin {
         Kelvin(self.0 + 273.15)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8 + 32.0`.
     #[inline]
@@ -23812,7 +23812,7 @@ impl Celsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10.0 + 2731.5`.
     #[inline]
@@ -23820,7 +23820,7 @@ impl Celsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -23828,7 +23828,7 @@ impl Celsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100.0 + 27315.0`.
     #[inline]
@@ -23836,7 +23836,7 @@ impl Celsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -23844,7 +23844,7 @@ impl Celsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000.0 + 273150.0`.
     #[inline]
@@ -23852,7 +23852,7 @@ impl Celsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -23860,7 +23860,7 @@ impl Celsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000.0 + 273150000.0`.
     #[inline]
@@ -23868,7 +23868,7 @@ impl Celsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -23876,7 +23876,7 @@ impl Celsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000.0 + 273150000000.0`.
     #[inline]
@@ -23884,7 +23884,7 @@ impl Celsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -23892,7 +23892,7 @@ impl Celsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -23900,7 +23900,7 @@ impl Celsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -23908,7 +23908,7 @@ impl Celsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000000000.0 + 2.7315e17`.
     #[inline]
@@ -23916,7 +23916,7 @@ impl Celsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -23924,7 +23924,7 @@ impl Celsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e18 + 2.7315e20`.
     #[inline]
@@ -23932,7 +23932,7 @@ impl Celsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e18 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -24753,7 +24753,7 @@ impl Exacelsius {
 }
 /// Non-consuming scalers.
 impl Exacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self + 2.7315e-16`.
     #[inline]
@@ -24761,7 +24761,7 @@ impl Exacelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 + 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-13`.
     #[inline]
@@ -24769,7 +24769,7 @@ impl Exacelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 * 1000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -24777,7 +24777,7 @@ impl Exacelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e-10`.
     #[inline]
@@ -24785,7 +24785,7 @@ impl Exacelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 * 1000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -24793,7 +24793,7 @@ impl Exacelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e-7`.
     #[inline]
@@ -24801,7 +24801,7 @@ impl Exacelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -24809,7 +24809,7 @@ impl Exacelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000000.0 + 0.00027315`.
     #[inline]
@@ -24817,7 +24817,7 @@ impl Exacelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -24825,7 +24825,7 @@ impl Exacelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000000.0 + 0.27315`.
     #[inline]
@@ -24833,7 +24833,7 @@ impl Exacelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -24841,7 +24841,7 @@ impl Exacelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 1e16 + 2.7315`.
     #[inline]
@@ -24849,7 +24849,7 @@ impl Exacelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 1e16 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -24857,7 +24857,7 @@ impl Exacelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 1e16)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 1e17 + 27.315`.
     #[inline]
@@ -24865,7 +24865,7 @@ impl Exacelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 1e17 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -24889,7 +24889,7 @@ impl Exacelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1e18)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e18 + 32.0`.
     #[inline]
@@ -24897,7 +24897,7 @@ impl Exacelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e19 + 2731.5`.
     #[inline]
@@ -24905,7 +24905,7 @@ impl Exacelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1e19 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -24913,7 +24913,7 @@ impl Exacelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1e19)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e20 + 27315.0`.
     #[inline]
@@ -24921,7 +24921,7 @@ impl Exacelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1e20 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -24929,7 +24929,7 @@ impl Exacelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1e20)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e21 + 273150.0`.
     #[inline]
@@ -24937,7 +24937,7 @@ impl Exacelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1e21 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -24945,7 +24945,7 @@ impl Exacelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1e21)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e24 + 273150000.0`.
     #[inline]
@@ -24953,7 +24953,7 @@ impl Exacelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e24 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -24961,7 +24961,7 @@ impl Exacelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e24)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e27 + 273150000000.0`.
     #[inline]
@@ -24969,7 +24969,7 @@ impl Exacelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e27 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -24977,7 +24977,7 @@ impl Exacelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e30 + 273150000000000.0`.
     #[inline]
@@ -24985,7 +24985,7 @@ impl Exacelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e30 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -24993,7 +24993,7 @@ impl Exacelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e30)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e33 + 2.7315e17`.
     #[inline]
@@ -25001,7 +25001,7 @@ impl Exacelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e33 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -25009,7 +25009,7 @@ impl Exacelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e33)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e36 + 2.7315e20`.
     #[inline]
@@ -25017,7 +25017,7 @@ impl Exacelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e36 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -25028,7 +25028,7 @@ impl Exacelsius {
 }
 /// Consuming scalers.
 impl Exacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self + 2.7315e-16`.
     #[inline]
@@ -25036,7 +25036,7 @@ impl Exacelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 + 2.7315e-16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-13`.
     #[inline]
@@ -25044,7 +25044,7 @@ impl Exacelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 * 1000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -25052,7 +25052,7 @@ impl Exacelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e-10`.
     #[inline]
@@ -25060,7 +25060,7 @@ impl Exacelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 * 1000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -25068,7 +25068,7 @@ impl Exacelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e-7`.
     #[inline]
@@ -25076,7 +25076,7 @@ impl Exacelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -25084,7 +25084,7 @@ impl Exacelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000000.0 + 0.00027315`.
     #[inline]
@@ -25092,7 +25092,7 @@ impl Exacelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -25100,7 +25100,7 @@ impl Exacelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000000.0 + 0.27315`.
     #[inline]
@@ -25108,7 +25108,7 @@ impl Exacelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -25116,7 +25116,7 @@ impl Exacelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 1e16 + 2.7315`.
     #[inline]
@@ -25124,7 +25124,7 @@ impl Exacelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 1e16 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -25132,7 +25132,7 @@ impl Exacelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 1e16)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 1e17 + 27.315`.
     #[inline]
@@ -25140,7 +25140,7 @@ impl Exacelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 1e17 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -25164,7 +25164,7 @@ impl Exacelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1e18)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e18 + 32.0`.
     #[inline]
@@ -25172,7 +25172,7 @@ impl Exacelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e19 + 2731.5`.
     #[inline]
@@ -25180,7 +25180,7 @@ impl Exacelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1e19 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -25188,7 +25188,7 @@ impl Exacelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1e19)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e20 + 27315.0`.
     #[inline]
@@ -25196,7 +25196,7 @@ impl Exacelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1e20 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -25204,7 +25204,7 @@ impl Exacelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1e20)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e21 + 273150.0`.
     #[inline]
@@ -25212,7 +25212,7 @@ impl Exacelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1e21 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -25220,7 +25220,7 @@ impl Exacelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1e21)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e24 + 273150000.0`.
     #[inline]
@@ -25228,7 +25228,7 @@ impl Exacelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e24 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -25236,7 +25236,7 @@ impl Exacelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e24)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e27 + 273150000000.0`.
     #[inline]
@@ -25244,7 +25244,7 @@ impl Exacelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e27 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -25252,7 +25252,7 @@ impl Exacelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e30 + 273150000000000.0`.
     #[inline]
@@ -25260,7 +25260,7 @@ impl Exacelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e30 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -25268,7 +25268,7 @@ impl Exacelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e30)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e33 + 2.7315e17`.
     #[inline]
@@ -25276,7 +25276,7 @@ impl Exacelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e33 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -25284,7 +25284,7 @@ impl Exacelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e33)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e36 + 2.7315e20`.
     #[inline]
@@ -25292,7 +25292,7 @@ impl Exacelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e36 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -26113,7 +26113,7 @@ impl Petacelsius {
 }
 /// Non-consuming scalers.
 impl Petacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-16`.
     #[inline]
@@ -26121,7 +26121,7 @@ impl Petacelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -26129,7 +26129,7 @@ impl Petacelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self + 2.7315e-13`.
     #[inline]
@@ -26137,7 +26137,7 @@ impl Petacelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 + 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-10`.
     #[inline]
@@ -26145,7 +26145,7 @@ impl Petacelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 * 1000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -26153,7 +26153,7 @@ impl Petacelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e-7`.
     #[inline]
@@ -26161,7 +26161,7 @@ impl Petacelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -26169,7 +26169,7 @@ impl Petacelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000.0 + 0.00027315`.
     #[inline]
@@ -26177,7 +26177,7 @@ impl Petacelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -26185,7 +26185,7 @@ impl Petacelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000.0 + 0.27315`.
     #[inline]
@@ -26193,7 +26193,7 @@ impl Petacelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -26201,7 +26201,7 @@ impl Petacelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000000.0 + 2.7315`.
     #[inline]
@@ -26209,7 +26209,7 @@ impl Petacelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -26217,7 +26217,7 @@ impl Petacelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000000.0 + 27.315`.
     #[inline]
@@ -26225,7 +26225,7 @@ impl Petacelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -26249,7 +26249,7 @@ impl Petacelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000000.0 + 32.0`.
     #[inline]
@@ -26257,7 +26257,7 @@ impl Petacelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e16 + 2731.5`.
     #[inline]
@@ -26265,7 +26265,7 @@ impl Petacelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1e16 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -26273,7 +26273,7 @@ impl Petacelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1e16)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e17 + 27315.0`.
     #[inline]
@@ -26281,7 +26281,7 @@ impl Petacelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1e17 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -26289,7 +26289,7 @@ impl Petacelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1e17)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e18 + 273150.0`.
     #[inline]
@@ -26297,7 +26297,7 @@ impl Petacelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1e18 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -26305,7 +26305,7 @@ impl Petacelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1e18)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e21 + 273150000.0`.
     #[inline]
@@ -26313,7 +26313,7 @@ impl Petacelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e21 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -26321,7 +26321,7 @@ impl Petacelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e21)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e24 + 273150000000.0`.
     #[inline]
@@ -26329,7 +26329,7 @@ impl Petacelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e24 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -26337,7 +26337,7 @@ impl Petacelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e27 + 273150000000000.0`.
     #[inline]
@@ -26345,7 +26345,7 @@ impl Petacelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e27 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -26353,7 +26353,7 @@ impl Petacelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e30 + 2.7315e17`.
     #[inline]
@@ -26361,7 +26361,7 @@ impl Petacelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e30 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -26369,7 +26369,7 @@ impl Petacelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e30)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e33 + 2.7315e20`.
     #[inline]
@@ -26377,7 +26377,7 @@ impl Petacelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e33 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -26388,7 +26388,7 @@ impl Petacelsius {
 }
 /// Consuming scalers.
 impl Petacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-16`.
     #[inline]
@@ -26396,7 +26396,7 @@ impl Petacelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -26404,7 +26404,7 @@ impl Petacelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self + 2.7315e-13`.
     #[inline]
@@ -26412,7 +26412,7 @@ impl Petacelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 + 2.7315e-13)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-10`.
     #[inline]
@@ -26420,7 +26420,7 @@ impl Petacelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 * 1000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -26428,7 +26428,7 @@ impl Petacelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e-7`.
     #[inline]
@@ -26436,7 +26436,7 @@ impl Petacelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -26444,7 +26444,7 @@ impl Petacelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000000.0 + 0.00027315`.
     #[inline]
@@ -26452,7 +26452,7 @@ impl Petacelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -26460,7 +26460,7 @@ impl Petacelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000000.0 + 0.27315`.
     #[inline]
@@ -26468,7 +26468,7 @@ impl Petacelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -26476,7 +26476,7 @@ impl Petacelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000000.0 + 2.7315`.
     #[inline]
@@ -26484,7 +26484,7 @@ impl Petacelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -26492,7 +26492,7 @@ impl Petacelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000000.0 + 27.315`.
     #[inline]
@@ -26500,7 +26500,7 @@ impl Petacelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -26524,7 +26524,7 @@ impl Petacelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000000.0 + 32.0`.
     #[inline]
@@ -26532,7 +26532,7 @@ impl Petacelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1e16 + 2731.5`.
     #[inline]
@@ -26540,7 +26540,7 @@ impl Petacelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1e16 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -26548,7 +26548,7 @@ impl Petacelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1e16)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1e17 + 27315.0`.
     #[inline]
@@ -26556,7 +26556,7 @@ impl Petacelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1e17 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -26564,7 +26564,7 @@ impl Petacelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1e17)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1e18 + 273150.0`.
     #[inline]
@@ -26572,7 +26572,7 @@ impl Petacelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1e18 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -26580,7 +26580,7 @@ impl Petacelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1e18)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e21 + 273150000.0`.
     #[inline]
@@ -26588,7 +26588,7 @@ impl Petacelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e21 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -26596,7 +26596,7 @@ impl Petacelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e21)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e24 + 273150000000.0`.
     #[inline]
@@ -26604,7 +26604,7 @@ impl Petacelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e24 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -26612,7 +26612,7 @@ impl Petacelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e27 + 273150000000000.0`.
     #[inline]
@@ -26620,7 +26620,7 @@ impl Petacelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e27 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -26628,7 +26628,7 @@ impl Petacelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e30 + 2.7315e17`.
     #[inline]
@@ -26636,7 +26636,7 @@ impl Petacelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e30 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -26644,7 +26644,7 @@ impl Petacelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e30)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e33 + 2.7315e20`.
     #[inline]
@@ -26652,7 +26652,7 @@ impl Petacelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e33 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -27473,7 +27473,7 @@ impl Teracelsius {
 }
 /// Non-consuming scalers.
 impl Teracelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-16`.
     #[inline]
@@ -27481,7 +27481,7 @@ impl Teracelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -27489,7 +27489,7 @@ impl Teracelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-13`.
     #[inline]
@@ -27497,7 +27497,7 @@ impl Teracelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -27505,7 +27505,7 @@ impl Teracelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self + 2.7315e-10`.
     #[inline]
@@ -27513,7 +27513,7 @@ impl Teracelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 + 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-7`.
     #[inline]
@@ -27521,7 +27521,7 @@ impl Teracelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -27529,7 +27529,7 @@ impl Teracelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000.0 + 0.00027315`.
     #[inline]
@@ -27537,7 +27537,7 @@ impl Teracelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -27545,7 +27545,7 @@ impl Teracelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000.0 + 0.27315`.
     #[inline]
@@ -27553,7 +27553,7 @@ impl Teracelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -27561,7 +27561,7 @@ impl Teracelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000.0 + 2.7315`.
     #[inline]
@@ -27569,7 +27569,7 @@ impl Teracelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -27577,7 +27577,7 @@ impl Teracelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000.0 + 27.315`.
     #[inline]
@@ -27585,7 +27585,7 @@ impl Teracelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -27609,7 +27609,7 @@ impl Teracelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000.0 + 32.0`.
     #[inline]
@@ -27617,7 +27617,7 @@ impl Teracelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000000.0 + 2731.5`.
     #[inline]
@@ -27625,7 +27625,7 @@ impl Teracelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -27633,7 +27633,7 @@ impl Teracelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000000.0 + 27315.0`.
     #[inline]
@@ -27641,7 +27641,7 @@ impl Teracelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -27649,7 +27649,7 @@ impl Teracelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150.0`.
     #[inline]
@@ -27657,7 +27657,7 @@ impl Teracelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -27665,7 +27665,7 @@ impl Teracelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e18 + 273150000.0`.
     #[inline]
@@ -27673,7 +27673,7 @@ impl Teracelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1e18 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -27681,7 +27681,7 @@ impl Teracelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1e18)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e21 + 273150000000.0`.
     #[inline]
@@ -27689,7 +27689,7 @@ impl Teracelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e21 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -27697,7 +27697,7 @@ impl Teracelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e24 + 273150000000000.0`.
     #[inline]
@@ -27705,7 +27705,7 @@ impl Teracelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e24 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -27713,7 +27713,7 @@ impl Teracelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e27 + 2.7315e17`.
     #[inline]
@@ -27721,7 +27721,7 @@ impl Teracelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e27 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -27729,7 +27729,7 @@ impl Teracelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e30 + 2.7315e20`.
     #[inline]
@@ -27737,7 +27737,7 @@ impl Teracelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e30 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -27748,7 +27748,7 @@ impl Teracelsius {
 }
 /// Consuming scalers.
 impl Teracelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-16`.
     #[inline]
@@ -27756,7 +27756,7 @@ impl Teracelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -27764,7 +27764,7 @@ impl Teracelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-13`.
     #[inline]
@@ -27772,7 +27772,7 @@ impl Teracelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -27780,7 +27780,7 @@ impl Teracelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self + 2.7315e-10`.
     #[inline]
@@ -27788,7 +27788,7 @@ impl Teracelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 + 2.7315e-10)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e-7`.
     #[inline]
@@ -27796,7 +27796,7 @@ impl Teracelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 * 1000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -27804,7 +27804,7 @@ impl Teracelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000000.0 + 0.00027315`.
     #[inline]
@@ -27812,7 +27812,7 @@ impl Teracelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -27820,7 +27820,7 @@ impl Teracelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000000.0 + 0.27315`.
     #[inline]
@@ -27828,7 +27828,7 @@ impl Teracelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -27836,7 +27836,7 @@ impl Teracelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000000.0 + 2.7315`.
     #[inline]
@@ -27844,7 +27844,7 @@ impl Teracelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -27852,7 +27852,7 @@ impl Teracelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000000.0 + 27.315`.
     #[inline]
@@ -27860,7 +27860,7 @@ impl Teracelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -27884,7 +27884,7 @@ impl Teracelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000000.0 + 32.0`.
     #[inline]
@@ -27892,7 +27892,7 @@ impl Teracelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000000.0 + 2731.5`.
     #[inline]
@@ -27900,7 +27900,7 @@ impl Teracelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -27908,7 +27908,7 @@ impl Teracelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000000.0 + 27315.0`.
     #[inline]
@@ -27916,7 +27916,7 @@ impl Teracelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -27924,7 +27924,7 @@ impl Teracelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150.0`.
     #[inline]
@@ -27932,7 +27932,7 @@ impl Teracelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -27940,7 +27940,7 @@ impl Teracelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1e18 + 273150000.0`.
     #[inline]
@@ -27948,7 +27948,7 @@ impl Teracelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1e18 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -27956,7 +27956,7 @@ impl Teracelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1e18)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e21 + 273150000000.0`.
     #[inline]
@@ -27964,7 +27964,7 @@ impl Teracelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e21 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -27972,7 +27972,7 @@ impl Teracelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e24 + 273150000000000.0`.
     #[inline]
@@ -27980,7 +27980,7 @@ impl Teracelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e24 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -27988,7 +27988,7 @@ impl Teracelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e27 + 2.7315e17`.
     #[inline]
@@ -27996,7 +27996,7 @@ impl Teracelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e27 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -28004,7 +28004,7 @@ impl Teracelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e27)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e30 + 2.7315e20`.
     #[inline]
@@ -28012,7 +28012,7 @@ impl Teracelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e30 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -28833,7 +28833,7 @@ impl Gigacelsius {
 }
 /// Non-consuming scalers.
 impl Gigacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-16`.
     #[inline]
@@ -28841,7 +28841,7 @@ impl Gigacelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -28849,7 +28849,7 @@ impl Gigacelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-13`.
     #[inline]
@@ -28857,7 +28857,7 @@ impl Gigacelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -28865,7 +28865,7 @@ impl Gigacelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-10`.
     #[inline]
@@ -28873,7 +28873,7 @@ impl Gigacelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -28881,7 +28881,7 @@ impl Gigacelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self + 2.7315e-7`.
     #[inline]
@@ -28889,7 +28889,7 @@ impl Gigacelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 + 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000.0 + 0.00027315`.
     #[inline]
@@ -28897,7 +28897,7 @@ impl Gigacelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 * 1000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -28905,7 +28905,7 @@ impl Gigacelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000.0 + 0.27315`.
     #[inline]
@@ -28913,7 +28913,7 @@ impl Gigacelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -28921,7 +28921,7 @@ impl Gigacelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000.0 + 2.7315`.
     #[inline]
@@ -28929,7 +28929,7 @@ impl Gigacelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -28937,7 +28937,7 @@ impl Gigacelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000.0 + 27.315`.
     #[inline]
@@ -28945,7 +28945,7 @@ impl Gigacelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -28969,7 +28969,7 @@ impl Gigacelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000.0 + 32.0`.
     #[inline]
@@ -28977,7 +28977,7 @@ impl Gigacelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000.0 + 2731.5`.
     #[inline]
@@ -28985,7 +28985,7 @@ impl Gigacelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -28993,7 +28993,7 @@ impl Gigacelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000.0 + 27315.0`.
     #[inline]
@@ -29001,7 +29001,7 @@ impl Gigacelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -29009,7 +29009,7 @@ impl Gigacelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150.0`.
     #[inline]
@@ -29017,7 +29017,7 @@ impl Gigacelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -29025,7 +29025,7 @@ impl Gigacelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000.0`.
     #[inline]
@@ -29033,7 +29033,7 @@ impl Gigacelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -29041,7 +29041,7 @@ impl Gigacelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e18 + 273150000000.0`.
     #[inline]
@@ -29049,7 +29049,7 @@ impl Gigacelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e18 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -29057,7 +29057,7 @@ impl Gigacelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e21 + 273150000000000.0`.
     #[inline]
@@ -29065,7 +29065,7 @@ impl Gigacelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e21 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -29073,7 +29073,7 @@ impl Gigacelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e24 + 2.7315e17`.
     #[inline]
@@ -29081,7 +29081,7 @@ impl Gigacelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e24 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -29089,7 +29089,7 @@ impl Gigacelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e27 + 2.7315e20`.
     #[inline]
@@ -29097,7 +29097,7 @@ impl Gigacelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e27 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -29108,7 +29108,7 @@ impl Gigacelsius {
 }
 /// Consuming scalers.
 impl Gigacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-16`.
     #[inline]
@@ -29116,7 +29116,7 @@ impl Gigacelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -29124,7 +29124,7 @@ impl Gigacelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-13`.
     #[inline]
@@ -29132,7 +29132,7 @@ impl Gigacelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -29140,7 +29140,7 @@ impl Gigacelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-10`.
     #[inline]
@@ -29148,7 +29148,7 @@ impl Gigacelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -29156,7 +29156,7 @@ impl Gigacelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self + 2.7315e-7`.
     #[inline]
@@ -29164,7 +29164,7 @@ impl Gigacelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 + 2.7315e-7)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self * 1000.0 + 0.00027315`.
     #[inline]
@@ -29172,7 +29172,7 @@ impl Gigacelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 * 1000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -29180,7 +29180,7 @@ impl Gigacelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000000.0 + 0.27315`.
     #[inline]
@@ -29188,7 +29188,7 @@ impl Gigacelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -29196,7 +29196,7 @@ impl Gigacelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000000.0 + 2.7315`.
     #[inline]
@@ -29204,7 +29204,7 @@ impl Gigacelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -29212,7 +29212,7 @@ impl Gigacelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000000.0 + 27.315`.
     #[inline]
@@ -29220,7 +29220,7 @@ impl Gigacelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -29244,7 +29244,7 @@ impl Gigacelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000000.0 + 32.0`.
     #[inline]
@@ -29252,7 +29252,7 @@ impl Gigacelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000000.0 + 2731.5`.
     #[inline]
@@ -29260,7 +29260,7 @@ impl Gigacelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -29268,7 +29268,7 @@ impl Gigacelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000000.0 + 27315.0`.
     #[inline]
@@ -29276,7 +29276,7 @@ impl Gigacelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -29284,7 +29284,7 @@ impl Gigacelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150.0`.
     #[inline]
@@ -29292,7 +29292,7 @@ impl Gigacelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -29300,7 +29300,7 @@ impl Gigacelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000.0`.
     #[inline]
@@ -29308,7 +29308,7 @@ impl Gigacelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -29316,7 +29316,7 @@ impl Gigacelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1e18 + 273150000000.0`.
     #[inline]
@@ -29324,7 +29324,7 @@ impl Gigacelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1e18 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -29332,7 +29332,7 @@ impl Gigacelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e21 + 273150000000000.0`.
     #[inline]
@@ -29340,7 +29340,7 @@ impl Gigacelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e21 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -29348,7 +29348,7 @@ impl Gigacelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e24 + 2.7315e17`.
     #[inline]
@@ -29356,7 +29356,7 @@ impl Gigacelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e24 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -29364,7 +29364,7 @@ impl Gigacelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e24)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e27 + 2.7315e20`.
     #[inline]
@@ -29372,7 +29372,7 @@ impl Gigacelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e27 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -30193,7 +30193,7 @@ impl Megacelsius {
 }
 /// Non-consuming scalers.
 impl Megacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-16`.
     #[inline]
@@ -30201,7 +30201,7 @@ impl Megacelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -30209,7 +30209,7 @@ impl Megacelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-13`.
     #[inline]
@@ -30217,7 +30217,7 @@ impl Megacelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -30225,7 +30225,7 @@ impl Megacelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-10`.
     #[inline]
@@ -30233,7 +30233,7 @@ impl Megacelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -30241,7 +30241,7 @@ impl Megacelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-7`.
     #[inline]
@@ -30249,7 +30249,7 @@ impl Megacelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -30257,7 +30257,7 @@ impl Megacelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self + 0.00027315`.
     #[inline]
@@ -30265,7 +30265,7 @@ impl Megacelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 + 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000.0 + 0.27315`.
     #[inline]
@@ -30273,7 +30273,7 @@ impl Megacelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -30281,7 +30281,7 @@ impl Megacelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000.0 + 2.7315`.
     #[inline]
@@ -30289,7 +30289,7 @@ impl Megacelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -30297,7 +30297,7 @@ impl Megacelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000.0 + 27.315`.
     #[inline]
@@ -30305,7 +30305,7 @@ impl Megacelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -30329,7 +30329,7 @@ impl Megacelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000.0 + 32.0`.
     #[inline]
@@ -30337,7 +30337,7 @@ impl Megacelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000.0 + 2731.5`.
     #[inline]
@@ -30345,7 +30345,7 @@ impl Megacelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -30353,7 +30353,7 @@ impl Megacelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000.0 + 27315.0`.
     #[inline]
@@ -30361,7 +30361,7 @@ impl Megacelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -30369,7 +30369,7 @@ impl Megacelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000.0 + 273150.0`.
     #[inline]
@@ -30377,7 +30377,7 @@ impl Megacelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -30385,7 +30385,7 @@ impl Megacelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000.0`.
     #[inline]
@@ -30393,7 +30393,7 @@ impl Megacelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -30401,7 +30401,7 @@ impl Megacelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000000.0`.
     #[inline]
@@ -30409,7 +30409,7 @@ impl Megacelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -30417,7 +30417,7 @@ impl Megacelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e18 + 273150000000000.0`.
     #[inline]
@@ -30425,7 +30425,7 @@ impl Megacelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1e18 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -30433,7 +30433,7 @@ impl Megacelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e21 + 2.7315e17`.
     #[inline]
@@ -30441,7 +30441,7 @@ impl Megacelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e21 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -30449,7 +30449,7 @@ impl Megacelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e24 + 2.7315e20`.
     #[inline]
@@ -30457,7 +30457,7 @@ impl Megacelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e24 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -30468,7 +30468,7 @@ impl Megacelsius {
 }
 /// Consuming scalers.
 impl Megacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-16`.
     #[inline]
@@ -30476,7 +30476,7 @@ impl Megacelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -30484,7 +30484,7 @@ impl Megacelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-13`.
     #[inline]
@@ -30492,7 +30492,7 @@ impl Megacelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -30500,7 +30500,7 @@ impl Megacelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-10`.
     #[inline]
@@ -30508,7 +30508,7 @@ impl Megacelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -30516,7 +30516,7 @@ impl Megacelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e-7`.
     #[inline]
@@ -30524,7 +30524,7 @@ impl Megacelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -30532,7 +30532,7 @@ impl Megacelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self + 0.00027315`.
     #[inline]
@@ -30540,7 +30540,7 @@ impl Megacelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 + 0.00027315)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self * 1000.0 + 0.27315`.
     #[inline]
@@ -30548,7 +30548,7 @@ impl Megacelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 * 1000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -30556,7 +30556,7 @@ impl Megacelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10000.0 + 2.7315`.
     #[inline]
@@ -30564,7 +30564,7 @@ impl Megacelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -30572,7 +30572,7 @@ impl Megacelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100000.0 + 27.315`.
     #[inline]
@@ -30580,7 +30580,7 @@ impl Megacelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -30604,7 +30604,7 @@ impl Megacelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800000.0 + 32.0`.
     #[inline]
@@ -30612,7 +30612,7 @@ impl Megacelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800000.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000000.0 + 2731.5`.
     #[inline]
@@ -30620,7 +30620,7 @@ impl Megacelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -30628,7 +30628,7 @@ impl Megacelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000000.0 + 27315.0`.
     #[inline]
@@ -30636,7 +30636,7 @@ impl Megacelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -30644,7 +30644,7 @@ impl Megacelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000000.0 + 273150.0`.
     #[inline]
@@ -30652,7 +30652,7 @@ impl Megacelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -30660,7 +30660,7 @@ impl Megacelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000.0`.
     #[inline]
@@ -30668,7 +30668,7 @@ impl Megacelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -30676,7 +30676,7 @@ impl Megacelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000000.0`.
     #[inline]
@@ -30684,7 +30684,7 @@ impl Megacelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -30692,7 +30692,7 @@ impl Megacelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1e18 + 273150000000000.0`.
     #[inline]
@@ -30700,7 +30700,7 @@ impl Megacelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1e18 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -30708,7 +30708,7 @@ impl Megacelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e21 + 2.7315e17`.
     #[inline]
@@ -30716,7 +30716,7 @@ impl Megacelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e21 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -30724,7 +30724,7 @@ impl Megacelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e21)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e24 + 2.7315e20`.
     #[inline]
@@ -30732,7 +30732,7 @@ impl Megacelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e24 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -31553,7 +31553,7 @@ impl Kilocelsius {
 }
 /// Non-consuming scalers.
 impl Kilocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-16`.
     #[inline]
@@ -31561,7 +31561,7 @@ impl Kilocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -31569,7 +31569,7 @@ impl Kilocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -31577,7 +31577,7 @@ impl Kilocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -31585,7 +31585,7 @@ impl Kilocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-10`.
     #[inline]
@@ -31593,7 +31593,7 @@ impl Kilocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -31601,7 +31601,7 @@ impl Kilocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-7`.
     #[inline]
@@ -31609,7 +31609,7 @@ impl Kilocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -31617,7 +31617,7 @@ impl Kilocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000.0 + 0.00027315`.
     #[inline]
@@ -31625,7 +31625,7 @@ impl Kilocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -31633,7 +31633,7 @@ impl Kilocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self + 0.27315`.
     #[inline]
@@ -31641,7 +31641,7 @@ impl Kilocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 + 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10.0 + 2.7315`.
     #[inline]
@@ -31649,7 +31649,7 @@ impl Kilocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 * 10.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -31657,7 +31657,7 @@ impl Kilocelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 * 10.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100.0 + 27.315`.
     #[inline]
@@ -31665,7 +31665,7 @@ impl Kilocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 100.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -31689,7 +31689,7 @@ impl Kilocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800.0 + 32.0`.
     #[inline]
@@ -31697,7 +31697,7 @@ impl Kilocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000.0 + 2731.5`.
     #[inline]
@@ -31705,7 +31705,7 @@ impl Kilocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 10000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -31713,7 +31713,7 @@ impl Kilocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000.0 + 27315.0`.
     #[inline]
@@ -31721,7 +31721,7 @@ impl Kilocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 100000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -31729,7 +31729,7 @@ impl Kilocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000.0 + 273150.0`.
     #[inline]
@@ -31737,7 +31737,7 @@ impl Kilocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 1000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -31745,7 +31745,7 @@ impl Kilocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000.0 + 273150000.0`.
     #[inline]
@@ -31753,7 +31753,7 @@ impl Kilocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -31761,7 +31761,7 @@ impl Kilocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000000.0`.
     #[inline]
@@ -31769,7 +31769,7 @@ impl Kilocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -31777,7 +31777,7 @@ impl Kilocelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -31785,7 +31785,7 @@ impl Kilocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -31793,7 +31793,7 @@ impl Kilocelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e18 + 2.7315e17`.
     #[inline]
@@ -31801,7 +31801,7 @@ impl Kilocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e18 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -31809,7 +31809,7 @@ impl Kilocelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e21 + 2.7315e20`.
     #[inline]
@@ -31817,7 +31817,7 @@ impl Kilocelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e21 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -31828,7 +31828,7 @@ impl Kilocelsius {
 }
 /// Consuming scalers.
 impl Kilocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-16`.
     #[inline]
@@ -31836,7 +31836,7 @@ impl Kilocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1000000000000000.0 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -31844,7 +31844,7 @@ impl Kilocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -31852,7 +31852,7 @@ impl Kilocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -31860,7 +31860,7 @@ impl Kilocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1000000000.0 + 2.7315e-10`.
     #[inline]
@@ -31868,7 +31868,7 @@ impl Kilocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -31876,7 +31876,7 @@ impl Kilocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000.0 + 2.7315e-7`.
     #[inline]
@@ -31884,7 +31884,7 @@ impl Kilocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -31892,7 +31892,7 @@ impl Kilocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000.0 + 0.00027315`.
     #[inline]
@@ -31900,7 +31900,7 @@ impl Kilocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -31908,7 +31908,7 @@ impl Kilocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self + 0.27315`.
     #[inline]
@@ -31916,7 +31916,7 @@ impl Kilocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 + 0.27315)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self * 10.0 + 2.7315`.
     #[inline]
@@ -31924,7 +31924,7 @@ impl Kilocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 * 10.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -31932,7 +31932,7 @@ impl Kilocelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 * 10.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 100.0 + 27.315`.
     #[inline]
@@ -31940,7 +31940,7 @@ impl Kilocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 100.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -31964,7 +31964,7 @@ impl Kilocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1800.0 + 32.0`.
     #[inline]
@@ -31972,7 +31972,7 @@ impl Kilocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1800.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 10000.0 + 2731.5`.
     #[inline]
@@ -31980,7 +31980,7 @@ impl Kilocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 10000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -31988,7 +31988,7 @@ impl Kilocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 100000.0 + 27315.0`.
     #[inline]
@@ -31996,7 +31996,7 @@ impl Kilocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 100000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -32004,7 +32004,7 @@ impl Kilocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 1000000.0 + 273150.0`.
     #[inline]
@@ -32012,7 +32012,7 @@ impl Kilocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 1000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -32020,7 +32020,7 @@ impl Kilocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 1000000000.0 + 273150000.0`.
     #[inline]
@@ -32028,7 +32028,7 @@ impl Kilocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 1000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -32036,7 +32036,7 @@ impl Kilocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000000000000.0 + 273150000000.0`.
     #[inline]
@@ -32044,7 +32044,7 @@ impl Kilocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -32052,7 +32052,7 @@ impl Kilocelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -32060,7 +32060,7 @@ impl Kilocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -32068,7 +32068,7 @@ impl Kilocelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e18 + 2.7315e17`.
     #[inline]
@@ -32076,7 +32076,7 @@ impl Kilocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e18 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -32084,7 +32084,7 @@ impl Kilocelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e18)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e21 + 2.7315e20`.
     #[inline]
@@ -32092,7 +32092,7 @@ impl Kilocelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e21 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -32913,7 +32913,7 @@ impl Hectocelsius {
 }
 /// Non-consuming scalers.
 impl Hectocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e16 + 2.7315e-16`.
     #[inline]
@@ -32921,7 +32921,7 @@ impl Hectocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e16 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -32929,7 +32929,7 @@ impl Hectocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 10000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -32937,7 +32937,7 @@ impl Hectocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 10000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -32945,7 +32945,7 @@ impl Hectocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000.0 + 2.7315e-10`.
     #[inline]
@@ -32953,7 +32953,7 @@ impl Hectocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -32961,7 +32961,7 @@ impl Hectocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000.0 + 2.7315e-7`.
     #[inline]
@@ -32969,7 +32969,7 @@ impl Hectocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -32977,7 +32977,7 @@ impl Hectocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000.0 + 0.00027315`.
     #[inline]
@@ -32985,7 +32985,7 @@ impl Hectocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 10000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -32993,7 +32993,7 @@ impl Hectocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10.0 + 0.27315`.
     #[inline]
@@ -33001,7 +33001,7 @@ impl Hectocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 10.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -33009,7 +33009,7 @@ impl Hectocelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 10.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self + 2.7315`.
     #[inline]
@@ -33017,7 +33017,7 @@ impl Hectocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 + 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 10.0 + 27.315`.
     #[inline]
@@ -33025,7 +33025,7 @@ impl Hectocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 * 10.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -33049,7 +33049,7 @@ impl Hectocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 180.0 + 32.0`.
     #[inline]
@@ -33057,7 +33057,7 @@ impl Hectocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 180.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1000.0 + 2731.5`.
     #[inline]
@@ -33065,7 +33065,7 @@ impl Hectocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 1000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -33073,7 +33073,7 @@ impl Hectocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10000.0 + 27315.0`.
     #[inline]
@@ -33081,7 +33081,7 @@ impl Hectocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 10000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -33089,7 +33089,7 @@ impl Hectocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100000.0 + 273150.0`.
     #[inline]
@@ -33097,7 +33097,7 @@ impl Hectocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 100000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -33105,7 +33105,7 @@ impl Hectocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000000.0 + 273150000.0`.
     #[inline]
@@ -33113,7 +33113,7 @@ impl Hectocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 100000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -33121,7 +33121,7 @@ impl Hectocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000000.0 + 273150000000.0`.
     #[inline]
@@ -33129,7 +33129,7 @@ impl Hectocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -33137,7 +33137,7 @@ impl Hectocelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -33145,7 +33145,7 @@ impl Hectocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -33153,7 +33153,7 @@ impl Hectocelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e17 + 2.7315e17`.
     #[inline]
@@ -33161,7 +33161,7 @@ impl Hectocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e17 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -33169,7 +33169,7 @@ impl Hectocelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e20 + 2.7315e20`.
     #[inline]
@@ -33177,7 +33177,7 @@ impl Hectocelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e20 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -33188,7 +33188,7 @@ impl Hectocelsius {
 }
 /// Consuming scalers.
 impl Hectocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e16 + 2.7315e-16`.
     #[inline]
@@ -33196,7 +33196,7 @@ impl Hectocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e16 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -33204,7 +33204,7 @@ impl Hectocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e16)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 10000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -33212,7 +33212,7 @@ impl Hectocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 10000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -33220,7 +33220,7 @@ impl Hectocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 10000000000.0 + 2.7315e-10`.
     #[inline]
@@ -33228,7 +33228,7 @@ impl Hectocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 10000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -33236,7 +33236,7 @@ impl Hectocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 10000000.0 + 2.7315e-7`.
     #[inline]
@@ -33244,7 +33244,7 @@ impl Hectocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 10000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -33252,7 +33252,7 @@ impl Hectocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 10000.0 + 0.00027315`.
     #[inline]
@@ -33260,7 +33260,7 @@ impl Hectocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 10000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -33268,7 +33268,7 @@ impl Hectocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 10.0 + 0.27315`.
     #[inline]
@@ -33276,7 +33276,7 @@ impl Hectocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 10.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -33284,7 +33284,7 @@ impl Hectocelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 10.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self + 2.7315`.
     #[inline]
@@ -33292,7 +33292,7 @@ impl Hectocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 + 2.7315)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self * 10.0 + 27.315`.
     #[inline]
@@ -33300,7 +33300,7 @@ impl Hectocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 * 10.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -33324,7 +33324,7 @@ impl Hectocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 180.0 + 32.0`.
     #[inline]
@@ -33332,7 +33332,7 @@ impl Hectocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 180.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 1000.0 + 2731.5`.
     #[inline]
@@ -33340,7 +33340,7 @@ impl Hectocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 1000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -33348,7 +33348,7 @@ impl Hectocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 10000.0 + 27315.0`.
     #[inline]
@@ -33356,7 +33356,7 @@ impl Hectocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 10000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -33364,7 +33364,7 @@ impl Hectocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 100000.0 + 273150.0`.
     #[inline]
@@ -33372,7 +33372,7 @@ impl Hectocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 100000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -33380,7 +33380,7 @@ impl Hectocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 100000000.0 + 273150000.0`.
     #[inline]
@@ -33388,7 +33388,7 @@ impl Hectocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 100000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -33396,7 +33396,7 @@ impl Hectocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 100000000000.0 + 273150000000.0`.
     #[inline]
@@ -33404,7 +33404,7 @@ impl Hectocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 100000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -33412,7 +33412,7 @@ impl Hectocelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 100000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -33420,7 +33420,7 @@ impl Hectocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 100000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -33428,7 +33428,7 @@ impl Hectocelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e17 + 2.7315e17`.
     #[inline]
@@ -33436,7 +33436,7 @@ impl Hectocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e17 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -33444,7 +33444,7 @@ impl Hectocelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e20 + 2.7315e20`.
     #[inline]
@@ -33452,7 +33452,7 @@ impl Hectocelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e20 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -34273,7 +34273,7 @@ impl Decacelsius {
 }
 /// Non-consuming scalers.
 impl Decacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e17 + 2.7315e-16`.
     #[inline]
@@ -34281,7 +34281,7 @@ impl Decacelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e17 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -34289,7 +34289,7 @@ impl Decacelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e17)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 100000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -34297,7 +34297,7 @@ impl Decacelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 100000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -34305,7 +34305,7 @@ impl Decacelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000.0 + 2.7315e-10`.
     #[inline]
@@ -34313,7 +34313,7 @@ impl Decacelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -34321,7 +34321,7 @@ impl Decacelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000.0 + 2.7315e-7`.
     #[inline]
@@ -34329,7 +34329,7 @@ impl Decacelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -34337,7 +34337,7 @@ impl Decacelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000.0 + 0.00027315`.
     #[inline]
@@ -34345,7 +34345,7 @@ impl Decacelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 100000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -34353,7 +34353,7 @@ impl Decacelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100.0 + 0.27315`.
     #[inline]
@@ -34361,7 +34361,7 @@ impl Decacelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 100.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -34369,7 +34369,7 @@ impl Decacelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 100.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10.0 + 2.7315`.
     #[inline]
@@ -34377,7 +34377,7 @@ impl Decacelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 10.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -34385,7 +34385,7 @@ impl Decacelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 10.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self + 27.315`.
     #[inline]
@@ -34409,7 +34409,7 @@ impl Decacelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 * 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 18.0 + 32.0`.
     #[inline]
@@ -34417,7 +34417,7 @@ impl Decacelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 18.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 100.0 + 2731.5`.
     #[inline]
@@ -34425,7 +34425,7 @@ impl Decacelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 100.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -34433,7 +34433,7 @@ impl Decacelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1000.0 + 27315.0`.
     #[inline]
@@ -34441,7 +34441,7 @@ impl Decacelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 1000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -34449,7 +34449,7 @@ impl Decacelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10000.0 + 273150.0`.
     #[inline]
@@ -34457,7 +34457,7 @@ impl Decacelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 10000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -34465,7 +34465,7 @@ impl Decacelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000000.0 + 273150000.0`.
     #[inline]
@@ -34473,7 +34473,7 @@ impl Decacelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 10000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -34481,7 +34481,7 @@ impl Decacelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000000.0 + 273150000000.0`.
     #[inline]
@@ -34489,7 +34489,7 @@ impl Decacelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -34497,7 +34497,7 @@ impl Decacelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -34505,7 +34505,7 @@ impl Decacelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -34513,7 +34513,7 @@ impl Decacelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e16 + 2.7315e17`.
     #[inline]
@@ -34521,7 +34521,7 @@ impl Decacelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e16 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -34529,7 +34529,7 @@ impl Decacelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e16)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e19 + 2.7315e20`.
     #[inline]
@@ -34537,7 +34537,7 @@ impl Decacelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1e19 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -34548,7 +34548,7 @@ impl Decacelsius {
 }
 /// Consuming scalers.
 impl Decacelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e17 + 2.7315e-16`.
     #[inline]
@@ -34556,7 +34556,7 @@ impl Decacelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e17 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -34564,7 +34564,7 @@ impl Decacelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e17)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 100000000000000.0 + 2.7315e-13`.
     #[inline]
@@ -34572,7 +34572,7 @@ impl Decacelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 100000000000000.0 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -34580,7 +34580,7 @@ impl Decacelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 100000000000.0 + 2.7315e-10`.
     #[inline]
@@ -34588,7 +34588,7 @@ impl Decacelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 100000000000.0 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -34596,7 +34596,7 @@ impl Decacelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 100000000.0 + 2.7315e-7`.
     #[inline]
@@ -34604,7 +34604,7 @@ impl Decacelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 100000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -34612,7 +34612,7 @@ impl Decacelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 100000.0 + 0.00027315`.
     #[inline]
@@ -34620,7 +34620,7 @@ impl Decacelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 100000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -34628,7 +34628,7 @@ impl Decacelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 100.0 + 0.27315`.
     #[inline]
@@ -34636,7 +34636,7 @@ impl Decacelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 100.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -34644,7 +34644,7 @@ impl Decacelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 100.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 10.0 + 2.7315`.
     #[inline]
@@ -34652,7 +34652,7 @@ impl Decacelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 10.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -34660,7 +34660,7 @@ impl Decacelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 10.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self + 27.315`.
     #[inline]
@@ -34684,7 +34684,7 @@ impl Decacelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 * 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 18.0 + 32.0`.
     #[inline]
@@ -34692,7 +34692,7 @@ impl Decacelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 18.0 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 100.0 + 2731.5`.
     #[inline]
@@ -34700,7 +34700,7 @@ impl Decacelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 100.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -34708,7 +34708,7 @@ impl Decacelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 1000.0 + 27315.0`.
     #[inline]
@@ -34716,7 +34716,7 @@ impl Decacelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 1000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -34724,7 +34724,7 @@ impl Decacelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 10000.0 + 273150.0`.
     #[inline]
@@ -34732,7 +34732,7 @@ impl Decacelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 10000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -34740,7 +34740,7 @@ impl Decacelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 10000000.0 + 273150000.0`.
     #[inline]
@@ -34748,7 +34748,7 @@ impl Decacelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 10000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -34756,7 +34756,7 @@ impl Decacelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 10000000000.0 + 273150000000.0`.
     #[inline]
@@ -34764,7 +34764,7 @@ impl Decacelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 10000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -34772,7 +34772,7 @@ impl Decacelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 10000000000000.0 + 273150000000000.0`.
     #[inline]
@@ -34780,7 +34780,7 @@ impl Decacelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 10000000000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -34788,7 +34788,7 @@ impl Decacelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1e16 + 2.7315e17`.
     #[inline]
@@ -34796,7 +34796,7 @@ impl Decacelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1e16 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -34804,7 +34804,7 @@ impl Decacelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1e16)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1e19 + 2.7315e20`.
     #[inline]
@@ -34812,7 +34812,7 @@ impl Decacelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1e19 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -35633,7 +35633,7 @@ impl Decicelsius {
 }
 /// Non-consuming scalers.
 impl Decicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 2731.5) / 1e19`.
     #[inline]
@@ -35641,7 +35641,7 @@ impl Decicelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin((self.0 + 2731.5) / 1e19)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -35649,7 +35649,7 @@ impl Decicelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e19)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 2731.5) / 1e16`.
     #[inline]
@@ -35657,7 +35657,7 @@ impl Decicelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin((self.0 + 2731.5) / 1e16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -35665,7 +35665,7 @@ impl Decicelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e16)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 2731.5) / 10000000000000.0`.
     #[inline]
@@ -35673,7 +35673,7 @@ impl Decicelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin((self.0 + 2731.5) / 10000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -35681,7 +35681,7 @@ impl Decicelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 2731.5) / 10000000000.0`.
     #[inline]
@@ -35689,7 +35689,7 @@ impl Decicelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin((self.0 + 2731.5) / 10000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -35697,7 +35697,7 @@ impl Decicelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 2731.5) / 10000000.0`.
     #[inline]
@@ -35705,7 +35705,7 @@ impl Decicelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin((self.0 + 2731.5) / 10000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -35713,7 +35713,7 @@ impl Decicelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 2731.5) / 10000.0`.
     #[inline]
@@ -35721,7 +35721,7 @@ impl Decicelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin((self.0 + 2731.5) / 10000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -35729,7 +35729,7 @@ impl Decicelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 2731.5) / 1000.0`.
     #[inline]
@@ -35737,7 +35737,7 @@ impl Decicelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin((self.0 + 2731.5) / 1000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -35745,7 +35745,7 @@ impl Decicelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 2731.5) / 100.0`.
     #[inline]
@@ -35753,7 +35753,7 @@ impl Decicelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin((self.0 + 2731.5) / 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -35777,7 +35777,7 @@ impl Decicelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.18 + 32.0`.
     #[inline]
@@ -35785,7 +35785,7 @@ impl Decicelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self + 2731.5`.
     #[inline]
@@ -35793,7 +35793,7 @@ impl Decicelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 + 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `(self + 2731.5) * 10.0`.
     #[inline]
@@ -35801,7 +35801,7 @@ impl Decicelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin((self.0 + 2731.5) * 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -35809,7 +35809,7 @@ impl Decicelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `(self + 2731.5) * 100.0`.
     #[inline]
@@ -35817,7 +35817,7 @@ impl Decicelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin((self.0 + 2731.5) * 100.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -35825,7 +35825,7 @@ impl Decicelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 2731.5) * 100000.0`.
     #[inline]
@@ -35833,7 +35833,7 @@ impl Decicelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin((self.0 + 2731.5) * 100000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -35841,7 +35841,7 @@ impl Decicelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 2731.5) * 100000000.0`.
     #[inline]
@@ -35849,7 +35849,7 @@ impl Decicelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin((self.0 + 2731.5) * 100000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -35857,7 +35857,7 @@ impl Decicelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 2731.5) * 100000000000.0`.
     #[inline]
@@ -35865,7 +35865,7 @@ impl Decicelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin((self.0 + 2731.5) * 100000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -35873,7 +35873,7 @@ impl Decicelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 2731.5) * 100000000000000.0`.
     #[inline]
@@ -35881,7 +35881,7 @@ impl Decicelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin((self.0 + 2731.5) * 100000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -35889,7 +35889,7 @@ impl Decicelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 2731.5) * 1e17`.
     #[inline]
@@ -35897,7 +35897,7 @@ impl Decicelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin((self.0 + 2731.5) * 1e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -35908,7 +35908,7 @@ impl Decicelsius {
 }
 /// Consuming scalers.
 impl Decicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 2731.5) / 1e19`.
     #[inline]
@@ -35916,7 +35916,7 @@ impl Decicelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin((self.0 + 2731.5) / 1e19)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -35924,7 +35924,7 @@ impl Decicelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e19)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 2731.5) / 1e16`.
     #[inline]
@@ -35932,7 +35932,7 @@ impl Decicelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin((self.0 + 2731.5) / 1e16)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -35940,7 +35940,7 @@ impl Decicelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e16)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 2731.5) / 10000000000000.0`.
     #[inline]
@@ -35948,7 +35948,7 @@ impl Decicelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin((self.0 + 2731.5) / 10000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -35956,7 +35956,7 @@ impl Decicelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 2731.5) / 10000000000.0`.
     #[inline]
@@ -35964,7 +35964,7 @@ impl Decicelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin((self.0 + 2731.5) / 10000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -35972,7 +35972,7 @@ impl Decicelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 2731.5) / 10000000.0`.
     #[inline]
@@ -35980,7 +35980,7 @@ impl Decicelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin((self.0 + 2731.5) / 10000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -35988,7 +35988,7 @@ impl Decicelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 2731.5) / 10000.0`.
     #[inline]
@@ -35996,7 +35996,7 @@ impl Decicelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin((self.0 + 2731.5) / 10000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -36004,7 +36004,7 @@ impl Decicelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 2731.5) / 1000.0`.
     #[inline]
@@ -36012,7 +36012,7 @@ impl Decicelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin((self.0 + 2731.5) / 1000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -36020,7 +36020,7 @@ impl Decicelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 2731.5) / 100.0`.
     #[inline]
@@ -36028,7 +36028,7 @@ impl Decicelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin((self.0 + 2731.5) / 100.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -36052,7 +36052,7 @@ impl Decicelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 10.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.18 + 32.0`.
     #[inline]
@@ -36060,7 +36060,7 @@ impl Decicelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self + 2731.5`.
     #[inline]
@@ -36068,7 +36068,7 @@ impl Decicelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 + 2731.5)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `(self + 2731.5) * 10.0`.
     #[inline]
@@ -36076,7 +36076,7 @@ impl Decicelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin((self.0 + 2731.5) * 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -36084,7 +36084,7 @@ impl Decicelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `(self + 2731.5) * 100.0`.
     #[inline]
@@ -36092,7 +36092,7 @@ impl Decicelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin((self.0 + 2731.5) * 100.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -36100,7 +36100,7 @@ impl Decicelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 100.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 2731.5) * 100000.0`.
     #[inline]
@@ -36108,7 +36108,7 @@ impl Decicelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin((self.0 + 2731.5) * 100000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -36116,7 +36116,7 @@ impl Decicelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 100000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 2731.5) * 100000000.0`.
     #[inline]
@@ -36124,7 +36124,7 @@ impl Decicelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin((self.0 + 2731.5) * 100000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -36132,7 +36132,7 @@ impl Decicelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 100000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 2731.5) * 100000000000.0`.
     #[inline]
@@ -36140,7 +36140,7 @@ impl Decicelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin((self.0 + 2731.5) * 100000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -36148,7 +36148,7 @@ impl Decicelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 2731.5) * 100000000000000.0`.
     #[inline]
@@ -36156,7 +36156,7 @@ impl Decicelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin((self.0 + 2731.5) * 100000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -36164,7 +36164,7 @@ impl Decicelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 2731.5) * 1e17`.
     #[inline]
@@ -36172,7 +36172,7 @@ impl Decicelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin((self.0 + 2731.5) * 1e17)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -36993,7 +36993,7 @@ impl Centicelsius {
 }
 /// Non-consuming scalers.
 impl Centicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 27315.0) / 1e20`.
     #[inline]
@@ -37001,7 +37001,7 @@ impl Centicelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin((self.0 + 27315.0) / 1e20)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -37009,7 +37009,7 @@ impl Centicelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e20)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 27315.0) / 1e17`.
     #[inline]
@@ -37017,7 +37017,7 @@ impl Centicelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin((self.0 + 27315.0) / 1e17)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -37025,7 +37025,7 @@ impl Centicelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e17)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 27315.0) / 100000000000000.0`.
     #[inline]
@@ -37033,7 +37033,7 @@ impl Centicelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin((self.0 + 27315.0) / 100000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -37041,7 +37041,7 @@ impl Centicelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 27315.0) / 100000000000.0`.
     #[inline]
@@ -37049,7 +37049,7 @@ impl Centicelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin((self.0 + 27315.0) / 100000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -37057,7 +37057,7 @@ impl Centicelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 27315.0) / 100000000.0`.
     #[inline]
@@ -37065,7 +37065,7 @@ impl Centicelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin((self.0 + 27315.0) / 100000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -37073,7 +37073,7 @@ impl Centicelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 27315.0) / 100000.0`.
     #[inline]
@@ -37081,7 +37081,7 @@ impl Centicelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin((self.0 + 27315.0) / 100000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -37089,7 +37089,7 @@ impl Centicelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 27315.0) / 10000.0`.
     #[inline]
@@ -37097,7 +37097,7 @@ impl Centicelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin((self.0 + 27315.0) / 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -37105,7 +37105,7 @@ impl Centicelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 27315.0) / 1000.0`.
     #[inline]
@@ -37113,7 +37113,7 @@ impl Centicelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin((self.0 + 27315.0) / 1000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -37137,7 +37137,7 @@ impl Centicelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.018 + 32.0`.
     #[inline]
@@ -37145,7 +37145,7 @@ impl Centicelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.018 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `(self + 27315.0) / 10.0`.
     #[inline]
@@ -37153,7 +37153,7 @@ impl Centicelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin((self.0 + 27315.0) / 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -37161,7 +37161,7 @@ impl Centicelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 10.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self + 27315.0`.
     #[inline]
@@ -37169,7 +37169,7 @@ impl Centicelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 + 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `(self + 27315.0) * 10.0`.
     #[inline]
@@ -37177,7 +37177,7 @@ impl Centicelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin((self.0 + 27315.0) * 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -37185,7 +37185,7 @@ impl Centicelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 27315.0) * 10000.0`.
     #[inline]
@@ -37193,7 +37193,7 @@ impl Centicelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin((self.0 + 27315.0) * 10000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -37201,7 +37201,7 @@ impl Centicelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 27315.0) * 10000000.0`.
     #[inline]
@@ -37209,7 +37209,7 @@ impl Centicelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin((self.0 + 27315.0) * 10000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -37217,7 +37217,7 @@ impl Centicelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 27315.0) * 10000000000.0`.
     #[inline]
@@ -37225,7 +37225,7 @@ impl Centicelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin((self.0 + 27315.0) * 10000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -37233,7 +37233,7 @@ impl Centicelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 27315.0) * 10000000000000.0`.
     #[inline]
@@ -37241,7 +37241,7 @@ impl Centicelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin((self.0 + 27315.0) * 10000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -37249,7 +37249,7 @@ impl Centicelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 27315.0) * 1e16`.
     #[inline]
@@ -37257,7 +37257,7 @@ impl Centicelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin((self.0 + 27315.0) * 1e16)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -37268,7 +37268,7 @@ impl Centicelsius {
 }
 /// Consuming scalers.
 impl Centicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 27315.0) / 1e20`.
     #[inline]
@@ -37276,7 +37276,7 @@ impl Centicelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin((self.0 + 27315.0) / 1e20)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -37284,7 +37284,7 @@ impl Centicelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e20)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 27315.0) / 1e17`.
     #[inline]
@@ -37292,7 +37292,7 @@ impl Centicelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin((self.0 + 27315.0) / 1e17)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -37300,7 +37300,7 @@ impl Centicelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e17)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 27315.0) / 100000000000000.0`.
     #[inline]
@@ -37308,7 +37308,7 @@ impl Centicelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin((self.0 + 27315.0) / 100000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -37316,7 +37316,7 @@ impl Centicelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 27315.0) / 100000000000.0`.
     #[inline]
@@ -37324,7 +37324,7 @@ impl Centicelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin((self.0 + 27315.0) / 100000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -37332,7 +37332,7 @@ impl Centicelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 27315.0) / 100000000.0`.
     #[inline]
@@ -37340,7 +37340,7 @@ impl Centicelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin((self.0 + 27315.0) / 100000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -37348,7 +37348,7 @@ impl Centicelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 27315.0) / 100000.0`.
     #[inline]
@@ -37356,7 +37356,7 @@ impl Centicelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin((self.0 + 27315.0) / 100000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -37364,7 +37364,7 @@ impl Centicelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 27315.0) / 10000.0`.
     #[inline]
@@ -37372,7 +37372,7 @@ impl Centicelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin((self.0 + 27315.0) / 10000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -37380,7 +37380,7 @@ impl Centicelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 27315.0) / 1000.0`.
     #[inline]
@@ -37388,7 +37388,7 @@ impl Centicelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin((self.0 + 27315.0) / 1000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -37412,7 +37412,7 @@ impl Centicelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 100.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.018 + 32.0`.
     #[inline]
@@ -37420,7 +37420,7 @@ impl Centicelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.018 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `(self + 27315.0) / 10.0`.
     #[inline]
@@ -37428,7 +37428,7 @@ impl Centicelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin((self.0 + 27315.0) / 10.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -37436,7 +37436,7 @@ impl Centicelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 10.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self + 27315.0`.
     #[inline]
@@ -37444,7 +37444,7 @@ impl Centicelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 + 27315.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `(self + 27315.0) * 10.0`.
     #[inline]
@@ -37452,7 +37452,7 @@ impl Centicelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin((self.0 + 27315.0) * 10.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -37460,7 +37460,7 @@ impl Centicelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 * 10.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 27315.0) * 10000.0`.
     #[inline]
@@ -37468,7 +37468,7 @@ impl Centicelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin((self.0 + 27315.0) * 10000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -37476,7 +37476,7 @@ impl Centicelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 10000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 27315.0) * 10000000.0`.
     #[inline]
@@ -37484,7 +37484,7 @@ impl Centicelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin((self.0 + 27315.0) * 10000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -37492,7 +37492,7 @@ impl Centicelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 10000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 27315.0) * 10000000000.0`.
     #[inline]
@@ -37500,7 +37500,7 @@ impl Centicelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin((self.0 + 27315.0) * 10000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -37508,7 +37508,7 @@ impl Centicelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 27315.0) * 10000000000000.0`.
     #[inline]
@@ -37516,7 +37516,7 @@ impl Centicelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin((self.0 + 27315.0) * 10000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -37524,7 +37524,7 @@ impl Centicelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 27315.0) * 1e16`.
     #[inline]
@@ -37532,7 +37532,7 @@ impl Centicelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin((self.0 + 27315.0) * 1e16)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -38353,7 +38353,7 @@ impl Millicelsius {
 }
 /// Non-consuming scalers.
 impl Millicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 273150.0) / 1e21`.
     #[inline]
@@ -38361,7 +38361,7 @@ impl Millicelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin((self.0 + 273150.0) / 1e21)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -38369,7 +38369,7 @@ impl Millicelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 273150.0) / 1e18`.
     #[inline]
@@ -38377,7 +38377,7 @@ impl Millicelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin((self.0 + 273150.0) / 1e18)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -38385,7 +38385,7 @@ impl Millicelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000000000.0`.
     #[inline]
@@ -38393,7 +38393,7 @@ impl Millicelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin((self.0 + 273150.0) / 1000000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -38401,7 +38401,7 @@ impl Millicelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000000.0`.
     #[inline]
@@ -38409,7 +38409,7 @@ impl Millicelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin((self.0 + 273150.0) / 1000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -38417,7 +38417,7 @@ impl Millicelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000.0`.
     #[inline]
@@ -38425,7 +38425,7 @@ impl Millicelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin((self.0 + 273150.0) / 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -38433,7 +38433,7 @@ impl Millicelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 273150.0) / 1000000.0`.
     #[inline]
@@ -38441,7 +38441,7 @@ impl Millicelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin((self.0 + 273150.0) / 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -38449,7 +38449,7 @@ impl Millicelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 273150.0) / 100000.0`.
     #[inline]
@@ -38457,7 +38457,7 @@ impl Millicelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin((self.0 + 273150.0) / 100000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -38465,7 +38465,7 @@ impl Millicelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 273150.0) / 10000.0`.
     #[inline]
@@ -38473,7 +38473,7 @@ impl Millicelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin((self.0 + 273150.0) / 10000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -38497,7 +38497,7 @@ impl Millicelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.0018 + 32.0`.
     #[inline]
@@ -38505,7 +38505,7 @@ impl Millicelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.0018 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `(self + 273150.0) / 100.0`.
     #[inline]
@@ -38513,7 +38513,7 @@ impl Millicelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin((self.0 + 273150.0) / 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -38521,7 +38521,7 @@ impl Millicelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `(self + 273150.0) / 10.0`.
     #[inline]
@@ -38529,7 +38529,7 @@ impl Millicelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin((self.0 + 273150.0) / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -38537,7 +38537,7 @@ impl Millicelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self + 273150.0`.
     #[inline]
@@ -38545,7 +38545,7 @@ impl Millicelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 + 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 273150.0) * 1000.0`.
     #[inline]
@@ -38553,7 +38553,7 @@ impl Millicelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin((self.0 + 273150.0) * 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -38561,7 +38561,7 @@ impl Millicelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 273150.0) * 1000000.0`.
     #[inline]
@@ -38569,7 +38569,7 @@ impl Millicelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin((self.0 + 273150.0) * 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -38577,7 +38577,7 @@ impl Millicelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000.0`.
     #[inline]
@@ -38585,7 +38585,7 @@ impl Millicelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin((self.0 + 273150.0) * 1000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -38593,7 +38593,7 @@ impl Millicelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000000.0`.
     #[inline]
@@ -38601,7 +38601,7 @@ impl Millicelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin((self.0 + 273150.0) * 1000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -38609,7 +38609,7 @@ impl Millicelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000000000.0`.
     #[inline]
@@ -38617,7 +38617,7 @@ impl Millicelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin((self.0 + 273150.0) * 1000000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -38628,7 +38628,7 @@ impl Millicelsius {
 }
 /// Consuming scalers.
 impl Millicelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `(self + 273150.0) / 1e21`.
     #[inline]
@@ -38636,7 +38636,7 @@ impl Millicelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin((self.0 + 273150.0) / 1e21)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -38644,7 +38644,7 @@ impl Millicelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `(self + 273150.0) / 1e18`.
     #[inline]
@@ -38652,7 +38652,7 @@ impl Millicelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin((self.0 + 273150.0) / 1e18)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -38660,7 +38660,7 @@ impl Millicelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000000000.0`.
     #[inline]
@@ -38668,7 +38668,7 @@ impl Millicelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin((self.0 + 273150.0) / 1000000000000000.0)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -38676,7 +38676,7 @@ impl Millicelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000000.0`.
     #[inline]
@@ -38684,7 +38684,7 @@ impl Millicelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin((self.0 + 273150.0) / 1000000000000.0)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -38692,7 +38692,7 @@ impl Millicelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `(self + 273150.0) / 1000000000.0`.
     #[inline]
@@ -38700,7 +38700,7 @@ impl Millicelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin((self.0 + 273150.0) / 1000000000.0)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -38708,7 +38708,7 @@ impl Millicelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `(self + 273150.0) / 1000000.0`.
     #[inline]
@@ -38716,7 +38716,7 @@ impl Millicelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin((self.0 + 273150.0) / 1000000.0)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -38724,7 +38724,7 @@ impl Millicelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `(self + 273150.0) / 100000.0`.
     #[inline]
@@ -38732,7 +38732,7 @@ impl Millicelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin((self.0 + 273150.0) / 100000.0)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -38740,7 +38740,7 @@ impl Millicelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `(self + 273150.0) / 10000.0`.
     #[inline]
@@ -38748,7 +38748,7 @@ impl Millicelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin((self.0 + 273150.0) / 10000.0)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -38772,7 +38772,7 @@ impl Millicelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 0.0018 + 32.0`.
     #[inline]
@@ -38780,7 +38780,7 @@ impl Millicelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 0.0018 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `(self + 273150.0) / 100.0`.
     #[inline]
@@ -38788,7 +38788,7 @@ impl Millicelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin((self.0 + 273150.0) / 100.0)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -38796,7 +38796,7 @@ impl Millicelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `(self + 273150.0) / 10.0`.
     #[inline]
@@ -38804,7 +38804,7 @@ impl Millicelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin((self.0 + 273150.0) / 10.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -38812,7 +38812,7 @@ impl Millicelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self + 273150.0`.
     #[inline]
@@ -38820,7 +38820,7 @@ impl Millicelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 + 273150.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `(self + 273150.0) * 1000.0`.
     #[inline]
@@ -38828,7 +38828,7 @@ impl Millicelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin((self.0 + 273150.0) * 1000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -38836,7 +38836,7 @@ impl Millicelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `(self + 273150.0) * 1000000.0`.
     #[inline]
@@ -38844,7 +38844,7 @@ impl Millicelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin((self.0 + 273150.0) * 1000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -38852,7 +38852,7 @@ impl Millicelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000.0`.
     #[inline]
@@ -38860,7 +38860,7 @@ impl Millicelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin((self.0 + 273150.0) * 1000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -38868,7 +38868,7 @@ impl Millicelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000000.0`.
     #[inline]
@@ -38876,7 +38876,7 @@ impl Millicelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin((self.0 + 273150.0) * 1000000000000.0)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -38884,7 +38884,7 @@ impl Millicelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `(self + 273150.0) * 1000000000000000.0`.
     #[inline]
@@ -38892,7 +38892,7 @@ impl Millicelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin((self.0 + 273150.0) * 1000000000000000.0)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -39713,7 +39713,7 @@ impl Microcelsius {
 }
 /// Non-consuming scalers.
 impl Microcelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-16`.
     #[inline]
@@ -39721,7 +39721,7 @@ impl Microcelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e24 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -39729,7 +39729,7 @@ impl Microcelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-13`.
     #[inline]
@@ -39737,7 +39737,7 @@ impl Microcelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e21 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -39745,7 +39745,7 @@ impl Microcelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-10`.
     #[inline]
@@ -39753,7 +39753,7 @@ impl Microcelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e18 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -39761,7 +39761,7 @@ impl Microcelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e18)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-7`.
     #[inline]
@@ -39769,7 +39769,7 @@ impl Microcelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -39777,7 +39777,7 @@ impl Microcelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000.0 + 0.00027315`.
     #[inline]
@@ -39785,7 +39785,7 @@ impl Microcelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -39793,7 +39793,7 @@ impl Microcelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000.0 + 0.27315`.
     #[inline]
@@ -39801,7 +39801,7 @@ impl Microcelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -39809,7 +39809,7 @@ impl Microcelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000.0 + 2.7315`.
     #[inline]
@@ -39817,7 +39817,7 @@ impl Microcelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -39825,7 +39825,7 @@ impl Microcelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000.0 + 27.315`.
     #[inline]
@@ -39833,7 +39833,7 @@ impl Microcelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -39857,7 +39857,7 @@ impl Microcelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-6 + 32.0`.
     #[inline]
@@ -39865,7 +39865,7 @@ impl Microcelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-6 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000.0 + 2731.5`.
     #[inline]
@@ -39873,7 +39873,7 @@ impl Microcelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -39881,7 +39881,7 @@ impl Microcelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000.0 + 27315.0`.
     #[inline]
@@ -39889,7 +39889,7 @@ impl Microcelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -39897,7 +39897,7 @@ impl Microcelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000.0 + 273150.0`.
     #[inline]
@@ -39905,7 +39905,7 @@ impl Microcelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -39913,7 +39913,7 @@ impl Microcelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self + 273150000.0`.
     #[inline]
@@ -39921,7 +39921,7 @@ impl Microcelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 + 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000.0 + 273150000000.0`.
     #[inline]
@@ -39929,7 +39929,7 @@ impl Microcelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -39937,7 +39937,7 @@ impl Microcelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000.0 + 273150000000000.0`.
     #[inline]
@@ -39945,7 +39945,7 @@ impl Microcelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -39953,7 +39953,7 @@ impl Microcelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e17`.
     #[inline]
@@ -39961,7 +39961,7 @@ impl Microcelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -39969,7 +39969,7 @@ impl Microcelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000.0 + 2.7315e20`.
     #[inline]
@@ -39977,7 +39977,7 @@ impl Microcelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -39988,7 +39988,7 @@ impl Microcelsius {
 }
 /// Consuming scalers.
 impl Microcelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-16`.
     #[inline]
@@ -39996,7 +39996,7 @@ impl Microcelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e24 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -40004,7 +40004,7 @@ impl Microcelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-13`.
     #[inline]
@@ -40012,7 +40012,7 @@ impl Microcelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e21 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -40020,7 +40020,7 @@ impl Microcelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-10`.
     #[inline]
@@ -40028,7 +40028,7 @@ impl Microcelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e18 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -40036,7 +40036,7 @@ impl Microcelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e18)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1000000000000000.0 + 2.7315e-7`.
     #[inline]
@@ -40044,7 +40044,7 @@ impl Microcelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1000000000000000.0 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -40052,7 +40052,7 @@ impl Microcelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000.0 + 0.00027315`.
     #[inline]
@@ -40060,7 +40060,7 @@ impl Microcelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -40068,7 +40068,7 @@ impl Microcelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000.0 + 0.27315`.
     #[inline]
@@ -40076,7 +40076,7 @@ impl Microcelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -40084,7 +40084,7 @@ impl Microcelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000.0 + 2.7315`.
     #[inline]
@@ -40092,7 +40092,7 @@ impl Microcelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -40100,7 +40100,7 @@ impl Microcelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000.0 + 27.315`.
     #[inline]
@@ -40108,7 +40108,7 @@ impl Microcelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -40132,7 +40132,7 @@ impl Microcelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-6 + 32.0`.
     #[inline]
@@ -40140,7 +40140,7 @@ impl Microcelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-6 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000.0 + 2731.5`.
     #[inline]
@@ -40148,7 +40148,7 @@ impl Microcelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -40156,7 +40156,7 @@ impl Microcelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000.0 + 27315.0`.
     #[inline]
@@ -40164,7 +40164,7 @@ impl Microcelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -40172,7 +40172,7 @@ impl Microcelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000.0 + 273150.0`.
     #[inline]
@@ -40180,7 +40180,7 @@ impl Microcelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -40188,7 +40188,7 @@ impl Microcelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self + 273150000.0`.
     #[inline]
@@ -40196,7 +40196,7 @@ impl Microcelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 + 273150000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 1000.0 + 273150000000.0`.
     #[inline]
@@ -40204,7 +40204,7 @@ impl Microcelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 1000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -40212,7 +40212,7 @@ impl Microcelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000000.0 + 273150000000000.0`.
     #[inline]
@@ -40220,7 +40220,7 @@ impl Microcelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -40228,7 +40228,7 @@ impl Microcelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e17`.
     #[inline]
@@ -40236,7 +40236,7 @@ impl Microcelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -40244,7 +40244,7 @@ impl Microcelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000000.0 + 2.7315e20`.
     #[inline]
@@ -40252,7 +40252,7 @@ impl Microcelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -41073,7 +41073,7 @@ impl Nanocelsius {
 }
 /// Non-consuming scalers.
 impl Nanocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-16`.
     #[inline]
@@ -41081,7 +41081,7 @@ impl Nanocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e27 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -41089,7 +41089,7 @@ impl Nanocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-13`.
     #[inline]
@@ -41097,7 +41097,7 @@ impl Nanocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e24 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -41105,7 +41105,7 @@ impl Nanocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-10`.
     #[inline]
@@ -41113,7 +41113,7 @@ impl Nanocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e21 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -41121,7 +41121,7 @@ impl Nanocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e21)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-7`.
     #[inline]
@@ -41129,7 +41129,7 @@ impl Nanocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e18 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -41137,7 +41137,7 @@ impl Nanocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000000.0 + 0.00027315`.
     #[inline]
@@ -41145,7 +41145,7 @@ impl Nanocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -41153,7 +41153,7 @@ impl Nanocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000.0 + 0.27315`.
     #[inline]
@@ -41161,7 +41161,7 @@ impl Nanocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -41169,7 +41169,7 @@ impl Nanocelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000.0 + 2.7315`.
     #[inline]
@@ -41177,7 +41177,7 @@ impl Nanocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -41185,7 +41185,7 @@ impl Nanocelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000.0 + 27.315`.
     #[inline]
@@ -41193,7 +41193,7 @@ impl Nanocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -41217,7 +41217,7 @@ impl Nanocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-9 + 32.0`.
     #[inline]
@@ -41225,7 +41225,7 @@ impl Nanocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-9 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000.0 + 2731.5`.
     #[inline]
@@ -41233,7 +41233,7 @@ impl Nanocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -41241,7 +41241,7 @@ impl Nanocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000.0 + 27315.0`.
     #[inline]
@@ -41249,7 +41249,7 @@ impl Nanocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -41257,7 +41257,7 @@ impl Nanocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000.0 + 273150.0`.
     #[inline]
@@ -41265,7 +41265,7 @@ impl Nanocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -41273,7 +41273,7 @@ impl Nanocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000.0 + 273150000.0`.
     #[inline]
@@ -41281,7 +41281,7 @@ impl Nanocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -41289,7 +41289,7 @@ impl Nanocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self + 273150000000.0`.
     #[inline]
@@ -41297,7 +41297,7 @@ impl Nanocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 + 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000.0 + 273150000000000.0`.
     #[inline]
@@ -41305,7 +41305,7 @@ impl Nanocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 1000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -41313,7 +41313,7 @@ impl Nanocelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e17`.
     #[inline]
@@ -41321,7 +41321,7 @@ impl Nanocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -41329,7 +41329,7 @@ impl Nanocelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e20`.
     #[inline]
@@ -41337,7 +41337,7 @@ impl Nanocelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -41348,7 +41348,7 @@ impl Nanocelsius {
 }
 /// Consuming scalers.
 impl Nanocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-16`.
     #[inline]
@@ -41356,7 +41356,7 @@ impl Nanocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e27 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -41364,7 +41364,7 @@ impl Nanocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-13`.
     #[inline]
@@ -41372,7 +41372,7 @@ impl Nanocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e24 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -41380,7 +41380,7 @@ impl Nanocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-10`.
     #[inline]
@@ -41388,7 +41388,7 @@ impl Nanocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e21 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -41396,7 +41396,7 @@ impl Nanocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e21)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e18 + 2.7315e-7`.
     #[inline]
@@ -41404,7 +41404,7 @@ impl Nanocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e18 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -41412,7 +41412,7 @@ impl Nanocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1000000000000000.0 + 0.00027315`.
     #[inline]
@@ -41420,7 +41420,7 @@ impl Nanocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1000000000000000.0 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -41428,7 +41428,7 @@ impl Nanocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000.0 + 0.27315`.
     #[inline]
@@ -41436,7 +41436,7 @@ impl Nanocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -41444,7 +41444,7 @@ impl Nanocelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000.0 + 2.7315`.
     #[inline]
@@ -41452,7 +41452,7 @@ impl Nanocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -41460,7 +41460,7 @@ impl Nanocelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000.0 + 27.315`.
     #[inline]
@@ -41468,7 +41468,7 @@ impl Nanocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -41492,7 +41492,7 @@ impl Nanocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-9 + 32.0`.
     #[inline]
@@ -41500,7 +41500,7 @@ impl Nanocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-9 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000.0 + 2731.5`.
     #[inline]
@@ -41508,7 +41508,7 @@ impl Nanocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -41516,7 +41516,7 @@ impl Nanocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000.0 + 27315.0`.
     #[inline]
@@ -41524,7 +41524,7 @@ impl Nanocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -41532,7 +41532,7 @@ impl Nanocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000.0 + 273150.0`.
     #[inline]
@@ -41540,7 +41540,7 @@ impl Nanocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -41548,7 +41548,7 @@ impl Nanocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000.0 + 273150000.0`.
     #[inline]
@@ -41556,7 +41556,7 @@ impl Nanocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -41564,7 +41564,7 @@ impl Nanocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self + 273150000000.0`.
     #[inline]
@@ -41572,7 +41572,7 @@ impl Nanocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 + 273150000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 1000.0 + 273150000000000.0`.
     #[inline]
@@ -41580,7 +41580,7 @@ impl Nanocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 1000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -41588,7 +41588,7 @@ impl Nanocelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e17`.
     #[inline]
@@ -41596,7 +41596,7 @@ impl Nanocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -41604,7 +41604,7 @@ impl Nanocelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000000.0 + 2.7315e20`.
     #[inline]
@@ -41612,7 +41612,7 @@ impl Nanocelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -42433,7 +42433,7 @@ impl Picocelsius {
 }
 /// Non-consuming scalers.
 impl Picocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-16`.
     #[inline]
@@ -42441,7 +42441,7 @@ impl Picocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e30 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -42449,7 +42449,7 @@ impl Picocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e30)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-13`.
     #[inline]
@@ -42457,7 +42457,7 @@ impl Picocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e27 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -42465,7 +42465,7 @@ impl Picocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-10`.
     #[inline]
@@ -42473,7 +42473,7 @@ impl Picocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e24 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -42481,7 +42481,7 @@ impl Picocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e24)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-7`.
     #[inline]
@@ -42489,7 +42489,7 @@ impl Picocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e21 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -42497,7 +42497,7 @@ impl Picocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e18 + 0.00027315`.
     #[inline]
@@ -42505,7 +42505,7 @@ impl Picocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e18 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -42513,7 +42513,7 @@ impl Picocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000000.0 + 0.27315`.
     #[inline]
@@ -42521,7 +42521,7 @@ impl Picocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -42529,7 +42529,7 @@ impl Picocelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000000.0 + 2.7315`.
     #[inline]
@@ -42537,7 +42537,7 @@ impl Picocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -42545,7 +42545,7 @@ impl Picocelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000000.0 + 27.315`.
     #[inline]
@@ -42553,7 +42553,7 @@ impl Picocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -42577,7 +42577,7 @@ impl Picocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-12 + 32.0`.
     #[inline]
@@ -42585,7 +42585,7 @@ impl Picocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-12 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000.0 + 2731.5`.
     #[inline]
@@ -42593,7 +42593,7 @@ impl Picocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -42601,7 +42601,7 @@ impl Picocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000.0 + 27315.0`.
     #[inline]
@@ -42609,7 +42609,7 @@ impl Picocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -42617,7 +42617,7 @@ impl Picocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000.0 + 273150.0`.
     #[inline]
@@ -42625,7 +42625,7 @@ impl Picocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -42633,7 +42633,7 @@ impl Picocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000.0 + 273150000.0`.
     #[inline]
@@ -42641,7 +42641,7 @@ impl Picocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -42649,7 +42649,7 @@ impl Picocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000.0 + 273150000000.0`.
     #[inline]
@@ -42657,7 +42657,7 @@ impl Picocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -42665,7 +42665,7 @@ impl Picocelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self + 273150000000000.0`.
     #[inline]
@@ -42673,7 +42673,7 @@ impl Picocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 + 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e17`.
     #[inline]
@@ -42681,7 +42681,7 @@ impl Picocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -42689,7 +42689,7 @@ impl Picocelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e20`.
     #[inline]
@@ -42697,7 +42697,7 @@ impl Picocelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -42708,7 +42708,7 @@ impl Picocelsius {
 }
 /// Consuming scalers.
 impl Picocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-16`.
     #[inline]
@@ -42716,7 +42716,7 @@ impl Picocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e30 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -42724,7 +42724,7 @@ impl Picocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e30)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-13`.
     #[inline]
@@ -42732,7 +42732,7 @@ impl Picocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e27 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -42740,7 +42740,7 @@ impl Picocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-10`.
     #[inline]
@@ -42748,7 +42748,7 @@ impl Picocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e24 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -42756,7 +42756,7 @@ impl Picocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e24)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e21 + 2.7315e-7`.
     #[inline]
@@ -42764,7 +42764,7 @@ impl Picocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e21 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -42772,7 +42772,7 @@ impl Picocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e18 + 0.00027315`.
     #[inline]
@@ -42780,7 +42780,7 @@ impl Picocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e18 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -42788,7 +42788,7 @@ impl Picocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e18)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1000000000000000.0 + 0.27315`.
     #[inline]
@@ -42796,7 +42796,7 @@ impl Picocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1000000000000000.0 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -42804,7 +42804,7 @@ impl Picocelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 100000000000000.0 + 2.7315`.
     #[inline]
@@ -42812,7 +42812,7 @@ impl Picocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 100000000000000.0 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -42820,7 +42820,7 @@ impl Picocelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 10000000000000.0 + 27.315`.
     #[inline]
@@ -42828,7 +42828,7 @@ impl Picocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 10000000000000.0 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -42852,7 +42852,7 @@ impl Picocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-12 + 32.0`.
     #[inline]
@@ -42860,7 +42860,7 @@ impl Picocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-12 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000.0 + 2731.5`.
     #[inline]
@@ -42868,7 +42868,7 @@ impl Picocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -42876,7 +42876,7 @@ impl Picocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000.0 + 27315.0`.
     #[inline]
@@ -42884,7 +42884,7 @@ impl Picocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -42892,7 +42892,7 @@ impl Picocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000.0 + 273150.0`.
     #[inline]
@@ -42900,7 +42900,7 @@ impl Picocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -42908,7 +42908,7 @@ impl Picocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000.0 + 273150000.0`.
     #[inline]
@@ -42916,7 +42916,7 @@ impl Picocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -42924,7 +42924,7 @@ impl Picocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000.0 + 273150000000.0`.
     #[inline]
@@ -42932,7 +42932,7 @@ impl Picocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -42940,7 +42940,7 @@ impl Picocelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self + 273150000000000.0`.
     #[inline]
@@ -42948,7 +42948,7 @@ impl Picocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 + 273150000000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e17`.
     #[inline]
@@ -42956,7 +42956,7 @@ impl Picocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 1000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -42964,7 +42964,7 @@ impl Picocelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 * 1000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000000.0 + 2.7315e20`.
     #[inline]
@@ -42972,7 +42972,7 @@ impl Picocelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -43793,7 +43793,7 @@ impl Femtocelsius {
 }
 /// Non-consuming scalers.
 impl Femtocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e33 + 2.7315e-16`.
     #[inline]
@@ -43801,7 +43801,7 @@ impl Femtocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e33 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -43809,7 +43809,7 @@ impl Femtocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e33)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-13`.
     #[inline]
@@ -43817,7 +43817,7 @@ impl Femtocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e30 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -43825,7 +43825,7 @@ impl Femtocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e30)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-10`.
     #[inline]
@@ -43833,7 +43833,7 @@ impl Femtocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e27 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -43841,7 +43841,7 @@ impl Femtocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e27)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-7`.
     #[inline]
@@ -43849,7 +43849,7 @@ impl Femtocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e24 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -43857,7 +43857,7 @@ impl Femtocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e21 + 0.00027315`.
     #[inline]
@@ -43865,7 +43865,7 @@ impl Femtocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e21 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -43873,7 +43873,7 @@ impl Femtocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e18 + 0.27315`.
     #[inline]
@@ -43881,7 +43881,7 @@ impl Femtocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e18 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -43889,7 +43889,7 @@ impl Femtocelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e18)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e17 + 2.7315`.
     #[inline]
@@ -43897,7 +43897,7 @@ impl Femtocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e17 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -43905,7 +43905,7 @@ impl Femtocelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e17)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e16 + 27.315`.
     #[inline]
@@ -43913,7 +43913,7 @@ impl Femtocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 1e16 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -43937,7 +43937,7 @@ impl Femtocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-15 + 32.0`.
     #[inline]
@@ -43945,7 +43945,7 @@ impl Femtocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-15 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000000.0 + 2731.5`.
     #[inline]
@@ -43953,7 +43953,7 @@ impl Femtocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -43961,7 +43961,7 @@ impl Femtocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000000.0 + 27315.0`.
     #[inline]
@@ -43969,7 +43969,7 @@ impl Femtocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -43977,7 +43977,7 @@ impl Femtocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000.0 + 273150.0`.
     #[inline]
@@ -43985,7 +43985,7 @@ impl Femtocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -43993,7 +43993,7 @@ impl Femtocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000.0 + 273150000.0`.
     #[inline]
@@ -44001,7 +44001,7 @@ impl Femtocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -44009,7 +44009,7 @@ impl Femtocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000.0 + 273150000000.0`.
     #[inline]
@@ -44017,7 +44017,7 @@ impl Femtocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -44025,7 +44025,7 @@ impl Femtocelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000.0 + 273150000000000.0`.
     #[inline]
@@ -44033,7 +44033,7 @@ impl Femtocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 / 1000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -44041,7 +44041,7 @@ impl Femtocelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self + 2.7315e17`.
     #[inline]
@@ -44049,7 +44049,7 @@ impl Femtocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 + 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e20`.
     #[inline]
@@ -44057,7 +44057,7 @@ impl Femtocelsius {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 1000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -44068,7 +44068,7 @@ impl Femtocelsius {
 }
 /// Consuming scalers.
 impl Femtocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e33 + 2.7315e-16`.
     #[inline]
@@ -44076,7 +44076,7 @@ impl Femtocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e33 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -44084,7 +44084,7 @@ impl Femtocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e33)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-13`.
     #[inline]
@@ -44092,7 +44092,7 @@ impl Femtocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e30 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -44100,7 +44100,7 @@ impl Femtocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e30)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-10`.
     #[inline]
@@ -44108,7 +44108,7 @@ impl Femtocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e27 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -44116,7 +44116,7 @@ impl Femtocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e27)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e24 + 2.7315e-7`.
     #[inline]
@@ -44124,7 +44124,7 @@ impl Femtocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e24 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -44132,7 +44132,7 @@ impl Femtocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e21 + 0.00027315`.
     #[inline]
@@ -44140,7 +44140,7 @@ impl Femtocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e21 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -44148,7 +44148,7 @@ impl Femtocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e21)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e18 + 0.27315`.
     #[inline]
@@ -44156,7 +44156,7 @@ impl Femtocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e18 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -44164,7 +44164,7 @@ impl Femtocelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e18)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e17 + 2.7315`.
     #[inline]
@@ -44172,7 +44172,7 @@ impl Femtocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e17 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -44180,7 +44180,7 @@ impl Femtocelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e17)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e16 + 27.315`.
     #[inline]
@@ -44188,7 +44188,7 @@ impl Femtocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 1e16 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -44212,7 +44212,7 @@ impl Femtocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-15 + 32.0`.
     #[inline]
@@ -44220,7 +44220,7 @@ impl Femtocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-15 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 100000000000000.0 + 2731.5`.
     #[inline]
@@ -44228,7 +44228,7 @@ impl Femtocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 100000000000000.0 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -44236,7 +44236,7 @@ impl Femtocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 10000000000000.0 + 27315.0`.
     #[inline]
@@ -44244,7 +44244,7 @@ impl Femtocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 10000000000000.0 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -44252,7 +44252,7 @@ impl Femtocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000.0 + 273150.0`.
     #[inline]
@@ -44260,7 +44260,7 @@ impl Femtocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -44268,7 +44268,7 @@ impl Femtocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000.0 + 273150000.0`.
     #[inline]
@@ -44276,7 +44276,7 @@ impl Femtocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -44284,7 +44284,7 @@ impl Femtocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000.0 + 273150000000.0`.
     #[inline]
@@ -44292,7 +44292,7 @@ impl Femtocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -44300,7 +44300,7 @@ impl Femtocelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000.0 + 273150000000000.0`.
     #[inline]
@@ -44308,7 +44308,7 @@ impl Femtocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 / 1000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -44316,7 +44316,7 @@ impl Femtocelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self + 2.7315e17`.
     #[inline]
@@ -44324,7 +44324,7 @@ impl Femtocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 + 2.7315e17)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 1000.0 + 2.7315e20`.
     #[inline]
@@ -44332,7 +44332,7 @@ impl Femtocelsius {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 1000.0 + 2.7315e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -45153,7 +45153,7 @@ impl Attocelsius {
 }
 /// Non-consuming scalers.
 impl Attocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e36 + 2.7315e-16`.
     #[inline]
@@ -45161,7 +45161,7 @@ impl Attocelsius {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1e36 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -45169,7 +45169,7 @@ impl Attocelsius {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius(self.0 / 1e36)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e33 + 2.7315e-13`.
     #[inline]
@@ -45177,7 +45177,7 @@ impl Attocelsius {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1e33 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -45185,7 +45185,7 @@ impl Attocelsius {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius(self.0 / 1e33)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-10`.
     #[inline]
@@ -45193,7 +45193,7 @@ impl Attocelsius {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1e30 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -45201,7 +45201,7 @@ impl Attocelsius {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius(self.0 / 1e30)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-7`.
     #[inline]
@@ -45209,7 +45209,7 @@ impl Attocelsius {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e27 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -45217,7 +45217,7 @@ impl Attocelsius {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e24 + 0.00027315`.
     #[inline]
@@ -45225,7 +45225,7 @@ impl Attocelsius {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1e24 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -45233,7 +45233,7 @@ impl Attocelsius {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e21 + 0.27315`.
     #[inline]
@@ -45241,7 +45241,7 @@ impl Attocelsius {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e21 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -45249,7 +45249,7 @@ impl Attocelsius {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e21)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e20 + 2.7315`.
     #[inline]
@@ -45257,7 +45257,7 @@ impl Attocelsius {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e20 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -45265,7 +45265,7 @@ impl Attocelsius {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e20)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e19 + 27.315`.
     #[inline]
@@ -45273,7 +45273,7 @@ impl Attocelsius {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 1e19 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -45297,7 +45297,7 @@ impl Attocelsius {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius(self.0 / 1e18)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-18 + 32.0`.
     #[inline]
@@ -45305,7 +45305,7 @@ impl Attocelsius {
     pub const fn as_fahrenheit(&self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 1e17 + 2731.5`.
     #[inline]
@@ -45313,7 +45313,7 @@ impl Attocelsius {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 / 1e17 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -45321,7 +45321,7 @@ impl Attocelsius {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius(self.0 / 1e17)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 1e16 + 27315.0`.
     #[inline]
@@ -45329,7 +45329,7 @@ impl Attocelsius {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 / 1e16 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -45337,7 +45337,7 @@ impl Attocelsius {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius(self.0 / 1e16)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000000.0 + 273150.0`.
     #[inline]
@@ -45345,7 +45345,7 @@ impl Attocelsius {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -45353,7 +45353,7 @@ impl Attocelsius {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000000.0 + 273150000.0`.
     #[inline]
@@ -45361,7 +45361,7 @@ impl Attocelsius {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -45369,7 +45369,7 @@ impl Attocelsius {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000000.0 + 273150000000.0`.
     #[inline]
@@ -45377,7 +45377,7 @@ impl Attocelsius {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -45385,7 +45385,7 @@ impl Attocelsius {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000000.0 + 273150000000000.0`.
     #[inline]
@@ -45393,7 +45393,7 @@ impl Attocelsius {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 / 1000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -45401,7 +45401,7 @@ impl Attocelsius {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e17`.
     #[inline]
@@ -45409,7 +45409,7 @@ impl Attocelsius {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 / 1000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -45417,7 +45417,7 @@ impl Attocelsius {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self + 2.7315e20`.
     #[inline]
@@ -45428,7 +45428,7 @@ impl Attocelsius {
 }
 /// Consuming scalers.
 impl Attocelsius {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1e36 + 2.7315e-16`.
     #[inline]
@@ -45436,7 +45436,7 @@ impl Attocelsius {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1e36 + 2.7315e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -45444,7 +45444,7 @@ impl Attocelsius {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius(self.0 / 1e36)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1e33 + 2.7315e-13`.
     #[inline]
@@ -45452,7 +45452,7 @@ impl Attocelsius {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1e33 + 2.7315e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -45460,7 +45460,7 @@ impl Attocelsius {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius(self.0 / 1e33)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1e30 + 2.7315e-10`.
     #[inline]
@@ -45468,7 +45468,7 @@ impl Attocelsius {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1e30 + 2.7315e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -45476,7 +45476,7 @@ impl Attocelsius {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius(self.0 / 1e30)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1e27 + 2.7315e-7`.
     #[inline]
@@ -45484,7 +45484,7 @@ impl Attocelsius {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1e27 + 2.7315e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -45492,7 +45492,7 @@ impl Attocelsius {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius(self.0 / 1e27)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1e24 + 0.00027315`.
     #[inline]
@@ -45500,7 +45500,7 @@ impl Attocelsius {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1e24 + 0.00027315)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -45508,7 +45508,7 @@ impl Attocelsius {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius(self.0 / 1e24)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1e21 + 0.27315`.
     #[inline]
@@ -45516,7 +45516,7 @@ impl Attocelsius {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1e21 + 0.27315)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -45524,7 +45524,7 @@ impl Attocelsius {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius(self.0 / 1e21)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 1e20 + 2.7315`.
     #[inline]
@@ -45532,7 +45532,7 @@ impl Attocelsius {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 1e20 + 2.7315)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -45540,7 +45540,7 @@ impl Attocelsius {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius(self.0 / 1e20)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 1e19 + 27.315`.
     #[inline]
@@ -45548,7 +45548,7 @@ impl Attocelsius {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 1e19 + 27.315)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -45572,7 +45572,7 @@ impl Attocelsius {
     pub const fn into_celsius(self) -> Celsius {
         Celsius(self.0 / 1e18)
     }
-    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`, aka Fahrenheit⋅5/9).
+    /// Converts to [`Fahrenheit`](crate::Fahrenheit) (`°F`).
     ///
     /// Computes `self * 1.8e-18 + 32.0`.
     #[inline]
@@ -45580,7 +45580,7 @@ impl Attocelsius {
     pub const fn into_fahrenheit(self) -> Fahrenheit {
         Fahrenheit(self.0 * 1.8e-18 + 32.0)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self / 1e17 + 2731.5`.
     #[inline]
@@ -45588,7 +45588,7 @@ impl Attocelsius {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 / 1e17 + 2731.5)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -45596,7 +45596,7 @@ impl Attocelsius {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius(self.0 / 1e17)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self / 1e16 + 27315.0`.
     #[inline]
@@ -45604,7 +45604,7 @@ impl Attocelsius {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 / 1e16 + 27315.0)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -45612,7 +45612,7 @@ impl Attocelsius {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius(self.0 / 1e16)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self / 1000000000000000.0 + 273150.0`.
     #[inline]
@@ -45620,7 +45620,7 @@ impl Attocelsius {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 / 1000000000000000.0 + 273150.0)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -45628,7 +45628,7 @@ impl Attocelsius {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self / 1000000000000.0 + 273150000.0`.
     #[inline]
@@ -45636,7 +45636,7 @@ impl Attocelsius {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 / 1000000000000.0 + 273150000.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -45644,7 +45644,7 @@ impl Attocelsius {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self / 1000000000.0 + 273150000000.0`.
     #[inline]
@@ -45652,7 +45652,7 @@ impl Attocelsius {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 / 1000000000.0 + 273150000000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -45660,7 +45660,7 @@ impl Attocelsius {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self / 1000000.0 + 273150000000000.0`.
     #[inline]
@@ -45668,7 +45668,7 @@ impl Attocelsius {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 / 1000000.0 + 273150000000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -45676,7 +45676,7 @@ impl Attocelsius {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self / 1000.0 + 2.7315e17`.
     #[inline]
@@ -45684,7 +45684,7 @@ impl Attocelsius {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 / 1000.0 + 2.7315e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -45692,7 +45692,7 @@ impl Attocelsius {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius(self.0 / 1000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self + 2.7315e20`.
     #[inline]
@@ -46513,7 +46513,7 @@ impl Fahrenheit {
 }
 /// Non-consuming scalers.
 impl Fahrenheit {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1.8e18 + 2.5537223e-16`.
     #[inline]
@@ -46521,7 +46521,7 @@ impl Fahrenheit {
     pub const fn as_exakelvin(&self) -> Exakelvin {
         Exakelvin(self.0 / 1.8e18 + 2.5537223e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 32.0) / 1.8e18`.
     #[inline]
@@ -46529,7 +46529,7 @@ impl Fahrenheit {
     pub const fn as_exacelsius(&self) -> Exacelsius {
         Exacelsius((self.0 - 32.0) / 1.8e18)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1800000000000000.0 + 2.5537222e-13`.
     #[inline]
@@ -46537,7 +46537,7 @@ impl Fahrenheit {
     pub const fn as_petakelvin(&self) -> Petakelvin {
         Petakelvin(self.0 / 1800000000000000.0 + 2.5537222e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000000000.0`.
     #[inline]
@@ -46545,7 +46545,7 @@ impl Fahrenheit {
     pub const fn as_petacelsius(&self) -> Petacelsius {
         Petacelsius((self.0 - 32.0) / 1800000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1800000000000.0 + 2.5537222e-10`.
     #[inline]
@@ -46553,7 +46553,7 @@ impl Fahrenheit {
     pub const fn as_terakelvin(&self) -> Terakelvin {
         Terakelvin(self.0 / 1800000000000.0 + 2.5537222e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000000.0`.
     #[inline]
@@ -46561,7 +46561,7 @@ impl Fahrenheit {
     pub const fn as_teracelsius(&self) -> Teracelsius {
         Teracelsius((self.0 - 32.0) / 1800000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1800000000.0 + 2.553722e-7`.
     #[inline]
@@ -46569,7 +46569,7 @@ impl Fahrenheit {
     pub const fn as_gigakelvin(&self) -> Gigakelvin {
         Gigakelvin(self.0 / 1800000000.0 + 2.553722e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000.0`.
     #[inline]
@@ -46577,7 +46577,7 @@ impl Fahrenheit {
     pub const fn as_gigacelsius(&self) -> Gigacelsius {
         Gigacelsius((self.0 - 32.0) / 1800000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1800000.0 + 0.00025537223`.
     #[inline]
@@ -46585,7 +46585,7 @@ impl Fahrenheit {
     pub const fn as_megakelvin(&self) -> Megakelvin {
         Megakelvin(self.0 / 1800000.0 + 0.00025537223)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 32.0) / 1800000.0`.
     #[inline]
@@ -46593,7 +46593,7 @@ impl Fahrenheit {
     pub const fn as_megacelsius(&self) -> Megacelsius {
         Megacelsius((self.0 - 32.0) / 1800000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1800.0 + 0.25537223`.
     #[inline]
@@ -46601,7 +46601,7 @@ impl Fahrenheit {
     pub const fn as_kilokelvin(&self) -> Kilokelvin {
         Kilokelvin(self.0 / 1800.0 + 0.25537223)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 32.0) / 1800.0`.
     #[inline]
@@ -46609,7 +46609,7 @@ impl Fahrenheit {
     pub const fn as_kilocelsius(&self) -> Kilocelsius {
         Kilocelsius((self.0 - 32.0) / 1800.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 180.0 + 2.5537221`.
     #[inline]
@@ -46617,7 +46617,7 @@ impl Fahrenheit {
     pub const fn as_hectokelvin(&self) -> Hectokelvin {
         Hectokelvin(self.0 / 180.0 + 2.5537221)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 32.0) / 180.0`.
     #[inline]
@@ -46625,7 +46625,7 @@ impl Fahrenheit {
     pub const fn as_hectocelsius(&self) -> Hectocelsius {
         Hectocelsius((self.0 - 32.0) / 180.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 18.0 + 25.537222`.
     #[inline]
@@ -46633,7 +46633,7 @@ impl Fahrenheit {
     pub const fn as_decakelvin(&self) -> Decakelvin {
         Decakelvin(self.0 / 18.0 + 25.537222)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 32.0) / 18.0`.
     #[inline]
@@ -46657,7 +46657,7 @@ impl Fahrenheit {
     pub const fn as_celsius(&self) -> Celsius {
         Celsius((self.0 - 32.0) * 0.5555556)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 5.5555553 + 2553.7222`.
     #[inline]
@@ -46665,7 +46665,7 @@ impl Fahrenheit {
     pub const fn as_decikelvin(&self) -> Decikelvin {
         Decikelvin(self.0 * 5.5555553 + 2553.7222)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 32.0) * 5.5555553`.
     #[inline]
@@ -46673,7 +46673,7 @@ impl Fahrenheit {
     pub const fn as_decicelsius(&self) -> Decicelsius {
         Decicelsius((self.0 - 32.0) * 5.5555553)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 55.555557 + 25537.223`.
     #[inline]
@@ -46681,7 +46681,7 @@ impl Fahrenheit {
     pub const fn as_centikelvin(&self) -> Centikelvin {
         Centikelvin(self.0 * 55.555557 + 25537.223)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 32.0) * 55.555557`.
     #[inline]
@@ -46689,7 +46689,7 @@ impl Fahrenheit {
     pub const fn as_centicelsius(&self) -> Centicelsius {
         Centicelsius((self.0 - 32.0) * 55.555557)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 555.55554 + 255372.22`.
     #[inline]
@@ -46697,7 +46697,7 @@ impl Fahrenheit {
     pub const fn as_millikelvin(&self) -> Millikelvin {
         Millikelvin(self.0 * 555.55554 + 255372.22)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 32.0) * 555.55554`.
     #[inline]
@@ -46705,7 +46705,7 @@ impl Fahrenheit {
     pub const fn as_millicelsius(&self) -> Millicelsius {
         Millicelsius((self.0 - 32.0) * 555.55554)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 555555.56 + 255372220.0`.
     #[inline]
@@ -46713,7 +46713,7 @@ impl Fahrenheit {
     pub const fn as_microkelvin(&self) -> Microkelvin {
         Microkelvin(self.0 * 555555.56 + 255372220.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 32.0) * 555555.56`.
     #[inline]
@@ -46721,7 +46721,7 @@ impl Fahrenheit {
     pub const fn as_microcelsius(&self) -> Microcelsius {
         Microcelsius((self.0 - 32.0) * 555555.56)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 555555600.0 + 255372210000.0`.
     #[inline]
@@ -46729,7 +46729,7 @@ impl Fahrenheit {
     pub const fn as_nanokelvin(&self) -> Nanokelvin {
         Nanokelvin(self.0 * 555555600.0 + 255372210000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 32.0) * 555555600.0`.
     #[inline]
@@ -46737,7 +46737,7 @@ impl Fahrenheit {
     pub const fn as_nanocelsius(&self) -> Nanocelsius {
         Nanocelsius((self.0 - 32.0) * 555555600.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 555555550000.0 + 255372230000000.0`.
     #[inline]
@@ -46745,7 +46745,7 @@ impl Fahrenheit {
     pub const fn as_picokelvin(&self) -> Picokelvin {
         Picokelvin(self.0 * 555555550000.0 + 255372230000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 32.0) * 555555550000.0`.
     #[inline]
@@ -46753,7 +46753,7 @@ impl Fahrenheit {
     pub const fn as_picocelsius(&self) -> Picocelsius {
         Picocelsius((self.0 - 32.0) * 555555550000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 555555560000000.0 + 2.5537223e17`.
     #[inline]
@@ -46761,7 +46761,7 @@ impl Fahrenheit {
     pub const fn as_femtokelvin(&self) -> Femtokelvin {
         Femtokelvin(self.0 * 555555560000000.0 + 2.5537223e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 32.0) * 555555560000000.0`.
     #[inline]
@@ -46769,7 +46769,7 @@ impl Fahrenheit {
     pub const fn as_femtocelsius(&self) -> Femtocelsius {
         Femtocelsius((self.0 - 32.0) * 555555560000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 5.5555557e17 + 2.5537222e20`.
     #[inline]
@@ -46777,7 +46777,7 @@ impl Fahrenheit {
     pub const fn as_attokelvin(&self) -> Attokelvin {
         Attokelvin(self.0 * 5.5555557e17 + 2.5537222e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 32.0) * 5.5555557e17`.
     #[inline]
@@ -46788,7 +46788,7 @@ impl Fahrenheit {
 }
 /// Consuming scalers.
 impl Fahrenheit {
-    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`, aka Kelvin⋅10¹⁸).
+    /// Converts to [`Exakelvin`](crate::Exakelvin) (`EK`).
     ///
     /// Computes `self / 1.8e18 + 2.5537223e-16`.
     #[inline]
@@ -46796,7 +46796,7 @@ impl Fahrenheit {
     pub const fn into_exakelvin(self) -> Exakelvin {
         Exakelvin(self.0 / 1.8e18 + 2.5537223e-16)
     }
-    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`, aka Celsius⋅10¹⁸).
+    /// Converts to [`Exacelsius`](crate::Exacelsius) (`E°C`).
     ///
     /// Computes `(self - 32.0) / 1.8e18`.
     #[inline]
@@ -46804,7 +46804,7 @@ impl Fahrenheit {
     pub const fn into_exacelsius(self) -> Exacelsius {
         Exacelsius((self.0 - 32.0) / 1.8e18)
     }
-    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`, aka Kelvin⋅10¹⁵).
+    /// Converts to [`Petakelvin`](crate::Petakelvin) (`PK`).
     ///
     /// Computes `self / 1800000000000000.0 + 2.5537222e-13`.
     #[inline]
@@ -46812,7 +46812,7 @@ impl Fahrenheit {
     pub const fn into_petakelvin(self) -> Petakelvin {
         Petakelvin(self.0 / 1800000000000000.0 + 2.5537222e-13)
     }
-    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`, aka Celsius⋅10¹⁵).
+    /// Converts to [`Petacelsius`](crate::Petacelsius) (`P°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000000000.0`.
     #[inline]
@@ -46820,7 +46820,7 @@ impl Fahrenheit {
     pub const fn into_petacelsius(self) -> Petacelsius {
         Petacelsius((self.0 - 32.0) / 1800000000000000.0)
     }
-    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`, aka Kelvin⋅10¹²).
+    /// Converts to [`Terakelvin`](crate::Terakelvin) (`TK`).
     ///
     /// Computes `self / 1800000000000.0 + 2.5537222e-10`.
     #[inline]
@@ -46828,7 +46828,7 @@ impl Fahrenheit {
     pub const fn into_terakelvin(self) -> Terakelvin {
         Terakelvin(self.0 / 1800000000000.0 + 2.5537222e-10)
     }
-    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`, aka Celsius⋅10¹²).
+    /// Converts to [`Teracelsius`](crate::Teracelsius) (`T°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000000.0`.
     #[inline]
@@ -46836,7 +46836,7 @@ impl Fahrenheit {
     pub const fn into_teracelsius(self) -> Teracelsius {
         Teracelsius((self.0 - 32.0) / 1800000000000.0)
     }
-    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`, aka Kelvin⋅10⁹).
+    /// Converts to [`Gigakelvin`](crate::Gigakelvin) (`GK`).
     ///
     /// Computes `self / 1800000000.0 + 2.553722e-7`.
     #[inline]
@@ -46844,7 +46844,7 @@ impl Fahrenheit {
     pub const fn into_gigakelvin(self) -> Gigakelvin {
         Gigakelvin(self.0 / 1800000000.0 + 2.553722e-7)
     }
-    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`, aka Celsius⋅10⁹).
+    /// Converts to [`Gigacelsius`](crate::Gigacelsius) (`G°C`).
     ///
     /// Computes `(self - 32.0) / 1800000000.0`.
     #[inline]
@@ -46852,7 +46852,7 @@ impl Fahrenheit {
     pub const fn into_gigacelsius(self) -> Gigacelsius {
         Gigacelsius((self.0 - 32.0) / 1800000000.0)
     }
-    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`, aka Kelvin⋅10⁶).
+    /// Converts to [`Megakelvin`](crate::Megakelvin) (`MK`).
     ///
     /// Computes `self / 1800000.0 + 0.00025537223`.
     #[inline]
@@ -46860,7 +46860,7 @@ impl Fahrenheit {
     pub const fn into_megakelvin(self) -> Megakelvin {
         Megakelvin(self.0 / 1800000.0 + 0.00025537223)
     }
-    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`, aka Celsius⋅10⁶).
+    /// Converts to [`Megacelsius`](crate::Megacelsius) (`M°C`).
     ///
     /// Computes `(self - 32.0) / 1800000.0`.
     #[inline]
@@ -46868,7 +46868,7 @@ impl Fahrenheit {
     pub const fn into_megacelsius(self) -> Megacelsius {
         Megacelsius((self.0 - 32.0) / 1800000.0)
     }
-    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`, aka Kelvin⋅10³).
+    /// Converts to [`Kilokelvin`](crate::Kilokelvin) (`kK`).
     ///
     /// Computes `self / 1800.0 + 0.25537223`.
     #[inline]
@@ -46876,7 +46876,7 @@ impl Fahrenheit {
     pub const fn into_kilokelvin(self) -> Kilokelvin {
         Kilokelvin(self.0 / 1800.0 + 0.25537223)
     }
-    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`, aka Celsius⋅10³).
+    /// Converts to [`Kilocelsius`](crate::Kilocelsius) (`k°C`).
     ///
     /// Computes `(self - 32.0) / 1800.0`.
     #[inline]
@@ -46884,7 +46884,7 @@ impl Fahrenheit {
     pub const fn into_kilocelsius(self) -> Kilocelsius {
         Kilocelsius((self.0 - 32.0) / 1800.0)
     }
-    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`, aka Kelvin⋅10²).
+    /// Converts to [`Hectokelvin`](crate::Hectokelvin) (`hK`).
     ///
     /// Computes `self / 180.0 + 2.5537221`.
     #[inline]
@@ -46892,7 +46892,7 @@ impl Fahrenheit {
     pub const fn into_hectokelvin(self) -> Hectokelvin {
         Hectokelvin(self.0 / 180.0 + 2.5537221)
     }
-    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`, aka Celsius⋅10²).
+    /// Converts to [`Hectocelsius`](crate::Hectocelsius) (`h°C`).
     ///
     /// Computes `(self - 32.0) / 180.0`.
     #[inline]
@@ -46900,7 +46900,7 @@ impl Fahrenheit {
     pub const fn into_hectocelsius(self) -> Hectocelsius {
         Hectocelsius((self.0 - 32.0) / 180.0)
     }
-    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`, aka Kelvin⋅10¹).
+    /// Converts to [`Decakelvin`](crate::Decakelvin) (`daK`).
     ///
     /// Computes `self / 18.0 + 25.537222`.
     #[inline]
@@ -46908,7 +46908,7 @@ impl Fahrenheit {
     pub const fn into_decakelvin(self) -> Decakelvin {
         Decakelvin(self.0 / 18.0 + 25.537222)
     }
-    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`, aka Celsius⋅10¹).
+    /// Converts to [`Decacelsius`](crate::Decacelsius) (`da°C`).
     ///
     /// Computes `(self - 32.0) / 18.0`.
     #[inline]
@@ -46932,7 +46932,7 @@ impl Fahrenheit {
     pub const fn into_celsius(self) -> Celsius {
         Celsius((self.0 - 32.0) * 0.5555556)
     }
-    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`, aka Kelvin⋅10⁻¹).
+    /// Converts to [`Decikelvin`](crate::Decikelvin) (`dK`).
     ///
     /// Computes `self * 5.5555553 + 2553.7222`.
     #[inline]
@@ -46940,7 +46940,7 @@ impl Fahrenheit {
     pub const fn into_decikelvin(self) -> Decikelvin {
         Decikelvin(self.0 * 5.5555553 + 2553.7222)
     }
-    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`, aka Celsius⋅10⁻¹).
+    /// Converts to [`Decicelsius`](crate::Decicelsius) (`d°C`).
     ///
     /// Computes `(self - 32.0) * 5.5555553`.
     #[inline]
@@ -46948,7 +46948,7 @@ impl Fahrenheit {
     pub const fn into_decicelsius(self) -> Decicelsius {
         Decicelsius((self.0 - 32.0) * 5.5555553)
     }
-    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`, aka Kelvin⋅10⁻²).
+    /// Converts to [`Centikelvin`](crate::Centikelvin) (`cK`).
     ///
     /// Computes `self * 55.555557 + 25537.223`.
     #[inline]
@@ -46956,7 +46956,7 @@ impl Fahrenheit {
     pub const fn into_centikelvin(self) -> Centikelvin {
         Centikelvin(self.0 * 55.555557 + 25537.223)
     }
-    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`, aka Celsius⋅10⁻²).
+    /// Converts to [`Centicelsius`](crate::Centicelsius) (`c°C`).
     ///
     /// Computes `(self - 32.0) * 55.555557`.
     #[inline]
@@ -46964,7 +46964,7 @@ impl Fahrenheit {
     pub const fn into_centicelsius(self) -> Centicelsius {
         Centicelsius((self.0 - 32.0) * 55.555557)
     }
-    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`, aka Kelvin⋅10⁻³).
+    /// Converts to [`Millikelvin`](crate::Millikelvin) (`mK`).
     ///
     /// Computes `self * 555.55554 + 255372.22`.
     #[inline]
@@ -46972,7 +46972,7 @@ impl Fahrenheit {
     pub const fn into_millikelvin(self) -> Millikelvin {
         Millikelvin(self.0 * 555.55554 + 255372.22)
     }
-    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`, aka Celsius⋅10⁻³).
+    /// Converts to [`Millicelsius`](crate::Millicelsius) (`m°C`).
     ///
     /// Computes `(self - 32.0) * 555.55554`.
     #[inline]
@@ -46980,7 +46980,7 @@ impl Fahrenheit {
     pub const fn into_millicelsius(self) -> Millicelsius {
         Millicelsius((self.0 - 32.0) * 555.55554)
     }
-    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`, aka Kelvin⋅10⁻⁶).
+    /// Converts to [`Microkelvin`](crate::Microkelvin) (`µK`).
     ///
     /// Computes `self * 555555.56 + 255372220.0`.
     #[inline]
@@ -46988,7 +46988,7 @@ impl Fahrenheit {
     pub const fn into_microkelvin(self) -> Microkelvin {
         Microkelvin(self.0 * 555555.56 + 255372220.0)
     }
-    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`, aka Celsius⋅10⁻⁶).
+    /// Converts to [`Microcelsius`](crate::Microcelsius) (`µ°C`).
     ///
     /// Computes `(self - 32.0) * 555555.56`.
     #[inline]
@@ -46996,7 +46996,7 @@ impl Fahrenheit {
     pub const fn into_microcelsius(self) -> Microcelsius {
         Microcelsius((self.0 - 32.0) * 555555.56)
     }
-    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`, aka Kelvin⋅10⁻⁹).
+    /// Converts to [`Nanokelvin`](crate::Nanokelvin) (`nK`).
     ///
     /// Computes `self * 555555600.0 + 255372210000.0`.
     #[inline]
@@ -47004,7 +47004,7 @@ impl Fahrenheit {
     pub const fn into_nanokelvin(self) -> Nanokelvin {
         Nanokelvin(self.0 * 555555600.0 + 255372210000.0)
     }
-    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`, aka Celsius⋅10⁻⁹).
+    /// Converts to [`Nanocelsius`](crate::Nanocelsius) (`n°C`).
     ///
     /// Computes `(self - 32.0) * 555555600.0`.
     #[inline]
@@ -47012,7 +47012,7 @@ impl Fahrenheit {
     pub const fn into_nanocelsius(self) -> Nanocelsius {
         Nanocelsius((self.0 - 32.0) * 555555600.0)
     }
-    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`, aka Kelvin⋅10⁻¹²).
+    /// Converts to [`Picokelvin`](crate::Picokelvin) (`pK`).
     ///
     /// Computes `self * 555555550000.0 + 255372230000000.0`.
     #[inline]
@@ -47020,7 +47020,7 @@ impl Fahrenheit {
     pub const fn into_picokelvin(self) -> Picokelvin {
         Picokelvin(self.0 * 555555550000.0 + 255372230000000.0)
     }
-    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`, aka Celsius⋅10⁻¹²).
+    /// Converts to [`Picocelsius`](crate::Picocelsius) (`p°C`).
     ///
     /// Computes `(self - 32.0) * 555555550000.0`.
     #[inline]
@@ -47028,7 +47028,7 @@ impl Fahrenheit {
     pub const fn into_picocelsius(self) -> Picocelsius {
         Picocelsius((self.0 - 32.0) * 555555550000.0)
     }
-    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`, aka Kelvin⋅10⁻¹⁵).
+    /// Converts to [`Femtokelvin`](crate::Femtokelvin) (`fK`).
     ///
     /// Computes `self * 555555560000000.0 + 2.5537223e17`.
     #[inline]
@@ -47036,7 +47036,7 @@ impl Fahrenheit {
     pub const fn into_femtokelvin(self) -> Femtokelvin {
         Femtokelvin(self.0 * 555555560000000.0 + 2.5537223e17)
     }
-    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`, aka Celsius⋅10⁻¹⁵).
+    /// Converts to [`Femtocelsius`](crate::Femtocelsius) (`f°C`).
     ///
     /// Computes `(self - 32.0) * 555555560000000.0`.
     #[inline]
@@ -47044,7 +47044,7 @@ impl Fahrenheit {
     pub const fn into_femtocelsius(self) -> Femtocelsius {
         Femtocelsius((self.0 - 32.0) * 555555560000000.0)
     }
-    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`, aka Kelvin⋅10⁻¹⁸).
+    /// Converts to [`Attokelvin`](crate::Attokelvin) (`aK`).
     ///
     /// Computes `self * 5.5555557e17 + 2.5537222e20`.
     #[inline]
@@ -47052,7 +47052,7 @@ impl Fahrenheit {
     pub const fn into_attokelvin(self) -> Attokelvin {
         Attokelvin(self.0 * 5.5555557e17 + 2.5537222e20)
     }
-    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`, aka Celsius⋅10⁻¹⁸).
+    /// Converts to [`Attocelsius`](crate::Attocelsius) (`a°C`).
     ///
     /// Computes `(self - 32.0) * 5.5555557e17`.
     #[inline]

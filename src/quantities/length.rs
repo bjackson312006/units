@@ -47,81 +47,81 @@ pub trait Length: ::core::convert::Into<
     > + ::core::convert::Into<
         Picometers,
     > + ::core::convert::Into<Femtometers> + ::core::convert::Into<Attometers> {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     fn as_exameters(&self) -> Exameters;
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     fn as_petameters(&self) -> Petameters;
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     fn as_terameters(&self) -> Terameters;
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     fn as_gigameters(&self) -> Gigameters;
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     fn as_megameters(&self) -> Megameters;
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     fn as_miles(&self) -> Miles;
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     fn as_kilometers(&self) -> Kilometers;
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     fn as_hectometers(&self) -> Hectometers;
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     fn as_decameters(&self) -> Decameters;
     /// Converts to [`Meters`](crate::Meters) (`m`).
     fn as_meters(&self) -> Meters;
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     fn as_feet(&self) -> Feet;
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     fn as_decimeters(&self) -> Decimeters;
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     fn as_centimeters(&self) -> Centimeters;
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     fn as_millimeters(&self) -> Millimeters;
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     fn as_micrometers(&self) -> Micrometers;
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     fn as_nanometers(&self) -> Nanometers;
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     fn as_picometers(&self) -> Picometers;
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     fn as_femtometers(&self) -> Femtometers;
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     fn as_attometers(&self) -> Attometers;
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     fn into_exameters(self) -> Exameters;
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     fn into_petameters(self) -> Petameters;
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     fn into_terameters(self) -> Terameters;
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     fn into_gigameters(self) -> Gigameters;
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     fn into_megameters(self) -> Megameters;
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     fn into_miles(self) -> Miles;
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     fn into_kilometers(self) -> Kilometers;
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     fn into_hectometers(self) -> Hectometers;
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     fn into_decameters(self) -> Decameters;
     /// Converts to [`Meters`](crate::Meters) (`m`).
     fn into_meters(self) -> Meters;
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     fn into_feet(self) -> Feet;
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     fn into_decimeters(self) -> Decimeters;
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     fn into_centimeters(self) -> Centimeters;
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     fn into_millimeters(self) -> Millimeters;
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     fn into_micrometers(self) -> Micrometers;
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     fn into_nanometers(self) -> Nanometers;
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     fn into_picometers(self) -> Picometers;
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     fn into_femtometers(self) -> Femtometers;
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     fn into_attometers(self) -> Attometers;
 }
 /// Represents an `f32` in units of meters.
@@ -177,7 +177,7 @@ impl Meters {
 }
 /// Non-consuming scalers.
 impl Meters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -185,7 +185,7 @@ impl Meters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e18)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -193,7 +193,7 @@ impl Meters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -201,7 +201,7 @@ impl Meters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -209,7 +209,7 @@ impl Meters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -217,7 +217,7 @@ impl Meters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.0006213712`.
     #[inline]
@@ -225,7 +225,7 @@ impl Meters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 0.0006213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -233,7 +233,7 @@ impl Meters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -241,7 +241,7 @@ impl Meters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 100.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -249,7 +249,7 @@ impl Meters {
     pub const fn as_decameters(&self) -> Decameters {
         Decameters(self.0 / 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084`.
     #[inline]
@@ -257,7 +257,7 @@ impl Meters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3.28084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -265,7 +265,7 @@ impl Meters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 10.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -273,7 +273,7 @@ impl Meters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 100.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -281,7 +281,7 @@ impl Meters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -289,7 +289,7 @@ impl Meters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -297,7 +297,7 @@ impl Meters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -305,7 +305,7 @@ impl Meters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -313,7 +313,7 @@ impl Meters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -324,7 +324,7 @@ impl Meters {
 }
 /// Consuming scalers.
 impl Meters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -332,7 +332,7 @@ impl Meters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e18)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -340,7 +340,7 @@ impl Meters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -348,7 +348,7 @@ impl Meters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -356,7 +356,7 @@ impl Meters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -364,7 +364,7 @@ impl Meters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.0006213712`.
     #[inline]
@@ -372,7 +372,7 @@ impl Meters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 0.0006213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -380,7 +380,7 @@ impl Meters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -388,7 +388,7 @@ impl Meters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 100.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -396,7 +396,7 @@ impl Meters {
     pub const fn into_decameters(self) -> Decameters {
         Decameters(self.0 / 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084`.
     #[inline]
@@ -404,7 +404,7 @@ impl Meters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3.28084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -412,7 +412,7 @@ impl Meters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 10.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -420,7 +420,7 @@ impl Meters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 100.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -428,7 +428,7 @@ impl Meters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -436,7 +436,7 @@ impl Meters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -444,7 +444,7 @@ impl Meters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -452,7 +452,7 @@ impl Meters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -460,7 +460,7 @@ impl Meters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -1057,7 +1057,7 @@ impl Exameters {
 }
 /// Non-consuming scalers.
 impl Exameters {
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1065,7 +1065,7 @@ impl Exameters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 * 1000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1073,7 +1073,7 @@ impl Exameters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1081,7 +1081,7 @@ impl Exameters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1089,7 +1089,7 @@ impl Exameters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200000000.0`.
     #[inline]
@@ -1097,7 +1097,7 @@ impl Exameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 621371200000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1105,7 +1105,7 @@ impl Exameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1113,7 +1113,7 @@ impl Exameters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 1e16)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1129,7 +1129,7 @@ impl Exameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1e18)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084e18`.
     #[inline]
@@ -1137,7 +1137,7 @@ impl Exameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3.28084e18)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1145,7 +1145,7 @@ impl Exameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 1e19)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1153,7 +1153,7 @@ impl Exameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 1e20)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1161,7 +1161,7 @@ impl Exameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1e21)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1169,7 +1169,7 @@ impl Exameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1e24)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1177,7 +1177,7 @@ impl Exameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1e27)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1185,7 +1185,7 @@ impl Exameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1e30)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1193,7 +1193,7 @@ impl Exameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e33)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1204,7 +1204,7 @@ impl Exameters {
 }
 /// Consuming scalers.
 impl Exameters {
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1212,7 +1212,7 @@ impl Exameters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 * 1000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1220,7 +1220,7 @@ impl Exameters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1228,7 +1228,7 @@ impl Exameters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1236,7 +1236,7 @@ impl Exameters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200000000.0`.
     #[inline]
@@ -1244,7 +1244,7 @@ impl Exameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 621371200000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1252,7 +1252,7 @@ impl Exameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1260,7 +1260,7 @@ impl Exameters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 1e16)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1276,7 +1276,7 @@ impl Exameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1e18)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3.28084e18`.
     #[inline]
@@ -1284,7 +1284,7 @@ impl Exameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3.28084e18)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1292,7 +1292,7 @@ impl Exameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 1e19)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1300,7 +1300,7 @@ impl Exameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 1e20)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1308,7 +1308,7 @@ impl Exameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1e21)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1316,7 +1316,7 @@ impl Exameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1e24)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1324,7 +1324,7 @@ impl Exameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1e27)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1332,7 +1332,7 @@ impl Exameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1e30)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1340,7 +1340,7 @@ impl Exameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e33)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1937,7 +1937,7 @@ impl Petameters {
 }
 /// Non-consuming scalers.
 impl Petameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -1945,7 +1945,7 @@ impl Petameters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1953,7 +1953,7 @@ impl Petameters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 * 1000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1961,7 +1961,7 @@ impl Petameters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1969,7 +1969,7 @@ impl Petameters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200000.0`.
     #[inline]
@@ -1977,7 +1977,7 @@ impl Petameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 621371200000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1985,7 +1985,7 @@ impl Petameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -1993,7 +1993,7 @@ impl Petameters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2009,7 +2009,7 @@ impl Petameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000000.0`.
     #[inline]
@@ -2017,7 +2017,7 @@ impl Petameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3280840000000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -2025,7 +2025,7 @@ impl Petameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 1e16)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -2033,7 +2033,7 @@ impl Petameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 1e17)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2041,7 +2041,7 @@ impl Petameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1e18)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2049,7 +2049,7 @@ impl Petameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1e21)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2057,7 +2057,7 @@ impl Petameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1e24)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2065,7 +2065,7 @@ impl Petameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1e27)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2073,7 +2073,7 @@ impl Petameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e30)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2084,7 +2084,7 @@ impl Petameters {
 }
 /// Consuming scalers.
 impl Petameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2092,7 +2092,7 @@ impl Petameters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2100,7 +2100,7 @@ impl Petameters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 * 1000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2108,7 +2108,7 @@ impl Petameters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2116,7 +2116,7 @@ impl Petameters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200000.0`.
     #[inline]
@@ -2124,7 +2124,7 @@ impl Petameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 621371200000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -2132,7 +2132,7 @@ impl Petameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2140,7 +2140,7 @@ impl Petameters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2156,7 +2156,7 @@ impl Petameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000000.0`.
     #[inline]
@@ -2164,7 +2164,7 @@ impl Petameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3280840000000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -2172,7 +2172,7 @@ impl Petameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 1e16)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -2180,7 +2180,7 @@ impl Petameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 1e17)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2188,7 +2188,7 @@ impl Petameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1e18)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2196,7 +2196,7 @@ impl Petameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1e21)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2204,7 +2204,7 @@ impl Petameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1e24)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2212,7 +2212,7 @@ impl Petameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1e27)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2220,7 +2220,7 @@ impl Petameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e30)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2817,7 +2817,7 @@ impl Terameters {
 }
 /// Non-consuming scalers.
 impl Terameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2825,7 +2825,7 @@ impl Terameters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2833,7 +2833,7 @@ impl Terameters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2841,7 +2841,7 @@ impl Terameters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 * 1000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2849,7 +2849,7 @@ impl Terameters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200.0`.
     #[inline]
@@ -2857,7 +2857,7 @@ impl Terameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 621371200.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2865,7 +2865,7 @@ impl Terameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -2873,7 +2873,7 @@ impl Terameters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -2889,7 +2889,7 @@ impl Terameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000.0`.
     #[inline]
@@ -2897,7 +2897,7 @@ impl Terameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3280840000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2905,7 +2905,7 @@ impl Terameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2913,7 +2913,7 @@ impl Terameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -2921,7 +2921,7 @@ impl Terameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2929,7 +2929,7 @@ impl Terameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1e18)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2937,7 +2937,7 @@ impl Terameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1e21)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2945,7 +2945,7 @@ impl Terameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1e24)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2953,7 +2953,7 @@ impl Terameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e27)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2964,7 +2964,7 @@ impl Terameters {
 }
 /// Consuming scalers.
 impl Terameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2972,7 +2972,7 @@ impl Terameters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2980,7 +2980,7 @@ impl Terameters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2988,7 +2988,7 @@ impl Terameters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 * 1000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2996,7 +2996,7 @@ impl Terameters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 1000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371200.0`.
     #[inline]
@@ -3004,7 +3004,7 @@ impl Terameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 621371200.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -3012,7 +3012,7 @@ impl Terameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3020,7 +3020,7 @@ impl Terameters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3036,7 +3036,7 @@ impl Terameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000000.0`.
     #[inline]
@@ -3044,7 +3044,7 @@ impl Terameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3280840000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -3052,7 +3052,7 @@ impl Terameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -3060,7 +3060,7 @@ impl Terameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3068,7 +3068,7 @@ impl Terameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3076,7 +3076,7 @@ impl Terameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1e18)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3084,7 +3084,7 @@ impl Terameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1e21)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3092,7 +3092,7 @@ impl Terameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1e24)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3100,7 +3100,7 @@ impl Terameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e27)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3697,7 +3697,7 @@ impl Gigameters {
 }
 /// Non-consuming scalers.
 impl Gigameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3705,7 +3705,7 @@ impl Gigameters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3713,7 +3713,7 @@ impl Gigameters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3721,7 +3721,7 @@ impl Gigameters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3729,7 +3729,7 @@ impl Gigameters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371.2`.
     #[inline]
@@ -3737,7 +3737,7 @@ impl Gigameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 621371.2)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3745,7 +3745,7 @@ impl Gigameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3753,7 +3753,7 @@ impl Gigameters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3769,7 +3769,7 @@ impl Gigameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000.0`.
     #[inline]
@@ -3777,7 +3777,7 @@ impl Gigameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3280840000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3785,7 +3785,7 @@ impl Gigameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3793,7 +3793,7 @@ impl Gigameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 100000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3801,7 +3801,7 @@ impl Gigameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3809,7 +3809,7 @@ impl Gigameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3817,7 +3817,7 @@ impl Gigameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1e18)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3825,7 +3825,7 @@ impl Gigameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1e21)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3833,7 +3833,7 @@ impl Gigameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e24)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3844,7 +3844,7 @@ impl Gigameters {
 }
 /// Consuming scalers.
 impl Gigameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3852,7 +3852,7 @@ impl Gigameters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3860,7 +3860,7 @@ impl Gigameters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3868,7 +3868,7 @@ impl Gigameters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3876,7 +3876,7 @@ impl Gigameters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621371.2`.
     #[inline]
@@ -3884,7 +3884,7 @@ impl Gigameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 621371.2)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3892,7 +3892,7 @@ impl Gigameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3900,7 +3900,7 @@ impl Gigameters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3916,7 +3916,7 @@ impl Gigameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840000.0`.
     #[inline]
@@ -3924,7 +3924,7 @@ impl Gigameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3280840000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3932,7 +3932,7 @@ impl Gigameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3940,7 +3940,7 @@ impl Gigameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 100000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3948,7 +3948,7 @@ impl Gigameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3956,7 +3956,7 @@ impl Gigameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3964,7 +3964,7 @@ impl Gigameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1e18)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3972,7 +3972,7 @@ impl Gigameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1e21)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3980,7 +3980,7 @@ impl Gigameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e24)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4577,7 +4577,7 @@ impl Megameters {
 }
 /// Non-consuming scalers.
 impl Megameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4585,7 +4585,7 @@ impl Megameters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4593,7 +4593,7 @@ impl Megameters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4601,7 +4601,7 @@ impl Megameters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4609,7 +4609,7 @@ impl Megameters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621.3712`.
     #[inline]
@@ -4617,7 +4617,7 @@ impl Megameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 621.3712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4625,7 +4625,7 @@ impl Megameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4633,7 +4633,7 @@ impl Megameters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 10000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4649,7 +4649,7 @@ impl Megameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840.0`.
     #[inline]
@@ -4657,7 +4657,7 @@ impl Megameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3280840.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4665,7 +4665,7 @@ impl Megameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 10000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4673,7 +4673,7 @@ impl Megameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 100000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4681,7 +4681,7 @@ impl Megameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4689,7 +4689,7 @@ impl Megameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4697,7 +4697,7 @@ impl Megameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4705,7 +4705,7 @@ impl Megameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1e18)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4713,7 +4713,7 @@ impl Megameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e21)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4724,7 +4724,7 @@ impl Megameters {
 }
 /// Consuming scalers.
 impl Megameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4732,7 +4732,7 @@ impl Megameters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4740,7 +4740,7 @@ impl Megameters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4748,7 +4748,7 @@ impl Megameters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4756,7 +4756,7 @@ impl Megameters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 621.3712`.
     #[inline]
@@ -4764,7 +4764,7 @@ impl Megameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 621.3712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4772,7 +4772,7 @@ impl Megameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4780,7 +4780,7 @@ impl Megameters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 10000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4796,7 +4796,7 @@ impl Megameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280840.0`.
     #[inline]
@@ -4804,7 +4804,7 @@ impl Megameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3280840.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4812,7 +4812,7 @@ impl Megameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 10000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4820,7 +4820,7 @@ impl Megameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 100000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4828,7 +4828,7 @@ impl Megameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4836,7 +4836,7 @@ impl Megameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4844,7 +4844,7 @@ impl Megameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4852,7 +4852,7 @@ impl Megameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1e18)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4860,7 +4860,7 @@ impl Megameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e21)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5457,7 +5457,7 @@ impl Kilometers {
 }
 /// Non-consuming scalers.
 impl Kilometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5465,7 +5465,7 @@ impl Kilometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5473,7 +5473,7 @@ impl Kilometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5481,7 +5481,7 @@ impl Kilometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5489,7 +5489,7 @@ impl Kilometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5497,7 +5497,7 @@ impl Kilometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.6213712`.
     #[inline]
@@ -5505,7 +5505,7 @@ impl Kilometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 0.6213712)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5513,7 +5513,7 @@ impl Kilometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 10.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5529,7 +5529,7 @@ impl Kilometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280.8398`.
     #[inline]
@@ -5537,7 +5537,7 @@ impl Kilometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 3280.8398)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5545,7 +5545,7 @@ impl Kilometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5553,7 +5553,7 @@ impl Kilometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 100000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5561,7 +5561,7 @@ impl Kilometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5569,7 +5569,7 @@ impl Kilometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5577,7 +5577,7 @@ impl Kilometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5585,7 +5585,7 @@ impl Kilometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5593,7 +5593,7 @@ impl Kilometers {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e18)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5604,7 +5604,7 @@ impl Kilometers {
 }
 /// Consuming scalers.
 impl Kilometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5612,7 +5612,7 @@ impl Kilometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5620,7 +5620,7 @@ impl Kilometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5628,7 +5628,7 @@ impl Kilometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5636,7 +5636,7 @@ impl Kilometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5644,7 +5644,7 @@ impl Kilometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.6213712`.
     #[inline]
@@ -5652,7 +5652,7 @@ impl Kilometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 0.6213712)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5660,7 +5660,7 @@ impl Kilometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 10.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5676,7 +5676,7 @@ impl Kilometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 3280.8398`.
     #[inline]
@@ -5684,7 +5684,7 @@ impl Kilometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 3280.8398)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5692,7 +5692,7 @@ impl Kilometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5700,7 +5700,7 @@ impl Kilometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 100000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5708,7 +5708,7 @@ impl Kilometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5716,7 +5716,7 @@ impl Kilometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5724,7 +5724,7 @@ impl Kilometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5732,7 +5732,7 @@ impl Kilometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5740,7 +5740,7 @@ impl Kilometers {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e18)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -6337,7 +6337,7 @@ impl Hectometers {
 }
 /// Non-consuming scalers.
 impl Hectometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -6345,7 +6345,7 @@ impl Hectometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e16)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -6353,7 +6353,7 @@ impl Hectometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -6361,7 +6361,7 @@ impl Hectometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -6369,7 +6369,7 @@ impl Hectometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 10000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -6377,7 +6377,7 @@ impl Hectometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 10000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.06213712`.
     #[inline]
@@ -6385,7 +6385,7 @@ impl Hectometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 0.06213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6393,7 +6393,7 @@ impl Hectometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 10.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -6409,7 +6409,7 @@ impl Hectometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 100.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 328.08398`.
     #[inline]
@@ -6417,7 +6417,7 @@ impl Hectometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 328.08398)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6425,7 +6425,7 @@ impl Hectometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6433,7 +6433,7 @@ impl Hectometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6441,7 +6441,7 @@ impl Hectometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 100000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6449,7 +6449,7 @@ impl Hectometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6457,7 +6457,7 @@ impl Hectometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6465,7 +6465,7 @@ impl Hectometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6473,7 +6473,7 @@ impl Hectometers {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e17)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -6484,7 +6484,7 @@ impl Hectometers {
 }
 /// Consuming scalers.
 impl Hectometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -6492,7 +6492,7 @@ impl Hectometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e16)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -6500,7 +6500,7 @@ impl Hectometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -6508,7 +6508,7 @@ impl Hectometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -6516,7 +6516,7 @@ impl Hectometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 10000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -6524,7 +6524,7 @@ impl Hectometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 10000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.06213712`.
     #[inline]
@@ -6532,7 +6532,7 @@ impl Hectometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 0.06213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6540,7 +6540,7 @@ impl Hectometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 10.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -6556,7 +6556,7 @@ impl Hectometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 100.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 328.08398`.
     #[inline]
@@ -6564,7 +6564,7 @@ impl Hectometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 328.08398)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6572,7 +6572,7 @@ impl Hectometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6580,7 +6580,7 @@ impl Hectometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6588,7 +6588,7 @@ impl Hectometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 100000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6596,7 +6596,7 @@ impl Hectometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6604,7 +6604,7 @@ impl Hectometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6612,7 +6612,7 @@ impl Hectometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6620,7 +6620,7 @@ impl Hectometers {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e17)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -7217,7 +7217,7 @@ impl Decameters {
 }
 /// Non-consuming scalers.
 impl Decameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -7225,7 +7225,7 @@ impl Decameters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e17)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -7233,7 +7233,7 @@ impl Decameters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -7241,7 +7241,7 @@ impl Decameters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -7249,7 +7249,7 @@ impl Decameters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 100000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -7257,7 +7257,7 @@ impl Decameters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 100000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.006213712`.
     #[inline]
@@ -7265,7 +7265,7 @@ impl Decameters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 0.006213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7273,7 +7273,7 @@ impl Decameters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 100.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -7289,7 +7289,7 @@ impl Decameters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 32.8084`.
     #[inline]
@@ -7297,7 +7297,7 @@ impl Decameters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 32.8084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7305,7 +7305,7 @@ impl Decameters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 100.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7313,7 +7313,7 @@ impl Decameters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7321,7 +7321,7 @@ impl Decameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7329,7 +7329,7 @@ impl Decameters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -7337,7 +7337,7 @@ impl Decameters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -7345,7 +7345,7 @@ impl Decameters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -7353,7 +7353,7 @@ impl Decameters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1e16)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -7364,7 +7364,7 @@ impl Decameters {
 }
 /// Consuming scalers.
 impl Decameters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -7372,7 +7372,7 @@ impl Decameters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e17)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -7380,7 +7380,7 @@ impl Decameters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -7388,7 +7388,7 @@ impl Decameters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -7396,7 +7396,7 @@ impl Decameters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 100000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -7404,7 +7404,7 @@ impl Decameters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 100000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 0.006213712`.
     #[inline]
@@ -7412,7 +7412,7 @@ impl Decameters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 0.006213712)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7420,7 +7420,7 @@ impl Decameters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 100.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -7436,7 +7436,7 @@ impl Decameters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 32.8084`.
     #[inline]
@@ -7444,7 +7444,7 @@ impl Decameters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 32.8084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7452,7 +7452,7 @@ impl Decameters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 100.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7460,7 +7460,7 @@ impl Decameters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 1000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7468,7 +7468,7 @@ impl Decameters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 10000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7476,7 +7476,7 @@ impl Decameters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -7484,7 +7484,7 @@ impl Decameters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -7492,7 +7492,7 @@ impl Decameters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -7500,7 +7500,7 @@ impl Decameters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1e16)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -8097,7 +8097,7 @@ impl Decimeters {
 }
 /// Non-consuming scalers.
 impl Decimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -8105,7 +8105,7 @@ impl Decimeters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e19)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -8113,7 +8113,7 @@ impl Decimeters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e16)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -8121,7 +8121,7 @@ impl Decimeters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -8129,7 +8129,7 @@ impl Decimeters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -8137,7 +8137,7 @@ impl Decimeters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 10000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 6.213712e-5`.
     #[inline]
@@ -8145,7 +8145,7 @@ impl Decimeters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 6.213712e-5)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8153,7 +8153,7 @@ impl Decimeters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 10000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8161,7 +8161,7 @@ impl Decimeters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 1000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -8177,7 +8177,7 @@ impl Decimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.328084`.
     #[inline]
@@ -8185,7 +8185,7 @@ impl Decimeters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 0.328084)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8193,7 +8193,7 @@ impl Decimeters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 10.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8201,7 +8201,7 @@ impl Decimeters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 100.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8209,7 +8209,7 @@ impl Decimeters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 100000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -8217,7 +8217,7 @@ impl Decimeters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 100000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -8225,7 +8225,7 @@ impl Decimeters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -8233,7 +8233,7 @@ impl Decimeters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -8244,7 +8244,7 @@ impl Decimeters {
 }
 /// Consuming scalers.
 impl Decimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -8252,7 +8252,7 @@ impl Decimeters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e19)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -8260,7 +8260,7 @@ impl Decimeters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e16)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -8268,7 +8268,7 @@ impl Decimeters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -8276,7 +8276,7 @@ impl Decimeters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -8284,7 +8284,7 @@ impl Decimeters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 10000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 6.213712e-5`.
     #[inline]
@@ -8292,7 +8292,7 @@ impl Decimeters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 6.213712e-5)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8300,7 +8300,7 @@ impl Decimeters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 10000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8308,7 +8308,7 @@ impl Decimeters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 1000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -8324,7 +8324,7 @@ impl Decimeters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 10.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.328084`.
     #[inline]
@@ -8332,7 +8332,7 @@ impl Decimeters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 0.328084)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8340,7 +8340,7 @@ impl Decimeters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 10.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8348,7 +8348,7 @@ impl Decimeters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 100.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8356,7 +8356,7 @@ impl Decimeters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 100000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -8364,7 +8364,7 @@ impl Decimeters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 100000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -8372,7 +8372,7 @@ impl Decimeters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -8380,7 +8380,7 @@ impl Decimeters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -8977,7 +8977,7 @@ impl Centimeters {
 }
 /// Non-consuming scalers.
 impl Centimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -8985,7 +8985,7 @@ impl Centimeters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e20)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -8993,7 +8993,7 @@ impl Centimeters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e17)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -9001,7 +9001,7 @@ impl Centimeters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -9009,7 +9009,7 @@ impl Centimeters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -9017,7 +9017,7 @@ impl Centimeters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 100000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 6.213712e-6`.
     #[inline]
@@ -9025,7 +9025,7 @@ impl Centimeters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 * 6.213712e-6)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9033,7 +9033,7 @@ impl Centimeters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 100000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9041,7 +9041,7 @@ impl Centimeters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 10000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -9057,7 +9057,7 @@ impl Centimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 100.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0328084`.
     #[inline]
@@ -9065,7 +9065,7 @@ impl Centimeters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 0.0328084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9073,7 +9073,7 @@ impl Centimeters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 10.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -9081,7 +9081,7 @@ impl Centimeters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 10.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -9089,7 +9089,7 @@ impl Centimeters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 10000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -9097,7 +9097,7 @@ impl Centimeters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -9105,7 +9105,7 @@ impl Centimeters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -9113,7 +9113,7 @@ impl Centimeters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -9124,7 +9124,7 @@ impl Centimeters {
 }
 /// Consuming scalers.
 impl Centimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -9132,7 +9132,7 @@ impl Centimeters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e20)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -9140,7 +9140,7 @@ impl Centimeters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e17)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -9148,7 +9148,7 @@ impl Centimeters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -9156,7 +9156,7 @@ impl Centimeters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -9164,7 +9164,7 @@ impl Centimeters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 100000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self * 6.213712e-6`.
     #[inline]
@@ -9172,7 +9172,7 @@ impl Centimeters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 * 6.213712e-6)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9180,7 +9180,7 @@ impl Centimeters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 100000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9188,7 +9188,7 @@ impl Centimeters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 10000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -9204,7 +9204,7 @@ impl Centimeters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 100.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0328084`.
     #[inline]
@@ -9212,7 +9212,7 @@ impl Centimeters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 0.0328084)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9220,7 +9220,7 @@ impl Centimeters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 10.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -9228,7 +9228,7 @@ impl Centimeters {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 10.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -9236,7 +9236,7 @@ impl Centimeters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 10000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -9244,7 +9244,7 @@ impl Centimeters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 10000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -9252,7 +9252,7 @@ impl Centimeters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -9260,7 +9260,7 @@ impl Centimeters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -9857,7 +9857,7 @@ impl Millimeters {
 }
 /// Non-consuming scalers.
 impl Millimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -9865,7 +9865,7 @@ impl Millimeters {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e21)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -9873,7 +9873,7 @@ impl Millimeters {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e18)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -9881,7 +9881,7 @@ impl Millimeters {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -9889,7 +9889,7 @@ impl Millimeters {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -9897,7 +9897,7 @@ impl Millimeters {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344.0`.
     #[inline]
@@ -9905,7 +9905,7 @@ impl Millimeters {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1609344.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -9913,7 +9913,7 @@ impl Millimeters {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9921,7 +9921,7 @@ impl Millimeters {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 100000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9937,7 +9937,7 @@ impl Millimeters {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0032808399`.
     #[inline]
@@ -9945,7 +9945,7 @@ impl Millimeters {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 0.0032808399)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -9953,7 +9953,7 @@ impl Millimeters {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 100.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9961,7 +9961,7 @@ impl Millimeters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9969,7 +9969,7 @@ impl Millimeters {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -9977,7 +9977,7 @@ impl Millimeters {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -9985,7 +9985,7 @@ impl Millimeters {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -9993,7 +9993,7 @@ impl Millimeters {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -10004,7 +10004,7 @@ impl Millimeters {
 }
 /// Consuming scalers.
 impl Millimeters {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10012,7 +10012,7 @@ impl Millimeters {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e21)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10020,7 +10020,7 @@ impl Millimeters {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e18)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10028,7 +10028,7 @@ impl Millimeters {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10036,7 +10036,7 @@ impl Millimeters {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10044,7 +10044,7 @@ impl Millimeters {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344.0`.
     #[inline]
@@ -10052,7 +10052,7 @@ impl Millimeters {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1609344.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -10060,7 +10060,7 @@ impl Millimeters {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10068,7 +10068,7 @@ impl Millimeters {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 100000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10084,7 +10084,7 @@ impl Millimeters {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 0.0032808399`.
     #[inline]
@@ -10092,7 +10092,7 @@ impl Millimeters {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 0.0032808399)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -10100,7 +10100,7 @@ impl Millimeters {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 100.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -10108,7 +10108,7 @@ impl Millimeters {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10116,7 +10116,7 @@ impl Millimeters {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10124,7 +10124,7 @@ impl Millimeters {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10132,7 +10132,7 @@ impl Millimeters {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -10140,7 +10140,7 @@ impl Millimeters {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -10737,7 +10737,7 @@ impl Micrometers {
 }
 /// Non-consuming scalers.
 impl Micrometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10745,7 +10745,7 @@ impl Micrometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e24)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10753,7 +10753,7 @@ impl Micrometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e21)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10761,7 +10761,7 @@ impl Micrometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1e18)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10769,7 +10769,7 @@ impl Micrometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10777,7 +10777,7 @@ impl Micrometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000.0`.
     #[inline]
@@ -10785,7 +10785,7 @@ impl Micrometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1609344000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10793,7 +10793,7 @@ impl Micrometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10801,7 +10801,7 @@ impl Micrometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 100000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10817,7 +10817,7 @@ impl Micrometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800.0`.
     #[inline]
@@ -10825,7 +10825,7 @@ impl Micrometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 / 304800.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10833,7 +10833,7 @@ impl Micrometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 100000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10841,7 +10841,7 @@ impl Micrometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10849,7 +10849,7 @@ impl Micrometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10857,7 +10857,7 @@ impl Micrometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10865,7 +10865,7 @@ impl Micrometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10873,7 +10873,7 @@ impl Micrometers {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -10884,7 +10884,7 @@ impl Micrometers {
 }
 /// Consuming scalers.
 impl Micrometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10892,7 +10892,7 @@ impl Micrometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e24)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10900,7 +10900,7 @@ impl Micrometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e21)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10908,7 +10908,7 @@ impl Micrometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1e18)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10916,7 +10916,7 @@ impl Micrometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10924,7 +10924,7 @@ impl Micrometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000.0`.
     #[inline]
@@ -10932,7 +10932,7 @@ impl Micrometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1609344000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10940,7 +10940,7 @@ impl Micrometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10948,7 +10948,7 @@ impl Micrometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 100000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10964,7 +10964,7 @@ impl Micrometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800.0`.
     #[inline]
@@ -10972,7 +10972,7 @@ impl Micrometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 / 304800.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10980,7 +10980,7 @@ impl Micrometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 100000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10988,7 +10988,7 @@ impl Micrometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10996,7 +10996,7 @@ impl Micrometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11004,7 +11004,7 @@ impl Micrometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11012,7 +11012,7 @@ impl Micrometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -11020,7 +11020,7 @@ impl Micrometers {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -11617,7 +11617,7 @@ impl Nanometers {
 }
 /// Non-consuming scalers.
 impl Nanometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11625,7 +11625,7 @@ impl Nanometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e27)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11633,7 +11633,7 @@ impl Nanometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e24)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11641,7 +11641,7 @@ impl Nanometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1e21)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11649,7 +11649,7 @@ impl Nanometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1e18)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11657,7 +11657,7 @@ impl Nanometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000000.0`.
     #[inline]
@@ -11665,7 +11665,7 @@ impl Nanometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1609344000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -11673,7 +11673,7 @@ impl Nanometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11681,7 +11681,7 @@ impl Nanometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11697,7 +11697,7 @@ impl Nanometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000.0`.
     #[inline]
@@ -11705,7 +11705,7 @@ impl Nanometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 / 304800000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11713,7 +11713,7 @@ impl Nanometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 100000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -11721,7 +11721,7 @@ impl Nanometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11729,7 +11729,7 @@ impl Nanometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11737,7 +11737,7 @@ impl Nanometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 / 1000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11745,7 +11745,7 @@ impl Nanometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11753,7 +11753,7 @@ impl Nanometers {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -11764,7 +11764,7 @@ impl Nanometers {
 }
 /// Consuming scalers.
 impl Nanometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11772,7 +11772,7 @@ impl Nanometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e27)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11780,7 +11780,7 @@ impl Nanometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e24)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11788,7 +11788,7 @@ impl Nanometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1e21)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11796,7 +11796,7 @@ impl Nanometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1e18)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11804,7 +11804,7 @@ impl Nanometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000000.0`.
     #[inline]
@@ -11812,7 +11812,7 @@ impl Nanometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1609344000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -11820,7 +11820,7 @@ impl Nanometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11828,7 +11828,7 @@ impl Nanometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11844,7 +11844,7 @@ impl Nanometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000.0`.
     #[inline]
@@ -11852,7 +11852,7 @@ impl Nanometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 / 304800000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11860,7 +11860,7 @@ impl Nanometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 100000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -11868,7 +11868,7 @@ impl Nanometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11876,7 +11876,7 @@ impl Nanometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11884,7 +11884,7 @@ impl Nanometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 / 1000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11892,7 +11892,7 @@ impl Nanometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11900,7 +11900,7 @@ impl Nanometers {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -12497,7 +12497,7 @@ impl Picometers {
 }
 /// Non-consuming scalers.
 impl Picometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12505,7 +12505,7 @@ impl Picometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e30)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12513,7 +12513,7 @@ impl Picometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e27)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12521,7 +12521,7 @@ impl Picometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1e24)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12529,7 +12529,7 @@ impl Picometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1e21)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12537,7 +12537,7 @@ impl Picometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1e18)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000000000.0`.
     #[inline]
@@ -12545,7 +12545,7 @@ impl Picometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1609344000000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -12553,7 +12553,7 @@ impl Picometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12561,7 +12561,7 @@ impl Picometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12577,7 +12577,7 @@ impl Picometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000.0`.
     #[inline]
@@ -12585,7 +12585,7 @@ impl Picometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 / 304800000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -12593,7 +12593,7 @@ impl Picometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12601,7 +12601,7 @@ impl Picometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12609,7 +12609,7 @@ impl Picometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12617,7 +12617,7 @@ impl Picometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12625,7 +12625,7 @@ impl Picometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 / 1000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -12633,7 +12633,7 @@ impl Picometers {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -12644,7 +12644,7 @@ impl Picometers {
 }
 /// Consuming scalers.
 impl Picometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12652,7 +12652,7 @@ impl Picometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e30)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12660,7 +12660,7 @@ impl Picometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e27)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12668,7 +12668,7 @@ impl Picometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1e24)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12676,7 +12676,7 @@ impl Picometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1e21)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12684,7 +12684,7 @@ impl Picometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1e18)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1609344000000000.0`.
     #[inline]
@@ -12692,7 +12692,7 @@ impl Picometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1609344000000000.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -12700,7 +12700,7 @@ impl Picometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12708,7 +12708,7 @@ impl Picometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12724,7 +12724,7 @@ impl Picometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000.0`.
     #[inline]
@@ -12732,7 +12732,7 @@ impl Picometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 / 304800000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -12740,7 +12740,7 @@ impl Picometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12748,7 +12748,7 @@ impl Picometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12756,7 +12756,7 @@ impl Picometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12764,7 +12764,7 @@ impl Picometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12772,7 +12772,7 @@ impl Picometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 / 1000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -12780,7 +12780,7 @@ impl Picometers {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -13377,7 +13377,7 @@ impl Femtometers {
 }
 /// Non-consuming scalers.
 impl Femtometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13385,7 +13385,7 @@ impl Femtometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e33)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13393,7 +13393,7 @@ impl Femtometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e30)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13401,7 +13401,7 @@ impl Femtometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1e27)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13409,7 +13409,7 @@ impl Femtometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1e24)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13417,7 +13417,7 @@ impl Femtometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1e21)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1.609344e18`.
     #[inline]
@@ -13425,7 +13425,7 @@ impl Femtometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1.609344e18)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -13433,7 +13433,7 @@ impl Femtometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1e18)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13441,7 +13441,7 @@ impl Femtometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 1e17)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13457,7 +13457,7 @@ impl Femtometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000000.0`.
     #[inline]
@@ -13465,7 +13465,7 @@ impl Femtometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 / 304800000000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13473,7 +13473,7 @@ impl Femtometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -13481,7 +13481,7 @@ impl Femtometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13489,7 +13489,7 @@ impl Femtometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13497,7 +13497,7 @@ impl Femtometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13505,7 +13505,7 @@ impl Femtometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13513,7 +13513,7 @@ impl Femtometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 / 1000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -13524,7 +13524,7 @@ impl Femtometers {
 }
 /// Consuming scalers.
 impl Femtometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13532,7 +13532,7 @@ impl Femtometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e33)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13540,7 +13540,7 @@ impl Femtometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e30)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13548,7 +13548,7 @@ impl Femtometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1e27)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13556,7 +13556,7 @@ impl Femtometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1e24)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13564,7 +13564,7 @@ impl Femtometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1e21)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1.609344e18`.
     #[inline]
@@ -13572,7 +13572,7 @@ impl Femtometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1.609344e18)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -13580,7 +13580,7 @@ impl Femtometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1e18)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13588,7 +13588,7 @@ impl Femtometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 1e17)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13604,7 +13604,7 @@ impl Femtometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 304800000000000.0`.
     #[inline]
@@ -13612,7 +13612,7 @@ impl Femtometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 / 304800000000000.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13620,7 +13620,7 @@ impl Femtometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -13628,7 +13628,7 @@ impl Femtometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13636,7 +13636,7 @@ impl Femtometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13644,7 +13644,7 @@ impl Femtometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13652,7 +13652,7 @@ impl Femtometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13660,7 +13660,7 @@ impl Femtometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 / 1000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -14257,7 +14257,7 @@ impl Attometers {
 }
 /// Non-consuming scalers.
 impl Attometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -14265,7 +14265,7 @@ impl Attometers {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 / 1e36)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -14273,7 +14273,7 @@ impl Attometers {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 / 1e33)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -14281,7 +14281,7 @@ impl Attometers {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 / 1e30)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -14289,7 +14289,7 @@ impl Attometers {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 / 1e27)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -14297,7 +14297,7 @@ impl Attometers {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 / 1e24)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1.609344e21`.
     #[inline]
@@ -14305,7 +14305,7 @@ impl Attometers {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 1.609344e21)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -14313,7 +14313,7 @@ impl Attometers {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 / 1e21)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -14321,7 +14321,7 @@ impl Attometers {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 / 1e20)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -14337,7 +14337,7 @@ impl Attometers {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 / 1e18)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 3.048e17`.
     #[inline]
@@ -14345,7 +14345,7 @@ impl Attometers {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 / 3.048e17)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -14353,7 +14353,7 @@ impl Attometers {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 / 1e17)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -14361,7 +14361,7 @@ impl Attometers {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 1e16)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -14369,7 +14369,7 @@ impl Attometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -14377,7 +14377,7 @@ impl Attometers {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -14385,7 +14385,7 @@ impl Attometers {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -14393,7 +14393,7 @@ impl Attometers {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -14404,7 +14404,7 @@ impl Attometers {
 }
 /// Consuming scalers.
 impl Attometers {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -14412,7 +14412,7 @@ impl Attometers {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 / 1e36)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -14420,7 +14420,7 @@ impl Attometers {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 / 1e33)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -14428,7 +14428,7 @@ impl Attometers {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 / 1e30)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -14436,7 +14436,7 @@ impl Attometers {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 / 1e27)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -14444,7 +14444,7 @@ impl Attometers {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 / 1e24)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 1.609344e21`.
     #[inline]
@@ -14452,7 +14452,7 @@ impl Attometers {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 1.609344e21)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -14460,7 +14460,7 @@ impl Attometers {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 / 1e21)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -14468,7 +14468,7 @@ impl Attometers {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 / 1e20)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -14484,7 +14484,7 @@ impl Attometers {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 / 1e18)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self / 3.048e17`.
     #[inline]
@@ -14492,7 +14492,7 @@ impl Attometers {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 / 3.048e17)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -14500,7 +14500,7 @@ impl Attometers {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 / 1e17)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -14508,7 +14508,7 @@ impl Attometers {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 1e16)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -14516,7 +14516,7 @@ impl Attometers {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -14524,7 +14524,7 @@ impl Attometers {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -14532,7 +14532,7 @@ impl Attometers {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -14540,7 +14540,7 @@ impl Attometers {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -15137,7 +15137,7 @@ impl Feet {
 }
 /// Non-consuming scalers.
 impl Feet {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self * 3.048e-19`.
     #[inline]
@@ -15145,7 +15145,7 @@ impl Feet {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 * 3.048e-19)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 3.048e-16`.
     #[inline]
@@ -15153,7 +15153,7 @@ impl Feet {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 * 3.048e-16)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 3.048e-13`.
     #[inline]
@@ -15161,7 +15161,7 @@ impl Feet {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 * 3.048e-13)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 3.048e-10`.
     #[inline]
@@ -15169,7 +15169,7 @@ impl Feet {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 * 3.048e-10)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 3.048e-7`.
     #[inline]
@@ -15177,7 +15177,7 @@ impl Feet {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 3.048e-7)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 5280.0`.
     #[inline]
@@ -15185,7 +15185,7 @@ impl Feet {
     pub const fn as_miles(&self) -> Miles {
         Miles(self.0 / 5280.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 0.0003048`.
     #[inline]
@@ -15193,7 +15193,7 @@ impl Feet {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 0.0003048)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 0.003048`.
     #[inline]
@@ -15201,7 +15201,7 @@ impl Feet {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 0.003048)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 0.03048`.
     #[inline]
@@ -15217,7 +15217,7 @@ impl Feet {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 0.3048)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 3.048`.
     #[inline]
@@ -15225,7 +15225,7 @@ impl Feet {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 3.048)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 30.48`.
     #[inline]
@@ -15233,7 +15233,7 @@ impl Feet {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 30.48)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 304.8`.
     #[inline]
@@ -15241,7 +15241,7 @@ impl Feet {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 304.8)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 304800.0`.
     #[inline]
@@ -15249,7 +15249,7 @@ impl Feet {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 304800.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 304800000.0`.
     #[inline]
@@ -15257,7 +15257,7 @@ impl Feet {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 304800000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 304800000000.0`.
     #[inline]
@@ -15265,7 +15265,7 @@ impl Feet {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 304800000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 304800000000000.0`.
     #[inline]
@@ -15273,7 +15273,7 @@ impl Feet {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 304800000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 3.048e17`.
     #[inline]
@@ -15284,7 +15284,7 @@ impl Feet {
 }
 /// Consuming scalers.
 impl Feet {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self * 3.048e-19`.
     #[inline]
@@ -15292,7 +15292,7 @@ impl Feet {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 * 3.048e-19)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 3.048e-16`.
     #[inline]
@@ -15300,7 +15300,7 @@ impl Feet {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 * 3.048e-16)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 3.048e-13`.
     #[inline]
@@ -15308,7 +15308,7 @@ impl Feet {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 * 3.048e-13)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 3.048e-10`.
     #[inline]
@@ -15316,7 +15316,7 @@ impl Feet {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 * 3.048e-10)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 3.048e-7`.
     #[inline]
@@ -15324,7 +15324,7 @@ impl Feet {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 3.048e-7)
     }
-    /// Converts to [`Miles`](crate::Miles) (`mi`, aka Miles⋅1609.344).
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
     ///
     /// Computes `self / 5280.0`.
     #[inline]
@@ -15332,7 +15332,7 @@ impl Feet {
     pub const fn into_miles(self) -> Miles {
         Miles(self.0 / 5280.0)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 0.0003048`.
     #[inline]
@@ -15340,7 +15340,7 @@ impl Feet {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 0.0003048)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 0.003048`.
     #[inline]
@@ -15348,7 +15348,7 @@ impl Feet {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 0.003048)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 0.03048`.
     #[inline]
@@ -15364,7 +15364,7 @@ impl Feet {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 0.3048)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 3.048`.
     #[inline]
@@ -15372,7 +15372,7 @@ impl Feet {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 3.048)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 30.48`.
     #[inline]
@@ -15380,7 +15380,7 @@ impl Feet {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 30.48)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 304.8`.
     #[inline]
@@ -15388,7 +15388,7 @@ impl Feet {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 304.8)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 304800.0`.
     #[inline]
@@ -15396,7 +15396,7 @@ impl Feet {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 304800.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 304800000.0`.
     #[inline]
@@ -15404,7 +15404,7 @@ impl Feet {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 304800000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 304800000000.0`.
     #[inline]
@@ -15412,7 +15412,7 @@ impl Feet {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 304800000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 304800000000000.0`.
     #[inline]
@@ -15420,7 +15420,7 @@ impl Feet {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 304800000000000.0)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 3.048e17`.
     #[inline]
@@ -16017,7 +16017,7 @@ impl Miles {
 }
 /// Non-consuming scalers.
 impl Miles {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self * 1.609344e-15`.
     #[inline]
@@ -16025,7 +16025,7 @@ impl Miles {
     pub const fn as_exameters(&self) -> Exameters {
         Exameters(self.0 * 1.609344e-15)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 1.609344e-12`.
     #[inline]
@@ -16033,7 +16033,7 @@ impl Miles {
     pub const fn as_petameters(&self) -> Petameters {
         Petameters(self.0 * 1.609344e-12)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1.609344e-9`.
     #[inline]
@@ -16041,7 +16041,7 @@ impl Miles {
     pub const fn as_terameters(&self) -> Terameters {
         Terameters(self.0 * 1.609344e-9)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1.609344e-6`.
     #[inline]
@@ -16049,7 +16049,7 @@ impl Miles {
     pub const fn as_gigameters(&self) -> Gigameters {
         Gigameters(self.0 * 1.609344e-6)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 0.001609344`.
     #[inline]
@@ -16057,7 +16057,7 @@ impl Miles {
     pub const fn as_megameters(&self) -> Megameters {
         Megameters(self.0 * 0.001609344)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1.609344`.
     #[inline]
@@ -16065,7 +16065,7 @@ impl Miles {
     pub const fn as_kilometers(&self) -> Kilometers {
         Kilometers(self.0 * 1.609344)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 16.09344`.
     #[inline]
@@ -16073,7 +16073,7 @@ impl Miles {
     pub const fn as_hectometers(&self) -> Hectometers {
         Hectometers(self.0 * 16.09344)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 160.9344`.
     #[inline]
@@ -16089,7 +16089,7 @@ impl Miles {
     pub const fn as_meters(&self) -> Meters {
         Meters(self.0 * 1609.344)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 5280.0`.
     #[inline]
@@ -16097,7 +16097,7 @@ impl Miles {
     pub const fn as_feet(&self) -> Feet {
         Feet(self.0 * 5280.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 16093.44`.
     #[inline]
@@ -16105,7 +16105,7 @@ impl Miles {
     pub const fn as_decimeters(&self) -> Decimeters {
         Decimeters(self.0 * 16093.44)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 160934.4`.
     #[inline]
@@ -16113,7 +16113,7 @@ impl Miles {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 * 160934.4)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1609344.0`.
     #[inline]
@@ -16121,7 +16121,7 @@ impl Miles {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1609344.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1609344000.0`.
     #[inline]
@@ -16129,7 +16129,7 @@ impl Miles {
     pub const fn as_micrometers(&self) -> Micrometers {
         Micrometers(self.0 * 1609344000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1609344000000.0`.
     #[inline]
@@ -16137,7 +16137,7 @@ impl Miles {
     pub const fn as_nanometers(&self) -> Nanometers {
         Nanometers(self.0 * 1609344000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1609344000000000.0`.
     #[inline]
@@ -16145,7 +16145,7 @@ impl Miles {
     pub const fn as_picometers(&self) -> Picometers {
         Picometers(self.0 * 1609344000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1.609344e18`.
     #[inline]
@@ -16153,7 +16153,7 @@ impl Miles {
     pub const fn as_femtometers(&self) -> Femtometers {
         Femtometers(self.0 * 1.609344e18)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1.609344e21`.
     #[inline]
@@ -16164,7 +16164,7 @@ impl Miles {
 }
 /// Consuming scalers.
 impl Miles {
-    /// Converts to [`Exameters`](crate::Exameters) (`Em`, aka Meters⋅10¹⁸).
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
     ///
     /// Computes `self * 1.609344e-15`.
     #[inline]
@@ -16172,7 +16172,7 @@ impl Miles {
     pub const fn into_exameters(self) -> Exameters {
         Exameters(self.0 * 1.609344e-15)
     }
-    /// Converts to [`Petameters`](crate::Petameters) (`Pm`, aka Meters⋅10¹⁵).
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
     ///
     /// Computes `self * 1.609344e-12`.
     #[inline]
@@ -16180,7 +16180,7 @@ impl Miles {
     pub const fn into_petameters(self) -> Petameters {
         Petameters(self.0 * 1.609344e-12)
     }
-    /// Converts to [`Terameters`](crate::Terameters) (`Tm`, aka Meters⋅10¹²).
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
     ///
     /// Computes `self * 1.609344e-9`.
     #[inline]
@@ -16188,7 +16188,7 @@ impl Miles {
     pub const fn into_terameters(self) -> Terameters {
         Terameters(self.0 * 1.609344e-9)
     }
-    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`, aka Meters⋅10⁹).
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
     ///
     /// Computes `self * 1.609344e-6`.
     #[inline]
@@ -16196,7 +16196,7 @@ impl Miles {
     pub const fn into_gigameters(self) -> Gigameters {
         Gigameters(self.0 * 1.609344e-6)
     }
-    /// Converts to [`Megameters`](crate::Megameters) (`Mm`, aka Meters⋅10⁶).
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
     ///
     /// Computes `self * 0.001609344`.
     #[inline]
@@ -16204,7 +16204,7 @@ impl Miles {
     pub const fn into_megameters(self) -> Megameters {
         Megameters(self.0 * 0.001609344)
     }
-    /// Converts to [`Kilometers`](crate::Kilometers) (`km`, aka Meters⋅10³).
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
     ///
     /// Computes `self * 1.609344`.
     #[inline]
@@ -16212,7 +16212,7 @@ impl Miles {
     pub const fn into_kilometers(self) -> Kilometers {
         Kilometers(self.0 * 1.609344)
     }
-    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`, aka Meters⋅10²).
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
     ///
     /// Computes `self * 16.09344`.
     #[inline]
@@ -16220,7 +16220,7 @@ impl Miles {
     pub const fn into_hectometers(self) -> Hectometers {
         Hectometers(self.0 * 16.09344)
     }
-    /// Converts to [`Decameters`](crate::Decameters) (`dam`, aka Meters⋅10¹).
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
     ///
     /// Computes `self * 160.9344`.
     #[inline]
@@ -16236,7 +16236,7 @@ impl Miles {
     pub const fn into_meters(self) -> Meters {
         Meters(self.0 * 1609.344)
     }
-    /// Converts to [`Feet`](crate::Feet) (`ft`, aka Feet⋅0.3048).
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
     ///
     /// Computes `self * 5280.0`.
     #[inline]
@@ -16244,7 +16244,7 @@ impl Miles {
     pub const fn into_feet(self) -> Feet {
         Feet(self.0 * 5280.0)
     }
-    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`, aka Meters⋅10⁻¹).
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
     ///
     /// Computes `self * 16093.44`.
     #[inline]
@@ -16252,7 +16252,7 @@ impl Miles {
     pub const fn into_decimeters(self) -> Decimeters {
         Decimeters(self.0 * 16093.44)
     }
-    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`, aka Meters⋅10⁻²).
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
     ///
     /// Computes `self * 160934.4`.
     #[inline]
@@ -16260,7 +16260,7 @@ impl Miles {
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 * 160934.4)
     }
-    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`, aka Meters⋅10⁻³).
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     ///
     /// Computes `self * 1609344.0`.
     #[inline]
@@ -16268,7 +16268,7 @@ impl Miles {
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1609344.0)
     }
-    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`, aka Meters⋅10⁻⁶).
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1609344000.0`.
     #[inline]
@@ -16276,7 +16276,7 @@ impl Miles {
     pub const fn into_micrometers(self) -> Micrometers {
         Micrometers(self.0 * 1609344000.0)
     }
-    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`, aka Meters⋅10⁻⁹).
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1609344000000.0`.
     #[inline]
@@ -16284,7 +16284,7 @@ impl Miles {
     pub const fn into_nanometers(self) -> Nanometers {
         Nanometers(self.0 * 1609344000000.0)
     }
-    /// Converts to [`Picometers`](crate::Picometers) (`pm`, aka Meters⋅10⁻¹²).
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
     ///
     /// Computes `self * 1609344000000000.0`.
     #[inline]
@@ -16292,7 +16292,7 @@ impl Miles {
     pub const fn into_picometers(self) -> Picometers {
         Picometers(self.0 * 1609344000000000.0)
     }
-    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`, aka Meters⋅10⁻¹⁵).
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
     ///
     /// Computes `self * 1.609344e18`.
     #[inline]
@@ -16300,7 +16300,7 @@ impl Miles {
     pub const fn into_femtometers(self) -> Femtometers {
         Femtometers(self.0 * 1.609344e18)
     }
-    /// Converts to [`Attometers`](crate::Attometers) (`am`, aka Meters⋅10⁻¹⁸).
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
     ///
     /// Computes `self * 1.609344e21`.
     #[inline]

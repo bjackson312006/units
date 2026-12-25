@@ -75,137 +75,137 @@ pub trait Charge: ::core::convert::Into<
     > + ::core::convert::Into<
         AttoampHours,
     > + ::core::convert::Into<Femtocoulombs> + ::core::convert::Into<Attocoulombs> {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     fn as_petaamp_hours(&self) -> PetaampHours;
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     fn as_exacoulombs(&self) -> Exacoulombs;
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     fn as_teraamp_hours(&self) -> TeraampHours;
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     fn as_petacoulombs(&self) -> Petacoulombs;
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     fn as_gigaamp_hours(&self) -> GigaampHours;
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     fn as_teracoulombs(&self) -> Teracoulombs;
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     fn as_megaamp_hours(&self) -> MegaampHours;
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     fn as_gigacoulombs(&self) -> Gigacoulombs;
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     fn as_kiloamp_hours(&self) -> KiloampHours;
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     fn as_megacoulombs(&self) -> Megacoulombs;
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     fn as_hectoamp_hours(&self) -> HectoampHours;
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     fn as_decaamp_hours(&self) -> DecaampHours;
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     fn as_amp_hours(&self) -> AmpHours;
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     fn as_kilocoulombs(&self) -> Kilocoulombs;
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     fn as_deciamp_hours(&self) -> DeciampHours;
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     fn as_hectocoulombs(&self) -> Hectocoulombs;
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     fn as_centiamp_hours(&self) -> CentiampHours;
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     fn as_decacoulombs(&self) -> Decacoulombs;
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     fn as_milliamp_hours(&self) -> MilliampHours;
     /// Converts to [`Coulombs`](crate::Coulombs) (`C`).
     fn as_coulombs(&self) -> Coulombs;
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     fn as_decicoulombs(&self) -> Decicoulombs;
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     fn as_centicoulombs(&self) -> Centicoulombs;
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     fn as_microamp_hours(&self) -> MicroampHours;
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     fn as_millicoulombs(&self) -> Millicoulombs;
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     fn as_nanoamp_hours(&self) -> NanoampHours;
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     fn as_microcoulombs(&self) -> Microcoulombs;
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     fn as_picoamp_hours(&self) -> PicoampHours;
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     fn as_nanocoulombs(&self) -> Nanocoulombs;
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     fn as_femtoamp_hours(&self) -> FemtoampHours;
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     fn as_picocoulombs(&self) -> Picocoulombs;
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     fn as_attoamp_hours(&self) -> AttoampHours;
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     fn as_femtocoulombs(&self) -> Femtocoulombs;
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     fn as_attocoulombs(&self) -> Attocoulombs;
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     fn into_petaamp_hours(self) -> PetaampHours;
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     fn into_exacoulombs(self) -> Exacoulombs;
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     fn into_teraamp_hours(self) -> TeraampHours;
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     fn into_petacoulombs(self) -> Petacoulombs;
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     fn into_gigaamp_hours(self) -> GigaampHours;
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     fn into_teracoulombs(self) -> Teracoulombs;
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     fn into_megaamp_hours(self) -> MegaampHours;
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     fn into_gigacoulombs(self) -> Gigacoulombs;
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     fn into_kiloamp_hours(self) -> KiloampHours;
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     fn into_megacoulombs(self) -> Megacoulombs;
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     fn into_hectoamp_hours(self) -> HectoampHours;
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     fn into_decaamp_hours(self) -> DecaampHours;
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     fn into_amp_hours(self) -> AmpHours;
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     fn into_kilocoulombs(self) -> Kilocoulombs;
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     fn into_deciamp_hours(self) -> DeciampHours;
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     fn into_hectocoulombs(self) -> Hectocoulombs;
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     fn into_centiamp_hours(self) -> CentiampHours;
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     fn into_decacoulombs(self) -> Decacoulombs;
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     fn into_milliamp_hours(self) -> MilliampHours;
     /// Converts to [`Coulombs`](crate::Coulombs) (`C`).
     fn into_coulombs(self) -> Coulombs;
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     fn into_decicoulombs(self) -> Decicoulombs;
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     fn into_centicoulombs(self) -> Centicoulombs;
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     fn into_microamp_hours(self) -> MicroampHours;
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     fn into_millicoulombs(self) -> Millicoulombs;
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     fn into_nanoamp_hours(self) -> NanoampHours;
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     fn into_microcoulombs(self) -> Microcoulombs;
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     fn into_picoamp_hours(self) -> PicoampHours;
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     fn into_nanocoulombs(self) -> Nanocoulombs;
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     fn into_femtoamp_hours(self) -> FemtoampHours;
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     fn into_picocoulombs(self) -> Picocoulombs;
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     fn into_attoamp_hours(self) -> AttoampHours;
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     fn into_femtocoulombs(self) -> Femtocoulombs;
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     fn into_attocoulombs(self) -> Attocoulombs;
 }
 /// Represents an `f32` in units of coulombs.
@@ -261,7 +261,7 @@ impl Coulombs {
 }
 /// Non-consuming scalers.
 impl Coulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -269,7 +269,7 @@ impl Coulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -277,7 +277,7 @@ impl Coulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -285,7 +285,7 @@ impl Coulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -293,7 +293,7 @@ impl Coulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -301,7 +301,7 @@ impl Coulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -309,7 +309,7 @@ impl Coulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -317,7 +317,7 @@ impl Coulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -325,7 +325,7 @@ impl Coulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -333,7 +333,7 @@ impl Coulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -341,7 +341,7 @@ impl Coulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -349,7 +349,7 @@ impl Coulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 360000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -357,7 +357,7 @@ impl Coulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 36000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -365,7 +365,7 @@ impl Coulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3600.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -373,7 +373,7 @@ impl Coulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -381,7 +381,7 @@ impl Coulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 360.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -389,7 +389,7 @@ impl Coulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -397,7 +397,7 @@ impl Coulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 36.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -405,7 +405,7 @@ impl Coulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -413,7 +413,7 @@ impl Coulombs {
     pub const fn as_milliamp_hours(&self) -> MilliampHours {
         MilliampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -421,7 +421,7 @@ impl Coulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -429,7 +429,7 @@ impl Coulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -437,7 +437,7 @@ impl Coulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -445,7 +445,7 @@ impl Coulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -453,7 +453,7 @@ impl Coulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -461,7 +461,7 @@ impl Coulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -469,7 +469,7 @@ impl Coulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -477,7 +477,7 @@ impl Coulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -485,7 +485,7 @@ impl Coulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -493,7 +493,7 @@ impl Coulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -501,7 +501,7 @@ impl Coulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -509,7 +509,7 @@ impl Coulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -520,7 +520,7 @@ impl Coulombs {
 }
 /// Consuming scalers.
 impl Coulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -528,7 +528,7 @@ impl Coulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -536,7 +536,7 @@ impl Coulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -544,7 +544,7 @@ impl Coulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -552,7 +552,7 @@ impl Coulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -560,7 +560,7 @@ impl Coulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -568,7 +568,7 @@ impl Coulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -576,7 +576,7 @@ impl Coulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -584,7 +584,7 @@ impl Coulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -592,7 +592,7 @@ impl Coulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -600,7 +600,7 @@ impl Coulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -608,7 +608,7 @@ impl Coulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 360000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -616,7 +616,7 @@ impl Coulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 36000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -624,7 +624,7 @@ impl Coulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3600.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -632,7 +632,7 @@ impl Coulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -640,7 +640,7 @@ impl Coulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 360.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -648,7 +648,7 @@ impl Coulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -656,7 +656,7 @@ impl Coulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 36.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -664,7 +664,7 @@ impl Coulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -672,7 +672,7 @@ impl Coulombs {
     pub const fn into_milliamp_hours(self) -> MilliampHours {
         MilliampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -680,7 +680,7 @@ impl Coulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -688,7 +688,7 @@ impl Coulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -696,7 +696,7 @@ impl Coulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -704,7 +704,7 @@ impl Coulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -712,7 +712,7 @@ impl Coulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -720,7 +720,7 @@ impl Coulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -728,7 +728,7 @@ impl Coulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -736,7 +736,7 @@ impl Coulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -744,7 +744,7 @@ impl Coulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -752,7 +752,7 @@ impl Coulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -760,7 +760,7 @@ impl Coulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -768,7 +768,7 @@ impl Coulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -1561,7 +1561,7 @@ impl Exacoulombs {
 }
 /// Non-consuming scalers.
 impl Exacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -1569,7 +1569,7 @@ impl Exacoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -1577,7 +1577,7 @@ impl Exacoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1585,7 +1585,7 @@ impl Exacoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -1593,7 +1593,7 @@ impl Exacoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1601,7 +1601,7 @@ impl Exacoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -1609,7 +1609,7 @@ impl Exacoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1617,7 +1617,7 @@ impl Exacoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -1625,7 +1625,7 @@ impl Exacoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1633,7 +1633,7 @@ impl Exacoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -1641,7 +1641,7 @@ impl Exacoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -1649,7 +1649,7 @@ impl Exacoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -1657,7 +1657,7 @@ impl Exacoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1665,7 +1665,7 @@ impl Exacoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777778000000000.0`.
     #[inline]
@@ -1673,7 +1673,7 @@ impl Exacoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2777778000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1681,7 +1681,7 @@ impl Exacoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 1e16)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 2.7777778e16`.
     #[inline]
@@ -1689,7 +1689,7 @@ impl Exacoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 2.7777778e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1697,7 +1697,7 @@ impl Exacoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 1e17)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -1713,7 +1713,7 @@ impl Exacoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1721,7 +1721,7 @@ impl Exacoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 1e19)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1729,7 +1729,7 @@ impl Exacoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 1e20)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -1737,7 +1737,7 @@ impl Exacoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1745,7 +1745,7 @@ impl Exacoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1e21)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -1753,7 +1753,7 @@ impl Exacoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1761,7 +1761,7 @@ impl Exacoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e24)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -1769,7 +1769,7 @@ impl Exacoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1777,7 +1777,7 @@ impl Exacoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777778e29`.
     #[inline]
@@ -1785,7 +1785,7 @@ impl Exacoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777778e29)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1793,7 +1793,7 @@ impl Exacoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e30)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e32`.
     #[inline]
@@ -1801,7 +1801,7 @@ impl Exacoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e32)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1809,7 +1809,7 @@ impl Exacoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e33)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1820,7 +1820,7 @@ impl Exacoulombs {
 }
 /// Consuming scalers.
 impl Exacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -1828,7 +1828,7 @@ impl Exacoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -1836,7 +1836,7 @@ impl Exacoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1844,7 +1844,7 @@ impl Exacoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -1852,7 +1852,7 @@ impl Exacoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1860,7 +1860,7 @@ impl Exacoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -1868,7 +1868,7 @@ impl Exacoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1876,7 +1876,7 @@ impl Exacoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -1884,7 +1884,7 @@ impl Exacoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1892,7 +1892,7 @@ impl Exacoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -1900,7 +1900,7 @@ impl Exacoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -1908,7 +1908,7 @@ impl Exacoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -1916,7 +1916,7 @@ impl Exacoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1924,7 +1924,7 @@ impl Exacoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777778000000000.0`.
     #[inline]
@@ -1932,7 +1932,7 @@ impl Exacoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2777778000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1940,7 +1940,7 @@ impl Exacoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 1e16)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 2.7777778e16`.
     #[inline]
@@ -1948,7 +1948,7 @@ impl Exacoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 2.7777778e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1956,7 +1956,7 @@ impl Exacoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 1e17)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -1972,7 +1972,7 @@ impl Exacoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1980,7 +1980,7 @@ impl Exacoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 1e19)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1988,7 +1988,7 @@ impl Exacoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 1e20)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -1996,7 +1996,7 @@ impl Exacoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2004,7 +2004,7 @@ impl Exacoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1e21)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -2012,7 +2012,7 @@ impl Exacoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2020,7 +2020,7 @@ impl Exacoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e24)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -2028,7 +2028,7 @@ impl Exacoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2036,7 +2036,7 @@ impl Exacoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777778e29`.
     #[inline]
@@ -2044,7 +2044,7 @@ impl Exacoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777778e29)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2052,7 +2052,7 @@ impl Exacoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e30)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e32`.
     #[inline]
@@ -2060,7 +2060,7 @@ impl Exacoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e32)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2068,7 +2068,7 @@ impl Exacoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e33)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -2861,7 +2861,7 @@ impl Petacoulombs {
 }
 /// Non-consuming scalers.
 impl Petacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -2869,7 +2869,7 @@ impl Petacoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2877,7 +2877,7 @@ impl Petacoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -2885,7 +2885,7 @@ impl Petacoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -2893,7 +2893,7 @@ impl Petacoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2901,7 +2901,7 @@ impl Petacoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -2909,7 +2909,7 @@ impl Petacoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2917,7 +2917,7 @@ impl Petacoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -2925,7 +2925,7 @@ impl Petacoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2933,7 +2933,7 @@ impl Petacoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -2941,7 +2941,7 @@ impl Petacoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -2949,7 +2949,7 @@ impl Petacoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -2957,7 +2957,7 @@ impl Petacoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -2965,7 +2965,7 @@ impl Petacoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -2973,7 +2973,7 @@ impl Petacoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2981,7 +2981,7 @@ impl Petacoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -2989,7 +2989,7 @@ impl Petacoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2997,7 +2997,7 @@ impl Petacoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -3013,7 +3013,7 @@ impl Petacoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -3021,7 +3021,7 @@ impl Petacoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 1e16)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -3029,7 +3029,7 @@ impl Petacoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 1e17)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -3037,7 +3037,7 @@ impl Petacoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3045,7 +3045,7 @@ impl Petacoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1e18)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -3053,7 +3053,7 @@ impl Petacoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3061,7 +3061,7 @@ impl Petacoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e21)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -3069,7 +3069,7 @@ impl Petacoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3077,7 +3077,7 @@ impl Petacoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -3085,7 +3085,7 @@ impl Petacoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3093,7 +3093,7 @@ impl Petacoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e29`.
     #[inline]
@@ -3101,7 +3101,7 @@ impl Petacoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e29)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3109,7 +3109,7 @@ impl Petacoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e30)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -3120,7 +3120,7 @@ impl Petacoulombs {
 }
 /// Consuming scalers.
 impl Petacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -3128,7 +3128,7 @@ impl Petacoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3136,7 +3136,7 @@ impl Petacoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -3144,7 +3144,7 @@ impl Petacoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -3152,7 +3152,7 @@ impl Petacoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3160,7 +3160,7 @@ impl Petacoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -3168,7 +3168,7 @@ impl Petacoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3176,7 +3176,7 @@ impl Petacoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -3184,7 +3184,7 @@ impl Petacoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -3192,7 +3192,7 @@ impl Petacoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -3200,7 +3200,7 @@ impl Petacoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -3208,7 +3208,7 @@ impl Petacoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -3216,7 +3216,7 @@ impl Petacoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3224,7 +3224,7 @@ impl Petacoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -3232,7 +3232,7 @@ impl Petacoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -3240,7 +3240,7 @@ impl Petacoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -3248,7 +3248,7 @@ impl Petacoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -3256,7 +3256,7 @@ impl Petacoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -3272,7 +3272,7 @@ impl Petacoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -3280,7 +3280,7 @@ impl Petacoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 1e16)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -3288,7 +3288,7 @@ impl Petacoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 1e17)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -3296,7 +3296,7 @@ impl Petacoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3304,7 +3304,7 @@ impl Petacoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1e18)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -3312,7 +3312,7 @@ impl Petacoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3320,7 +3320,7 @@ impl Petacoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e21)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -3328,7 +3328,7 @@ impl Petacoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3336,7 +3336,7 @@ impl Petacoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -3344,7 +3344,7 @@ impl Petacoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3352,7 +3352,7 @@ impl Petacoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e29`.
     #[inline]
@@ -3360,7 +3360,7 @@ impl Petacoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e29)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3368,7 +3368,7 @@ impl Petacoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e30)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -4161,7 +4161,7 @@ impl Teracoulombs {
 }
 /// Non-consuming scalers.
 impl Teracoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -4169,7 +4169,7 @@ impl Teracoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4177,7 +4177,7 @@ impl Teracoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -4185,7 +4185,7 @@ impl Teracoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4193,7 +4193,7 @@ impl Teracoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -4201,7 +4201,7 @@ impl Teracoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -4209,7 +4209,7 @@ impl Teracoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4217,7 +4217,7 @@ impl Teracoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -4225,7 +4225,7 @@ impl Teracoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -4233,7 +4233,7 @@ impl Teracoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -4241,7 +4241,7 @@ impl Teracoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -4249,7 +4249,7 @@ impl Teracoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -4257,7 +4257,7 @@ impl Teracoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4265,7 +4265,7 @@ impl Teracoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -4273,7 +4273,7 @@ impl Teracoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -4281,7 +4281,7 @@ impl Teracoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -4289,7 +4289,7 @@ impl Teracoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -4297,7 +4297,7 @@ impl Teracoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -4313,7 +4313,7 @@ impl Teracoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -4321,7 +4321,7 @@ impl Teracoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -4329,7 +4329,7 @@ impl Teracoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -4337,7 +4337,7 @@ impl Teracoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4345,7 +4345,7 @@ impl Teracoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -4353,7 +4353,7 @@ impl Teracoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4361,7 +4361,7 @@ impl Teracoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e18)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -4369,7 +4369,7 @@ impl Teracoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4377,7 +4377,7 @@ impl Teracoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -4385,7 +4385,7 @@ impl Teracoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4393,7 +4393,7 @@ impl Teracoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -4401,7 +4401,7 @@ impl Teracoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4409,7 +4409,7 @@ impl Teracoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -4420,7 +4420,7 @@ impl Teracoulombs {
 }
 /// Consuming scalers.
 impl Teracoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -4428,7 +4428,7 @@ impl Teracoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4436,7 +4436,7 @@ impl Teracoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -4444,7 +4444,7 @@ impl Teracoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4452,7 +4452,7 @@ impl Teracoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -4460,7 +4460,7 @@ impl Teracoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -4468,7 +4468,7 @@ impl Teracoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4476,7 +4476,7 @@ impl Teracoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -4484,7 +4484,7 @@ impl Teracoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -4492,7 +4492,7 @@ impl Teracoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -4500,7 +4500,7 @@ impl Teracoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -4508,7 +4508,7 @@ impl Teracoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -4516,7 +4516,7 @@ impl Teracoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4524,7 +4524,7 @@ impl Teracoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -4532,7 +4532,7 @@ impl Teracoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -4540,7 +4540,7 @@ impl Teracoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -4548,7 +4548,7 @@ impl Teracoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -4556,7 +4556,7 @@ impl Teracoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -4572,7 +4572,7 @@ impl Teracoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -4580,7 +4580,7 @@ impl Teracoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -4588,7 +4588,7 @@ impl Teracoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -4596,7 +4596,7 @@ impl Teracoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4604,7 +4604,7 @@ impl Teracoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -4612,7 +4612,7 @@ impl Teracoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4620,7 +4620,7 @@ impl Teracoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1e18)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -4628,7 +4628,7 @@ impl Teracoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4636,7 +4636,7 @@ impl Teracoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -4644,7 +4644,7 @@ impl Teracoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4652,7 +4652,7 @@ impl Teracoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e26`.
     #[inline]
@@ -4660,7 +4660,7 @@ impl Teracoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e26)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4668,7 +4668,7 @@ impl Teracoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e27)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -5461,7 +5461,7 @@ impl Gigacoulombs {
 }
 /// Non-consuming scalers.
 impl Gigacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -5469,7 +5469,7 @@ impl Gigacoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5477,7 +5477,7 @@ impl Gigacoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -5485,7 +5485,7 @@ impl Gigacoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5493,7 +5493,7 @@ impl Gigacoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -5501,7 +5501,7 @@ impl Gigacoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5509,7 +5509,7 @@ impl Gigacoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -5517,7 +5517,7 @@ impl Gigacoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -5525,7 +5525,7 @@ impl Gigacoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -5533,7 +5533,7 @@ impl Gigacoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -5541,7 +5541,7 @@ impl Gigacoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -5549,7 +5549,7 @@ impl Gigacoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 27777.777)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -5557,7 +5557,7 @@ impl Gigacoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 277777.78)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5565,7 +5565,7 @@ impl Gigacoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -5573,7 +5573,7 @@ impl Gigacoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -5581,7 +5581,7 @@ impl Gigacoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -5589,7 +5589,7 @@ impl Gigacoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -5597,7 +5597,7 @@ impl Gigacoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -5613,7 +5613,7 @@ impl Gigacoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -5621,7 +5621,7 @@ impl Gigacoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -5629,7 +5629,7 @@ impl Gigacoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -5637,7 +5637,7 @@ impl Gigacoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5645,7 +5645,7 @@ impl Gigacoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -5653,7 +5653,7 @@ impl Gigacoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5661,7 +5661,7 @@ impl Gigacoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -5669,7 +5669,7 @@ impl Gigacoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5677,7 +5677,7 @@ impl Gigacoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -5685,7 +5685,7 @@ impl Gigacoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5693,7 +5693,7 @@ impl Gigacoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -5701,7 +5701,7 @@ impl Gigacoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5709,7 +5709,7 @@ impl Gigacoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -5720,7 +5720,7 @@ impl Gigacoulombs {
 }
 /// Consuming scalers.
 impl Gigacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -5728,7 +5728,7 @@ impl Gigacoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5736,7 +5736,7 @@ impl Gigacoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -5744,7 +5744,7 @@ impl Gigacoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5752,7 +5752,7 @@ impl Gigacoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -5760,7 +5760,7 @@ impl Gigacoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5768,7 +5768,7 @@ impl Gigacoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -5776,7 +5776,7 @@ impl Gigacoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -5784,7 +5784,7 @@ impl Gigacoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -5792,7 +5792,7 @@ impl Gigacoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -5800,7 +5800,7 @@ impl Gigacoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -5808,7 +5808,7 @@ impl Gigacoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 27777.777)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -5816,7 +5816,7 @@ impl Gigacoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 277777.78)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5824,7 +5824,7 @@ impl Gigacoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -5832,7 +5832,7 @@ impl Gigacoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -5840,7 +5840,7 @@ impl Gigacoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -5848,7 +5848,7 @@ impl Gigacoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -5856,7 +5856,7 @@ impl Gigacoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -5872,7 +5872,7 @@ impl Gigacoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -5880,7 +5880,7 @@ impl Gigacoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -5888,7 +5888,7 @@ impl Gigacoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -5896,7 +5896,7 @@ impl Gigacoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5904,7 +5904,7 @@ impl Gigacoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -5912,7 +5912,7 @@ impl Gigacoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5920,7 +5920,7 @@ impl Gigacoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -5928,7 +5928,7 @@ impl Gigacoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5936,7 +5936,7 @@ impl Gigacoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -5944,7 +5944,7 @@ impl Gigacoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5952,7 +5952,7 @@ impl Gigacoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777777e23`.
     #[inline]
@@ -5960,7 +5960,7 @@ impl Gigacoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777777e23)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5968,7 +5968,7 @@ impl Gigacoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e24)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -6761,7 +6761,7 @@ impl Megacoulombs {
 }
 /// Non-consuming scalers.
 impl Megacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -6769,7 +6769,7 @@ impl Megacoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -6777,7 +6777,7 @@ impl Megacoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -6785,7 +6785,7 @@ impl Megacoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -6793,7 +6793,7 @@ impl Megacoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -6801,7 +6801,7 @@ impl Megacoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -6809,7 +6809,7 @@ impl Megacoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -6817,7 +6817,7 @@ impl Megacoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -6825,7 +6825,7 @@ impl Megacoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -6833,7 +6833,7 @@ impl Megacoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -6841,7 +6841,7 @@ impl Megacoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -6849,7 +6849,7 @@ impl Megacoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 27.777779)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -6857,7 +6857,7 @@ impl Megacoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 277.77777)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6865,7 +6865,7 @@ impl Megacoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -6873,7 +6873,7 @@ impl Megacoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6881,7 +6881,7 @@ impl Megacoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -6889,7 +6889,7 @@ impl Megacoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6897,7 +6897,7 @@ impl Megacoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -6913,7 +6913,7 @@ impl Megacoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -6921,7 +6921,7 @@ impl Megacoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6929,7 +6929,7 @@ impl Megacoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -6937,7 +6937,7 @@ impl Megacoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -6945,7 +6945,7 @@ impl Megacoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -6953,7 +6953,7 @@ impl Megacoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -6961,7 +6961,7 @@ impl Megacoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -6969,7 +6969,7 @@ impl Megacoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -6977,7 +6977,7 @@ impl Megacoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -6985,7 +6985,7 @@ impl Megacoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -6993,7 +6993,7 @@ impl Megacoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -7001,7 +7001,7 @@ impl Megacoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -7009,7 +7009,7 @@ impl Megacoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -7020,7 +7020,7 @@ impl Megacoulombs {
 }
 /// Consuming scalers.
 impl Megacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -7028,7 +7028,7 @@ impl Megacoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -7036,7 +7036,7 @@ impl Megacoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -7044,7 +7044,7 @@ impl Megacoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -7052,7 +7052,7 @@ impl Megacoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -7060,7 +7060,7 @@ impl Megacoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -7068,7 +7068,7 @@ impl Megacoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -7076,7 +7076,7 @@ impl Megacoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7084,7 +7084,7 @@ impl Megacoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -7092,7 +7092,7 @@ impl Megacoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -7100,7 +7100,7 @@ impl Megacoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -7108,7 +7108,7 @@ impl Megacoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 27.777779)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -7116,7 +7116,7 @@ impl Megacoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 277.77777)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -7124,7 +7124,7 @@ impl Megacoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -7132,7 +7132,7 @@ impl Megacoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -7140,7 +7140,7 @@ impl Megacoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -7148,7 +7148,7 @@ impl Megacoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7156,7 +7156,7 @@ impl Megacoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -7172,7 +7172,7 @@ impl Megacoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -7180,7 +7180,7 @@ impl Megacoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7188,7 +7188,7 @@ impl Megacoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -7196,7 +7196,7 @@ impl Megacoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -7204,7 +7204,7 @@ impl Megacoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -7212,7 +7212,7 @@ impl Megacoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -7220,7 +7220,7 @@ impl Megacoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -7228,7 +7228,7 @@ impl Megacoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -7236,7 +7236,7 @@ impl Megacoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -7244,7 +7244,7 @@ impl Megacoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -7252,7 +7252,7 @@ impl Megacoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777779e20`.
     #[inline]
@@ -7260,7 +7260,7 @@ impl Megacoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777779e20)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -7268,7 +7268,7 @@ impl Megacoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e21)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -8061,7 +8061,7 @@ impl Kilocoulombs {
 }
 /// Non-consuming scalers.
 impl Kilocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -8069,7 +8069,7 @@ impl Kilocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -8077,7 +8077,7 @@ impl Kilocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -8085,7 +8085,7 @@ impl Kilocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -8093,7 +8093,7 @@ impl Kilocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -8101,7 +8101,7 @@ impl Kilocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -8109,7 +8109,7 @@ impl Kilocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -8117,7 +8117,7 @@ impl Kilocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -8125,7 +8125,7 @@ impl Kilocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -8133,7 +8133,7 @@ impl Kilocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8141,7 +8141,7 @@ impl Kilocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -8149,7 +8149,7 @@ impl Kilocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 360.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -8157,7 +8157,7 @@ impl Kilocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 36.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -8165,7 +8165,7 @@ impl Kilocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 0.2777778)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -8173,7 +8173,7 @@ impl Kilocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8181,7 +8181,7 @@ impl Kilocoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -8189,7 +8189,7 @@ impl Kilocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 27.777779)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8197,7 +8197,7 @@ impl Kilocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 100.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -8213,7 +8213,7 @@ impl Kilocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8221,7 +8221,7 @@ impl Kilocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8229,7 +8229,7 @@ impl Kilocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -8237,7 +8237,7 @@ impl Kilocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -8245,7 +8245,7 @@ impl Kilocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -8253,7 +8253,7 @@ impl Kilocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -8261,7 +8261,7 @@ impl Kilocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -8269,7 +8269,7 @@ impl Kilocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -8277,7 +8277,7 @@ impl Kilocoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -8285,7 +8285,7 @@ impl Kilocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -8293,7 +8293,7 @@ impl Kilocoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -8301,7 +8301,7 @@ impl Kilocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -8309,7 +8309,7 @@ impl Kilocoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -8320,7 +8320,7 @@ impl Kilocoulombs {
 }
 /// Consuming scalers.
 impl Kilocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -8328,7 +8328,7 @@ impl Kilocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -8336,7 +8336,7 @@ impl Kilocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -8344,7 +8344,7 @@ impl Kilocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -8352,7 +8352,7 @@ impl Kilocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -8360,7 +8360,7 @@ impl Kilocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -8368,7 +8368,7 @@ impl Kilocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -8376,7 +8376,7 @@ impl Kilocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -8384,7 +8384,7 @@ impl Kilocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -8392,7 +8392,7 @@ impl Kilocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8400,7 +8400,7 @@ impl Kilocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -8408,7 +8408,7 @@ impl Kilocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 360.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -8416,7 +8416,7 @@ impl Kilocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 36.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -8424,7 +8424,7 @@ impl Kilocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 0.2777778)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -8432,7 +8432,7 @@ impl Kilocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8440,7 +8440,7 @@ impl Kilocoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 10.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -8448,7 +8448,7 @@ impl Kilocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 27.777779)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -8456,7 +8456,7 @@ impl Kilocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 100.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -8472,7 +8472,7 @@ impl Kilocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8480,7 +8480,7 @@ impl Kilocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -8488,7 +8488,7 @@ impl Kilocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -8496,7 +8496,7 @@ impl Kilocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -8504,7 +8504,7 @@ impl Kilocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -8512,7 +8512,7 @@ impl Kilocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -8520,7 +8520,7 @@ impl Kilocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -8528,7 +8528,7 @@ impl Kilocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -8536,7 +8536,7 @@ impl Kilocoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777780000000.0`.
     #[inline]
@@ -8544,7 +8544,7 @@ impl Kilocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777780000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -8552,7 +8552,7 @@ impl Kilocoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e17`.
     #[inline]
@@ -8560,7 +8560,7 @@ impl Kilocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e17)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -8568,7 +8568,7 @@ impl Kilocoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e18)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -9361,7 +9361,7 @@ impl Hectocoulombs {
 }
 /// Non-consuming scalers.
 impl Hectocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -9369,7 +9369,7 @@ impl Hectocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -9377,7 +9377,7 @@ impl Hectocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -9385,7 +9385,7 @@ impl Hectocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -9393,7 +9393,7 @@ impl Hectocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -9401,7 +9401,7 @@ impl Hectocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -9409,7 +9409,7 @@ impl Hectocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -9417,7 +9417,7 @@ impl Hectocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -9425,7 +9425,7 @@ impl Hectocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -9433,7 +9433,7 @@ impl Hectocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9441,7 +9441,7 @@ impl Hectocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -9449,7 +9449,7 @@ impl Hectocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -9457,7 +9457,7 @@ impl Hectocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 360.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -9465,7 +9465,7 @@ impl Hectocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 36.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9473,7 +9473,7 @@ impl Hectocoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 10.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -9481,7 +9481,7 @@ impl Hectocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -9489,7 +9489,7 @@ impl Hectocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -9497,7 +9497,7 @@ impl Hectocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 10.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -9513,7 +9513,7 @@ impl Hectocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 100.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9521,7 +9521,7 @@ impl Hectocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -9529,7 +9529,7 @@ impl Hectocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -9537,7 +9537,7 @@ impl Hectocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -9545,7 +9545,7 @@ impl Hectocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -9553,7 +9553,7 @@ impl Hectocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -9561,7 +9561,7 @@ impl Hectocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -9569,7 +9569,7 @@ impl Hectocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -9577,7 +9577,7 @@ impl Hectocoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -9585,7 +9585,7 @@ impl Hectocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -9593,7 +9593,7 @@ impl Hectocoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e16`.
     #[inline]
@@ -9601,7 +9601,7 @@ impl Hectocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e16)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -9609,7 +9609,7 @@ impl Hectocoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e17)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -9620,7 +9620,7 @@ impl Hectocoulombs {
 }
 /// Consuming scalers.
 impl Hectocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -9628,7 +9628,7 @@ impl Hectocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -9636,7 +9636,7 @@ impl Hectocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -9644,7 +9644,7 @@ impl Hectocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -9652,7 +9652,7 @@ impl Hectocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -9660,7 +9660,7 @@ impl Hectocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -9668,7 +9668,7 @@ impl Hectocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -9676,7 +9676,7 @@ impl Hectocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -9684,7 +9684,7 @@ impl Hectocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -9692,7 +9692,7 @@ impl Hectocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9700,7 +9700,7 @@ impl Hectocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -9708,7 +9708,7 @@ impl Hectocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -9716,7 +9716,7 @@ impl Hectocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 360.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -9724,7 +9724,7 @@ impl Hectocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 36.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9732,7 +9732,7 @@ impl Hectocoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 10.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -9740,7 +9740,7 @@ impl Hectocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -9748,7 +9748,7 @@ impl Hectocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -9756,7 +9756,7 @@ impl Hectocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 10.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -9772,7 +9772,7 @@ impl Hectocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 100.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9780,7 +9780,7 @@ impl Hectocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -9788,7 +9788,7 @@ impl Hectocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -9796,7 +9796,7 @@ impl Hectocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -9804,7 +9804,7 @@ impl Hectocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -9812,7 +9812,7 @@ impl Hectocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -9820,7 +9820,7 @@ impl Hectocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -9828,7 +9828,7 @@ impl Hectocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -9836,7 +9836,7 @@ impl Hectocoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -9844,7 +9844,7 @@ impl Hectocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -9852,7 +9852,7 @@ impl Hectocoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2.7777778e16`.
     #[inline]
@@ -9860,7 +9860,7 @@ impl Hectocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2.7777778e16)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -9868,7 +9868,7 @@ impl Hectocoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e17)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -10661,7 +10661,7 @@ impl Decacoulombs {
 }
 /// Non-consuming scalers.
 impl Decacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -10669,7 +10669,7 @@ impl Decacoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -10677,7 +10677,7 @@ impl Decacoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e17)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -10685,7 +10685,7 @@ impl Decacoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -10693,7 +10693,7 @@ impl Decacoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -10701,7 +10701,7 @@ impl Decacoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -10709,7 +10709,7 @@ impl Decacoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -10717,7 +10717,7 @@ impl Decacoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10725,7 +10725,7 @@ impl Decacoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -10733,7 +10733,7 @@ impl Decacoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 360000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10741,7 +10741,7 @@ impl Decacoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -10749,7 +10749,7 @@ impl Decacoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 36000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -10757,7 +10757,7 @@ impl Decacoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -10765,7 +10765,7 @@ impl Decacoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 360.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -10773,7 +10773,7 @@ impl Decacoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 100.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -10781,7 +10781,7 @@ impl Decacoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 36.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -10789,7 +10789,7 @@ impl Decacoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 10.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -10797,7 +10797,7 @@ impl Decacoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -10813,7 +10813,7 @@ impl Decacoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 10.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -10821,7 +10821,7 @@ impl Decacoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10829,7 +10829,7 @@ impl Decacoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -10837,7 +10837,7 @@ impl Decacoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -10845,7 +10845,7 @@ impl Decacoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -10853,7 +10853,7 @@ impl Decacoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -10861,7 +10861,7 @@ impl Decacoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -10869,7 +10869,7 @@ impl Decacoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -10877,7 +10877,7 @@ impl Decacoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -10885,7 +10885,7 @@ impl Decacoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -10893,7 +10893,7 @@ impl Decacoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2777778000000000.0`.
     #[inline]
@@ -10901,7 +10901,7 @@ impl Decacoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2777778000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -10909,7 +10909,7 @@ impl Decacoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e16)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -10920,7 +10920,7 @@ impl Decacoulombs {
 }
 /// Consuming scalers.
 impl Decacoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -10928,7 +10928,7 @@ impl Decacoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -10936,7 +10936,7 @@ impl Decacoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e17)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -10944,7 +10944,7 @@ impl Decacoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -10952,7 +10952,7 @@ impl Decacoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -10960,7 +10960,7 @@ impl Decacoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -10968,7 +10968,7 @@ impl Decacoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -10976,7 +10976,7 @@ impl Decacoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10984,7 +10984,7 @@ impl Decacoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -10992,7 +10992,7 @@ impl Decacoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 360000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -11000,7 +11000,7 @@ impl Decacoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -11008,7 +11008,7 @@ impl Decacoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 36000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -11016,7 +11016,7 @@ impl Decacoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 3600.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -11024,7 +11024,7 @@ impl Decacoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 360.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -11032,7 +11032,7 @@ impl Decacoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 100.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -11040,7 +11040,7 @@ impl Decacoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 36.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -11048,7 +11048,7 @@ impl Decacoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 10.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -11056,7 +11056,7 @@ impl Decacoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -11072,7 +11072,7 @@ impl Decacoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 10.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -11080,7 +11080,7 @@ impl Decacoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11088,7 +11088,7 @@ impl Decacoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -11096,7 +11096,7 @@ impl Decacoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -11104,7 +11104,7 @@ impl Decacoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -11112,7 +11112,7 @@ impl Decacoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -11120,7 +11120,7 @@ impl Decacoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -11128,7 +11128,7 @@ impl Decacoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -11136,7 +11136,7 @@ impl Decacoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -11144,7 +11144,7 @@ impl Decacoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -11152,7 +11152,7 @@ impl Decacoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2777778000000000.0`.
     #[inline]
@@ -11160,7 +11160,7 @@ impl Decacoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2777778000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -11168,7 +11168,7 @@ impl Decacoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1e16)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -11961,7 +11961,7 @@ impl Decicoulombs {
 }
 /// Non-consuming scalers.
 impl Decicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -11969,7 +11969,7 @@ impl Decicoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -11977,7 +11977,7 @@ impl Decicoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e19)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -11985,7 +11985,7 @@ impl Decicoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -11993,7 +11993,7 @@ impl Decicoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -12001,7 +12001,7 @@ impl Decicoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12009,7 +12009,7 @@ impl Decicoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -12017,7 +12017,7 @@ impl Decicoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12025,7 +12025,7 @@ impl Decicoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -12033,7 +12033,7 @@ impl Decicoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -12041,7 +12041,7 @@ impl Decicoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -12049,7 +12049,7 @@ impl Decicoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -12057,7 +12057,7 @@ impl Decicoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 360000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -12065,7 +12065,7 @@ impl Decicoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 36000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -12073,7 +12073,7 @@ impl Decicoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -12081,7 +12081,7 @@ impl Decicoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12089,7 +12089,7 @@ impl Decicoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -12097,7 +12097,7 @@ impl Decicoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 360.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -12105,7 +12105,7 @@ impl Decicoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 100.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -12121,7 +12121,7 @@ impl Decicoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 10.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -12129,7 +12129,7 @@ impl Decicoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -12137,7 +12137,7 @@ impl Decicoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 27.777779)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -12145,7 +12145,7 @@ impl Decicoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -12153,7 +12153,7 @@ impl Decicoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -12161,7 +12161,7 @@ impl Decicoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -12169,7 +12169,7 @@ impl Decicoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -12177,7 +12177,7 @@ impl Decicoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -12185,7 +12185,7 @@ impl Decicoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -12193,7 +12193,7 @@ impl Decicoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -12201,7 +12201,7 @@ impl Decicoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -12209,7 +12209,7 @@ impl Decicoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -12220,7 +12220,7 @@ impl Decicoulombs {
 }
 /// Consuming scalers.
 impl Decicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -12228,7 +12228,7 @@ impl Decicoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -12236,7 +12236,7 @@ impl Decicoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e19)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -12244,7 +12244,7 @@ impl Decicoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -12252,7 +12252,7 @@ impl Decicoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -12260,7 +12260,7 @@ impl Decicoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12268,7 +12268,7 @@ impl Decicoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -12276,7 +12276,7 @@ impl Decicoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -12284,7 +12284,7 @@ impl Decicoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -12292,7 +12292,7 @@ impl Decicoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -12300,7 +12300,7 @@ impl Decicoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -12308,7 +12308,7 @@ impl Decicoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -12316,7 +12316,7 @@ impl Decicoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 360000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -12324,7 +12324,7 @@ impl Decicoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 36000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -12332,7 +12332,7 @@ impl Decicoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -12340,7 +12340,7 @@ impl Decicoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12348,7 +12348,7 @@ impl Decicoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -12356,7 +12356,7 @@ impl Decicoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 360.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -12364,7 +12364,7 @@ impl Decicoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 100.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 36.0`.
     #[inline]
@@ -12380,7 +12380,7 @@ impl Decicoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 10.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -12388,7 +12388,7 @@ impl Decicoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 27.777779`.
     #[inline]
@@ -12396,7 +12396,7 @@ impl Decicoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 27.777779)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -12404,7 +12404,7 @@ impl Decicoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 100.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 27777.777`.
     #[inline]
@@ -12412,7 +12412,7 @@ impl Decicoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 27777.777)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -12420,7 +12420,7 @@ impl Decicoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 100000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 27777778.0`.
     #[inline]
@@ -12428,7 +12428,7 @@ impl Decicoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 27777778.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -12436,7 +12436,7 @@ impl Decicoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 100000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 27777778000.0`.
     #[inline]
@@ -12444,7 +12444,7 @@ impl Decicoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 27777778000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -12452,7 +12452,7 @@ impl Decicoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 100000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 27777779000000.0`.
     #[inline]
@@ -12460,7 +12460,7 @@ impl Decicoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 27777779000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -12468,7 +12468,7 @@ impl Decicoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -13261,7 +13261,7 @@ impl Centicoulombs {
 }
 /// Non-consuming scalers.
 impl Centicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -13269,7 +13269,7 @@ impl Centicoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13277,7 +13277,7 @@ impl Centicoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e20)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -13285,7 +13285,7 @@ impl Centicoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13293,7 +13293,7 @@ impl Centicoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e17)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -13301,7 +13301,7 @@ impl Centicoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13309,7 +13309,7 @@ impl Centicoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -13317,7 +13317,7 @@ impl Centicoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -13325,7 +13325,7 @@ impl Centicoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -13333,7 +13333,7 @@ impl Centicoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -13341,7 +13341,7 @@ impl Centicoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -13349,7 +13349,7 @@ impl Centicoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -13357,7 +13357,7 @@ impl Centicoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -13365,7 +13365,7 @@ impl Centicoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 360000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -13373,7 +13373,7 @@ impl Centicoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -13381,7 +13381,7 @@ impl Centicoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -13389,7 +13389,7 @@ impl Centicoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -13397,7 +13397,7 @@ impl Centicoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13405,7 +13405,7 @@ impl Centicoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -13421,7 +13421,7 @@ impl Centicoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 100.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -13429,7 +13429,7 @@ impl Centicoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -13437,7 +13437,7 @@ impl Centicoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -13445,7 +13445,7 @@ impl Centicoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -13453,7 +13453,7 @@ impl Centicoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -13461,7 +13461,7 @@ impl Centicoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -13469,7 +13469,7 @@ impl Centicoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -13477,7 +13477,7 @@ impl Centicoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -13485,7 +13485,7 @@ impl Centicoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -13493,7 +13493,7 @@ impl Centicoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -13501,7 +13501,7 @@ impl Centicoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -13509,7 +13509,7 @@ impl Centicoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -13520,7 +13520,7 @@ impl Centicoulombs {
 }
 /// Consuming scalers.
 impl Centicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -13528,7 +13528,7 @@ impl Centicoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13536,7 +13536,7 @@ impl Centicoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e20)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -13544,7 +13544,7 @@ impl Centicoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13552,7 +13552,7 @@ impl Centicoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e17)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -13560,7 +13560,7 @@ impl Centicoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -13568,7 +13568,7 @@ impl Centicoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -13576,7 +13576,7 @@ impl Centicoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -13584,7 +13584,7 @@ impl Centicoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -13592,7 +13592,7 @@ impl Centicoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -13600,7 +13600,7 @@ impl Centicoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -13608,7 +13608,7 @@ impl Centicoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -13616,7 +13616,7 @@ impl Centicoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -13624,7 +13624,7 @@ impl Centicoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 360000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -13632,7 +13632,7 @@ impl Centicoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -13640,7 +13640,7 @@ impl Centicoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -13648,7 +13648,7 @@ impl Centicoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -13656,7 +13656,7 @@ impl Centicoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13664,7 +13664,7 @@ impl Centicoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 360.0`.
     #[inline]
@@ -13680,7 +13680,7 @@ impl Centicoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 100.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -13688,7 +13688,7 @@ impl Centicoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 2.7777777`.
     #[inline]
@@ -13696,7 +13696,7 @@ impl Centicoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 2.7777777)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -13704,7 +13704,7 @@ impl Centicoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 10.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 2777.7778`.
     #[inline]
@@ -13712,7 +13712,7 @@ impl Centicoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 2777.7778)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -13720,7 +13720,7 @@ impl Centicoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 10000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 2777777.8`.
     #[inline]
@@ -13728,7 +13728,7 @@ impl Centicoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 2777777.8)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -13736,7 +13736,7 @@ impl Centicoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 10000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 2777777700.0`.
     #[inline]
@@ -13744,7 +13744,7 @@ impl Centicoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 2777777700.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -13752,7 +13752,7 @@ impl Centicoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 10000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 2777777700000.0`.
     #[inline]
@@ -13760,7 +13760,7 @@ impl Centicoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 2777777700000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -13768,7 +13768,7 @@ impl Centicoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -14561,7 +14561,7 @@ impl Millicoulombs {
 }
 /// Non-consuming scalers.
 impl Millicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -14569,7 +14569,7 @@ impl Millicoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -14577,7 +14577,7 @@ impl Millicoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -14585,7 +14585,7 @@ impl Millicoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -14593,7 +14593,7 @@ impl Millicoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -14601,7 +14601,7 @@ impl Millicoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -14609,7 +14609,7 @@ impl Millicoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -14617,7 +14617,7 @@ impl Millicoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -14625,7 +14625,7 @@ impl Millicoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -14633,7 +14633,7 @@ impl Millicoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -14641,7 +14641,7 @@ impl Millicoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -14649,7 +14649,7 @@ impl Millicoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -14657,7 +14657,7 @@ impl Millicoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -14665,7 +14665,7 @@ impl Millicoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -14673,7 +14673,7 @@ impl Millicoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -14681,7 +14681,7 @@ impl Millicoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 360000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -14689,7 +14689,7 @@ impl Millicoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -14697,7 +14697,7 @@ impl Millicoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -14705,7 +14705,7 @@ impl Millicoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -14721,7 +14721,7 @@ impl Millicoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -14729,7 +14729,7 @@ impl Millicoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 100.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -14737,7 +14737,7 @@ impl Millicoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -14745,7 +14745,7 @@ impl Millicoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -14753,7 +14753,7 @@ impl Millicoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -14761,7 +14761,7 @@ impl Millicoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -14769,7 +14769,7 @@ impl Millicoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -14777,7 +14777,7 @@ impl Millicoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -14785,7 +14785,7 @@ impl Millicoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -14793,7 +14793,7 @@ impl Millicoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -14801,7 +14801,7 @@ impl Millicoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -14809,7 +14809,7 @@ impl Millicoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -14820,7 +14820,7 @@ impl Millicoulombs {
 }
 /// Consuming scalers.
 impl Millicoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -14828,7 +14828,7 @@ impl Millicoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -14836,7 +14836,7 @@ impl Millicoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -14844,7 +14844,7 @@ impl Millicoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -14852,7 +14852,7 @@ impl Millicoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -14860,7 +14860,7 @@ impl Millicoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -14868,7 +14868,7 @@ impl Millicoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -14876,7 +14876,7 @@ impl Millicoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -14884,7 +14884,7 @@ impl Millicoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -14892,7 +14892,7 @@ impl Millicoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -14900,7 +14900,7 @@ impl Millicoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -14908,7 +14908,7 @@ impl Millicoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -14916,7 +14916,7 @@ impl Millicoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -14924,7 +14924,7 @@ impl Millicoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -14932,7 +14932,7 @@ impl Millicoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000.0`.
     #[inline]
@@ -14940,7 +14940,7 @@ impl Millicoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 360000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -14948,7 +14948,7 @@ impl Millicoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000.0`.
     #[inline]
@@ -14956,7 +14956,7 @@ impl Millicoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 36000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -14964,7 +14964,7 @@ impl Millicoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -14980,7 +14980,7 @@ impl Millicoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -14988,7 +14988,7 @@ impl Millicoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 100.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -14996,7 +14996,7 @@ impl Millicoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 10.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -15004,7 +15004,7 @@ impl Millicoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -15012,7 +15012,7 @@ impl Millicoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -15020,7 +15020,7 @@ impl Millicoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -15028,7 +15028,7 @@ impl Millicoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -15036,7 +15036,7 @@ impl Millicoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -15044,7 +15044,7 @@ impl Millicoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -15052,7 +15052,7 @@ impl Millicoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777780000.0`.
     #[inline]
@@ -15060,7 +15060,7 @@ impl Millicoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 277777780000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -15068,7 +15068,7 @@ impl Millicoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -15861,7 +15861,7 @@ impl Microcoulombs {
 }
 /// Non-consuming scalers.
 impl Microcoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -15869,7 +15869,7 @@ impl Microcoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -15877,7 +15877,7 @@ impl Microcoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -15885,7 +15885,7 @@ impl Microcoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -15893,7 +15893,7 @@ impl Microcoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -15901,7 +15901,7 @@ impl Microcoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -15909,7 +15909,7 @@ impl Microcoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e18)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -15917,7 +15917,7 @@ impl Microcoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -15925,7 +15925,7 @@ impl Microcoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -15933,7 +15933,7 @@ impl Microcoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -15941,7 +15941,7 @@ impl Microcoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -15949,7 +15949,7 @@ impl Microcoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -15957,7 +15957,7 @@ impl Microcoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -15965,7 +15965,7 @@ impl Microcoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -15973,7 +15973,7 @@ impl Microcoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -15981,7 +15981,7 @@ impl Microcoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -15989,7 +15989,7 @@ impl Microcoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -15997,7 +15997,7 @@ impl Microcoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -16005,7 +16005,7 @@ impl Microcoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -16021,7 +16021,7 @@ impl Microcoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -16029,7 +16029,7 @@ impl Microcoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -16037,7 +16037,7 @@ impl Microcoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -16045,7 +16045,7 @@ impl Microcoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -16053,7 +16053,7 @@ impl Microcoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -16061,7 +16061,7 @@ impl Microcoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -16069,7 +16069,7 @@ impl Microcoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -16077,7 +16077,7 @@ impl Microcoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -16085,7 +16085,7 @@ impl Microcoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -16093,7 +16093,7 @@ impl Microcoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -16101,7 +16101,7 @@ impl Microcoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -16109,7 +16109,7 @@ impl Microcoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -16120,7 +16120,7 @@ impl Microcoulombs {
 }
 /// Consuming scalers.
 impl Microcoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -16128,7 +16128,7 @@ impl Microcoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -16136,7 +16136,7 @@ impl Microcoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -16144,7 +16144,7 @@ impl Microcoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -16152,7 +16152,7 @@ impl Microcoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -16160,7 +16160,7 @@ impl Microcoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -16168,7 +16168,7 @@ impl Microcoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e18)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -16176,7 +16176,7 @@ impl Microcoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -16184,7 +16184,7 @@ impl Microcoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -16192,7 +16192,7 @@ impl Microcoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -16200,7 +16200,7 @@ impl Microcoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -16208,7 +16208,7 @@ impl Microcoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -16216,7 +16216,7 @@ impl Microcoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -16224,7 +16224,7 @@ impl Microcoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -16232,7 +16232,7 @@ impl Microcoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000.0`.
     #[inline]
@@ -16240,7 +16240,7 @@ impl Microcoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 360000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -16248,7 +16248,7 @@ impl Microcoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000.0`.
     #[inline]
@@ -16256,7 +16256,7 @@ impl Microcoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 36000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -16264,7 +16264,7 @@ impl Microcoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -16280,7 +16280,7 @@ impl Microcoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -16288,7 +16288,7 @@ impl Microcoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -16296,7 +16296,7 @@ impl Microcoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -16304,7 +16304,7 @@ impl Microcoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -16312,7 +16312,7 @@ impl Microcoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -16320,7 +16320,7 @@ impl Microcoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -16328,7 +16328,7 @@ impl Microcoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -16336,7 +16336,7 @@ impl Microcoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -16344,7 +16344,7 @@ impl Microcoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -16352,7 +16352,7 @@ impl Microcoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777800.0`.
     #[inline]
@@ -16360,7 +16360,7 @@ impl Microcoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 277777800.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -16368,7 +16368,7 @@ impl Microcoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -17161,7 +17161,7 @@ impl Nanocoulombs {
 }
 /// Non-consuming scalers.
 impl Nanocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -17169,7 +17169,7 @@ impl Nanocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -17177,7 +17177,7 @@ impl Nanocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -17185,7 +17185,7 @@ impl Nanocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -17193,7 +17193,7 @@ impl Nanocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -17201,7 +17201,7 @@ impl Nanocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -17209,7 +17209,7 @@ impl Nanocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e21)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -17217,7 +17217,7 @@ impl Nanocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -17225,7 +17225,7 @@ impl Nanocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -17233,7 +17233,7 @@ impl Nanocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -17241,7 +17241,7 @@ impl Nanocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -17249,7 +17249,7 @@ impl Nanocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -17257,7 +17257,7 @@ impl Nanocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -17265,7 +17265,7 @@ impl Nanocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -17273,7 +17273,7 @@ impl Nanocoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -17281,7 +17281,7 @@ impl Nanocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -17289,7 +17289,7 @@ impl Nanocoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -17297,7 +17297,7 @@ impl Nanocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -17305,7 +17305,7 @@ impl Nanocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -17321,7 +17321,7 @@ impl Nanocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -17329,7 +17329,7 @@ impl Nanocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -17337,7 +17337,7 @@ impl Nanocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -17345,7 +17345,7 @@ impl Nanocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -17353,7 +17353,7 @@ impl Nanocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -17361,7 +17361,7 @@ impl Nanocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -17369,7 +17369,7 @@ impl Nanocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -17377,7 +17377,7 @@ impl Nanocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -17385,7 +17385,7 @@ impl Nanocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -17393,7 +17393,7 @@ impl Nanocoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -17401,7 +17401,7 @@ impl Nanocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -17409,7 +17409,7 @@ impl Nanocoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -17420,7 +17420,7 @@ impl Nanocoulombs {
 }
 /// Consuming scalers.
 impl Nanocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -17428,7 +17428,7 @@ impl Nanocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -17436,7 +17436,7 @@ impl Nanocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -17444,7 +17444,7 @@ impl Nanocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -17452,7 +17452,7 @@ impl Nanocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -17460,7 +17460,7 @@ impl Nanocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -17468,7 +17468,7 @@ impl Nanocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e21)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -17476,7 +17476,7 @@ impl Nanocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -17484,7 +17484,7 @@ impl Nanocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -17492,7 +17492,7 @@ impl Nanocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -17500,7 +17500,7 @@ impl Nanocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -17508,7 +17508,7 @@ impl Nanocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -17516,7 +17516,7 @@ impl Nanocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -17524,7 +17524,7 @@ impl Nanocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -17532,7 +17532,7 @@ impl Nanocoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000000.0`.
     #[inline]
@@ -17540,7 +17540,7 @@ impl Nanocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 360000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -17548,7 +17548,7 @@ impl Nanocoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000000.0`.
     #[inline]
@@ -17556,7 +17556,7 @@ impl Nanocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 36000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -17564,7 +17564,7 @@ impl Nanocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -17580,7 +17580,7 @@ impl Nanocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -17588,7 +17588,7 @@ impl Nanocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -17596,7 +17596,7 @@ impl Nanocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -17604,7 +17604,7 @@ impl Nanocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -17612,7 +17612,7 @@ impl Nanocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -17620,7 +17620,7 @@ impl Nanocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -17628,7 +17628,7 @@ impl Nanocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -17636,7 +17636,7 @@ impl Nanocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -17644,7 +17644,7 @@ impl Nanocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -17652,7 +17652,7 @@ impl Nanocoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277777.78`.
     #[inline]
@@ -17660,7 +17660,7 @@ impl Nanocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 277777.78)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -17668,7 +17668,7 @@ impl Nanocoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -18461,7 +18461,7 @@ impl Picocoulombs {
 }
 /// Non-consuming scalers.
 impl Picocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -18469,7 +18469,7 @@ impl Picocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -18477,7 +18477,7 @@ impl Picocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e30)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -18485,7 +18485,7 @@ impl Picocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -18493,7 +18493,7 @@ impl Picocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -18501,7 +18501,7 @@ impl Picocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -18509,7 +18509,7 @@ impl Picocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e24)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -18517,7 +18517,7 @@ impl Picocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -18525,7 +18525,7 @@ impl Picocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -18533,7 +18533,7 @@ impl Picocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -18541,7 +18541,7 @@ impl Picocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -18549,7 +18549,7 @@ impl Picocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -18557,7 +18557,7 @@ impl Picocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -18565,7 +18565,7 @@ impl Picocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -18573,7 +18573,7 @@ impl Picocoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -18581,7 +18581,7 @@ impl Picocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -18589,7 +18589,7 @@ impl Picocoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -18597,7 +18597,7 @@ impl Picocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -18605,7 +18605,7 @@ impl Picocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -18621,7 +18621,7 @@ impl Picocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -18629,7 +18629,7 @@ impl Picocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -18637,7 +18637,7 @@ impl Picocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -18645,7 +18645,7 @@ impl Picocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -18653,7 +18653,7 @@ impl Picocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -18661,7 +18661,7 @@ impl Picocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -18669,7 +18669,7 @@ impl Picocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -18677,7 +18677,7 @@ impl Picocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -18685,7 +18685,7 @@ impl Picocoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -18693,7 +18693,7 @@ impl Picocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -18701,7 +18701,7 @@ impl Picocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -18709,7 +18709,7 @@ impl Picocoulombs {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -18720,7 +18720,7 @@ impl Picocoulombs {
 }
 /// Consuming scalers.
 impl Picocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -18728,7 +18728,7 @@ impl Picocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -18736,7 +18736,7 @@ impl Picocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e30)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -18744,7 +18744,7 @@ impl Picocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -18752,7 +18752,7 @@ impl Picocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -18760,7 +18760,7 @@ impl Picocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -18768,7 +18768,7 @@ impl Picocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e24)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -18776,7 +18776,7 @@ impl Picocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -18784,7 +18784,7 @@ impl Picocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -18792,7 +18792,7 @@ impl Picocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -18800,7 +18800,7 @@ impl Picocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e18)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -18808,7 +18808,7 @@ impl Picocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -18816,7 +18816,7 @@ impl Picocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -18824,7 +18824,7 @@ impl Picocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -18832,7 +18832,7 @@ impl Picocoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 360000000000000.0`.
     #[inline]
@@ -18840,7 +18840,7 @@ impl Picocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 360000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -18848,7 +18848,7 @@ impl Picocoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 36000000000000.0`.
     #[inline]
@@ -18856,7 +18856,7 @@ impl Picocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 36000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -18864,7 +18864,7 @@ impl Picocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -18880,7 +18880,7 @@ impl Picocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -18888,7 +18888,7 @@ impl Picocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -18896,7 +18896,7 @@ impl Picocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -18904,7 +18904,7 @@ impl Picocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -18912,7 +18912,7 @@ impl Picocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -18920,7 +18920,7 @@ impl Picocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -18928,7 +18928,7 @@ impl Picocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -18936,7 +18936,7 @@ impl Picocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -18944,7 +18944,7 @@ impl Picocoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -18952,7 +18952,7 @@ impl Picocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 277.77777`.
     #[inline]
@@ -18960,7 +18960,7 @@ impl Picocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 277.77777)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -18968,7 +18968,7 @@ impl Picocoulombs {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 1000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -19761,7 +19761,7 @@ impl Femtocoulombs {
 }
 /// Non-consuming scalers.
 impl Femtocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e33`.
     #[inline]
@@ -19769,7 +19769,7 @@ impl Femtocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e33)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -19777,7 +19777,7 @@ impl Femtocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e33)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -19785,7 +19785,7 @@ impl Femtocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -19793,7 +19793,7 @@ impl Femtocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e30)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -19801,7 +19801,7 @@ impl Femtocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -19809,7 +19809,7 @@ impl Femtocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e27)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -19817,7 +19817,7 @@ impl Femtocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -19825,7 +19825,7 @@ impl Femtocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -19833,7 +19833,7 @@ impl Femtocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -19841,7 +19841,7 @@ impl Femtocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -19849,7 +19849,7 @@ impl Femtocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -19857,7 +19857,7 @@ impl Femtocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -19865,7 +19865,7 @@ impl Femtocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -19873,7 +19873,7 @@ impl Femtocoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1e18)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -19881,7 +19881,7 @@ impl Femtocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -19889,7 +19889,7 @@ impl Femtocoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1e17)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -19897,7 +19897,7 @@ impl Femtocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -19905,7 +19905,7 @@ impl Femtocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -19921,7 +19921,7 @@ impl Femtocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -19929,7 +19929,7 @@ impl Femtocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -19937,7 +19937,7 @@ impl Femtocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -19945,7 +19945,7 @@ impl Femtocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -19953,7 +19953,7 @@ impl Femtocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -19961,7 +19961,7 @@ impl Femtocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -19969,7 +19969,7 @@ impl Femtocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -19977,7 +19977,7 @@ impl Femtocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -19985,7 +19985,7 @@ impl Femtocoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -19993,7 +19993,7 @@ impl Femtocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -20001,7 +20001,7 @@ impl Femtocoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -20009,7 +20009,7 @@ impl Femtocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -20020,7 +20020,7 @@ impl Femtocoulombs {
 }
 /// Consuming scalers.
 impl Femtocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e33`.
     #[inline]
@@ -20028,7 +20028,7 @@ impl Femtocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e33)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -20036,7 +20036,7 @@ impl Femtocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e33)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -20044,7 +20044,7 @@ impl Femtocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -20052,7 +20052,7 @@ impl Femtocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e30)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -20060,7 +20060,7 @@ impl Femtocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -20068,7 +20068,7 @@ impl Femtocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e27)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -20076,7 +20076,7 @@ impl Femtocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -20084,7 +20084,7 @@ impl Femtocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -20092,7 +20092,7 @@ impl Femtocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -20100,7 +20100,7 @@ impl Femtocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e21)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -20108,7 +20108,7 @@ impl Femtocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -20116,7 +20116,7 @@ impl Femtocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -20124,7 +20124,7 @@ impl Femtocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3.6e18)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -20132,7 +20132,7 @@ impl Femtocoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1e18)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3.6e17`.
     #[inline]
@@ -20140,7 +20140,7 @@ impl Femtocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 3.6e17)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -20148,7 +20148,7 @@ impl Femtocoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1e17)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3.6e16`.
     #[inline]
@@ -20156,7 +20156,7 @@ impl Femtocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 3.6e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -20164,7 +20164,7 @@ impl Femtocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 1e16)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -20180,7 +20180,7 @@ impl Femtocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -20188,7 +20188,7 @@ impl Femtocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -20196,7 +20196,7 @@ impl Femtocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 10000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -20204,7 +20204,7 @@ impl Femtocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -20212,7 +20212,7 @@ impl Femtocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -20220,7 +20220,7 @@ impl Femtocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -20228,7 +20228,7 @@ impl Femtocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -20236,7 +20236,7 @@ impl Femtocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -20244,7 +20244,7 @@ impl Femtocoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -20252,7 +20252,7 @@ impl Femtocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -20260,7 +20260,7 @@ impl Femtocoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 / 1000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 0.2777778`.
     #[inline]
@@ -20268,7 +20268,7 @@ impl Femtocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 0.2777778)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -21061,7 +21061,7 @@ impl Attocoulombs {
 }
 /// Non-consuming scalers.
 impl Attocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e36`.
     #[inline]
@@ -21069,7 +21069,7 @@ impl Attocoulombs {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e36)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -21077,7 +21077,7 @@ impl Attocoulombs {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e36)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e33`.
     #[inline]
@@ -21085,7 +21085,7 @@ impl Attocoulombs {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e33)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -21093,7 +21093,7 @@ impl Attocoulombs {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e33)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -21101,7 +21101,7 @@ impl Attocoulombs {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -21109,7 +21109,7 @@ impl Attocoulombs {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e30)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -21117,7 +21117,7 @@ impl Attocoulombs {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -21125,7 +21125,7 @@ impl Attocoulombs {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -21133,7 +21133,7 @@ impl Attocoulombs {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -21141,7 +21141,7 @@ impl Attocoulombs {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e23`.
     #[inline]
@@ -21149,7 +21149,7 @@ impl Attocoulombs {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e23)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e22`.
     #[inline]
@@ -21157,7 +21157,7 @@ impl Attocoulombs {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e22)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -21165,7 +21165,7 @@ impl Attocoulombs {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -21173,7 +21173,7 @@ impl Attocoulombs {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1e21)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -21181,7 +21181,7 @@ impl Attocoulombs {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -21189,7 +21189,7 @@ impl Attocoulombs {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1e20)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -21197,7 +21197,7 @@ impl Attocoulombs {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -21205,7 +21205,7 @@ impl Attocoulombs {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 / 1e19)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -21221,7 +21221,7 @@ impl Attocoulombs {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 / 1e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -21229,7 +21229,7 @@ impl Attocoulombs {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 / 1e17)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -21237,7 +21237,7 @@ impl Attocoulombs {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 / 1e16)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -21245,7 +21245,7 @@ impl Attocoulombs {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -21253,7 +21253,7 @@ impl Attocoulombs {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -21261,7 +21261,7 @@ impl Attocoulombs {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -21269,7 +21269,7 @@ impl Attocoulombs {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -21277,7 +21277,7 @@ impl Attocoulombs {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -21285,7 +21285,7 @@ impl Attocoulombs {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -21293,7 +21293,7 @@ impl Attocoulombs {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -21301,7 +21301,7 @@ impl Attocoulombs {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -21309,7 +21309,7 @@ impl Attocoulombs {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -21320,7 +21320,7 @@ impl Attocoulombs {
 }
 /// Consuming scalers.
 impl Attocoulombs {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 3.6e36`.
     #[inline]
@@ -21328,7 +21328,7 @@ impl Attocoulombs {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 3.6e36)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -21336,7 +21336,7 @@ impl Attocoulombs {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 / 1e36)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 3.6e33`.
     #[inline]
@@ -21344,7 +21344,7 @@ impl Attocoulombs {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 3.6e33)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -21352,7 +21352,7 @@ impl Attocoulombs {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 / 1e33)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 3.6e30`.
     #[inline]
@@ -21360,7 +21360,7 @@ impl Attocoulombs {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 3.6e30)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -21368,7 +21368,7 @@ impl Attocoulombs {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 / 1e30)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 3.6e27`.
     #[inline]
@@ -21376,7 +21376,7 @@ impl Attocoulombs {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 3.6e27)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -21384,7 +21384,7 @@ impl Attocoulombs {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 / 1e27)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 3.6e24`.
     #[inline]
@@ -21392,7 +21392,7 @@ impl Attocoulombs {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 3.6e24)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -21400,7 +21400,7 @@ impl Attocoulombs {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 / 1e24)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 3.6e23`.
     #[inline]
@@ -21408,7 +21408,7 @@ impl Attocoulombs {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 3.6e23)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 3.6e22`.
     #[inline]
@@ -21416,7 +21416,7 @@ impl Attocoulombs {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 3.6e22)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 3.6e21`.
     #[inline]
@@ -21424,7 +21424,7 @@ impl Attocoulombs {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 3.6e21)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -21432,7 +21432,7 @@ impl Attocoulombs {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 / 1e21)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 3.6e20`.
     #[inline]
@@ -21440,7 +21440,7 @@ impl Attocoulombs {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 3.6e20)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -21448,7 +21448,7 @@ impl Attocoulombs {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 / 1e20)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 3.6e19`.
     #[inline]
@@ -21456,7 +21456,7 @@ impl Attocoulombs {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 3.6e19)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -21464,7 +21464,7 @@ impl Attocoulombs {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 / 1e19)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 3.6e18`.
     #[inline]
@@ -21480,7 +21480,7 @@ impl Attocoulombs {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 / 1e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -21488,7 +21488,7 @@ impl Attocoulombs {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 / 1e17)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -21496,7 +21496,7 @@ impl Attocoulombs {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 / 1e16)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 3600000000000000.0`.
     #[inline]
@@ -21504,7 +21504,7 @@ impl Attocoulombs {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 3600000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -21512,7 +21512,7 @@ impl Attocoulombs {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 3600000000000.0`.
     #[inline]
@@ -21520,7 +21520,7 @@ impl Attocoulombs {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 3600000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -21528,7 +21528,7 @@ impl Attocoulombs {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 / 1000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 3600000000.0`.
     #[inline]
@@ -21536,7 +21536,7 @@ impl Attocoulombs {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 / 3600000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -21544,7 +21544,7 @@ impl Attocoulombs {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 / 1000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 3600000.0`.
     #[inline]
@@ -21552,7 +21552,7 @@ impl Attocoulombs {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 / 3600000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -21560,7 +21560,7 @@ impl Attocoulombs {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 / 1000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self / 3600.0`.
     #[inline]
@@ -21568,7 +21568,7 @@ impl Attocoulombs {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 / 3600.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -22361,7 +22361,7 @@ impl AmpHours {
 }
 /// Non-consuming scalers.
 impl AmpHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -22369,7 +22369,7 @@ impl AmpHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -22377,7 +22377,7 @@ impl AmpHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -22385,7 +22385,7 @@ impl AmpHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -22393,7 +22393,7 @@ impl AmpHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -22401,7 +22401,7 @@ impl AmpHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -22409,7 +22409,7 @@ impl AmpHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -22417,7 +22417,7 @@ impl AmpHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -22425,7 +22425,7 @@ impl AmpHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -22433,7 +22433,7 @@ impl AmpHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -22441,7 +22441,7 @@ impl AmpHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -22449,7 +22449,7 @@ impl AmpHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 100.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -22457,7 +22457,7 @@ impl AmpHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -22465,7 +22465,7 @@ impl AmpHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -22473,7 +22473,7 @@ impl AmpHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 10.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -22481,7 +22481,7 @@ impl AmpHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -22489,7 +22489,7 @@ impl AmpHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 100.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -22497,7 +22497,7 @@ impl AmpHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 360.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -22513,7 +22513,7 @@ impl AmpHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -22521,7 +22521,7 @@ impl AmpHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -22529,7 +22529,7 @@ impl AmpHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -22537,7 +22537,7 @@ impl AmpHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -22545,7 +22545,7 @@ impl AmpHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -22553,7 +22553,7 @@ impl AmpHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -22561,7 +22561,7 @@ impl AmpHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -22569,7 +22569,7 @@ impl AmpHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -22577,7 +22577,7 @@ impl AmpHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -22585,7 +22585,7 @@ impl AmpHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -22593,7 +22593,7 @@ impl AmpHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -22601,7 +22601,7 @@ impl AmpHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -22609,7 +22609,7 @@ impl AmpHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -22620,7 +22620,7 @@ impl AmpHours {
 }
 /// Consuming scalers.
 impl AmpHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -22628,7 +22628,7 @@ impl AmpHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -22636,7 +22636,7 @@ impl AmpHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -22644,7 +22644,7 @@ impl AmpHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -22652,7 +22652,7 @@ impl AmpHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -22660,7 +22660,7 @@ impl AmpHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -22668,7 +22668,7 @@ impl AmpHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -22676,7 +22676,7 @@ impl AmpHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -22684,7 +22684,7 @@ impl AmpHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -22692,7 +22692,7 @@ impl AmpHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -22700,7 +22700,7 @@ impl AmpHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -22708,7 +22708,7 @@ impl AmpHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 100.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -22716,7 +22716,7 @@ impl AmpHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -22724,7 +22724,7 @@ impl AmpHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -22732,7 +22732,7 @@ impl AmpHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 10.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -22740,7 +22740,7 @@ impl AmpHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -22748,7 +22748,7 @@ impl AmpHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 100.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -22756,7 +22756,7 @@ impl AmpHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 360.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -22772,7 +22772,7 @@ impl AmpHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -22780,7 +22780,7 @@ impl AmpHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -22788,7 +22788,7 @@ impl AmpHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -22796,7 +22796,7 @@ impl AmpHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -22804,7 +22804,7 @@ impl AmpHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -22812,7 +22812,7 @@ impl AmpHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -22820,7 +22820,7 @@ impl AmpHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -22828,7 +22828,7 @@ impl AmpHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -22836,7 +22836,7 @@ impl AmpHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -22844,7 +22844,7 @@ impl AmpHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -22852,7 +22852,7 @@ impl AmpHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -22860,7 +22860,7 @@ impl AmpHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -22868,7 +22868,7 @@ impl AmpHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -23661,7 +23661,7 @@ impl AttoampHours {
 }
 /// Non-consuming scalers.
 impl AttoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -23669,7 +23669,7 @@ impl AttoampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e33)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-33`.
     #[inline]
@@ -23677,7 +23677,7 @@ impl AttoampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-33)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -23685,7 +23685,7 @@ impl AttoampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1e30)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-30`.
     #[inline]
@@ -23693,7 +23693,7 @@ impl AttoampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-30)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -23701,7 +23701,7 @@ impl AttoampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1e27)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -23709,7 +23709,7 @@ impl AttoampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -23717,7 +23717,7 @@ impl AttoampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -23725,7 +23725,7 @@ impl AttoampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -23733,7 +23733,7 @@ impl AttoampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1e21)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -23741,7 +23741,7 @@ impl AttoampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -23749,7 +23749,7 @@ impl AttoampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 1e20)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -23757,7 +23757,7 @@ impl AttoampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 1e19)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -23765,7 +23765,7 @@ impl AttoampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1e18)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -23773,7 +23773,7 @@ impl AttoampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -23781,7 +23781,7 @@ impl AttoampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 1e17)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-17`.
     #[inline]
@@ -23789,7 +23789,7 @@ impl AttoampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-17)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -23797,7 +23797,7 @@ impl AttoampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 1e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-16`.
     #[inline]
@@ -23805,7 +23805,7 @@ impl AttoampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-16)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -23821,7 +23821,7 @@ impl AttoampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -23829,7 +23829,7 @@ impl AttoampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -23837,7 +23837,7 @@ impl AttoampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -23845,7 +23845,7 @@ impl AttoampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -23853,7 +23853,7 @@ impl AttoampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -23861,7 +23861,7 @@ impl AttoampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -23869,7 +23869,7 @@ impl AttoampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -23877,7 +23877,7 @@ impl AttoampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -23885,7 +23885,7 @@ impl AttoampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -23893,7 +23893,7 @@ impl AttoampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -23901,7 +23901,7 @@ impl AttoampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -23909,7 +23909,7 @@ impl AttoampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -23920,7 +23920,7 @@ impl AttoampHours {
 }
 /// Consuming scalers.
 impl AttoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -23928,7 +23928,7 @@ impl AttoampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e33)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-33`.
     #[inline]
@@ -23936,7 +23936,7 @@ impl AttoampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-33)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -23944,7 +23944,7 @@ impl AttoampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1e30)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-30`.
     #[inline]
@@ -23952,7 +23952,7 @@ impl AttoampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-30)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -23960,7 +23960,7 @@ impl AttoampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1e27)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -23968,7 +23968,7 @@ impl AttoampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -23976,7 +23976,7 @@ impl AttoampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -23984,7 +23984,7 @@ impl AttoampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -23992,7 +23992,7 @@ impl AttoampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1e21)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -24000,7 +24000,7 @@ impl AttoampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -24008,7 +24008,7 @@ impl AttoampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 1e20)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -24016,7 +24016,7 @@ impl AttoampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 1e19)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -24024,7 +24024,7 @@ impl AttoampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1e18)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -24032,7 +24032,7 @@ impl AttoampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -24040,7 +24040,7 @@ impl AttoampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 1e17)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-17`.
     #[inline]
@@ -24048,7 +24048,7 @@ impl AttoampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-17)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -24056,7 +24056,7 @@ impl AttoampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 1e16)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-16`.
     #[inline]
@@ -24064,7 +24064,7 @@ impl AttoampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-16)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -24080,7 +24080,7 @@ impl AttoampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -24088,7 +24088,7 @@ impl AttoampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -24096,7 +24096,7 @@ impl AttoampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -24104,7 +24104,7 @@ impl AttoampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -24112,7 +24112,7 @@ impl AttoampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -24120,7 +24120,7 @@ impl AttoampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -24128,7 +24128,7 @@ impl AttoampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -24136,7 +24136,7 @@ impl AttoampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -24144,7 +24144,7 @@ impl AttoampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -24152,7 +24152,7 @@ impl AttoampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -24160,7 +24160,7 @@ impl AttoampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -24168,7 +24168,7 @@ impl AttoampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -24961,7 +24961,7 @@ impl FemtoampHours {
 }
 /// Non-consuming scalers.
 impl FemtoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -24969,7 +24969,7 @@ impl FemtoampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e30)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-30`.
     #[inline]
@@ -24977,7 +24977,7 @@ impl FemtoampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-30)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -24985,7 +24985,7 @@ impl FemtoampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1e27)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -24993,7 +24993,7 @@ impl FemtoampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -25001,7 +25001,7 @@ impl FemtoampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -25009,7 +25009,7 @@ impl FemtoampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -25017,7 +25017,7 @@ impl FemtoampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -25025,7 +25025,7 @@ impl FemtoampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -25033,7 +25033,7 @@ impl FemtoampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1e18)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -25041,7 +25041,7 @@ impl FemtoampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -25049,7 +25049,7 @@ impl FemtoampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 1e17)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -25057,7 +25057,7 @@ impl FemtoampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 1e16)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -25065,7 +25065,7 @@ impl FemtoampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -25073,7 +25073,7 @@ impl FemtoampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -25081,7 +25081,7 @@ impl FemtoampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -25089,7 +25089,7 @@ impl FemtoampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -25097,7 +25097,7 @@ impl FemtoampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -25105,7 +25105,7 @@ impl FemtoampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -25121,7 +25121,7 @@ impl FemtoampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -25129,7 +25129,7 @@ impl FemtoampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -25137,7 +25137,7 @@ impl FemtoampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -25145,7 +25145,7 @@ impl FemtoampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -25153,7 +25153,7 @@ impl FemtoampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -25161,7 +25161,7 @@ impl FemtoampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -25169,7 +25169,7 @@ impl FemtoampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -25177,7 +25177,7 @@ impl FemtoampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -25185,7 +25185,7 @@ impl FemtoampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -25193,7 +25193,7 @@ impl FemtoampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -25201,7 +25201,7 @@ impl FemtoampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -25209,7 +25209,7 @@ impl FemtoampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -25220,7 +25220,7 @@ impl FemtoampHours {
 }
 /// Consuming scalers.
 impl FemtoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -25228,7 +25228,7 @@ impl FemtoampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e30)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-30`.
     #[inline]
@@ -25236,7 +25236,7 @@ impl FemtoampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-30)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -25244,7 +25244,7 @@ impl FemtoampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1e27)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -25252,7 +25252,7 @@ impl FemtoampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -25260,7 +25260,7 @@ impl FemtoampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -25268,7 +25268,7 @@ impl FemtoampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -25276,7 +25276,7 @@ impl FemtoampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -25284,7 +25284,7 @@ impl FemtoampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -25292,7 +25292,7 @@ impl FemtoampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1e18)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -25300,7 +25300,7 @@ impl FemtoampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -25308,7 +25308,7 @@ impl FemtoampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 1e17)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -25316,7 +25316,7 @@ impl FemtoampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 1e16)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -25324,7 +25324,7 @@ impl FemtoampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -25332,7 +25332,7 @@ impl FemtoampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -25340,7 +25340,7 @@ impl FemtoampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -25348,7 +25348,7 @@ impl FemtoampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -25356,7 +25356,7 @@ impl FemtoampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -25364,7 +25364,7 @@ impl FemtoampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -25380,7 +25380,7 @@ impl FemtoampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -25388,7 +25388,7 @@ impl FemtoampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -25396,7 +25396,7 @@ impl FemtoampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -25404,7 +25404,7 @@ impl FemtoampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -25412,7 +25412,7 @@ impl FemtoampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -25420,7 +25420,7 @@ impl FemtoampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -25428,7 +25428,7 @@ impl FemtoampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -25436,7 +25436,7 @@ impl FemtoampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -25444,7 +25444,7 @@ impl FemtoampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -25452,7 +25452,7 @@ impl FemtoampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -25460,7 +25460,7 @@ impl FemtoampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -25468,7 +25468,7 @@ impl FemtoampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -26261,7 +26261,7 @@ impl PicoampHours {
 }
 /// Non-consuming scalers.
 impl PicoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -26269,7 +26269,7 @@ impl PicoampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e27)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -26277,7 +26277,7 @@ impl PicoampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -26285,7 +26285,7 @@ impl PicoampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1e24)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -26293,7 +26293,7 @@ impl PicoampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -26301,7 +26301,7 @@ impl PicoampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -26309,7 +26309,7 @@ impl PicoampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -26317,7 +26317,7 @@ impl PicoampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -26325,7 +26325,7 @@ impl PicoampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -26333,7 +26333,7 @@ impl PicoampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -26341,7 +26341,7 @@ impl PicoampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -26349,7 +26349,7 @@ impl PicoampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -26357,7 +26357,7 @@ impl PicoampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -26365,7 +26365,7 @@ impl PicoampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -26373,7 +26373,7 @@ impl PicoampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -26381,7 +26381,7 @@ impl PicoampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -26389,7 +26389,7 @@ impl PicoampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -26397,7 +26397,7 @@ impl PicoampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -26405,7 +26405,7 @@ impl PicoampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -26421,7 +26421,7 @@ impl PicoampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -26429,7 +26429,7 @@ impl PicoampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -26437,7 +26437,7 @@ impl PicoampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -26445,7 +26445,7 @@ impl PicoampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -26453,7 +26453,7 @@ impl PicoampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -26461,7 +26461,7 @@ impl PicoampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -26469,7 +26469,7 @@ impl PicoampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -26477,7 +26477,7 @@ impl PicoampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -26485,7 +26485,7 @@ impl PicoampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -26493,7 +26493,7 @@ impl PicoampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -26501,7 +26501,7 @@ impl PicoampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -26509,7 +26509,7 @@ impl PicoampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -26520,7 +26520,7 @@ impl PicoampHours {
 }
 /// Consuming scalers.
 impl PicoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -26528,7 +26528,7 @@ impl PicoampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e27)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-27`.
     #[inline]
@@ -26536,7 +26536,7 @@ impl PicoampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-27)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -26544,7 +26544,7 @@ impl PicoampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1e24)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -26552,7 +26552,7 @@ impl PicoampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -26560,7 +26560,7 @@ impl PicoampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -26568,7 +26568,7 @@ impl PicoampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -26576,7 +26576,7 @@ impl PicoampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -26584,7 +26584,7 @@ impl PicoampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -26592,7 +26592,7 @@ impl PicoampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -26600,7 +26600,7 @@ impl PicoampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -26608,7 +26608,7 @@ impl PicoampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -26616,7 +26616,7 @@ impl PicoampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -26624,7 +26624,7 @@ impl PicoampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -26632,7 +26632,7 @@ impl PicoampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -26640,7 +26640,7 @@ impl PicoampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -26648,7 +26648,7 @@ impl PicoampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -26656,7 +26656,7 @@ impl PicoampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -26664,7 +26664,7 @@ impl PicoampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -26680,7 +26680,7 @@ impl PicoampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -26688,7 +26688,7 @@ impl PicoampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -26696,7 +26696,7 @@ impl PicoampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -26704,7 +26704,7 @@ impl PicoampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -26712,7 +26712,7 @@ impl PicoampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -26720,7 +26720,7 @@ impl PicoampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -26728,7 +26728,7 @@ impl PicoampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -26736,7 +26736,7 @@ impl PicoampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -26744,7 +26744,7 @@ impl PicoampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -26752,7 +26752,7 @@ impl PicoampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -26760,7 +26760,7 @@ impl PicoampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -26768,7 +26768,7 @@ impl PicoampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -27561,7 +27561,7 @@ impl NanoampHours {
 }
 /// Non-consuming scalers.
 impl NanoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -27569,7 +27569,7 @@ impl NanoampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -27577,7 +27577,7 @@ impl NanoampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -27585,7 +27585,7 @@ impl NanoampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1e21)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -27593,7 +27593,7 @@ impl NanoampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -27601,7 +27601,7 @@ impl NanoampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -27609,7 +27609,7 @@ impl NanoampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -27617,7 +27617,7 @@ impl NanoampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -27625,7 +27625,7 @@ impl NanoampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -27633,7 +27633,7 @@ impl NanoampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -27641,7 +27641,7 @@ impl NanoampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -27649,7 +27649,7 @@ impl NanoampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -27657,7 +27657,7 @@ impl NanoampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -27665,7 +27665,7 @@ impl NanoampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -27673,7 +27673,7 @@ impl NanoampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -27681,7 +27681,7 @@ impl NanoampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -27689,7 +27689,7 @@ impl NanoampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -27697,7 +27697,7 @@ impl NanoampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -27705,7 +27705,7 @@ impl NanoampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -27721,7 +27721,7 @@ impl NanoampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -27729,7 +27729,7 @@ impl NanoampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -27737,7 +27737,7 @@ impl NanoampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -27745,7 +27745,7 @@ impl NanoampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -27753,7 +27753,7 @@ impl NanoampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -27761,7 +27761,7 @@ impl NanoampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -27769,7 +27769,7 @@ impl NanoampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -27777,7 +27777,7 @@ impl NanoampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -27785,7 +27785,7 @@ impl NanoampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -27793,7 +27793,7 @@ impl NanoampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -27801,7 +27801,7 @@ impl NanoampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -27809,7 +27809,7 @@ impl NanoampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -27820,7 +27820,7 @@ impl NanoampHours {
 }
 /// Consuming scalers.
 impl NanoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -27828,7 +27828,7 @@ impl NanoampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e24)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-24`.
     #[inline]
@@ -27836,7 +27836,7 @@ impl NanoampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-24)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -27844,7 +27844,7 @@ impl NanoampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1e21)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -27852,7 +27852,7 @@ impl NanoampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -27860,7 +27860,7 @@ impl NanoampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -27868,7 +27868,7 @@ impl NanoampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -27876,7 +27876,7 @@ impl NanoampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -27884,7 +27884,7 @@ impl NanoampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -27892,7 +27892,7 @@ impl NanoampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -27900,7 +27900,7 @@ impl NanoampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -27908,7 +27908,7 @@ impl NanoampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -27916,7 +27916,7 @@ impl NanoampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -27924,7 +27924,7 @@ impl NanoampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -27932,7 +27932,7 @@ impl NanoampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -27940,7 +27940,7 @@ impl NanoampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -27948,7 +27948,7 @@ impl NanoampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -27956,7 +27956,7 @@ impl NanoampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -27964,7 +27964,7 @@ impl NanoampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -27980,7 +27980,7 @@ impl NanoampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -27988,7 +27988,7 @@ impl NanoampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -27996,7 +27996,7 @@ impl NanoampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -28004,7 +28004,7 @@ impl NanoampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -28012,7 +28012,7 @@ impl NanoampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -28020,7 +28020,7 @@ impl NanoampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -28028,7 +28028,7 @@ impl NanoampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -28036,7 +28036,7 @@ impl NanoampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -28044,7 +28044,7 @@ impl NanoampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -28052,7 +28052,7 @@ impl NanoampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -28060,7 +28060,7 @@ impl NanoampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -28068,7 +28068,7 @@ impl NanoampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -28861,7 +28861,7 @@ impl MicroampHours {
 }
 /// Non-consuming scalers.
 impl MicroampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -28869,7 +28869,7 @@ impl MicroampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -28877,7 +28877,7 @@ impl MicroampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -28885,7 +28885,7 @@ impl MicroampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1e18)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -28893,7 +28893,7 @@ impl MicroampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -28901,7 +28901,7 @@ impl MicroampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -28909,7 +28909,7 @@ impl MicroampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -28917,7 +28917,7 @@ impl MicroampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -28925,7 +28925,7 @@ impl MicroampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -28933,7 +28933,7 @@ impl MicroampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -28941,7 +28941,7 @@ impl MicroampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -28949,7 +28949,7 @@ impl MicroampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -28957,7 +28957,7 @@ impl MicroampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -28965,7 +28965,7 @@ impl MicroampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -28973,7 +28973,7 @@ impl MicroampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -28981,7 +28981,7 @@ impl MicroampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -28989,7 +28989,7 @@ impl MicroampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -28997,7 +28997,7 @@ impl MicroampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -29005,7 +29005,7 @@ impl MicroampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -29021,7 +29021,7 @@ impl MicroampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -29029,7 +29029,7 @@ impl MicroampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 0.036)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -29037,7 +29037,7 @@ impl MicroampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -29045,7 +29045,7 @@ impl MicroampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -29053,7 +29053,7 @@ impl MicroampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -29061,7 +29061,7 @@ impl MicroampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -29069,7 +29069,7 @@ impl MicroampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -29077,7 +29077,7 @@ impl MicroampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -29085,7 +29085,7 @@ impl MicroampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -29093,7 +29093,7 @@ impl MicroampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -29101,7 +29101,7 @@ impl MicroampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -29109,7 +29109,7 @@ impl MicroampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -29120,7 +29120,7 @@ impl MicroampHours {
 }
 /// Consuming scalers.
 impl MicroampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -29128,7 +29128,7 @@ impl MicroampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e21)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-21`.
     #[inline]
@@ -29136,7 +29136,7 @@ impl MicroampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-21)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -29144,7 +29144,7 @@ impl MicroampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1e18)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -29152,7 +29152,7 @@ impl MicroampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -29160,7 +29160,7 @@ impl MicroampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -29168,7 +29168,7 @@ impl MicroampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -29176,7 +29176,7 @@ impl MicroampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -29184,7 +29184,7 @@ impl MicroampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -29192,7 +29192,7 @@ impl MicroampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -29200,7 +29200,7 @@ impl MicroampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -29208,7 +29208,7 @@ impl MicroampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -29216,7 +29216,7 @@ impl MicroampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -29224,7 +29224,7 @@ impl MicroampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -29232,7 +29232,7 @@ impl MicroampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -29240,7 +29240,7 @@ impl MicroampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -29248,7 +29248,7 @@ impl MicroampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -29256,7 +29256,7 @@ impl MicroampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -29264,7 +29264,7 @@ impl MicroampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -29280,7 +29280,7 @@ impl MicroampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -29288,7 +29288,7 @@ impl MicroampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 0.036)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -29296,7 +29296,7 @@ impl MicroampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -29304,7 +29304,7 @@ impl MicroampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -29312,7 +29312,7 @@ impl MicroampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -29320,7 +29320,7 @@ impl MicroampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -29328,7 +29328,7 @@ impl MicroampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -29336,7 +29336,7 @@ impl MicroampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -29344,7 +29344,7 @@ impl MicroampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -29352,7 +29352,7 @@ impl MicroampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -29360,7 +29360,7 @@ impl MicroampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -29368,7 +29368,7 @@ impl MicroampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -30161,7 +30161,7 @@ impl MilliampHours {
 }
 /// Non-consuming scalers.
 impl MilliampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -30169,7 +30169,7 @@ impl MilliampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -30177,7 +30177,7 @@ impl MilliampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -30185,7 +30185,7 @@ impl MilliampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -30193,7 +30193,7 @@ impl MilliampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -30201,7 +30201,7 @@ impl MilliampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -30209,7 +30209,7 @@ impl MilliampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -30217,7 +30217,7 @@ impl MilliampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -30225,7 +30225,7 @@ impl MilliampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -30233,7 +30233,7 @@ impl MilliampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -30241,7 +30241,7 @@ impl MilliampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -30249,7 +30249,7 @@ impl MilliampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 100000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -30257,7 +30257,7 @@ impl MilliampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 10000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -30265,7 +30265,7 @@ impl MilliampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 1000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -30273,7 +30273,7 @@ impl MilliampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -30281,7 +30281,7 @@ impl MilliampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 100.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -30289,7 +30289,7 @@ impl MilliampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 0.036)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -30297,7 +30297,7 @@ impl MilliampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 / 10.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -30313,7 +30313,7 @@ impl MilliampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -30321,7 +30321,7 @@ impl MilliampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 36.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -30329,7 +30329,7 @@ impl MilliampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 360.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -30337,7 +30337,7 @@ impl MilliampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -30345,7 +30345,7 @@ impl MilliampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -30353,7 +30353,7 @@ impl MilliampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -30361,7 +30361,7 @@ impl MilliampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -30369,7 +30369,7 @@ impl MilliampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -30377,7 +30377,7 @@ impl MilliampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -30385,7 +30385,7 @@ impl MilliampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -30393,7 +30393,7 @@ impl MilliampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -30401,7 +30401,7 @@ impl MilliampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -30409,7 +30409,7 @@ impl MilliampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -30420,7 +30420,7 @@ impl MilliampHours {
 }
 /// Consuming scalers.
 impl MilliampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -30428,7 +30428,7 @@ impl MilliampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e18)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-18`.
     #[inline]
@@ -30436,7 +30436,7 @@ impl MilliampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-18)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -30444,7 +30444,7 @@ impl MilliampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-15`.
     #[inline]
@@ -30452,7 +30452,7 @@ impl MilliampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-15)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -30460,7 +30460,7 @@ impl MilliampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -30468,7 +30468,7 @@ impl MilliampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -30476,7 +30476,7 @@ impl MilliampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -30484,7 +30484,7 @@ impl MilliampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -30492,7 +30492,7 @@ impl MilliampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -30500,7 +30500,7 @@ impl MilliampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -30508,7 +30508,7 @@ impl MilliampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 100000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -30516,7 +30516,7 @@ impl MilliampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 10000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -30524,7 +30524,7 @@ impl MilliampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 1000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -30532,7 +30532,7 @@ impl MilliampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -30540,7 +30540,7 @@ impl MilliampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 100.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -30548,7 +30548,7 @@ impl MilliampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 0.036)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -30556,7 +30556,7 @@ impl MilliampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 / 10.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -30572,7 +30572,7 @@ impl MilliampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -30580,7 +30580,7 @@ impl MilliampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 36.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -30588,7 +30588,7 @@ impl MilliampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 360.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -30596,7 +30596,7 @@ impl MilliampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -30604,7 +30604,7 @@ impl MilliampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -30612,7 +30612,7 @@ impl MilliampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -30620,7 +30620,7 @@ impl MilliampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -30628,7 +30628,7 @@ impl MilliampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -30636,7 +30636,7 @@ impl MilliampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -30644,7 +30644,7 @@ impl MilliampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -30652,7 +30652,7 @@ impl MilliampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -30660,7 +30660,7 @@ impl MilliampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -30668,7 +30668,7 @@ impl MilliampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -31461,7 +31461,7 @@ impl CentiampHours {
 }
 /// Non-consuming scalers.
 impl CentiampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -31469,7 +31469,7 @@ impl CentiampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e17)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-17`.
     #[inline]
@@ -31477,7 +31477,7 @@ impl CentiampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-17)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -31485,7 +31485,7 @@ impl CentiampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -31493,7 +31493,7 @@ impl CentiampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -31501,7 +31501,7 @@ impl CentiampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -31509,7 +31509,7 @@ impl CentiampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -31517,7 +31517,7 @@ impl CentiampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -31525,7 +31525,7 @@ impl CentiampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -31533,7 +31533,7 @@ impl CentiampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -31541,7 +31541,7 @@ impl CentiampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -31549,7 +31549,7 @@ impl CentiampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 10000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -31557,7 +31557,7 @@ impl CentiampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -31565,7 +31565,7 @@ impl CentiampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 100.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -31573,7 +31573,7 @@ impl CentiampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.036)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -31581,7 +31581,7 @@ impl CentiampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 / 10.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -31589,7 +31589,7 @@ impl CentiampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -31597,7 +31597,7 @@ impl CentiampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -31613,7 +31613,7 @@ impl CentiampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 36.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -31621,7 +31621,7 @@ impl CentiampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 360.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -31629,7 +31629,7 @@ impl CentiampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -31637,7 +31637,7 @@ impl CentiampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -31645,7 +31645,7 @@ impl CentiampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -31653,7 +31653,7 @@ impl CentiampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -31661,7 +31661,7 @@ impl CentiampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -31669,7 +31669,7 @@ impl CentiampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -31677,7 +31677,7 @@ impl CentiampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -31685,7 +31685,7 @@ impl CentiampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -31693,7 +31693,7 @@ impl CentiampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -31701,7 +31701,7 @@ impl CentiampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e16)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -31709,7 +31709,7 @@ impl CentiampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -31720,7 +31720,7 @@ impl CentiampHours {
 }
 /// Consuming scalers.
 impl CentiampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -31728,7 +31728,7 @@ impl CentiampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e17)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-17`.
     #[inline]
@@ -31736,7 +31736,7 @@ impl CentiampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-17)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -31744,7 +31744,7 @@ impl CentiampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -31752,7 +31752,7 @@ impl CentiampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -31760,7 +31760,7 @@ impl CentiampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -31768,7 +31768,7 @@ impl CentiampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -31776,7 +31776,7 @@ impl CentiampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -31784,7 +31784,7 @@ impl CentiampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -31792,7 +31792,7 @@ impl CentiampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -31800,7 +31800,7 @@ impl CentiampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -31808,7 +31808,7 @@ impl CentiampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 10000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -31816,7 +31816,7 @@ impl CentiampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -31824,7 +31824,7 @@ impl CentiampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 100.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -31832,7 +31832,7 @@ impl CentiampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.036)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -31840,7 +31840,7 @@ impl CentiampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 / 10.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -31848,7 +31848,7 @@ impl CentiampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -31856,7 +31856,7 @@ impl CentiampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -31872,7 +31872,7 @@ impl CentiampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 36.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -31880,7 +31880,7 @@ impl CentiampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 360.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -31888,7 +31888,7 @@ impl CentiampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -31896,7 +31896,7 @@ impl CentiampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -31904,7 +31904,7 @@ impl CentiampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -31912,7 +31912,7 @@ impl CentiampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -31920,7 +31920,7 @@ impl CentiampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -31928,7 +31928,7 @@ impl CentiampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -31936,7 +31936,7 @@ impl CentiampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -31944,7 +31944,7 @@ impl CentiampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -31952,7 +31952,7 @@ impl CentiampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -31960,7 +31960,7 @@ impl CentiampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e16)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -31968,7 +31968,7 @@ impl CentiampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -32761,7 +32761,7 @@ impl DeciampHours {
 }
 /// Non-consuming scalers.
 impl DeciampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -32769,7 +32769,7 @@ impl DeciampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1e16)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-16`.
     #[inline]
@@ -32777,7 +32777,7 @@ impl DeciampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-16)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -32785,7 +32785,7 @@ impl DeciampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -32793,7 +32793,7 @@ impl DeciampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -32801,7 +32801,7 @@ impl DeciampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -32809,7 +32809,7 @@ impl DeciampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -32817,7 +32817,7 @@ impl DeciampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -32825,7 +32825,7 @@ impl DeciampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -32833,7 +32833,7 @@ impl DeciampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -32841,7 +32841,7 @@ impl DeciampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -32849,7 +32849,7 @@ impl DeciampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -32857,7 +32857,7 @@ impl DeciampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 / 100.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -32865,7 +32865,7 @@ impl DeciampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 / 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -32873,7 +32873,7 @@ impl DeciampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -32881,7 +32881,7 @@ impl DeciampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -32889,7 +32889,7 @@ impl DeciampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 10.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -32897,7 +32897,7 @@ impl DeciampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 36.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -32913,7 +32913,7 @@ impl DeciampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 360.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -32921,7 +32921,7 @@ impl DeciampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -32929,7 +32929,7 @@ impl DeciampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -32937,7 +32937,7 @@ impl DeciampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 100000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -32945,7 +32945,7 @@ impl DeciampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -32953,7 +32953,7 @@ impl DeciampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -32961,7 +32961,7 @@ impl DeciampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -32969,7 +32969,7 @@ impl DeciampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -32977,7 +32977,7 @@ impl DeciampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -32985,7 +32985,7 @@ impl DeciampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -32993,7 +32993,7 @@ impl DeciampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -33001,7 +33001,7 @@ impl DeciampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e17)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -33009,7 +33009,7 @@ impl DeciampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -33020,7 +33020,7 @@ impl DeciampHours {
 }
 /// Consuming scalers.
 impl DeciampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -33028,7 +33028,7 @@ impl DeciampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1e16)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-16`.
     #[inline]
@@ -33036,7 +33036,7 @@ impl DeciampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-16)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -33044,7 +33044,7 @@ impl DeciampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -33052,7 +33052,7 @@ impl DeciampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -33060,7 +33060,7 @@ impl DeciampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -33068,7 +33068,7 @@ impl DeciampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -33076,7 +33076,7 @@ impl DeciampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -33084,7 +33084,7 @@ impl DeciampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -33092,7 +33092,7 @@ impl DeciampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -33100,7 +33100,7 @@ impl DeciampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -33108,7 +33108,7 @@ impl DeciampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 1000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -33116,7 +33116,7 @@ impl DeciampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 / 100.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -33124,7 +33124,7 @@ impl DeciampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 / 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -33132,7 +33132,7 @@ impl DeciampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 0.36)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -33140,7 +33140,7 @@ impl DeciampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -33148,7 +33148,7 @@ impl DeciampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 10.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -33156,7 +33156,7 @@ impl DeciampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 36.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -33172,7 +33172,7 @@ impl DeciampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 360.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -33180,7 +33180,7 @@ impl DeciampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -33188,7 +33188,7 @@ impl DeciampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -33196,7 +33196,7 @@ impl DeciampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 100000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -33204,7 +33204,7 @@ impl DeciampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -33212,7 +33212,7 @@ impl DeciampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -33220,7 +33220,7 @@ impl DeciampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -33228,7 +33228,7 @@ impl DeciampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -33236,7 +33236,7 @@ impl DeciampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -33244,7 +33244,7 @@ impl DeciampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -33252,7 +33252,7 @@ impl DeciampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -33260,7 +33260,7 @@ impl DeciampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e17)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -33268,7 +33268,7 @@ impl DeciampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -34061,7 +34061,7 @@ impl DecaampHours {
 }
 /// Non-consuming scalers.
 impl DecaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -34069,7 +34069,7 @@ impl DecaampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -34077,7 +34077,7 @@ impl DecaampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -34085,7 +34085,7 @@ impl DecaampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -34093,7 +34093,7 @@ impl DecaampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -34101,7 +34101,7 @@ impl DecaampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -34109,7 +34109,7 @@ impl DecaampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -34117,7 +34117,7 @@ impl DecaampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -34125,7 +34125,7 @@ impl DecaampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -34133,7 +34133,7 @@ impl DecaampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 100.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -34141,7 +34141,7 @@ impl DecaampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -34149,7 +34149,7 @@ impl DecaampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 / 10.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -34157,7 +34157,7 @@ impl DecaampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -34165,7 +34165,7 @@ impl DecaampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 36.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -34173,7 +34173,7 @@ impl DecaampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 100.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -34181,7 +34181,7 @@ impl DecaampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 360.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -34189,7 +34189,7 @@ impl DecaampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -34197,7 +34197,7 @@ impl DecaampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -34213,7 +34213,7 @@ impl DecaampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 36000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -34221,7 +34221,7 @@ impl DecaampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -34229,7 +34229,7 @@ impl DecaampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -34237,7 +34237,7 @@ impl DecaampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -34245,7 +34245,7 @@ impl DecaampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -34253,7 +34253,7 @@ impl DecaampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -34261,7 +34261,7 @@ impl DecaampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -34269,7 +34269,7 @@ impl DecaampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -34277,7 +34277,7 @@ impl DecaampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -34285,7 +34285,7 @@ impl DecaampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e16)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -34293,7 +34293,7 @@ impl DecaampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -34301,7 +34301,7 @@ impl DecaampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e19)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -34309,7 +34309,7 @@ impl DecaampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e19)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e22`.
     #[inline]
@@ -34320,7 +34320,7 @@ impl DecaampHours {
 }
 /// Consuming scalers.
 impl DecaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -34328,7 +34328,7 @@ impl DecaampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-14`.
     #[inline]
@@ -34336,7 +34336,7 @@ impl DecaampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-14)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -34344,7 +34344,7 @@ impl DecaampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 100000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-11`.
     #[inline]
@@ -34352,7 +34352,7 @@ impl DecaampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-11)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -34360,7 +34360,7 @@ impl DecaampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 100000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-8`.
     #[inline]
@@ -34368,7 +34368,7 @@ impl DecaampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-8)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -34376,7 +34376,7 @@ impl DecaampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 100000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6e-5`.
     #[inline]
@@ -34384,7 +34384,7 @@ impl DecaampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6e-5)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -34392,7 +34392,7 @@ impl DecaampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 100.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.036`.
     #[inline]
@@ -34400,7 +34400,7 @@ impl DecaampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.036)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -34408,7 +34408,7 @@ impl DecaampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 / 10.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -34416,7 +34416,7 @@ impl DecaampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 10.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 36.0`.
     #[inline]
@@ -34424,7 +34424,7 @@ impl DecaampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 36.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -34432,7 +34432,7 @@ impl DecaampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 100.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -34440,7 +34440,7 @@ impl DecaampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 360.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -34448,7 +34448,7 @@ impl DecaampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -34456,7 +34456,7 @@ impl DecaampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -34472,7 +34472,7 @@ impl DecaampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 36000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -34480,7 +34480,7 @@ impl DecaampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -34488,7 +34488,7 @@ impl DecaampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -34496,7 +34496,7 @@ impl DecaampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -34504,7 +34504,7 @@ impl DecaampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -34512,7 +34512,7 @@ impl DecaampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -34520,7 +34520,7 @@ impl DecaampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -34528,7 +34528,7 @@ impl DecaampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -34536,7 +34536,7 @@ impl DecaampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -34544,7 +34544,7 @@ impl DecaampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e16)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -34552,7 +34552,7 @@ impl DecaampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -34560,7 +34560,7 @@ impl DecaampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e19)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -34568,7 +34568,7 @@ impl DecaampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e19)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e22`.
     #[inline]
@@ -35361,7 +35361,7 @@ impl HectoampHours {
 }
 /// Non-consuming scalers.
 impl HectoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -35369,7 +35369,7 @@ impl HectoampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -35377,7 +35377,7 @@ impl HectoampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -35385,7 +35385,7 @@ impl HectoampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -35393,7 +35393,7 @@ impl HectoampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -35401,7 +35401,7 @@ impl HectoampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -35409,7 +35409,7 @@ impl HectoampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -35417,7 +35417,7 @@ impl HectoampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -35425,7 +35425,7 @@ impl HectoampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -35433,7 +35433,7 @@ impl HectoampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 / 10.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -35441,7 +35441,7 @@ impl HectoampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.36)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -35449,7 +35449,7 @@ impl HectoampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 10.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -35457,7 +35457,7 @@ impl HectoampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 100.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -35465,7 +35465,7 @@ impl HectoampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 360.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -35473,7 +35473,7 @@ impl HectoampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -35481,7 +35481,7 @@ impl HectoampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -35489,7 +35489,7 @@ impl HectoampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -35497,7 +35497,7 @@ impl HectoampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -35513,7 +35513,7 @@ impl HectoampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 360000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -35521,7 +35521,7 @@ impl HectoampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -35529,7 +35529,7 @@ impl HectoampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -35537,7 +35537,7 @@ impl HectoampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -35545,7 +35545,7 @@ impl HectoampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -35553,7 +35553,7 @@ impl HectoampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -35561,7 +35561,7 @@ impl HectoampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -35569,7 +35569,7 @@ impl HectoampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -35577,7 +35577,7 @@ impl HectoampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -35585,7 +35585,7 @@ impl HectoampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e17)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -35593,7 +35593,7 @@ impl HectoampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -35601,7 +35601,7 @@ impl HectoampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e20)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -35609,7 +35609,7 @@ impl HectoampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e20)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e23`.
     #[inline]
@@ -35620,7 +35620,7 @@ impl HectoampHours {
 }
 /// Consuming scalers.
 impl HectoampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -35628,7 +35628,7 @@ impl HectoampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-13`.
     #[inline]
@@ -35636,7 +35636,7 @@ impl HectoampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-13)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -35644,7 +35644,7 @@ impl HectoampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 10000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-10`.
     #[inline]
@@ -35652,7 +35652,7 @@ impl HectoampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-10)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -35660,7 +35660,7 @@ impl HectoampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 10000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-7`.
     #[inline]
@@ -35668,7 +35668,7 @@ impl HectoampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-7)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -35676,7 +35676,7 @@ impl HectoampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 10000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 0.00036`.
     #[inline]
@@ -35684,7 +35684,7 @@ impl HectoampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 0.00036)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -35692,7 +35692,7 @@ impl HectoampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 / 10.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 0.36`.
     #[inline]
@@ -35700,7 +35700,7 @@ impl HectoampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 0.36)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -35708,7 +35708,7 @@ impl HectoampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 10.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -35716,7 +35716,7 @@ impl HectoampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 100.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 360.0`.
     #[inline]
@@ -35724,7 +35724,7 @@ impl HectoampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 360.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -35732,7 +35732,7 @@ impl HectoampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -35740,7 +35740,7 @@ impl HectoampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -35748,7 +35748,7 @@ impl HectoampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -35756,7 +35756,7 @@ impl HectoampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -35772,7 +35772,7 @@ impl HectoampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 360000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -35780,7 +35780,7 @@ impl HectoampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -35788,7 +35788,7 @@ impl HectoampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -35796,7 +35796,7 @@ impl HectoampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -35804,7 +35804,7 @@ impl HectoampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -35812,7 +35812,7 @@ impl HectoampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -35820,7 +35820,7 @@ impl HectoampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -35828,7 +35828,7 @@ impl HectoampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -35836,7 +35836,7 @@ impl HectoampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -35844,7 +35844,7 @@ impl HectoampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e17)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -35852,7 +35852,7 @@ impl HectoampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -35860,7 +35860,7 @@ impl HectoampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e20)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -35868,7 +35868,7 @@ impl HectoampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e20)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e23`.
     #[inline]
@@ -36661,7 +36661,7 @@ impl KiloampHours {
 }
 /// Non-consuming scalers.
 impl KiloampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -36669,7 +36669,7 @@ impl KiloampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -36677,7 +36677,7 @@ impl KiloampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -36685,7 +36685,7 @@ impl KiloampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -36693,7 +36693,7 @@ impl KiloampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -36701,7 +36701,7 @@ impl KiloampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -36709,7 +36709,7 @@ impl KiloampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -36717,7 +36717,7 @@ impl KiloampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -36725,7 +36725,7 @@ impl KiloampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -36733,7 +36733,7 @@ impl KiloampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -36741,7 +36741,7 @@ impl KiloampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 10.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -36749,7 +36749,7 @@ impl KiloampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 100.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -36757,7 +36757,7 @@ impl KiloampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 1000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -36765,7 +36765,7 @@ impl KiloampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -36773,7 +36773,7 @@ impl KiloampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -36781,7 +36781,7 @@ impl KiloampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -36789,7 +36789,7 @@ impl KiloampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 100000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -36797,7 +36797,7 @@ impl KiloampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -36813,7 +36813,7 @@ impl KiloampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -36821,7 +36821,7 @@ impl KiloampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -36829,7 +36829,7 @@ impl KiloampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -36837,7 +36837,7 @@ impl KiloampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -36845,7 +36845,7 @@ impl KiloampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -36853,7 +36853,7 @@ impl KiloampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -36861,7 +36861,7 @@ impl KiloampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -36869,7 +36869,7 @@ impl KiloampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -36877,7 +36877,7 @@ impl KiloampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -36885,7 +36885,7 @@ impl KiloampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -36893,7 +36893,7 @@ impl KiloampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -36901,7 +36901,7 @@ impl KiloampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -36909,7 +36909,7 @@ impl KiloampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -36920,7 +36920,7 @@ impl KiloampHours {
 }
 /// Consuming scalers.
 impl KiloampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -36928,7 +36928,7 @@ impl KiloampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-12`.
     #[inline]
@@ -36936,7 +36936,7 @@ impl KiloampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-12)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -36944,7 +36944,7 @@ impl KiloampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -36952,7 +36952,7 @@ impl KiloampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -36960,7 +36960,7 @@ impl KiloampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -36968,7 +36968,7 @@ impl KiloampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -36976,7 +36976,7 @@ impl KiloampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -36984,7 +36984,7 @@ impl KiloampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -36992,7 +36992,7 @@ impl KiloampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -37000,7 +37000,7 @@ impl KiloampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 10.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -37008,7 +37008,7 @@ impl KiloampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 100.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -37016,7 +37016,7 @@ impl KiloampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 1000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -37024,7 +37024,7 @@ impl KiloampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -37032,7 +37032,7 @@ impl KiloampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 10000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000.0`.
     #[inline]
@@ -37040,7 +37040,7 @@ impl KiloampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -37048,7 +37048,7 @@ impl KiloampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 100000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000.0`.
     #[inline]
@@ -37056,7 +37056,7 @@ impl KiloampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -37072,7 +37072,7 @@ impl KiloampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -37080,7 +37080,7 @@ impl KiloampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -37088,7 +37088,7 @@ impl KiloampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -37096,7 +37096,7 @@ impl KiloampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -37104,7 +37104,7 @@ impl KiloampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -37112,7 +37112,7 @@ impl KiloampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -37120,7 +37120,7 @@ impl KiloampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -37128,7 +37128,7 @@ impl KiloampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -37136,7 +37136,7 @@ impl KiloampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -37144,7 +37144,7 @@ impl KiloampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -37152,7 +37152,7 @@ impl KiloampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -37160,7 +37160,7 @@ impl KiloampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -37168,7 +37168,7 @@ impl KiloampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -37961,7 +37961,7 @@ impl MegaampHours {
 }
 /// Non-consuming scalers.
 impl MegaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -37969,7 +37969,7 @@ impl MegaampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -37977,7 +37977,7 @@ impl MegaampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -37985,7 +37985,7 @@ impl MegaampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -37993,7 +37993,7 @@ impl MegaampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -38001,7 +38001,7 @@ impl MegaampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -38009,7 +38009,7 @@ impl MegaampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -38017,7 +38017,7 @@ impl MegaampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -38025,7 +38025,7 @@ impl MegaampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -38033,7 +38033,7 @@ impl MegaampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -38041,7 +38041,7 @@ impl MegaampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 10000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -38049,7 +38049,7 @@ impl MegaampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 100000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -38057,7 +38057,7 @@ impl MegaampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -38065,7 +38065,7 @@ impl MegaampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -38073,7 +38073,7 @@ impl MegaampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -38081,7 +38081,7 @@ impl MegaampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -38089,7 +38089,7 @@ impl MegaampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -38097,7 +38097,7 @@ impl MegaampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -38113,7 +38113,7 @@ impl MegaampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -38121,7 +38121,7 @@ impl MegaampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -38129,7 +38129,7 @@ impl MegaampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -38137,7 +38137,7 @@ impl MegaampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -38145,7 +38145,7 @@ impl MegaampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -38153,7 +38153,7 @@ impl MegaampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -38161,7 +38161,7 @@ impl MegaampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -38169,7 +38169,7 @@ impl MegaampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -38177,7 +38177,7 @@ impl MegaampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -38185,7 +38185,7 @@ impl MegaampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -38193,7 +38193,7 @@ impl MegaampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -38201,7 +38201,7 @@ impl MegaampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -38209,7 +38209,7 @@ impl MegaampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -38220,7 +38220,7 @@ impl MegaampHours {
 }
 /// Consuming scalers.
 impl MegaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -38228,7 +38228,7 @@ impl MegaampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1000000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-9`.
     #[inline]
@@ -38236,7 +38236,7 @@ impl MegaampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-9)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -38244,7 +38244,7 @@ impl MegaampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -38252,7 +38252,7 @@ impl MegaampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -38260,7 +38260,7 @@ impl MegaampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -38268,7 +38268,7 @@ impl MegaampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -38276,7 +38276,7 @@ impl MegaampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -38284,7 +38284,7 @@ impl MegaampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -38292,7 +38292,7 @@ impl MegaampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -38300,7 +38300,7 @@ impl MegaampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 10000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -38308,7 +38308,7 @@ impl MegaampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 100000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -38316,7 +38316,7 @@ impl MegaampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -38324,7 +38324,7 @@ impl MegaampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -38332,7 +38332,7 @@ impl MegaampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000.0`.
     #[inline]
@@ -38340,7 +38340,7 @@ impl MegaampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -38348,7 +38348,7 @@ impl MegaampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000.0`.
     #[inline]
@@ -38356,7 +38356,7 @@ impl MegaampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -38372,7 +38372,7 @@ impl MegaampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -38380,7 +38380,7 @@ impl MegaampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -38388,7 +38388,7 @@ impl MegaampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -38396,7 +38396,7 @@ impl MegaampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -38404,7 +38404,7 @@ impl MegaampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -38412,7 +38412,7 @@ impl MegaampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -38420,7 +38420,7 @@ impl MegaampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -38428,7 +38428,7 @@ impl MegaampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -38436,7 +38436,7 @@ impl MegaampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -38444,7 +38444,7 @@ impl MegaampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -38452,7 +38452,7 @@ impl MegaampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -38460,7 +38460,7 @@ impl MegaampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -38468,7 +38468,7 @@ impl MegaampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -39261,7 +39261,7 @@ impl GigaampHours {
 }
 /// Non-consuming scalers.
 impl GigaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -39269,7 +39269,7 @@ impl GigaampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -39277,7 +39277,7 @@ impl GigaampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -39285,7 +39285,7 @@ impl GigaampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -39293,7 +39293,7 @@ impl GigaampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -39301,7 +39301,7 @@ impl GigaampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -39309,7 +39309,7 @@ impl GigaampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -39317,7 +39317,7 @@ impl GigaampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -39325,7 +39325,7 @@ impl GigaampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -39333,7 +39333,7 @@ impl GigaampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -39341,7 +39341,7 @@ impl GigaampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -39349,7 +39349,7 @@ impl GigaampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -39357,7 +39357,7 @@ impl GigaampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -39365,7 +39365,7 @@ impl GigaampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -39373,7 +39373,7 @@ impl GigaampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -39381,7 +39381,7 @@ impl GigaampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -39389,7 +39389,7 @@ impl GigaampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -39397,7 +39397,7 @@ impl GigaampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -39413,7 +39413,7 @@ impl GigaampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -39421,7 +39421,7 @@ impl GigaampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -39429,7 +39429,7 @@ impl GigaampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -39437,7 +39437,7 @@ impl GigaampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -39445,7 +39445,7 @@ impl GigaampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -39453,7 +39453,7 @@ impl GigaampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -39461,7 +39461,7 @@ impl GigaampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -39469,7 +39469,7 @@ impl GigaampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -39477,7 +39477,7 @@ impl GigaampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -39485,7 +39485,7 @@ impl GigaampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -39493,7 +39493,7 @@ impl GigaampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -39501,7 +39501,7 @@ impl GigaampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -39509,7 +39509,7 @@ impl GigaampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -39520,7 +39520,7 @@ impl GigaampHours {
 }
 /// Consuming scalers.
 impl GigaampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -39528,7 +39528,7 @@ impl GigaampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1000000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6e-6`.
     #[inline]
@@ -39536,7 +39536,7 @@ impl GigaampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6e-6)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -39544,7 +39544,7 @@ impl GigaampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -39552,7 +39552,7 @@ impl GigaampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -39560,7 +39560,7 @@ impl GigaampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3.6)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -39568,7 +39568,7 @@ impl GigaampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -39576,7 +39576,7 @@ impl GigaampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -39584,7 +39584,7 @@ impl GigaampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -39592,7 +39592,7 @@ impl GigaampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -39600,7 +39600,7 @@ impl GigaampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 10000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -39608,7 +39608,7 @@ impl GigaampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 100000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -39616,7 +39616,7 @@ impl GigaampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -39624,7 +39624,7 @@ impl GigaampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -39632,7 +39632,7 @@ impl GigaampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000000.0`.
     #[inline]
@@ -39640,7 +39640,7 @@ impl GigaampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -39648,7 +39648,7 @@ impl GigaampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000000.0`.
     #[inline]
@@ -39656,7 +39656,7 @@ impl GigaampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -39672,7 +39672,7 @@ impl GigaampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -39680,7 +39680,7 @@ impl GigaampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -39688,7 +39688,7 @@ impl GigaampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -39696,7 +39696,7 @@ impl GigaampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -39704,7 +39704,7 @@ impl GigaampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -39712,7 +39712,7 @@ impl GigaampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1e18)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -39720,7 +39720,7 @@ impl GigaampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -39728,7 +39728,7 @@ impl GigaampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -39736,7 +39736,7 @@ impl GigaampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -39744,7 +39744,7 @@ impl GigaampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -39752,7 +39752,7 @@ impl GigaampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -39760,7 +39760,7 @@ impl GigaampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -39768,7 +39768,7 @@ impl GigaampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -40561,7 +40561,7 @@ impl TeraampHours {
 }
 /// Non-consuming scalers.
 impl TeraampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -40569,7 +40569,7 @@ impl TeraampHours {
     pub const fn as_petaamp_hours(&self) -> PetaampHours {
         PetaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -40577,7 +40577,7 @@ impl TeraampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -40585,7 +40585,7 @@ impl TeraampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -40593,7 +40593,7 @@ impl TeraampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -40601,7 +40601,7 @@ impl TeraampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -40609,7 +40609,7 @@ impl TeraampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -40617,7 +40617,7 @@ impl TeraampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -40625,7 +40625,7 @@ impl TeraampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -40633,7 +40633,7 @@ impl TeraampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -40641,7 +40641,7 @@ impl TeraampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -40649,7 +40649,7 @@ impl TeraampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -40657,7 +40657,7 @@ impl TeraampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -40665,7 +40665,7 @@ impl TeraampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -40673,7 +40673,7 @@ impl TeraampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -40681,7 +40681,7 @@ impl TeraampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -40689,7 +40689,7 @@ impl TeraampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -40697,7 +40697,7 @@ impl TeraampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -40713,7 +40713,7 @@ impl TeraampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -40721,7 +40721,7 @@ impl TeraampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -40729,7 +40729,7 @@ impl TeraampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -40737,7 +40737,7 @@ impl TeraampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1e18)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -40745,7 +40745,7 @@ impl TeraampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -40753,7 +40753,7 @@ impl TeraampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -40761,7 +40761,7 @@ impl TeraampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -40769,7 +40769,7 @@ impl TeraampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -40777,7 +40777,7 @@ impl TeraampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -40785,7 +40785,7 @@ impl TeraampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -40793,7 +40793,7 @@ impl TeraampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -40801,7 +40801,7 @@ impl TeraampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e30)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -40809,7 +40809,7 @@ impl TeraampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e30)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e33`.
     #[inline]
@@ -40820,7 +40820,7 @@ impl TeraampHours {
 }
 /// Consuming scalers.
 impl TeraampHours {
-    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`, aka AmpHours⋅3600000000000000000).
+    /// Converts to [`PetaampHours`](crate::PetaampHours) (`PAh`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -40828,7 +40828,7 @@ impl TeraampHours {
     pub const fn into_petaamp_hours(self) -> PetaampHours {
         PetaampHours(self.0 / 1000.0)
     }
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 0.0036`.
     #[inline]
@@ -40836,7 +40836,7 @@ impl TeraampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 0.0036)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -40844,7 +40844,7 @@ impl TeraampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -40852,7 +40852,7 @@ impl TeraampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -40860,7 +40860,7 @@ impl TeraampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -40868,7 +40868,7 @@ impl TeraampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -40876,7 +40876,7 @@ impl TeraampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -40884,7 +40884,7 @@ impl TeraampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -40892,7 +40892,7 @@ impl TeraampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -40900,7 +40900,7 @@ impl TeraampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 10000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -40908,7 +40908,7 @@ impl TeraampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 100000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -40916,7 +40916,7 @@ impl TeraampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -40924,7 +40924,7 @@ impl TeraampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -40932,7 +40932,7 @@ impl TeraampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 36000000000000.0`.
     #[inline]
@@ -40940,7 +40940,7 @@ impl TeraampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 36000000000000.0)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -40948,7 +40948,7 @@ impl TeraampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 360000000000000.0`.
     #[inline]
@@ -40956,7 +40956,7 @@ impl TeraampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 360000000000000.0)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -40972,7 +40972,7 @@ impl TeraampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -40980,7 +40980,7 @@ impl TeraampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -40988,7 +40988,7 @@ impl TeraampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -40996,7 +40996,7 @@ impl TeraampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1e18)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e18`.
     #[inline]
@@ -41004,7 +41004,7 @@ impl TeraampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -41012,7 +41012,7 @@ impl TeraampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1e21)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -41020,7 +41020,7 @@ impl TeraampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -41028,7 +41028,7 @@ impl TeraampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -41036,7 +41036,7 @@ impl TeraampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -41044,7 +41044,7 @@ impl TeraampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -41052,7 +41052,7 @@ impl TeraampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -41060,7 +41060,7 @@ impl TeraampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e30)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -41068,7 +41068,7 @@ impl TeraampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e30)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e33`.
     #[inline]
@@ -41861,7 +41861,7 @@ impl PetaampHours {
 }
 /// Non-consuming scalers.
 impl PetaampHours {
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -41869,7 +41869,7 @@ impl PetaampHours {
     pub const fn as_exacoulombs(&self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -41877,7 +41877,7 @@ impl PetaampHours {
     pub const fn as_teraamp_hours(&self) -> TeraampHours {
         TeraampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -41885,7 +41885,7 @@ impl PetaampHours {
     pub const fn as_petacoulombs(&self) -> Petacoulombs {
         Petacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -41893,7 +41893,7 @@ impl PetaampHours {
     pub const fn as_gigaamp_hours(&self) -> GigaampHours {
         GigaampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -41901,7 +41901,7 @@ impl PetaampHours {
     pub const fn as_teracoulombs(&self) -> Teracoulombs {
         Teracoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -41909,7 +41909,7 @@ impl PetaampHours {
     pub const fn as_megaamp_hours(&self) -> MegaampHours {
         MegaampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -41917,7 +41917,7 @@ impl PetaampHours {
     pub const fn as_gigacoulombs(&self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -41925,7 +41925,7 @@ impl PetaampHours {
     pub const fn as_kiloamp_hours(&self) -> KiloampHours {
         KiloampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -41933,7 +41933,7 @@ impl PetaampHours {
     pub const fn as_megacoulombs(&self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -41941,7 +41941,7 @@ impl PetaampHours {
     pub const fn as_hectoamp_hours(&self) -> HectoampHours {
         HectoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -41949,7 +41949,7 @@ impl PetaampHours {
     pub const fn as_decaamp_hours(&self) -> DecaampHours {
         DecaampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -41957,7 +41957,7 @@ impl PetaampHours {
     pub const fn as_amp_hours(&self) -> AmpHours {
         AmpHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -41965,7 +41965,7 @@ impl PetaampHours {
     pub const fn as_kilocoulombs(&self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -41973,7 +41973,7 @@ impl PetaampHours {
     pub const fn as_deciamp_hours(&self) -> DeciampHours {
         DeciampHours(self.0 * 1e16)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -41981,7 +41981,7 @@ impl PetaampHours {
     pub const fn as_hectocoulombs(&self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -41989,7 +41989,7 @@ impl PetaampHours {
     pub const fn as_centiamp_hours(&self) -> CentiampHours {
         CentiampHours(self.0 * 1e17)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -41997,7 +41997,7 @@ impl PetaampHours {
     pub const fn as_decacoulombs(&self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -42013,7 +42013,7 @@ impl PetaampHours {
     pub const fn as_coulombs(&self) -> Coulombs {
         Coulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -42021,7 +42021,7 @@ impl PetaampHours {
     pub const fn as_decicoulombs(&self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e19)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -42029,7 +42029,7 @@ impl PetaampHours {
     pub const fn as_centicoulombs(&self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e20)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -42037,7 +42037,7 @@ impl PetaampHours {
     pub const fn as_microamp_hours(&self) -> MicroampHours {
         MicroampHours(self.0 * 1e21)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -42045,7 +42045,7 @@ impl PetaampHours {
     pub const fn as_millicoulombs(&self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -42053,7 +42053,7 @@ impl PetaampHours {
     pub const fn as_nanoamp_hours(&self) -> NanoampHours {
         NanoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -42061,7 +42061,7 @@ impl PetaampHours {
     pub const fn as_microcoulombs(&self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -42069,7 +42069,7 @@ impl PetaampHours {
     pub const fn as_picoamp_hours(&self) -> PicoampHours {
         PicoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -42077,7 +42077,7 @@ impl PetaampHours {
     pub const fn as_nanocoulombs(&self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -42085,7 +42085,7 @@ impl PetaampHours {
     pub const fn as_femtoamp_hours(&self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e30)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -42093,7 +42093,7 @@ impl PetaampHours {
     pub const fn as_picocoulombs(&self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e30)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -42101,7 +42101,7 @@ impl PetaampHours {
     pub const fn as_attoamp_hours(&self) -> AttoampHours {
         AttoampHours(self.0 * 1e33)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e33`.
     #[inline]
@@ -42109,7 +42109,7 @@ impl PetaampHours {
     pub const fn as_femtocoulombs(&self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e33)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e36`.
     #[inline]
@@ -42120,7 +42120,7 @@ impl PetaampHours {
 }
 /// Consuming scalers.
 impl PetaampHours {
-    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`, aka Coulombs⋅10¹⁸).
+    /// Converts to [`Exacoulombs`](crate::Exacoulombs) (`EC`).
     ///
     /// Computes `self * 3.6`.
     #[inline]
@@ -42128,7 +42128,7 @@ impl PetaampHours {
     pub const fn into_exacoulombs(self) -> Exacoulombs {
         Exacoulombs(self.0 * 3.6)
     }
-    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`, aka AmpHours⋅3600000000000000).
+    /// Converts to [`TeraampHours`](crate::TeraampHours) (`TAh`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -42136,7 +42136,7 @@ impl PetaampHours {
     pub const fn into_teraamp_hours(self) -> TeraampHours {
         TeraampHours(self.0 * 1000.0)
     }
-    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`, aka Coulombs⋅10¹⁵).
+    /// Converts to [`Petacoulombs`](crate::Petacoulombs) (`PC`).
     ///
     /// Computes `self * 3600.0`.
     #[inline]
@@ -42144,7 +42144,7 @@ impl PetaampHours {
     pub const fn into_petacoulombs(self) -> Petacoulombs {
         Petacoulombs(self.0 * 3600.0)
     }
-    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`, aka AmpHours⋅3600000000000).
+    /// Converts to [`GigaampHours`](crate::GigaampHours) (`GAh`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -42152,7 +42152,7 @@ impl PetaampHours {
     pub const fn into_gigaamp_hours(self) -> GigaampHours {
         GigaampHours(self.0 * 1000000.0)
     }
-    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`, aka Coulombs⋅10¹²).
+    /// Converts to [`Teracoulombs`](crate::Teracoulombs) (`TC`).
     ///
     /// Computes `self * 3600000.0`.
     #[inline]
@@ -42160,7 +42160,7 @@ impl PetaampHours {
     pub const fn into_teracoulombs(self) -> Teracoulombs {
         Teracoulombs(self.0 * 3600000.0)
     }
-    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`, aka AmpHours⋅3600000000).
+    /// Converts to [`MegaampHours`](crate::MegaampHours) (`MAh`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -42168,7 +42168,7 @@ impl PetaampHours {
     pub const fn into_megaamp_hours(self) -> MegaampHours {
         MegaampHours(self.0 * 1000000000.0)
     }
-    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`, aka Coulombs⋅10⁹).
+    /// Converts to [`Gigacoulombs`](crate::Gigacoulombs) (`GC`).
     ///
     /// Computes `self * 3600000000.0`.
     #[inline]
@@ -42176,7 +42176,7 @@ impl PetaampHours {
     pub const fn into_gigacoulombs(self) -> Gigacoulombs {
         Gigacoulombs(self.0 * 3600000000.0)
     }
-    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`, aka AmpHours⋅3600000).
+    /// Converts to [`KiloampHours`](crate::KiloampHours) (`kAh`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -42184,7 +42184,7 @@ impl PetaampHours {
     pub const fn into_kiloamp_hours(self) -> KiloampHours {
         KiloampHours(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`, aka Coulombs⋅10⁶).
+    /// Converts to [`Megacoulombs`](crate::Megacoulombs) (`MC`).
     ///
     /// Computes `self * 3600000000000.0`.
     #[inline]
@@ -42192,7 +42192,7 @@ impl PetaampHours {
     pub const fn into_megacoulombs(self) -> Megacoulombs {
         Megacoulombs(self.0 * 3600000000000.0)
     }
-    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`, aka AmpHours⋅360000).
+    /// Converts to [`HectoampHours`](crate::HectoampHours) (`hAh`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -42200,7 +42200,7 @@ impl PetaampHours {
     pub const fn into_hectoamp_hours(self) -> HectoampHours {
         HectoampHours(self.0 * 10000000000000.0)
     }
-    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`, aka AmpHours⋅36000).
+    /// Converts to [`DecaampHours`](crate::DecaampHours) (`daAh`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -42208,7 +42208,7 @@ impl PetaampHours {
     pub const fn into_decaamp_hours(self) -> DecaampHours {
         DecaampHours(self.0 * 100000000000000.0)
     }
-    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`, aka AmpHours⋅3600).
+    /// Converts to [`AmpHours`](crate::AmpHours) (`Ah`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -42216,7 +42216,7 @@ impl PetaampHours {
     pub const fn into_amp_hours(self) -> AmpHours {
         AmpHours(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`, aka Coulombs⋅10³).
+    /// Converts to [`Kilocoulombs`](crate::Kilocoulombs) (`kC`).
     ///
     /// Computes `self * 3600000000000000.0`.
     #[inline]
@@ -42224,7 +42224,7 @@ impl PetaampHours {
     pub const fn into_kilocoulombs(self) -> Kilocoulombs {
         Kilocoulombs(self.0 * 3600000000000000.0)
     }
-    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`, aka AmpHours⋅360).
+    /// Converts to [`DeciampHours`](crate::DeciampHours) (`dAh`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -42232,7 +42232,7 @@ impl PetaampHours {
     pub const fn into_deciamp_hours(self) -> DeciampHours {
         DeciampHours(self.0 * 1e16)
     }
-    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`, aka Coulombs⋅10²).
+    /// Converts to [`Hectocoulombs`](crate::Hectocoulombs) (`hC`).
     ///
     /// Computes `self * 3.6e16`.
     #[inline]
@@ -42240,7 +42240,7 @@ impl PetaampHours {
     pub const fn into_hectocoulombs(self) -> Hectocoulombs {
         Hectocoulombs(self.0 * 3.6e16)
     }
-    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`, aka AmpHours⋅36).
+    /// Converts to [`CentiampHours`](crate::CentiampHours) (`cAh`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -42248,7 +42248,7 @@ impl PetaampHours {
     pub const fn into_centiamp_hours(self) -> CentiampHours {
         CentiampHours(self.0 * 1e17)
     }
-    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`, aka Coulombs⋅10¹).
+    /// Converts to [`Decacoulombs`](crate::Decacoulombs) (`daC`).
     ///
     /// Computes `self * 3.6e17`.
     #[inline]
@@ -42256,7 +42256,7 @@ impl PetaampHours {
     pub const fn into_decacoulombs(self) -> Decacoulombs {
         Decacoulombs(self.0 * 3.6e17)
     }
-    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`, aka AmpHours⋅3.6).
+    /// Converts to [`MilliampHours`](crate::MilliampHours) (`mAh`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -42272,7 +42272,7 @@ impl PetaampHours {
     pub const fn into_coulombs(self) -> Coulombs {
         Coulombs(self.0 * 3.6e18)
     }
-    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`, aka Coulombs⋅10⁻¹).
+    /// Converts to [`Decicoulombs`](crate::Decicoulombs) (`dC`).
     ///
     /// Computes `self * 3.6e19`.
     #[inline]
@@ -42280,7 +42280,7 @@ impl PetaampHours {
     pub const fn into_decicoulombs(self) -> Decicoulombs {
         Decicoulombs(self.0 * 3.6e19)
     }
-    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`, aka Coulombs⋅10⁻²).
+    /// Converts to [`Centicoulombs`](crate::Centicoulombs) (`cC`).
     ///
     /// Computes `self * 3.6e20`.
     #[inline]
@@ -42288,7 +42288,7 @@ impl PetaampHours {
     pub const fn into_centicoulombs(self) -> Centicoulombs {
         Centicoulombs(self.0 * 3.6e20)
     }
-    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`, aka AmpHours⋅0.0036).
+    /// Converts to [`MicroampHours`](crate::MicroampHours) (`µAh`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -42296,7 +42296,7 @@ impl PetaampHours {
     pub const fn into_microamp_hours(self) -> MicroampHours {
         MicroampHours(self.0 * 1e21)
     }
-    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`, aka Coulombs⋅10⁻³).
+    /// Converts to [`Millicoulombs`](crate::Millicoulombs) (`mC`).
     ///
     /// Computes `self * 3.6e21`.
     #[inline]
@@ -42304,7 +42304,7 @@ impl PetaampHours {
     pub const fn into_millicoulombs(self) -> Millicoulombs {
         Millicoulombs(self.0 * 3.6e21)
     }
-    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`, aka AmpHours⋅0.0000036).
+    /// Converts to [`NanoampHours`](crate::NanoampHours) (`nAh`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -42312,7 +42312,7 @@ impl PetaampHours {
     pub const fn into_nanoamp_hours(self) -> NanoampHours {
         NanoampHours(self.0 * 1e24)
     }
-    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`, aka Coulombs⋅10⁻⁶).
+    /// Converts to [`Microcoulombs`](crate::Microcoulombs) (`µC`).
     ///
     /// Computes `self * 3.6e24`.
     #[inline]
@@ -42320,7 +42320,7 @@ impl PetaampHours {
     pub const fn into_microcoulombs(self) -> Microcoulombs {
         Microcoulombs(self.0 * 3.6e24)
     }
-    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`, aka AmpHours⋅0.0000000036).
+    /// Converts to [`PicoampHours`](crate::PicoampHours) (`pAh`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -42328,7 +42328,7 @@ impl PetaampHours {
     pub const fn into_picoamp_hours(self) -> PicoampHours {
         PicoampHours(self.0 * 1e27)
     }
-    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`, aka Coulombs⋅10⁻⁹).
+    /// Converts to [`Nanocoulombs`](crate::Nanocoulombs) (`nC`).
     ///
     /// Computes `self * 3.6e27`.
     #[inline]
@@ -42336,7 +42336,7 @@ impl PetaampHours {
     pub const fn into_nanocoulombs(self) -> Nanocoulombs {
         Nanocoulombs(self.0 * 3.6e27)
     }
-    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`, aka AmpHours⋅0.0000000000036).
+    /// Converts to [`FemtoampHours`](crate::FemtoampHours) (`fAh`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -42344,7 +42344,7 @@ impl PetaampHours {
     pub const fn into_femtoamp_hours(self) -> FemtoampHours {
         FemtoampHours(self.0 * 1e30)
     }
-    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`, aka Coulombs⋅10⁻¹²).
+    /// Converts to [`Picocoulombs`](crate::Picocoulombs) (`pC`).
     ///
     /// Computes `self * 3.6e30`.
     #[inline]
@@ -42352,7 +42352,7 @@ impl PetaampHours {
     pub const fn into_picocoulombs(self) -> Picocoulombs {
         Picocoulombs(self.0 * 3.6e30)
     }
-    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`, aka AmpHours⋅0.0000000000000036).
+    /// Converts to [`AttoampHours`](crate::AttoampHours) (`aAh`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -42360,7 +42360,7 @@ impl PetaampHours {
     pub const fn into_attoamp_hours(self) -> AttoampHours {
         AttoampHours(self.0 * 1e33)
     }
-    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`, aka Coulombs⋅10⁻¹⁵).
+    /// Converts to [`Femtocoulombs`](crate::Femtocoulombs) (`fC`).
     ///
     /// Computes `self * 3.6e33`.
     #[inline]
@@ -42368,7 +42368,7 @@ impl PetaampHours {
     pub const fn into_femtocoulombs(self) -> Femtocoulombs {
         Femtocoulombs(self.0 * 3.6e33)
     }
-    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`, aka Coulombs⋅10⁻¹⁸).
+    /// Converts to [`Attocoulombs`](crate::Attocoulombs) (`aC`).
     ///
     /// Computes `self * 3.6e36`.
     #[inline]

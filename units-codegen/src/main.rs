@@ -5,6 +5,7 @@
 //! formulas and such. You can see the full syntax below in the `Syntax` section.
 //!
 //! # Usage
+//! From inside the root of `units`:
 //! ```text
 //! cargo run -p units-codegen             # Regenerate `src/quantities/`
 //! cargo run -p units-codegen -- --check  # Don't write anything, just fail if `src/quantities/` is out of date (for CI)
@@ -68,7 +69,8 @@ fn split_doc(attr: syn::Attribute) -> Vec<syn::Attribute> {
         return vec![attr];
     }
     let text = text.value();
-    // Text from a `///` comment already starts with a space. Text from `emit` does not.
+
+    // Text from a `///` doc already starts with a space but text from `emit` doesn't so we need to add a space if needed
     let needs_space = text.lines().any(|line| !line.is_empty() && !line.starts_with(' '));
     text.trim_end_matches('\n')
         .split('\n')
@@ -79,20 +81,17 @@ fn split_doc(attr: syn::Attribute) -> Vec<syn::Attribute> {
         .collect()
 }
 
-/// Turns the contents of `quantities.units` into generated files (file name -> contents).
+/// Turns the contents of `quantities.units` into generated files. Returns BTreeMap<file_name, contents>
 fn generate(source: &str) -> syn::Result<BTreeMap<String, String>> {
     let model = model::Model::build(syn::parse_str(source)?)?;
-    emit::emit(&model)
-        .into_iter()
-        .map(|(module, tokens)| {
-            let mut file: syn::File = syn::parse2(tokens)?;
-            SplitDocs.visit_file_mut(&mut file);
-            Ok((format!("{module}.rs"), format!("{HEADER}\n\n{}", prettyplease::unparse(&file))))
-        })
-        .collect()
+    emit::emit(&model).into_iter().map(|(module, tokens)| {
+        let mut file: syn::File = syn::parse2(tokens)?;
+        SplitDocs.visit_file_mut(&mut file);
+        Ok((format!("{module}.rs"), format!("{HEADER}\n\n{}", prettyplease::unparse(&file))))
+    }).collect()
 }
 
-/// Reads all the generated files that currently exist in `dir` (file name -> contents).
+/// Reads all the generated files that currently exist in `dir`. Returns `BTreeMap<file_name, contents>`.
 fn read_generated(dir: &Path) -> io::Result<BTreeMap<String, String>> {
     let mut files = BTreeMap::new();
     if dir.exists() {
@@ -124,7 +123,7 @@ fn run(check: bool) -> Result<(), String> {
         return Ok(());
     }
     if check {
-        return Err("`src/quantities/` is out of date. Run `cargo run -p units-codegen` and commit the result.".to_owned());
+        return Err("`src/quantities/` is out of date. Run `cargo run -p units-codegen` to regenerate.".to_owned());
     }
     fs::create_dir_all(&dir).map_err(io_error)?;
     for name in old.keys().filter(|name| !new.contains_key(*name)) {

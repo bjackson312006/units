@@ -16,10 +16,11 @@ pub struct Quantity {
     pub units: Vec<usize>,
     /// The base unit for this quantity.
     pub base: Option<usize>,
-    /// List of relations relavent to this quantity (as defined in `quantities.units`).
+    /// List of relations relavent to this quantity.
     pub relations: Vec<String>,
 }
 
+#[allow(dead_code)]
 pub struct Unit {
     /// Full name of the unit.
     pub name: Ident,

@@ -43,73 +43,73 @@ pub trait Resistance: ::core::convert::Into<
     > + ::core::convert::Into<
         Picoohms,
     > + ::core::convert::Into<Femtoohms> + ::core::convert::Into<Attoohms> {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     fn as_exaohms(&self) -> Exaohms;
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     fn as_petaohms(&self) -> Petaohms;
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     fn as_teraohms(&self) -> Teraohms;
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     fn as_gigaohms(&self) -> Gigaohms;
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     fn as_megaohms(&self) -> Megaohms;
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     fn as_kiloohms(&self) -> Kiloohms;
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     fn as_hectoohms(&self) -> Hectoohms;
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     fn as_decaohms(&self) -> Decaohms;
     /// Converts to [`Ohms`](crate::Ohms) (`Ω`).
     fn as_ohms(&self) -> Ohms;
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     fn as_deciohms(&self) -> Deciohms;
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     fn as_centiohms(&self) -> Centiohms;
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     fn as_milliohms(&self) -> Milliohms;
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     fn as_microohms(&self) -> Microohms;
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     fn as_nanoohms(&self) -> Nanoohms;
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     fn as_picoohms(&self) -> Picoohms;
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     fn as_femtoohms(&self) -> Femtoohms;
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     fn as_attoohms(&self) -> Attoohms;
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     fn into_exaohms(self) -> Exaohms;
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     fn into_petaohms(self) -> Petaohms;
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     fn into_teraohms(self) -> Teraohms;
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     fn into_gigaohms(self) -> Gigaohms;
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     fn into_megaohms(self) -> Megaohms;
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     fn into_kiloohms(self) -> Kiloohms;
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     fn into_hectoohms(self) -> Hectoohms;
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     fn into_decaohms(self) -> Decaohms;
     /// Converts to [`Ohms`](crate::Ohms) (`Ω`).
     fn into_ohms(self) -> Ohms;
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     fn into_deciohms(self) -> Deciohms;
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     fn into_centiohms(self) -> Centiohms;
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     fn into_milliohms(self) -> Milliohms;
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     fn into_microohms(self) -> Microohms;
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     fn into_nanoohms(self) -> Nanoohms;
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     fn into_picoohms(self) -> Picoohms;
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     fn into_femtoohms(self) -> Femtoohms;
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     fn into_attoohms(self) -> Attoohms;
 }
 /// Represents an `f32` in units of ohms.
@@ -165,7 +165,7 @@ impl Ohms {
 }
 /// Non-consuming scalers.
 impl Ohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -173,7 +173,7 @@ impl Ohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e18)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -181,7 +181,7 @@ impl Ohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -189,7 +189,7 @@ impl Ohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -197,7 +197,7 @@ impl Ohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -205,7 +205,7 @@ impl Ohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -213,7 +213,7 @@ impl Ohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -221,7 +221,7 @@ impl Ohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 100.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -229,7 +229,7 @@ impl Ohms {
     pub const fn as_decaohms(&self) -> Decaohms {
         Decaohms(self.0 / 10.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -237,7 +237,7 @@ impl Ohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 10.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -245,7 +245,7 @@ impl Ohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 100.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -253,7 +253,7 @@ impl Ohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -261,7 +261,7 @@ impl Ohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -269,7 +269,7 @@ impl Ohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -277,7 +277,7 @@ impl Ohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -285,7 +285,7 @@ impl Ohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -296,7 +296,7 @@ impl Ohms {
 }
 /// Consuming scalers.
 impl Ohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -304,7 +304,7 @@ impl Ohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e18)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -312,7 +312,7 @@ impl Ohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -320,7 +320,7 @@ impl Ohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -328,7 +328,7 @@ impl Ohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -336,7 +336,7 @@ impl Ohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -344,7 +344,7 @@ impl Ohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -352,7 +352,7 @@ impl Ohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 100.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -360,7 +360,7 @@ impl Ohms {
     pub const fn into_decaohms(self) -> Decaohms {
         Decaohms(self.0 / 10.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -368,7 +368,7 @@ impl Ohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 10.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -376,7 +376,7 @@ impl Ohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 100.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -384,7 +384,7 @@ impl Ohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -392,7 +392,7 @@ impl Ohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -400,7 +400,7 @@ impl Ohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -408,7 +408,7 @@ impl Ohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -416,7 +416,7 @@ impl Ohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -985,7 +985,7 @@ impl Exaohms {
 }
 /// Non-consuming scalers.
 impl Exaohms {
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -993,7 +993,7 @@ impl Exaohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1001,7 +1001,7 @@ impl Exaohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1009,7 +1009,7 @@ impl Exaohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1017,7 +1017,7 @@ impl Exaohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1025,7 +1025,7 @@ impl Exaohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1033,7 +1033,7 @@ impl Exaohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 1e16)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1049,7 +1049,7 @@ impl Exaohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1e18)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1057,7 +1057,7 @@ impl Exaohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 1e19)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1065,7 +1065,7 @@ impl Exaohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 1e20)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1073,7 +1073,7 @@ impl Exaohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1e21)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1081,7 +1081,7 @@ impl Exaohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1e24)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1089,7 +1089,7 @@ impl Exaohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1e27)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1097,7 +1097,7 @@ impl Exaohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1e30)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1105,7 +1105,7 @@ impl Exaohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e33)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1116,7 +1116,7 @@ impl Exaohms {
 }
 /// Consuming scalers.
 impl Exaohms {
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1124,7 +1124,7 @@ impl Exaohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1132,7 +1132,7 @@ impl Exaohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1140,7 +1140,7 @@ impl Exaohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1148,7 +1148,7 @@ impl Exaohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -1156,7 +1156,7 @@ impl Exaohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1164,7 +1164,7 @@ impl Exaohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 1e16)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1180,7 +1180,7 @@ impl Exaohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1e18)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -1188,7 +1188,7 @@ impl Exaohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 1e19)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -1196,7 +1196,7 @@ impl Exaohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 1e20)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1204,7 +1204,7 @@ impl Exaohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1e21)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1212,7 +1212,7 @@ impl Exaohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1e24)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1220,7 +1220,7 @@ impl Exaohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1e27)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1228,7 +1228,7 @@ impl Exaohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1e30)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1236,7 +1236,7 @@ impl Exaohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e33)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e36`.
     #[inline]
@@ -1805,7 +1805,7 @@ impl Petaohms {
 }
 /// Non-consuming scalers.
 impl Petaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -1813,7 +1813,7 @@ impl Petaohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1821,7 +1821,7 @@ impl Petaohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 * 1000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1829,7 +1829,7 @@ impl Petaohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1837,7 +1837,7 @@ impl Petaohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1845,7 +1845,7 @@ impl Petaohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -1853,7 +1853,7 @@ impl Petaohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -1869,7 +1869,7 @@ impl Petaohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -1877,7 +1877,7 @@ impl Petaohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 1e16)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -1885,7 +1885,7 @@ impl Petaohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 1e17)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -1893,7 +1893,7 @@ impl Petaohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1e18)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -1901,7 +1901,7 @@ impl Petaohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1e21)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -1909,7 +1909,7 @@ impl Petaohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1e24)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -1917,7 +1917,7 @@ impl Petaohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1e27)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -1925,7 +1925,7 @@ impl Petaohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e30)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -1936,7 +1936,7 @@ impl Petaohms {
 }
 /// Consuming scalers.
 impl Petaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -1944,7 +1944,7 @@ impl Petaohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -1952,7 +1952,7 @@ impl Petaohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 * 1000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -1960,7 +1960,7 @@ impl Petaohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -1968,7 +1968,7 @@ impl Petaohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -1976,7 +1976,7 @@ impl Petaohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -1984,7 +1984,7 @@ impl Petaohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2000,7 +2000,7 @@ impl Petaohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -2008,7 +2008,7 @@ impl Petaohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 1e16)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -2016,7 +2016,7 @@ impl Petaohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 1e17)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2024,7 +2024,7 @@ impl Petaohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1e18)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2032,7 +2032,7 @@ impl Petaohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1e21)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2040,7 +2040,7 @@ impl Petaohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1e24)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2048,7 +2048,7 @@ impl Petaohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1e27)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2056,7 +2056,7 @@ impl Petaohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e30)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e33`.
     #[inline]
@@ -2625,7 +2625,7 @@ impl Teraohms {
 }
 /// Non-consuming scalers.
 impl Teraohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2633,7 +2633,7 @@ impl Teraohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2641,7 +2641,7 @@ impl Teraohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2649,7 +2649,7 @@ impl Teraohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2657,7 +2657,7 @@ impl Teraohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2665,7 +2665,7 @@ impl Teraohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -2673,7 +2673,7 @@ impl Teraohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -2689,7 +2689,7 @@ impl Teraohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2697,7 +2697,7 @@ impl Teraohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2705,7 +2705,7 @@ impl Teraohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -2713,7 +2713,7 @@ impl Teraohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2721,7 +2721,7 @@ impl Teraohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1e18)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2729,7 +2729,7 @@ impl Teraohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1e21)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2737,7 +2737,7 @@ impl Teraohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1e24)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2745,7 +2745,7 @@ impl Teraohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e27)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -2756,7 +2756,7 @@ impl Teraohms {
 }
 /// Consuming scalers.
 impl Teraohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -2764,7 +2764,7 @@ impl Teraohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -2772,7 +2772,7 @@ impl Teraohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -2780,7 +2780,7 @@ impl Teraohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -2788,7 +2788,7 @@ impl Teraohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -2796,7 +2796,7 @@ impl Teraohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -2804,7 +2804,7 @@ impl Teraohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -2820,7 +2820,7 @@ impl Teraohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -2828,7 +2828,7 @@ impl Teraohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -2836,7 +2836,7 @@ impl Teraohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -2844,7 +2844,7 @@ impl Teraohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -2852,7 +2852,7 @@ impl Teraohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1e18)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -2860,7 +2860,7 @@ impl Teraohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1e21)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -2868,7 +2868,7 @@ impl Teraohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1e24)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -2876,7 +2876,7 @@ impl Teraohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e27)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e30`.
     #[inline]
@@ -3445,7 +3445,7 @@ impl Gigaohms {
 }
 /// Non-consuming scalers.
 impl Gigaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3453,7 +3453,7 @@ impl Gigaohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3461,7 +3461,7 @@ impl Gigaohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3469,7 +3469,7 @@ impl Gigaohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3477,7 +3477,7 @@ impl Gigaohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3485,7 +3485,7 @@ impl Gigaohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3493,7 +3493,7 @@ impl Gigaohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3509,7 +3509,7 @@ impl Gigaohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3517,7 +3517,7 @@ impl Gigaohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3525,7 +3525,7 @@ impl Gigaohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3533,7 +3533,7 @@ impl Gigaohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3541,7 +3541,7 @@ impl Gigaohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3549,7 +3549,7 @@ impl Gigaohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1e18)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3557,7 +3557,7 @@ impl Gigaohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1e21)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3565,7 +3565,7 @@ impl Gigaohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e24)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -3576,7 +3576,7 @@ impl Gigaohms {
 }
 /// Consuming scalers.
 impl Gigaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -3584,7 +3584,7 @@ impl Gigaohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -3592,7 +3592,7 @@ impl Gigaohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -3600,7 +3600,7 @@ impl Gigaohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -3608,7 +3608,7 @@ impl Gigaohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 * 1000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -3616,7 +3616,7 @@ impl Gigaohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -3624,7 +3624,7 @@ impl Gigaohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -3640,7 +3640,7 @@ impl Gigaohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -3648,7 +3648,7 @@ impl Gigaohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -3656,7 +3656,7 @@ impl Gigaohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -3664,7 +3664,7 @@ impl Gigaohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -3672,7 +3672,7 @@ impl Gigaohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -3680,7 +3680,7 @@ impl Gigaohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1e18)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -3688,7 +3688,7 @@ impl Gigaohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1e21)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -3696,7 +3696,7 @@ impl Gigaohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e24)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e27`.
     #[inline]
@@ -4265,7 +4265,7 @@ impl Megaohms {
 }
 /// Non-consuming scalers.
 impl Megaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4273,7 +4273,7 @@ impl Megaohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4281,7 +4281,7 @@ impl Megaohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4289,7 +4289,7 @@ impl Megaohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4297,7 +4297,7 @@ impl Megaohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4305,7 +4305,7 @@ impl Megaohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 * 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4313,7 +4313,7 @@ impl Megaohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 10000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4329,7 +4329,7 @@ impl Megaohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4337,7 +4337,7 @@ impl Megaohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4345,7 +4345,7 @@ impl Megaohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4353,7 +4353,7 @@ impl Megaohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4361,7 +4361,7 @@ impl Megaohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4369,7 +4369,7 @@ impl Megaohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4377,7 +4377,7 @@ impl Megaohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1e18)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4385,7 +4385,7 @@ impl Megaohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e21)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -4396,7 +4396,7 @@ impl Megaohms {
 }
 /// Consuming scalers.
 impl Megaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -4404,7 +4404,7 @@ impl Megaohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -4412,7 +4412,7 @@ impl Megaohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -4420,7 +4420,7 @@ impl Megaohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -4428,7 +4428,7 @@ impl Megaohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -4436,7 +4436,7 @@ impl Megaohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 * 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -4444,7 +4444,7 @@ impl Megaohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 10000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -4460,7 +4460,7 @@ impl Megaohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -4468,7 +4468,7 @@ impl Megaohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -4476,7 +4476,7 @@ impl Megaohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -4484,7 +4484,7 @@ impl Megaohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -4492,7 +4492,7 @@ impl Megaohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -4500,7 +4500,7 @@ impl Megaohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -4508,7 +4508,7 @@ impl Megaohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1e18)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -4516,7 +4516,7 @@ impl Megaohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e21)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e24`.
     #[inline]
@@ -5085,7 +5085,7 @@ impl Kiloohms {
 }
 /// Non-consuming scalers.
 impl Kiloohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5093,7 +5093,7 @@ impl Kiloohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5101,7 +5101,7 @@ impl Kiloohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5109,7 +5109,7 @@ impl Kiloohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5117,7 +5117,7 @@ impl Kiloohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5125,7 +5125,7 @@ impl Kiloohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5133,7 +5133,7 @@ impl Kiloohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 * 10.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5149,7 +5149,7 @@ impl Kiloohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 1000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5157,7 +5157,7 @@ impl Kiloohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 10000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5165,7 +5165,7 @@ impl Kiloohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 100000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5173,7 +5173,7 @@ impl Kiloohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5181,7 +5181,7 @@ impl Kiloohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5189,7 +5189,7 @@ impl Kiloohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5197,7 +5197,7 @@ impl Kiloohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5205,7 +5205,7 @@ impl Kiloohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e18)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5216,7 +5216,7 @@ impl Kiloohms {
 }
 /// Consuming scalers.
 impl Kiloohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -5224,7 +5224,7 @@ impl Kiloohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -5232,7 +5232,7 @@ impl Kiloohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -5240,7 +5240,7 @@ impl Kiloohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -5248,7 +5248,7 @@ impl Kiloohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -5256,7 +5256,7 @@ impl Kiloohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5264,7 +5264,7 @@ impl Kiloohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 * 10.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -5280,7 +5280,7 @@ impl Kiloohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 1000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5288,7 +5288,7 @@ impl Kiloohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 10000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5296,7 +5296,7 @@ impl Kiloohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 100000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -5304,7 +5304,7 @@ impl Kiloohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -5312,7 +5312,7 @@ impl Kiloohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -5320,7 +5320,7 @@ impl Kiloohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -5328,7 +5328,7 @@ impl Kiloohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1000000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e18`.
     #[inline]
@@ -5336,7 +5336,7 @@ impl Kiloohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e18)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e21`.
     #[inline]
@@ -5905,7 +5905,7 @@ impl Hectoohms {
 }
 /// Non-consuming scalers.
 impl Hectoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -5913,7 +5913,7 @@ impl Hectoohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e16)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -5921,7 +5921,7 @@ impl Hectoohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -5929,7 +5929,7 @@ impl Hectoohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -5937,7 +5937,7 @@ impl Hectoohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -5945,7 +5945,7 @@ impl Hectoohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 10000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -5953,7 +5953,7 @@ impl Hectoohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 10.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -5969,7 +5969,7 @@ impl Hectoohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 100.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -5977,7 +5977,7 @@ impl Hectoohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 1000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -5985,7 +5985,7 @@ impl Hectoohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 10000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -5993,7 +5993,7 @@ impl Hectoohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 100000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6001,7 +6001,7 @@ impl Hectoohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6009,7 +6009,7 @@ impl Hectoohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6017,7 +6017,7 @@ impl Hectoohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6025,7 +6025,7 @@ impl Hectoohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e17)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -6036,7 +6036,7 @@ impl Hectoohms {
 }
 /// Consuming scalers.
 impl Hectoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -6044,7 +6044,7 @@ impl Hectoohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e16)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -6052,7 +6052,7 @@ impl Hectoohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -6060,7 +6060,7 @@ impl Hectoohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -6068,7 +6068,7 @@ impl Hectoohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -6076,7 +6076,7 @@ impl Hectoohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 10000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6084,7 +6084,7 @@ impl Hectoohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 10.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -6100,7 +6100,7 @@ impl Hectoohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 100.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6108,7 +6108,7 @@ impl Hectoohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 1000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6116,7 +6116,7 @@ impl Hectoohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 10000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -6124,7 +6124,7 @@ impl Hectoohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 100000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -6132,7 +6132,7 @@ impl Hectoohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -6140,7 +6140,7 @@ impl Hectoohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -6148,7 +6148,7 @@ impl Hectoohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -6156,7 +6156,7 @@ impl Hectoohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e17)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e20`.
     #[inline]
@@ -6725,7 +6725,7 @@ impl Decaohms {
 }
 /// Non-consuming scalers.
 impl Decaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -6733,7 +6733,7 @@ impl Decaohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e17)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -6741,7 +6741,7 @@ impl Decaohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -6749,7 +6749,7 @@ impl Decaohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -6757,7 +6757,7 @@ impl Decaohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -6765,7 +6765,7 @@ impl Decaohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 100000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -6773,7 +6773,7 @@ impl Decaohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 100.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6789,7 +6789,7 @@ impl Decaohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 * 10.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -6797,7 +6797,7 @@ impl Decaohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 * 100.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6805,7 +6805,7 @@ impl Decaohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 1000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6813,7 +6813,7 @@ impl Decaohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 10000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -6821,7 +6821,7 @@ impl Decaohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -6829,7 +6829,7 @@ impl Decaohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -6837,7 +6837,7 @@ impl Decaohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -6845,7 +6845,7 @@ impl Decaohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1e16)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -6856,7 +6856,7 @@ impl Decaohms {
 }
 /// Consuming scalers.
 impl Decaohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -6864,7 +6864,7 @@ impl Decaohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e17)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -6872,7 +6872,7 @@ impl Decaohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -6880,7 +6880,7 @@ impl Decaohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -6888,7 +6888,7 @@ impl Decaohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -6896,7 +6896,7 @@ impl Decaohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 100000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -6904,7 +6904,7 @@ impl Decaohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 100.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -6920,7 +6920,7 @@ impl Decaohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 * 10.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -6928,7 +6928,7 @@ impl Decaohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 * 100.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -6936,7 +6936,7 @@ impl Decaohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 1000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -6944,7 +6944,7 @@ impl Decaohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 10000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -6952,7 +6952,7 @@ impl Decaohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -6960,7 +6960,7 @@ impl Decaohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -6968,7 +6968,7 @@ impl Decaohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -6976,7 +6976,7 @@ impl Decaohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1e16)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e19`.
     #[inline]
@@ -7545,7 +7545,7 @@ impl Deciohms {
 }
 /// Non-consuming scalers.
 impl Deciohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -7553,7 +7553,7 @@ impl Deciohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e19)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -7561,7 +7561,7 @@ impl Deciohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e16)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -7569,7 +7569,7 @@ impl Deciohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -7577,7 +7577,7 @@ impl Deciohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -7585,7 +7585,7 @@ impl Deciohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -7593,7 +7593,7 @@ impl Deciohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 10000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7601,7 +7601,7 @@ impl Deciohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7617,7 +7617,7 @@ impl Deciohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 10.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -7625,7 +7625,7 @@ impl Deciohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 * 10.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7633,7 +7633,7 @@ impl Deciohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 100.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7641,7 +7641,7 @@ impl Deciohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 100000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7649,7 +7649,7 @@ impl Deciohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -7657,7 +7657,7 @@ impl Deciohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -7665,7 +7665,7 @@ impl Deciohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -7676,7 +7676,7 @@ impl Deciohms {
 }
 /// Consuming scalers.
 impl Deciohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -7684,7 +7684,7 @@ impl Deciohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e19)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -7692,7 +7692,7 @@ impl Deciohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e16)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -7700,7 +7700,7 @@ impl Deciohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -7708,7 +7708,7 @@ impl Deciohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -7716,7 +7716,7 @@ impl Deciohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -7724,7 +7724,7 @@ impl Deciohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 10000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -7732,7 +7732,7 @@ impl Deciohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -7748,7 +7748,7 @@ impl Deciohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 10.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -7756,7 +7756,7 @@ impl Deciohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 * 10.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 100.0`.
     #[inline]
@@ -7764,7 +7764,7 @@ impl Deciohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 100.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 100000.0`.
     #[inline]
@@ -7772,7 +7772,7 @@ impl Deciohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 100000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 100000000.0`.
     #[inline]
@@ -7780,7 +7780,7 @@ impl Deciohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 100000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 100000000000.0`.
     #[inline]
@@ -7788,7 +7788,7 @@ impl Deciohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 100000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 100000000000000.0`.
     #[inline]
@@ -7796,7 +7796,7 @@ impl Deciohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 100000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e17`.
     #[inline]
@@ -8365,7 +8365,7 @@ impl Centiohms {
 }
 /// Non-consuming scalers.
 impl Centiohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -8373,7 +8373,7 @@ impl Centiohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e20)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -8381,7 +8381,7 @@ impl Centiohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e17)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -8389,7 +8389,7 @@ impl Centiohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -8397,7 +8397,7 @@ impl Centiohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -8405,7 +8405,7 @@ impl Centiohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -8413,7 +8413,7 @@ impl Centiohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 100000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8421,7 +8421,7 @@ impl Centiohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 10000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8437,7 +8437,7 @@ impl Centiohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 100.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -8445,7 +8445,7 @@ impl Centiohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 10.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8453,7 +8453,7 @@ impl Centiohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 * 10.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8461,7 +8461,7 @@ impl Centiohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 10000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -8469,7 +8469,7 @@ impl Centiohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -8477,7 +8477,7 @@ impl Centiohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -8485,7 +8485,7 @@ impl Centiohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -8496,7 +8496,7 @@ impl Centiohms {
 }
 /// Consuming scalers.
 impl Centiohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -8504,7 +8504,7 @@ impl Centiohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e20)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -8512,7 +8512,7 @@ impl Centiohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e17)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -8520,7 +8520,7 @@ impl Centiohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -8528,7 +8528,7 @@ impl Centiohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -8536,7 +8536,7 @@ impl Centiohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -8544,7 +8544,7 @@ impl Centiohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 100000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -8552,7 +8552,7 @@ impl Centiohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 10000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -8568,7 +8568,7 @@ impl Centiohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 100.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -8576,7 +8576,7 @@ impl Centiohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 10.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self * 10.0`.
     #[inline]
@@ -8584,7 +8584,7 @@ impl Centiohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 * 10.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 10000.0`.
     #[inline]
@@ -8592,7 +8592,7 @@ impl Centiohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 10000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 10000000.0`.
     #[inline]
@@ -8600,7 +8600,7 @@ impl Centiohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 10000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 10000000000.0`.
     #[inline]
@@ -8608,7 +8608,7 @@ impl Centiohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 10000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 10000000000000.0`.
     #[inline]
@@ -8616,7 +8616,7 @@ impl Centiohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 10000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1e16`.
     #[inline]
@@ -9185,7 +9185,7 @@ impl Milliohms {
 }
 /// Non-consuming scalers.
 impl Milliohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -9193,7 +9193,7 @@ impl Milliohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e21)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -9201,7 +9201,7 @@ impl Milliohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e18)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -9209,7 +9209,7 @@ impl Milliohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -9217,7 +9217,7 @@ impl Milliohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -9225,7 +9225,7 @@ impl Milliohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -9233,7 +9233,7 @@ impl Milliohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9241,7 +9241,7 @@ impl Milliohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 100000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9257,7 +9257,7 @@ impl Milliohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -9265,7 +9265,7 @@ impl Milliohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 100.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9273,7 +9273,7 @@ impl Milliohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 10.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9281,7 +9281,7 @@ impl Milliohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 * 1000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -9289,7 +9289,7 @@ impl Milliohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -9297,7 +9297,7 @@ impl Milliohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -9305,7 +9305,7 @@ impl Milliohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -9316,7 +9316,7 @@ impl Milliohms {
 }
 /// Consuming scalers.
 impl Milliohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -9324,7 +9324,7 @@ impl Milliohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e21)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -9332,7 +9332,7 @@ impl Milliohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e18)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -9340,7 +9340,7 @@ impl Milliohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -9348,7 +9348,7 @@ impl Milliohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -9356,7 +9356,7 @@ impl Milliohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -9364,7 +9364,7 @@ impl Milliohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -9372,7 +9372,7 @@ impl Milliohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 100000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -9388,7 +9388,7 @@ impl Milliohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100.0`.
     #[inline]
@@ -9396,7 +9396,7 @@ impl Milliohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 100.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10.0`.
     #[inline]
@@ -9404,7 +9404,7 @@ impl Milliohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 10.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -9412,7 +9412,7 @@ impl Milliohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 * 1000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -9420,7 +9420,7 @@ impl Milliohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -9428,7 +9428,7 @@ impl Milliohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -9436,7 +9436,7 @@ impl Milliohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000000000.0`.
     #[inline]
@@ -10005,7 +10005,7 @@ impl Microohms {
 }
 /// Non-consuming scalers.
 impl Microohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10013,7 +10013,7 @@ impl Microohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e24)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10021,7 +10021,7 @@ impl Microohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e21)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10029,7 +10029,7 @@ impl Microohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1e18)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10037,7 +10037,7 @@ impl Microohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10045,7 +10045,7 @@ impl Microohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10053,7 +10053,7 @@ impl Microohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10061,7 +10061,7 @@ impl Microohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10077,7 +10077,7 @@ impl Microohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10085,7 +10085,7 @@ impl Microohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 100000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10093,7 +10093,7 @@ impl Microohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 10000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10101,7 +10101,7 @@ impl Microohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 / 1000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10109,7 +10109,7 @@ impl Microohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10117,7 +10117,7 @@ impl Microohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10125,7 +10125,7 @@ impl Microohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -10136,7 +10136,7 @@ impl Microohms {
 }
 /// Consuming scalers.
 impl Microohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10144,7 +10144,7 @@ impl Microohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e24)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10152,7 +10152,7 @@ impl Microohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e21)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10160,7 +10160,7 @@ impl Microohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1e18)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10168,7 +10168,7 @@ impl Microohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10176,7 +10176,7 @@ impl Microohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -10184,7 +10184,7 @@ impl Microohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10192,7 +10192,7 @@ impl Microohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10208,7 +10208,7 @@ impl Microohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000.0`.
     #[inline]
@@ -10216,7 +10216,7 @@ impl Microohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 100000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000.0`.
     #[inline]
@@ -10224,7 +10224,7 @@ impl Microohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 10000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10232,7 +10232,7 @@ impl Microohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 / 1000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10240,7 +10240,7 @@ impl Microohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10248,7 +10248,7 @@ impl Microohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10256,7 +10256,7 @@ impl Microohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1000000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000000.0`.
     #[inline]
@@ -10825,7 +10825,7 @@ impl Nanoohms {
 }
 /// Non-consuming scalers.
 impl Nanoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -10833,7 +10833,7 @@ impl Nanoohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e27)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10841,7 +10841,7 @@ impl Nanoohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e24)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10849,7 +10849,7 @@ impl Nanoohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1e21)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10857,7 +10857,7 @@ impl Nanoohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1e18)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10865,7 +10865,7 @@ impl Nanoohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -10873,7 +10873,7 @@ impl Nanoohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -10881,7 +10881,7 @@ impl Nanoohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -10897,7 +10897,7 @@ impl Nanoohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -10905,7 +10905,7 @@ impl Nanoohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -10913,7 +10913,7 @@ impl Nanoohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -10921,7 +10921,7 @@ impl Nanoohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -10929,7 +10929,7 @@ impl Nanoohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 / 1000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -10937,7 +10937,7 @@ impl Nanoohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -10945,7 +10945,7 @@ impl Nanoohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -10956,7 +10956,7 @@ impl Nanoohms {
 }
 /// Consuming scalers.
 impl Nanoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -10964,7 +10964,7 @@ impl Nanoohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e27)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -10972,7 +10972,7 @@ impl Nanoohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e24)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -10980,7 +10980,7 @@ impl Nanoohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1e21)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -10988,7 +10988,7 @@ impl Nanoohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1e18)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -10996,7 +10996,7 @@ impl Nanoohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -11004,7 +11004,7 @@ impl Nanoohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11012,7 +11012,7 @@ impl Nanoohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11028,7 +11028,7 @@ impl Nanoohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000.0`.
     #[inline]
@@ -11036,7 +11036,7 @@ impl Nanoohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 100000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000.0`.
     #[inline]
@@ -11044,7 +11044,7 @@ impl Nanoohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 10000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11052,7 +11052,7 @@ impl Nanoohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11060,7 +11060,7 @@ impl Nanoohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 / 1000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11068,7 +11068,7 @@ impl Nanoohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11076,7 +11076,7 @@ impl Nanoohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1000000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000000.0`.
     #[inline]
@@ -11645,7 +11645,7 @@ impl Picoohms {
 }
 /// Non-consuming scalers.
 impl Picoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -11653,7 +11653,7 @@ impl Picoohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e30)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11661,7 +11661,7 @@ impl Picoohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e27)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11669,7 +11669,7 @@ impl Picoohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1e24)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11677,7 +11677,7 @@ impl Picoohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1e21)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11685,7 +11685,7 @@ impl Picoohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1e18)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11693,7 +11693,7 @@ impl Picoohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -11701,7 +11701,7 @@ impl Picoohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -11717,7 +11717,7 @@ impl Picoohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11725,7 +11725,7 @@ impl Picoohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11733,7 +11733,7 @@ impl Picoohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -11741,7 +11741,7 @@ impl Picoohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11749,7 +11749,7 @@ impl Picoohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11757,7 +11757,7 @@ impl Picoohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11765,7 +11765,7 @@ impl Picoohms {
     pub const fn as_femtoohms(&self) -> Femtoohms {
         Femtoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -11776,7 +11776,7 @@ impl Picoohms {
 }
 /// Consuming scalers.
 impl Picoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -11784,7 +11784,7 @@ impl Picoohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e30)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -11792,7 +11792,7 @@ impl Picoohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e27)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -11800,7 +11800,7 @@ impl Picoohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1e24)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -11808,7 +11808,7 @@ impl Picoohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1e21)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -11816,7 +11816,7 @@ impl Picoohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1e18)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -11824,7 +11824,7 @@ impl Picoohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -11832,7 +11832,7 @@ impl Picoohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -11848,7 +11848,7 @@ impl Picoohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000000.0`.
     #[inline]
@@ -11856,7 +11856,7 @@ impl Picoohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 100000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000000.0`.
     #[inline]
@@ -11864,7 +11864,7 @@ impl Picoohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 10000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -11872,7 +11872,7 @@ impl Picoohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -11880,7 +11880,7 @@ impl Picoohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -11888,7 +11888,7 @@ impl Picoohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -11896,7 +11896,7 @@ impl Picoohms {
     pub const fn into_femtoohms(self) -> Femtoohms {
         Femtoohms(self.0 * 1000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000000.0`.
     #[inline]
@@ -12465,7 +12465,7 @@ impl Femtoohms {
 }
 /// Non-consuming scalers.
 impl Femtoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -12473,7 +12473,7 @@ impl Femtoohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e33)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12481,7 +12481,7 @@ impl Femtoohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e30)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12489,7 +12489,7 @@ impl Femtoohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1e27)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12497,7 +12497,7 @@ impl Femtoohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1e24)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12505,7 +12505,7 @@ impl Femtoohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1e21)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12513,7 +12513,7 @@ impl Femtoohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1e18)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -12521,7 +12521,7 @@ impl Femtoohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 1e17)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -12537,7 +12537,7 @@ impl Femtoohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12545,7 +12545,7 @@ impl Femtoohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12553,7 +12553,7 @@ impl Femtoohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -12561,7 +12561,7 @@ impl Femtoohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12569,7 +12569,7 @@ impl Femtoohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12577,7 +12577,7 @@ impl Femtoohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12585,7 +12585,7 @@ impl Femtoohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -12596,7 +12596,7 @@ impl Femtoohms {
 }
 /// Consuming scalers.
 impl Femtoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -12604,7 +12604,7 @@ impl Femtoohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e33)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -12612,7 +12612,7 @@ impl Femtoohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e30)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -12620,7 +12620,7 @@ impl Femtoohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1e27)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -12628,7 +12628,7 @@ impl Femtoohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1e24)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -12636,7 +12636,7 @@ impl Femtoohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1e21)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1e18`.
     #[inline]
@@ -12644,7 +12644,7 @@ impl Femtoohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1e18)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -12652,7 +12652,7 @@ impl Femtoohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 1e17)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -12668,7 +12668,7 @@ impl Femtoohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 100000000000000.0`.
     #[inline]
@@ -12676,7 +12676,7 @@ impl Femtoohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 100000000000000.0)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 10000000000000.0`.
     #[inline]
@@ -12684,7 +12684,7 @@ impl Femtoohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 10000000000000.0)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -12692,7 +12692,7 @@ impl Femtoohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -12700,7 +12700,7 @@ impl Femtoohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -12708,7 +12708,7 @@ impl Femtoohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -12716,7 +12716,7 @@ impl Femtoohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 / 1000.0)
     }
-    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`, aka Ohms⋅10⁻¹⁸).
+    /// Converts to [`Attoohms`](crate::Attoohms) (`aΩ`).
     ///
     /// Computes `self * 1000.0`.
     #[inline]
@@ -13285,7 +13285,7 @@ impl Attoohms {
 }
 /// Non-consuming scalers.
 impl Attoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -13293,7 +13293,7 @@ impl Attoohms {
     pub const fn as_exaohms(&self) -> Exaohms {
         Exaohms(self.0 / 1e36)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13301,7 +13301,7 @@ impl Attoohms {
     pub const fn as_petaohms(&self) -> Petaohms {
         Petaohms(self.0 / 1e33)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13309,7 +13309,7 @@ impl Attoohms {
     pub const fn as_teraohms(&self) -> Teraohms {
         Teraohms(self.0 / 1e30)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13317,7 +13317,7 @@ impl Attoohms {
     pub const fn as_gigaohms(&self) -> Gigaohms {
         Gigaohms(self.0 / 1e27)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13325,7 +13325,7 @@ impl Attoohms {
     pub const fn as_megaohms(&self) -> Megaohms {
         Megaohms(self.0 / 1e24)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13333,7 +13333,7 @@ impl Attoohms {
     pub const fn as_kiloohms(&self) -> Kiloohms {
         Kiloohms(self.0 / 1e21)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13341,7 +13341,7 @@ impl Attoohms {
     pub const fn as_hectoohms(&self) -> Hectoohms {
         Hectoohms(self.0 / 1e20)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -13357,7 +13357,7 @@ impl Attoohms {
     pub const fn as_ohms(&self) -> Ohms {
         Ohms(self.0 / 1e18)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13365,7 +13365,7 @@ impl Attoohms {
     pub const fn as_deciohms(&self) -> Deciohms {
         Deciohms(self.0 / 1e17)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13373,7 +13373,7 @@ impl Attoohms {
     pub const fn as_centiohms(&self) -> Centiohms {
         Centiohms(self.0 / 1e16)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -13381,7 +13381,7 @@ impl Attoohms {
     pub const fn as_milliohms(&self) -> Milliohms {
         Milliohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13389,7 +13389,7 @@ impl Attoohms {
     pub const fn as_microohms(&self) -> Microohms {
         Microohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13397,7 +13397,7 @@ impl Attoohms {
     pub const fn as_nanoohms(&self) -> Nanoohms {
         Nanoohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13405,7 +13405,7 @@ impl Attoohms {
     pub const fn as_picoohms(&self) -> Picoohms {
         Picoohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
@@ -13416,7 +13416,7 @@ impl Attoohms {
 }
 /// Consuming scalers.
 impl Attoohms {
-    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`, aka Ohms⋅10¹⁸).
+    /// Converts to [`Exaohms`](crate::Exaohms) (`EΩ`).
     ///
     /// Computes `self / 1e36`.
     #[inline]
@@ -13424,7 +13424,7 @@ impl Attoohms {
     pub const fn into_exaohms(self) -> Exaohms {
         Exaohms(self.0 / 1e36)
     }
-    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`, aka Ohms⋅10¹⁵).
+    /// Converts to [`Petaohms`](crate::Petaohms) (`PΩ`).
     ///
     /// Computes `self / 1e33`.
     #[inline]
@@ -13432,7 +13432,7 @@ impl Attoohms {
     pub const fn into_petaohms(self) -> Petaohms {
         Petaohms(self.0 / 1e33)
     }
-    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`, aka Ohms⋅10¹²).
+    /// Converts to [`Teraohms`](crate::Teraohms) (`TΩ`).
     ///
     /// Computes `self / 1e30`.
     #[inline]
@@ -13440,7 +13440,7 @@ impl Attoohms {
     pub const fn into_teraohms(self) -> Teraohms {
         Teraohms(self.0 / 1e30)
     }
-    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`, aka Ohms⋅10⁹).
+    /// Converts to [`Gigaohms`](crate::Gigaohms) (`GΩ`).
     ///
     /// Computes `self / 1e27`.
     #[inline]
@@ -13448,7 +13448,7 @@ impl Attoohms {
     pub const fn into_gigaohms(self) -> Gigaohms {
         Gigaohms(self.0 / 1e27)
     }
-    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`, aka Ohms⋅10⁶).
+    /// Converts to [`Megaohms`](crate::Megaohms) (`MΩ`).
     ///
     /// Computes `self / 1e24`.
     #[inline]
@@ -13456,7 +13456,7 @@ impl Attoohms {
     pub const fn into_megaohms(self) -> Megaohms {
         Megaohms(self.0 / 1e24)
     }
-    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`, aka Ohms⋅10³).
+    /// Converts to [`Kiloohms`](crate::Kiloohms) (`kΩ`).
     ///
     /// Computes `self / 1e21`.
     #[inline]
@@ -13464,7 +13464,7 @@ impl Attoohms {
     pub const fn into_kiloohms(self) -> Kiloohms {
         Kiloohms(self.0 / 1e21)
     }
-    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`, aka Ohms⋅10²).
+    /// Converts to [`Hectoohms`](crate::Hectoohms) (`hΩ`).
     ///
     /// Computes `self / 1e20`.
     #[inline]
@@ -13472,7 +13472,7 @@ impl Attoohms {
     pub const fn into_hectoohms(self) -> Hectoohms {
         Hectoohms(self.0 / 1e20)
     }
-    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`, aka Ohms⋅10¹).
+    /// Converts to [`Decaohms`](crate::Decaohms) (`daΩ`).
     ///
     /// Computes `self / 1e19`.
     #[inline]
@@ -13488,7 +13488,7 @@ impl Attoohms {
     pub const fn into_ohms(self) -> Ohms {
         Ohms(self.0 / 1e18)
     }
-    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`, aka Ohms⋅10⁻¹).
+    /// Converts to [`Deciohms`](crate::Deciohms) (`dΩ`).
     ///
     /// Computes `self / 1e17`.
     #[inline]
@@ -13496,7 +13496,7 @@ impl Attoohms {
     pub const fn into_deciohms(self) -> Deciohms {
         Deciohms(self.0 / 1e17)
     }
-    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`, aka Ohms⋅10⁻²).
+    /// Converts to [`Centiohms`](crate::Centiohms) (`cΩ`).
     ///
     /// Computes `self / 1e16`.
     #[inline]
@@ -13504,7 +13504,7 @@ impl Attoohms {
     pub const fn into_centiohms(self) -> Centiohms {
         Centiohms(self.0 / 1e16)
     }
-    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`, aka Ohms⋅10⁻³).
+    /// Converts to [`Milliohms`](crate::Milliohms) (`mΩ`).
     ///
     /// Computes `self / 1000000000000000.0`.
     #[inline]
@@ -13512,7 +13512,7 @@ impl Attoohms {
     pub const fn into_milliohms(self) -> Milliohms {
         Milliohms(self.0 / 1000000000000000.0)
     }
-    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`, aka Ohms⋅10⁻⁶).
+    /// Converts to [`Microohms`](crate::Microohms) (`µΩ`).
     ///
     /// Computes `self / 1000000000000.0`.
     #[inline]
@@ -13520,7 +13520,7 @@ impl Attoohms {
     pub const fn into_microohms(self) -> Microohms {
         Microohms(self.0 / 1000000000000.0)
     }
-    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`, aka Ohms⋅10⁻⁹).
+    /// Converts to [`Nanoohms`](crate::Nanoohms) (`nΩ`).
     ///
     /// Computes `self / 1000000000.0`.
     #[inline]
@@ -13528,7 +13528,7 @@ impl Attoohms {
     pub const fn into_nanoohms(self) -> Nanoohms {
         Nanoohms(self.0 / 1000000000.0)
     }
-    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`, aka Ohms⋅10⁻¹²).
+    /// Converts to [`Picoohms`](crate::Picoohms) (`pΩ`).
     ///
     /// Computes `self / 1000000.0`.
     #[inline]
@@ -13536,7 +13536,7 @@ impl Attoohms {
     pub const fn into_picoohms(self) -> Picoohms {
         Picoohms(self.0 / 1000000.0)
     }
-    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`, aka Ohms⋅10⁻¹⁵).
+    /// Converts to [`Femtoohms`](crate::Femtoohms) (`fΩ`).
     ///
     /// Computes `self / 1000.0`.
     #[inline]
