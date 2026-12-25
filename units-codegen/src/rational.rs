@@ -132,7 +132,7 @@ impl Rational {
     /// Converts this rational to the closest `f32` to this value.
     /// 
     /// This does manual long division with the integers. It doesn't just do `self.num as f32 / self.den as f32`, since
-    /// that could do float rounding. Luckily since this is a proc macro, we can afford the cost of doing manual long
+    /// that could do float rounding. Luckily since this is offline codegen, we can afford the cost of doing manual long
     /// division if it means we get a more accurate result.
     /// 
     /// Anyway, the long division works by incrementally doing long division with the integers and appending the result to a string,

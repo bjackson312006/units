@@ -16,7 +16,7 @@ pub struct Quantity {
     pub units: Vec<usize>,
     /// The base unit for this quantity.
     pub base: Option<usize>,
-    /// List of relations relavent to this quantity (as defined in the macro).
+    /// List of relations relavent to this quantity (as defined in `quantities.units`).
     pub relations: Vec<String>,
 }
 

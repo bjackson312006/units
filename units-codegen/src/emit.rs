@@ -10,35 +10,47 @@ use crate::model::{Model, ScaleRef, Unit};
 use crate::parse::Op;
 use crate::rational::Rational;
 
-pub fn emit(m: &Model) -> TokenStream {
+/// Returns a vec of `(filename, contents)` elements, where each element is a generated file. The first element is the root module.
+pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
     let by_scale: Vec<Vec<usize>> = (0..m.quantities.len()).map(|qi| units_by_scale(m, qi)).collect();
     let dims = (0..m.quantities.len()).map(|qi| dim_tokens(m, qi));
-    let traits = (0..m.quantities.len()).map(|qi| quantity_trait_tokens(m, qi, &by_scale[qi]));
     let named_scales = (0..m.named_scales.len()).map(|i| named_scale_tokens(m, i));
-    let units = m.units.iter().map(|u| unit_tokens(m, u, &by_scale[u.quantity]));
+    let modules: Vec<Ident> = m.quantities.iter().map(|q| format_ident!("{}", snake(&q.name))).collect();
     let dim_table = dim_table_tokens(m);
     let scale_table = scale_table_tokens(m);
     let named_fallbacks = named_fallback_tokens(m);
 
-    quote! {
+    let root = quote! {
+        #(mod #modules;)*
+        #(pub use #modules::*;)*
+
         /// Module containing dimension marker types. These never get used directly (they are for error messages and the type solver).
         pub mod dim {
             pub use crate::internal::{Dimension, Scalar};
             #(#dims)*
         }
 
-        /// Module containing the normal scales (Exp, ExpNeg, Scale) + all the named scales from nonstandard units defined in the macro
+        /// Module containing the normal scales (Exp, ExpNeg, Scale) + all the named scales from nonstandard units
         pub mod scale {
             pub use crate::internal::{Exp, ExpNeg, Scale};
             #(#named_scales)*
         }
 
-        #(#traits)*
-        #(#units)*
         #dim_table
         #scale_table
         #named_fallbacks
-    }
+    };
+
+    let quantities = modules.iter().enumerate().map(|(qi, module)| {
+        let quantity_trait = quantity_trait_tokens(m, qi, &by_scale[qi]);
+        let units = m.units.iter().filter(|u| u.quantity == qi).map(|u| unit_tokens(m, u, &by_scale[qi]));
+        (module.to_string(), quote! {
+            use super::*;
+            #quantity_trait
+            #(#units)*
+        })
+    });
+    std::iter::once(("mod".to_owned(), root)).chain(quantities).collect()
 }
 
 /// Returns an iterator over all the quantities.
@@ -439,7 +451,7 @@ fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
     }
 }
 
-/// Returns the implementation for a unit type `u` (including its methods and impls). `siblings` must be every unit type of the same quantity (including `u`). Order `siblings` by largest first.
+/// Returns the implementation for a unit type `u` (including its methods and impls). `siblings` must be every unit type of the same quantity (including `u`). Order `siblings` by largest-first.
 fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
     let name = &u.name;
     let quantity = &m.quantities[u.quantity];

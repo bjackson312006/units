@@ -1,4 +1,4 @@
-//! Module for syntax of the `quantities!` input.
+//! Module for syntax of `quantities.units`.
 
 use syn::{
     Attribute, Expr, Ident, LitStr, Token, braced, bracketed,
