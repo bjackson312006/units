@@ -76,9 +76,17 @@ quantity ResistancePerLength {
     OhmsPerMile "Ω/mi" = Ohms / Miles;
 }
 
+/// Electrical resistivity.
+quantity Resistivity {
+    OhmMeters "Ω⋅m", prefixes: [milli, micro, nano];
+    OhmCentimeters "Ω⋅cm" = x * 1e-2, prefixes: [milli, micro];
+}
+
 relation Voltage = Current * Resistance;
 relation Power = Voltage * Current;
 relation Charge = Current * Time;
 relation Area = Length * Length;
 relation Speed = Length / Time;
 relation ResistancePerLength = Resistance / Length;
+relation Resistivity = Resistance * Length;
+relation Resistivity = ResistancePerLength * Area;
