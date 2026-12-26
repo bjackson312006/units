@@ -48,6 +48,9 @@ quantity Length {
     Feet "ft" = x * 0.3048;
     Yards "yd" = x * 0.9144;
     Miles "mi" = x * 1609.344;
+
+    /// Imperial unit of length equal to 0.001 in.
+    Mils "mils" = x * 25.4e-6;
 }
 
 /// Area.

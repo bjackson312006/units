@@ -43,6 +43,8 @@ pub trait Length: ::core::convert::Into<
     > + ::core::convert::Into<
         Millimeters,
     > + ::core::convert::Into<
+        Mils,
+    > + ::core::convert::Into<
         Micrometers,
     > + ::core::convert::Into<
         Nanometers,
@@ -79,6 +81,8 @@ pub trait Length: ::core::convert::Into<
     fn as_centimeters(&self) -> Centimeters;
     /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     fn as_millimeters(&self) -> Millimeters;
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    fn as_mils(&self) -> Mils;
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     fn as_micrometers(&self) -> Micrometers;
     /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
@@ -119,6 +123,8 @@ pub trait Length: ::core::convert::Into<
     fn into_centimeters(self) -> Centimeters;
     /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
     fn into_millimeters(self) -> Millimeters;
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    fn into_mils(self) -> Mils;
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     fn into_micrometers(self) -> Micrometers;
     /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
@@ -298,6 +304,14 @@ impl Meters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370.08`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 39370.08)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000.0`.
@@ -452,6 +466,14 @@ impl Meters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370.08`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 39370.08)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -665,6 +687,10 @@ impl Length for Meters {
         Meters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Meters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Meters::as_micrometers(self)
     }
@@ -743,6 +769,10 @@ impl Length for Meters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Meters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Meters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -853,6 +883,12 @@ impl ::core::convert::From<Meters> for Millimeters {
     #[inline]
     fn from(value: Meters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Meters> for Mils {
+    #[inline]
+    fn from(value: Meters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Meters> for Micrometers {
@@ -1211,6 +1247,14 @@ impl Exameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1e21)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e22`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 3.937008e22)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e24`.
@@ -1365,6 +1409,14 @@ impl Exameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1e21)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e22`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 3.937008e22)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -1578,6 +1630,10 @@ impl Length for Exameters {
         Exameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Exameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Exameters::as_micrometers(self)
     }
@@ -1656,6 +1712,10 @@ impl Length for Exameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Exameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Exameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -1766,6 +1826,12 @@ impl ::core::convert::From<Exameters> for Millimeters {
     #[inline]
     fn from(value: Exameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Exameters> for Mils {
+    #[inline]
+    fn from(value: Exameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Exameters> for Micrometers {
@@ -2124,6 +2190,14 @@ impl Petameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1e18)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e19`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 3.937008e19)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e21`.
@@ -2278,6 +2352,14 @@ impl Petameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1e18)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e19`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 3.937008e19)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -2491,6 +2573,10 @@ impl Length for Petameters {
         Petameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Petameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Petameters::as_micrometers(self)
     }
@@ -2569,6 +2655,10 @@ impl Length for Petameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Petameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Petameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -2679,6 +2769,12 @@ impl ::core::convert::From<Petameters> for Millimeters {
     #[inline]
     fn from(value: Petameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Petameters> for Mils {
+    #[inline]
+    fn from(value: Petameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Petameters> for Micrometers {
@@ -3037,6 +3133,14 @@ impl Terameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e16`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 3.937008e16)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1e18`.
@@ -3191,6 +3295,14 @@ impl Terameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3.937008e16`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 3.937008e16)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -3404,6 +3516,10 @@ impl Length for Terameters {
         Terameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Terameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Terameters::as_micrometers(self)
     }
@@ -3482,6 +3598,10 @@ impl Length for Terameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Terameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Terameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -3592,6 +3712,12 @@ impl ::core::convert::From<Terameters> for Millimeters {
     #[inline]
     fn from(value: Terameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Terameters> for Mils {
+    #[inline]
+    fn from(value: Terameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Terameters> for Micrometers {
@@ -3950,6 +4076,14 @@ impl Gigameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370078000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 39370078000000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000000.0`.
@@ -4104,6 +4238,14 @@ impl Gigameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370078000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 39370078000000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -4317,6 +4459,10 @@ impl Length for Gigameters {
         Gigameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Gigameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Gigameters::as_micrometers(self)
     }
@@ -4395,6 +4541,10 @@ impl Length for Gigameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Gigameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Gigameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -4505,6 +4655,12 @@ impl ::core::convert::From<Gigameters> for Millimeters {
     #[inline]
     fn from(value: Gigameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Gigameters> for Mils {
+    #[inline]
+    fn from(value: Gigameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Gigameters> for Micrometers {
@@ -4863,6 +5019,14 @@ impl Megameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370080000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 39370080000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000000.0`.
@@ -5017,6 +5181,14 @@ impl Megameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370080000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 39370080000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -5230,6 +5402,10 @@ impl Length for Megameters {
         Megameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Megameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Megameters::as_micrometers(self)
     }
@@ -5308,6 +5484,10 @@ impl Length for Megameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Megameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Megameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -5418,6 +5598,12 @@ impl ::core::convert::From<Megameters> for Millimeters {
     #[inline]
     fn from(value: Megameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Megameters> for Mils {
+    #[inline]
+    fn from(value: Megameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Megameters> for Micrometers {
@@ -5776,6 +5962,14 @@ impl Kilometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370080.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 39370080.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000000000.0`.
@@ -5930,6 +6124,14 @@ impl Kilometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39370080.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 39370080.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -6143,6 +6345,10 @@ impl Length for Kilometers {
         Kilometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Kilometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Kilometers::as_micrometers(self)
     }
@@ -6221,6 +6427,10 @@ impl Length for Kilometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Kilometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Kilometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -6331,6 +6541,12 @@ impl ::core::convert::From<Kilometers> for Millimeters {
     #[inline]
     fn from(value: Kilometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Kilometers> for Mils {
+    #[inline]
+    fn from(value: Kilometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Kilometers> for Micrometers {
@@ -6689,6 +6905,14 @@ impl Hectometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 100000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3937007.8`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 3937007.8)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000000.0`.
@@ -6843,6 +7067,14 @@ impl Hectometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 100000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3937007.8`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 3937007.8)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -7056,6 +7288,10 @@ impl Length for Hectometers {
         Hectometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Hectometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Hectometers::as_micrometers(self)
     }
@@ -7134,6 +7370,10 @@ impl Length for Hectometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Hectometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Hectometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -7244,6 +7484,12 @@ impl ::core::convert::From<Hectometers> for Millimeters {
     #[inline]
     fn from(value: Hectometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Hectometers> for Mils {
+    #[inline]
+    fn from(value: Hectometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Hectometers> for Micrometers {
@@ -7602,6 +7848,14 @@ impl Decameters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 10000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 393700.78`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 393700.78)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000000.0`.
@@ -7756,6 +8010,14 @@ impl Decameters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 10000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 393700.78`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 393700.78)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -7969,6 +8231,10 @@ impl Length for Decameters {
         Decameters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Decameters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Decameters::as_micrometers(self)
     }
@@ -8047,6 +8313,10 @@ impl Length for Decameters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Decameters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Decameters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -8157,6 +8427,12 @@ impl ::core::convert::From<Decameters> for Millimeters {
     #[inline]
     fn from(value: Decameters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Decameters> for Mils {
+    #[inline]
+    fn from(value: Decameters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Decameters> for Micrometers {
@@ -8515,6 +8791,14 @@ impl Decimeters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 100.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3937.0078`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 3937.0078)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 100000.0`.
@@ -8669,6 +8953,14 @@ impl Decimeters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 100.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 3937.0078`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 3937.0078)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -8882,6 +9174,10 @@ impl Length for Decimeters {
         Decimeters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Decimeters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Decimeters::as_micrometers(self)
     }
@@ -8960,6 +9256,10 @@ impl Length for Decimeters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Decimeters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Decimeters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -9070,6 +9370,12 @@ impl ::core::convert::From<Decimeters> for Millimeters {
     #[inline]
     fn from(value: Decimeters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Decimeters> for Mils {
+    #[inline]
+    fn from(value: Decimeters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Decimeters> for Micrometers {
@@ -9428,6 +9734,14 @@ impl Centimeters {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 10.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 393.70078`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 393.70078)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 10000.0`.
@@ -9582,6 +9896,14 @@ impl Centimeters {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 10.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 393.70078`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 393.70078)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -9795,6 +10117,10 @@ impl Length for Centimeters {
         Centimeters::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Centimeters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Centimeters::as_micrometers(self)
     }
@@ -9873,6 +10199,10 @@ impl Length for Centimeters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Centimeters::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Centimeters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -9983,6 +10313,12 @@ impl ::core::convert::From<Centimeters> for Millimeters {
     #[inline]
     fn from(value: Centimeters) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Centimeters> for Mils {
+    #[inline]
+    fn from(value: Centimeters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Centimeters> for Micrometers {
@@ -10341,6 +10677,14 @@ impl Millimeters {
     pub const fn as_centimeters(&self) -> Centimeters {
         Centimeters(self.0 / 10.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39.37008`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 39.37008)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1000.0`.
@@ -10495,6 +10839,14 @@ impl Millimeters {
     #[must_use]
     pub const fn into_centimeters(self) -> Centimeters {
         Centimeters(self.0 / 10.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 39.37008`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 39.37008)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -10708,6 +11060,10 @@ impl Length for Millimeters {
         *self
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Millimeters::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Millimeters::as_micrometers(self)
     }
@@ -10786,6 +11142,10 @@ impl Length for Millimeters {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         self
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Millimeters::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -10896,6 +11256,12 @@ impl ::core::convert::From<Millimeters> for Centimeters {
     #[inline]
     fn from(value: Millimeters) -> Centimeters {
         value.into_centimeters()
+    }
+}
+impl ::core::convert::From<Millimeters> for Mils {
+    #[inline]
+    fn from(value: Millimeters) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Millimeters> for Micrometers {
@@ -11262,6 +11628,14 @@ impl Micrometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 0.03937008`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 0.03937008)
+    }
     /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
     /// Computes `self * 1000.0`.
@@ -11416,6 +11790,14 @@ impl Micrometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 0.03937008`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 0.03937008)
     }
     /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
     ///
@@ -11621,6 +12003,10 @@ impl Length for Micrometers {
         Micrometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Micrometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         *self
     }
@@ -11699,6 +12085,10 @@ impl Length for Micrometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Micrometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Micrometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -11815,6 +12205,12 @@ impl ::core::convert::From<Micrometers> for Millimeters {
     #[inline]
     fn from(value: Micrometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Micrometers> for Mils {
+    #[inline]
+    fn from(value: Micrometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Micrometers> for Nanometers {
@@ -12175,6 +12571,14 @@ impl Nanometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 / 25400.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000.0`.
@@ -12329,6 +12733,14 @@ impl Nanometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 / 25400.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -12534,6 +12946,10 @@ impl Length for Nanometers {
         Nanometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Nanometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Nanometers::as_micrometers(self)
     }
@@ -12612,6 +13028,10 @@ impl Length for Nanometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Nanometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Nanometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -12728,6 +13148,12 @@ impl ::core::convert::From<Nanometers> for Millimeters {
     #[inline]
     fn from(value: Nanometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Nanometers> for Mils {
+    #[inline]
+    fn from(value: Nanometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Nanometers> for Micrometers {
@@ -13088,6 +13514,14 @@ impl Picometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 / 25400000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000.0`.
@@ -13242,6 +13676,14 @@ impl Picometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 / 25400000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -13447,6 +13889,10 @@ impl Length for Picometers {
         Picometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Picometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Picometers::as_micrometers(self)
     }
@@ -13525,6 +13971,10 @@ impl Length for Picometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Picometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Picometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -13641,6 +14091,12 @@ impl ::core::convert::From<Picometers> for Millimeters {
     #[inline]
     fn from(value: Picometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Picometers> for Mils {
+    #[inline]
+    fn from(value: Picometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Picometers> for Micrometers {
@@ -14001,6 +14457,14 @@ impl Femtometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 / 25400000000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000.0`.
@@ -14155,6 +14619,14 @@ impl Femtometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 / 25400000000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -14360,6 +14832,10 @@ impl Length for Femtometers {
         Femtometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Femtometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Femtometers::as_micrometers(self)
     }
@@ -14438,6 +14914,10 @@ impl Length for Femtometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Femtometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Femtometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -14554,6 +15034,12 @@ impl ::core::convert::From<Femtometers> for Millimeters {
     #[inline]
     fn from(value: Femtometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Femtometers> for Mils {
+    #[inline]
+    fn from(value: Femtometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Femtometers> for Micrometers {
@@ -14914,6 +15400,14 @@ impl Attometers {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 / 1000000000000000.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 / 25400000000000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self / 1000000000000.0`.
@@ -15068,6 +15562,14 @@ impl Attometers {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 / 1000000000000000.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self / 25400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 / 25400000000000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -15273,6 +15775,10 @@ impl Length for Attometers {
         Attometers::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Attometers::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Attometers::as_micrometers(self)
     }
@@ -15351,6 +15857,10 @@ impl Length for Attometers {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Attometers::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Attometers::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -15467,6 +15977,12 @@ impl ::core::convert::From<Attometers> for Millimeters {
     #[inline]
     fn from(value: Attometers) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Attometers> for Mils {
+    #[inline]
+    fn from(value: Attometers) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Attometers> for Micrometers {
@@ -15819,6 +16335,14 @@ impl Feet {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 304.8)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 12000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 12000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 304800.0`.
@@ -15973,6 +16497,14 @@ impl Feet {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 304.8)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 12000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 12000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -16186,6 +16718,10 @@ impl Length for Feet {
         Feet::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Feet::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Feet::as_micrometers(self)
     }
@@ -16264,6 +16800,10 @@ impl Length for Feet {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Feet::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Feet::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -16374,6 +16914,12 @@ impl ::core::convert::From<Feet> for Millimeters {
     #[inline]
     fn from(value: Feet) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Feet> for Mils {
+    #[inline]
+    fn from(value: Feet) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Feet> for Micrometers {
@@ -16732,6 +17278,14 @@ impl Yards {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 914.4)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 36000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 36000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 914400.0`.
@@ -16886,6 +17440,14 @@ impl Yards {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 914.4)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 36000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 36000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -17099,6 +17661,10 @@ impl Length for Yards {
         Yards::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Yards::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Yards::as_micrometers(self)
     }
@@ -17177,6 +17743,10 @@ impl Length for Yards {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Yards::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Yards::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -17287,6 +17857,12 @@ impl ::core::convert::From<Yards> for Millimeters {
     #[inline]
     fn from(value: Yards) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Yards> for Mils {
+    #[inline]
+    fn from(value: Yards) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Yards> for Micrometers {
@@ -17645,6 +18221,14 @@ impl Miles {
     pub const fn as_millimeters(&self) -> Millimeters {
         Millimeters(self.0 * 1609344.0)
     }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 63360000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_mils(&self) -> Mils {
+        Mils(self.0 * 63360000.0)
+    }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
     /// Computes `self * 1609344000.0`.
@@ -17799,6 +18383,14 @@ impl Miles {
     #[must_use]
     pub const fn into_millimeters(self) -> Millimeters {
         Millimeters(self.0 * 1609344.0)
+    }
+    /// Converts to [`Mils`](crate::Mils) (`mils`).
+    ///
+    /// Computes `self * 63360000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_mils(self) -> Mils {
+        Mils(self.0 * 63360000.0)
     }
     /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
     ///
@@ -18012,6 +18604,10 @@ impl Length for Miles {
         Miles::as_millimeters(self)
     }
     #[inline]
+    fn as_mils(&self) -> Mils {
+        Miles::as_mils(self)
+    }
+    #[inline]
     fn as_micrometers(&self) -> Micrometers {
         Miles::as_micrometers(self)
     }
@@ -18090,6 +18686,10 @@ impl Length for Miles {
     #[inline]
     fn into_millimeters(self) -> Millimeters {
         Miles::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        Miles::into_mils(self)
     }
     #[inline]
     fn into_micrometers(self) -> Micrometers {
@@ -18200,6 +18800,12 @@ impl ::core::convert::From<Miles> for Millimeters {
     #[inline]
     fn from(value: Miles) -> Millimeters {
         value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Miles> for Mils {
+    #[inline]
+    fn from(value: Miles) -> Mils {
+        value.into_mils()
     }
 }
 impl ::core::convert::From<Miles> for Micrometers {
@@ -18388,5 +18994,949 @@ impl crate::Unit for Miles {}
 impl ::defmt::Format for Miles {
     fn format(&self, f: ::defmt::Formatter<'_>) {
         ::defmt::write!(f, "{=f32} {=str}", self.0, "mi");
+    }
+}
+/// Represents an `f32` in units of mils.
+///
+/// This type is just an `f32`, but with stronger typing and built-in conversion methods. You can unwrap/type-erase it
+///          with the zero-cost [Self::into_f32] and [Self::as_f32] methods.
+///
+/// # Notes
+/// * You can
+///          use this type in arithmetic with other unit types. The type system will output the correct resulting
+///          type of an operation. However, if an operation doesn't have a resulting strong-type, the result
+///          will be an [`UnknownUnit`](crate::UnknownUnit).
+///
+/// * No conversions will ever be performed implicitly/under-the-hood for this
+///          type. You must explicitly call a conversion method if you want to make a conversion. Again, this type
+///          should just be thought of as an `f32`.
+/// Imperial unit of length equal to 0.001 in.
+#[repr(transparent)]
+#[derive(Clone, Copy, PartialEq, PartialOrd, Default, Debug)]
+pub struct Mils(f32);
+unsafe impl crate::internal::Raw for Mils {}
+impl crate::internal::UnitInternal for Mils {
+    type Dim = dim::Length;
+    type Scale = scale::MilsScale;
+    const SYMBOL: &'static str = "mils";
+}
+impl crate::internal::Named<scale::MilsScale> for dim::Length {
+    type T = Mils;
+}
+/// Basic methods.
+impl Mils {
+    /// Types `value` as mils. This is a zero-cost operation.
+    ///
+    /// # Parameters
+    /// * `value` - Raw `f32`. Should be in mils.
+    #[inline]
+    #[must_use]
+    pub const fn new(value: f32) -> Self {
+        Self(value)
+    }
+    /// Gets the raw `f32` value (in mils).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn as_f32(&self) -> f32 {
+        self.0
+    }
+    /// Gets the raw `f32` value (in mils).
+    ///
+    /// This does not perform any conversions. It is a zero-cost operation.
+    #[inline]
+    #[must_use]
+    pub const fn into_f32(self) -> f32 {
+        self.0
+    }
+}
+/// Non-consuming scalers.
+impl Mils {
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
+    ///
+    /// Computes `self * 2.54e-23`.
+    #[inline]
+    #[must_use]
+    pub const fn as_exameters(&self) -> Exameters {
+        Exameters(self.0 * 2.54e-23)
+    }
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
+    ///
+    /// Computes `self * 2.54e-20`.
+    #[inline]
+    #[must_use]
+    pub const fn as_petameters(&self) -> Petameters {
+        Petameters(self.0 * 2.54e-20)
+    }
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
+    ///
+    /// Computes `self * 2.54e-17`.
+    #[inline]
+    #[must_use]
+    pub const fn as_terameters(&self) -> Terameters {
+        Terameters(self.0 * 2.54e-17)
+    }
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
+    ///
+    /// Computes `self * 2.54e-14`.
+    #[inline]
+    #[must_use]
+    pub const fn as_gigameters(&self) -> Gigameters {
+        Gigameters(self.0 * 2.54e-14)
+    }
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
+    ///
+    /// Computes `self * 2.54e-11`.
+    #[inline]
+    #[must_use]
+    pub const fn as_megameters(&self) -> Megameters {
+        Megameters(self.0 * 2.54e-11)
+    }
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
+    ///
+    /// Computes `self / 63360000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_miles(&self) -> Miles {
+        Miles(self.0 / 63360000.0)
+    }
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
+    ///
+    /// Computes `self * 2.54e-8`.
+    #[inline]
+    #[must_use]
+    pub const fn as_kilometers(&self) -> Kilometers {
+        Kilometers(self.0 * 2.54e-8)
+    }
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
+    ///
+    /// Computes `self * 2.54e-7`.
+    #[inline]
+    #[must_use]
+    pub const fn as_hectometers(&self) -> Hectometers {
+        Hectometers(self.0 * 2.54e-7)
+    }
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
+    ///
+    /// Computes `self * 2.54e-6`.
+    #[inline]
+    #[must_use]
+    pub const fn as_decameters(&self) -> Decameters {
+        Decameters(self.0 * 2.54e-6)
+    }
+    /// Converts to [`Meters`](crate::Meters) (`m`).
+    ///
+    /// Computes `self * 2.54e-5`.
+    #[inline]
+    #[must_use]
+    pub const fn as_meters(&self) -> Meters {
+        Meters(self.0 * 2.54e-5)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 36000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_yards(&self) -> Yards {
+        Yards(self.0 / 36000.0)
+    }
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
+    ///
+    /// Computes `self / 12000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_feet(&self) -> Feet {
+        Feet(self.0 / 12000.0)
+    }
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
+    ///
+    /// Computes `self * 0.000254`.
+    #[inline]
+    #[must_use]
+    pub const fn as_decimeters(&self) -> Decimeters {
+        Decimeters(self.0 * 0.000254)
+    }
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
+    ///
+    /// Computes `self * 0.00254`.
+    #[inline]
+    #[must_use]
+    pub const fn as_centimeters(&self) -> Centimeters {
+        Centimeters(self.0 * 0.00254)
+    }
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
+    ///
+    /// Computes `self * 0.0254`.
+    #[inline]
+    #[must_use]
+    pub const fn as_millimeters(&self) -> Millimeters {
+        Millimeters(self.0 * 0.0254)
+    }
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
+    ///
+    /// Computes `self * 25.4`.
+    #[inline]
+    #[must_use]
+    pub const fn as_micrometers(&self) -> Micrometers {
+        Micrometers(self.0 * 25.4)
+    }
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
+    ///
+    /// Computes `self * 25400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_nanometers(&self) -> Nanometers {
+        Nanometers(self.0 * 25400.0)
+    }
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
+    ///
+    /// Computes `self * 25400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_picometers(&self) -> Picometers {
+        Picometers(self.0 * 25400000.0)
+    }
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
+    ///
+    /// Computes `self * 25400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_femtometers(&self) -> Femtometers {
+        Femtometers(self.0 * 25400000000.0)
+    }
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
+    ///
+    /// Computes `self * 25400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn as_attometers(&self) -> Attometers {
+        Attometers(self.0 * 25400000000000.0)
+    }
+}
+/// Consuming scalers.
+impl Mils {
+    /// Converts to [`Exameters`](crate::Exameters) (`Em`).
+    ///
+    /// Computes `self * 2.54e-23`.
+    #[inline]
+    #[must_use]
+    pub const fn into_exameters(self) -> Exameters {
+        Exameters(self.0 * 2.54e-23)
+    }
+    /// Converts to [`Petameters`](crate::Petameters) (`Pm`).
+    ///
+    /// Computes `self * 2.54e-20`.
+    #[inline]
+    #[must_use]
+    pub const fn into_petameters(self) -> Petameters {
+        Petameters(self.0 * 2.54e-20)
+    }
+    /// Converts to [`Terameters`](crate::Terameters) (`Tm`).
+    ///
+    /// Computes `self * 2.54e-17`.
+    #[inline]
+    #[must_use]
+    pub const fn into_terameters(self) -> Terameters {
+        Terameters(self.0 * 2.54e-17)
+    }
+    /// Converts to [`Gigameters`](crate::Gigameters) (`Gm`).
+    ///
+    /// Computes `self * 2.54e-14`.
+    #[inline]
+    #[must_use]
+    pub const fn into_gigameters(self) -> Gigameters {
+        Gigameters(self.0 * 2.54e-14)
+    }
+    /// Converts to [`Megameters`](crate::Megameters) (`Mm`).
+    ///
+    /// Computes `self * 2.54e-11`.
+    #[inline]
+    #[must_use]
+    pub const fn into_megameters(self) -> Megameters {
+        Megameters(self.0 * 2.54e-11)
+    }
+    /// Converts to [`Miles`](crate::Miles) (`mi`).
+    ///
+    /// Computes `self / 63360000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_miles(self) -> Miles {
+        Miles(self.0 / 63360000.0)
+    }
+    /// Converts to [`Kilometers`](crate::Kilometers) (`km`).
+    ///
+    /// Computes `self * 2.54e-8`.
+    #[inline]
+    #[must_use]
+    pub const fn into_kilometers(self) -> Kilometers {
+        Kilometers(self.0 * 2.54e-8)
+    }
+    /// Converts to [`Hectometers`](crate::Hectometers) (`hm`).
+    ///
+    /// Computes `self * 2.54e-7`.
+    #[inline]
+    #[must_use]
+    pub const fn into_hectometers(self) -> Hectometers {
+        Hectometers(self.0 * 2.54e-7)
+    }
+    /// Converts to [`Decameters`](crate::Decameters) (`dam`).
+    ///
+    /// Computes `self * 2.54e-6`.
+    #[inline]
+    #[must_use]
+    pub const fn into_decameters(self) -> Decameters {
+        Decameters(self.0 * 2.54e-6)
+    }
+    /// Converts to [`Meters`](crate::Meters) (`m`).
+    ///
+    /// Computes `self * 2.54e-5`.
+    #[inline]
+    #[must_use]
+    pub const fn into_meters(self) -> Meters {
+        Meters(self.0 * 2.54e-5)
+    }
+    /// Converts to [`Yards`](crate::Yards) (`yd`).
+    ///
+    /// Computes `self / 36000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_yards(self) -> Yards {
+        Yards(self.0 / 36000.0)
+    }
+    /// Converts to [`Feet`](crate::Feet) (`ft`).
+    ///
+    /// Computes `self / 12000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_feet(self) -> Feet {
+        Feet(self.0 / 12000.0)
+    }
+    /// Converts to [`Decimeters`](crate::Decimeters) (`dm`).
+    ///
+    /// Computes `self * 0.000254`.
+    #[inline]
+    #[must_use]
+    pub const fn into_decimeters(self) -> Decimeters {
+        Decimeters(self.0 * 0.000254)
+    }
+    /// Converts to [`Centimeters`](crate::Centimeters) (`cm`).
+    ///
+    /// Computes `self * 0.00254`.
+    #[inline]
+    #[must_use]
+    pub const fn into_centimeters(self) -> Centimeters {
+        Centimeters(self.0 * 0.00254)
+    }
+    /// Converts to [`Millimeters`](crate::Millimeters) (`mm`).
+    ///
+    /// Computes `self * 0.0254`.
+    #[inline]
+    #[must_use]
+    pub const fn into_millimeters(self) -> Millimeters {
+        Millimeters(self.0 * 0.0254)
+    }
+    /// Converts to [`Micrometers`](crate::Micrometers) (`µm`).
+    ///
+    /// Computes `self * 25.4`.
+    #[inline]
+    #[must_use]
+    pub const fn into_micrometers(self) -> Micrometers {
+        Micrometers(self.0 * 25.4)
+    }
+    /// Converts to [`Nanometers`](crate::Nanometers) (`nm`).
+    ///
+    /// Computes `self * 25400.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_nanometers(self) -> Nanometers {
+        Nanometers(self.0 * 25400.0)
+    }
+    /// Converts to [`Picometers`](crate::Picometers) (`pm`).
+    ///
+    /// Computes `self * 25400000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_picometers(self) -> Picometers {
+        Picometers(self.0 * 25400000.0)
+    }
+    /// Converts to [`Femtometers`](crate::Femtometers) (`fm`).
+    ///
+    /// Computes `self * 25400000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_femtometers(self) -> Femtometers {
+        Femtometers(self.0 * 25400000000.0)
+    }
+    /// Converts to [`Attometers`](crate::Attometers) (`am`).
+    ///
+    /// Computes `self * 25400000000000.0`.
+    #[inline]
+    #[must_use]
+    pub const fn into_attometers(self) -> Attometers {
+        Attometers(self.0 * 25400000000000.0)
+    }
+}
+/// Arithmetic.
+impl Mils {
+    /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn add<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+    {
+        crate::internal::add(self, rhs)
+    }
+    /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn sub<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+    {
+        crate::internal::sub(self, rhs)
+    }
+    /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn rem<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
+    where
+        Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+    {
+        crate::internal::rem(self, rhs)
+    }
+    /// `-self` but usable in `const`.
+    #[inline]
+    #[must_use]
+    pub const fn neg(self) -> Self {
+        Self(-self.0)
+    }
+    /// `self * rhs` but usable in `const`.
+    ///
+    /// ### Parameters
+    /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn mul<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::MulBy<R>>::Output
+    where
+        Self: crate::internal::MulBy<R>,
+    {
+        crate::internal::mul(self, rhs)
+    }
+    /// `self / rhs` but usable in `const`.
+    ///
+    /// # Parameters
+    /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
+    #[inline]
+    #[must_use]
+    pub const fn div<R: crate::internal::UnitInternal>(
+        self,
+        rhs: R,
+    ) -> <Self as crate::internal::DivBy<R>>::Output
+    where
+        Self: crate::internal::DivBy<R>,
+    {
+        crate::internal::div(self, rhs)
+    }
+    /// Absolute value.
+    #[inline]
+    #[must_use]
+    pub const fn abs(self) -> Self {
+        Self(self.0.abs())
+    }
+    /// Returns the minimum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn min(self, other: Self) -> Self {
+        Self(self.0.min(other.0))
+    }
+    /// Returns the maximum of the two numbers, ignoring NaN.
+    #[inline]
+    #[must_use]
+    pub const fn max(self, other: Self) -> Self {
+        Self(self.0.max(other.0))
+    }
+    /// Restrict a value to a certain interval unless it is NaN.
+    ///
+    /// # Panics
+    /// Panics if `min > max`, `min` is NaN, or `max` is NaN.
+    #[inline]
+    #[must_use]
+    pub const fn clamp(self, min: Self, max: Self) -> Self {
+        Self(self.0.clamp(min.0, max.0))
+    }
+}
+/// Unit consts.
+impl Mils {
+    /// Zero mils.
+    pub const ZERO: Self = Self(0.0_f32);
+    /// The unit symbol.
+    pub const SYMBOL: &'static str = "mils";
+}
+impl Length for Mils {
+    #[inline]
+    fn as_exameters(&self) -> Exameters {
+        Mils::as_exameters(self)
+    }
+    #[inline]
+    fn as_petameters(&self) -> Petameters {
+        Mils::as_petameters(self)
+    }
+    #[inline]
+    fn as_terameters(&self) -> Terameters {
+        Mils::as_terameters(self)
+    }
+    #[inline]
+    fn as_gigameters(&self) -> Gigameters {
+        Mils::as_gigameters(self)
+    }
+    #[inline]
+    fn as_megameters(&self) -> Megameters {
+        Mils::as_megameters(self)
+    }
+    #[inline]
+    fn as_miles(&self) -> Miles {
+        Mils::as_miles(self)
+    }
+    #[inline]
+    fn as_kilometers(&self) -> Kilometers {
+        Mils::as_kilometers(self)
+    }
+    #[inline]
+    fn as_hectometers(&self) -> Hectometers {
+        Mils::as_hectometers(self)
+    }
+    #[inline]
+    fn as_decameters(&self) -> Decameters {
+        Mils::as_decameters(self)
+    }
+    #[inline]
+    fn as_meters(&self) -> Meters {
+        Mils::as_meters(self)
+    }
+    #[inline]
+    fn as_yards(&self) -> Yards {
+        Mils::as_yards(self)
+    }
+    #[inline]
+    fn as_feet(&self) -> Feet {
+        Mils::as_feet(self)
+    }
+    #[inline]
+    fn as_decimeters(&self) -> Decimeters {
+        Mils::as_decimeters(self)
+    }
+    #[inline]
+    fn as_centimeters(&self) -> Centimeters {
+        Mils::as_centimeters(self)
+    }
+    #[inline]
+    fn as_millimeters(&self) -> Millimeters {
+        Mils::as_millimeters(self)
+    }
+    #[inline]
+    fn as_mils(&self) -> Mils {
+        *self
+    }
+    #[inline]
+    fn as_micrometers(&self) -> Micrometers {
+        Mils::as_micrometers(self)
+    }
+    #[inline]
+    fn as_nanometers(&self) -> Nanometers {
+        Mils::as_nanometers(self)
+    }
+    #[inline]
+    fn as_picometers(&self) -> Picometers {
+        Mils::as_picometers(self)
+    }
+    #[inline]
+    fn as_femtometers(&self) -> Femtometers {
+        Mils::as_femtometers(self)
+    }
+    #[inline]
+    fn as_attometers(&self) -> Attometers {
+        Mils::as_attometers(self)
+    }
+    #[inline]
+    fn into_exameters(self) -> Exameters {
+        Mils::into_exameters(self)
+    }
+    #[inline]
+    fn into_petameters(self) -> Petameters {
+        Mils::into_petameters(self)
+    }
+    #[inline]
+    fn into_terameters(self) -> Terameters {
+        Mils::into_terameters(self)
+    }
+    #[inline]
+    fn into_gigameters(self) -> Gigameters {
+        Mils::into_gigameters(self)
+    }
+    #[inline]
+    fn into_megameters(self) -> Megameters {
+        Mils::into_megameters(self)
+    }
+    #[inline]
+    fn into_miles(self) -> Miles {
+        Mils::into_miles(self)
+    }
+    #[inline]
+    fn into_kilometers(self) -> Kilometers {
+        Mils::into_kilometers(self)
+    }
+    #[inline]
+    fn into_hectometers(self) -> Hectometers {
+        Mils::into_hectometers(self)
+    }
+    #[inline]
+    fn into_decameters(self) -> Decameters {
+        Mils::into_decameters(self)
+    }
+    #[inline]
+    fn into_meters(self) -> Meters {
+        Mils::into_meters(self)
+    }
+    #[inline]
+    fn into_yards(self) -> Yards {
+        Mils::into_yards(self)
+    }
+    #[inline]
+    fn into_feet(self) -> Feet {
+        Mils::into_feet(self)
+    }
+    #[inline]
+    fn into_decimeters(self) -> Decimeters {
+        Mils::into_decimeters(self)
+    }
+    #[inline]
+    fn into_centimeters(self) -> Centimeters {
+        Mils::into_centimeters(self)
+    }
+    #[inline]
+    fn into_millimeters(self) -> Millimeters {
+        Mils::into_millimeters(self)
+    }
+    #[inline]
+    fn into_mils(self) -> Mils {
+        self
+    }
+    #[inline]
+    fn into_micrometers(self) -> Micrometers {
+        Mils::into_micrometers(self)
+    }
+    #[inline]
+    fn into_nanometers(self) -> Nanometers {
+        Mils::into_nanometers(self)
+    }
+    #[inline]
+    fn into_picometers(self) -> Picometers {
+        Mils::into_picometers(self)
+    }
+    #[inline]
+    fn into_femtometers(self) -> Femtometers {
+        Mils::into_femtometers(self)
+    }
+    #[inline]
+    fn into_attometers(self) -> Attometers {
+        Mils::into_attometers(self)
+    }
+}
+impl ::core::convert::From<Mils> for f32 {
+    #[inline]
+    fn from(value: Mils) -> f32 {
+        value.into_f32()
+    }
+}
+impl ::core::convert::From<Mils> for Exameters {
+    #[inline]
+    fn from(value: Mils) -> Exameters {
+        value.into_exameters()
+    }
+}
+impl ::core::convert::From<Mils> for Petameters {
+    #[inline]
+    fn from(value: Mils) -> Petameters {
+        value.into_petameters()
+    }
+}
+impl ::core::convert::From<Mils> for Terameters {
+    #[inline]
+    fn from(value: Mils) -> Terameters {
+        value.into_terameters()
+    }
+}
+impl ::core::convert::From<Mils> for Gigameters {
+    #[inline]
+    fn from(value: Mils) -> Gigameters {
+        value.into_gigameters()
+    }
+}
+impl ::core::convert::From<Mils> for Megameters {
+    #[inline]
+    fn from(value: Mils) -> Megameters {
+        value.into_megameters()
+    }
+}
+impl ::core::convert::From<Mils> for Miles {
+    #[inline]
+    fn from(value: Mils) -> Miles {
+        value.into_miles()
+    }
+}
+impl ::core::convert::From<Mils> for Kilometers {
+    #[inline]
+    fn from(value: Mils) -> Kilometers {
+        value.into_kilometers()
+    }
+}
+impl ::core::convert::From<Mils> for Hectometers {
+    #[inline]
+    fn from(value: Mils) -> Hectometers {
+        value.into_hectometers()
+    }
+}
+impl ::core::convert::From<Mils> for Decameters {
+    #[inline]
+    fn from(value: Mils) -> Decameters {
+        value.into_decameters()
+    }
+}
+impl ::core::convert::From<Mils> for Meters {
+    #[inline]
+    fn from(value: Mils) -> Meters {
+        value.into_meters()
+    }
+}
+impl ::core::convert::From<Mils> for Yards {
+    #[inline]
+    fn from(value: Mils) -> Yards {
+        value.into_yards()
+    }
+}
+impl ::core::convert::From<Mils> for Feet {
+    #[inline]
+    fn from(value: Mils) -> Feet {
+        value.into_feet()
+    }
+}
+impl ::core::convert::From<Mils> for Decimeters {
+    #[inline]
+    fn from(value: Mils) -> Decimeters {
+        value.into_decimeters()
+    }
+}
+impl ::core::convert::From<Mils> for Centimeters {
+    #[inline]
+    fn from(value: Mils) -> Centimeters {
+        value.into_centimeters()
+    }
+}
+impl ::core::convert::From<Mils> for Millimeters {
+    #[inline]
+    fn from(value: Mils) -> Millimeters {
+        value.into_millimeters()
+    }
+}
+impl ::core::convert::From<Mils> for Micrometers {
+    #[inline]
+    fn from(value: Mils) -> Micrometers {
+        value.into_micrometers()
+    }
+}
+impl ::core::convert::From<Mils> for Nanometers {
+    #[inline]
+    fn from(value: Mils) -> Nanometers {
+        value.into_nanometers()
+    }
+}
+impl ::core::convert::From<Mils> for Picometers {
+    #[inline]
+    fn from(value: Mils) -> Picometers {
+        value.into_picometers()
+    }
+}
+impl ::core::convert::From<Mils> for Femtometers {
+    #[inline]
+    fn from(value: Mils) -> Femtometers {
+        value.into_femtometers()
+    }
+}
+impl ::core::convert::From<Mils> for Attometers {
+    #[inline]
+    fn from(value: Mils) -> Attometers {
+        value.into_attometers()
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Mils
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: R) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Mils
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: R) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Mils
+where
+    Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
+{
+    type Output = <Self as crate::internal::CombineBy<
+        R,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: R) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Neg for Mils {
+    type Output = Self;
+    #[inline]
+    fn neg(self) -> Self {
+        Self(-self.0)
+    }
+}
+impl ::core::ops::AddAssign for Mils {
+    #[inline]
+    fn add_assign(&mut self, rhs: Self) {
+        self.0 += rhs.0;
+    }
+}
+impl ::core::ops::SubAssign for Mils {
+    #[inline]
+    fn sub_assign(&mut self, rhs: Self) {
+        self.0 -= rhs.0;
+    }
+}
+impl ::core::ops::MulAssign<f32> for Mils {
+    #[inline]
+    fn mul_assign(&mut self, rhs: f32) {
+        self.0 *= rhs;
+    }
+}
+impl ::core::ops::DivAssign<f32> for Mils {
+    #[inline]
+    fn div_assign(&mut self, rhs: f32) {
+        self.0 /= rhs;
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Mils
+where
+    Self: crate::internal::MulBy<R>,
+{
+    type Output = <Self as crate::internal::MulBy<R>>::Output;
+    #[inline]
+    fn mul(self, rhs: R) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Mils
+where
+    Self: crate::internal::DivBy<R>,
+{
+    type Output = <Self as crate::internal::DivBy<R>>::Output;
+    #[inline]
+    fn div(self, rhs: R) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::ops::Add<Mils> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Mils,
+        crate::internal::OpAdd,
+    >>::Output;
+    #[inline]
+    fn add(self, rhs: Mils) -> Self::Output {
+        crate::internal::add(self, rhs)
+    }
+}
+impl ::core::ops::Sub<Mils> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Mils,
+        crate::internal::OpSub,
+    >>::Output;
+    #[inline]
+    fn sub(self, rhs: Mils) -> Self::Output {
+        crate::internal::sub(self, rhs)
+    }
+}
+impl ::core::ops::Rem<Mils> for f32 {
+    type Output = <f32 as crate::internal::CombineBy<
+        Mils,
+        crate::internal::OpRem,
+    >>::Output;
+    #[inline]
+    fn rem(self, rhs: Mils) -> Self::Output {
+        crate::internal::rem(self, rhs)
+    }
+}
+impl ::core::ops::Mul<Mils> for f32 {
+    type Output = <f32 as crate::internal::MulBy<Mils>>::Output;
+    #[inline]
+    fn mul(self, rhs: Mils) -> Self::Output {
+        crate::internal::mul(self, rhs)
+    }
+}
+impl ::core::ops::Div<Mils> for f32 {
+    type Output = <f32 as crate::internal::DivBy<Mils>>::Output;
+    #[inline]
+    fn div(self, rhs: Mils) -> Self::Output {
+        crate::internal::div(self, rhs)
+    }
+}
+impl ::core::iter::Sum for Mils {
+    fn sum<I: ::core::iter::Iterator<Item = Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl<'a> ::core::iter::Sum<&'a Mils> for Mils {
+    fn sum<I: ::core::iter::Iterator<Item = &'a Self>>(iter: I) -> Self {
+        iter.fold(Self::ZERO, |acc, v| Self(acc.0 + v.0))
+    }
+}
+impl ::core::fmt::Display for Mils {
+    /// Formats as `<value> <symbol>`. Format options (`{:.2}`) apply to the value.
+    fn fmt(&self, f: &mut ::core::fmt::Formatter<'_>) -> ::core::fmt::Result {
+        ::core::fmt::Display::fmt(&self.0, f)?;
+        f.write_str(" mils")
+    }
+}
+impl crate::Unit for Mils {}
+#[cfg(feature = "defmt")]
+impl ::defmt::Format for Mils {
+    fn format(&self, f: ::defmt::Formatter<'_>) {
+        ::defmt::write!(f, "{=f32} {=str}", self.0, "mils");
     }
 }
