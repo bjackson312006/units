@@ -12,7 +12,7 @@ use super::*;
 ///  All these trait methods do
 ///          is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
 ///          const-compatible inherent methods.
-pub trait Current: ::core::convert::Into<
+pub trait Current: ::core::marker::Copy + ::core::convert::Into<
         Exaamps,
     > + ::core::convert::Into<
         Petaamps,

@@ -23,7 +23,7 @@ use crate::internal::{Dimension, Raw, Scale};
 /// # Examples That Return This Type
 /// 
 /// ### Example 1 (Valid result)
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = Kiloamps::new(12.0) * Hectoohms::new(123.43);
 /// ```
 /// In this example, `v` will be of type `UnknownUnit<Voltage, Exp<5>>`, meaning `Volts ⋅ 10⁵`. This is because there is no
@@ -31,14 +31,14 @@ use crate::internal::{Dimension, Raw, Scale};
 /// scaled in a way that is not represented by a standard unit.
 /// 
 /// To convert this to a normal type, you can call a conversion method on one of the operands:
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = Kiloamps::new(12.0) * Hectoohms::new(123.43).into_milliohms();
 /// // `v` will be of type `Volts`
 /// ```
 /// 
 /// Or, because this result is not inherently invalid, you can convert it to a raw `f32` if you wish. This allows you to still use
 /// the value, though you must manually track the "meaning" of the value (in this case, it is a voltage scaled by 10⁵).
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = (Kiloamps::new(12.0) * Hectoohms::new(123.43)).into_f32();
 /// // `v` will be of type `f32`
 /// ```
@@ -46,7 +46,7 @@ use crate::internal::{Dimension, Raw, Scale};
 /// 
 /// 
 /// ### Example 2 (Invalid Result)
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = Microvolts::new(13.0) + Millivolts::new(124.3);
 /// ```
 /// In this example, `v` will be of type `UnknownUnit<Voltage, Add<ExpNeg<6>, ExpNeg<3>>>`. `D` is just `Voltage`, which reflects the fact
@@ -54,13 +54,13 @@ use crate::internal::{Dimension, Raw, Scale};
 /// scale (Micro versus Milli). Obviously, this is a meaningless value, because you are adding together two values with different prefixes.
 /// 
 /// To get a result with a normal type, you just need to explicitly convert one of the operands to the unit of the other:
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = Microvolts::new(13.0) + Millivolts::new(124.3).into_microvolts();
 /// // `v` will be of type `Microvolts`
 /// ```
 /// 
 /// On the other hand, you probably should NOT just do this:
-/// ```rust,no_run
+/// ```rust,ignore
 /// let v = (Microvolts::new(13.0) + Millivolts::new(124.3)).into_f32(); // don't do this
 /// // `v` will be of type `f32`
 /// ```

@@ -456,3 +456,17 @@ fn product_units_with_the_same_scale_are_different_types() {
     const X: OhmMillimeters = Ohms::new(10.0).mul(Millimeters::new(4.0));
     assert_eq!(X, a);
 }
+
+/// Checks that values can be reused in code that is only generic over `Unit` or a quantity trait.
+#[test]
+fn unit_and_quantity_traits_are_copy() {
+    fn show_twice(u: impl Unit) -> (impl Unit, impl Unit) { (u, u) }
+    fn convert_twice(r: impl Resistance) -> (Ohms, Milliohms) { (r.into_ohms(), r.into_milliohms()) }
+
+    let (a, b) = show_twice(Volts::new(2.5));
+    assert_eq!(format!("{a}"), format!("{b}"));
+
+    let (a, b) = convert_twice(Kiloohms::new(2.0));
+    assert!(close(a.as_f32(), 2e3));
+    assert!(close(b.as_f32(), 2e6));
+}

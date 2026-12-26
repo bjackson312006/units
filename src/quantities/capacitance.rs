@@ -12,7 +12,7 @@ use super::*;
 ///  All these trait methods do
 ///          is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
 ///          const-compatible inherent methods.
-pub trait Capacitance: ::core::convert::Into<
+pub trait Capacitance: ::core::marker::Copy + ::core::convert::Into<
         Farads,
     > + ::core::convert::Into<
         Millifarads,

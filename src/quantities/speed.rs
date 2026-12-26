@@ -12,7 +12,7 @@ use super::*;
 ///  All these trait methods do
 ///          is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
 ///          const-compatible inherent methods.
-pub trait Speed: ::core::convert::Into<
+pub trait Speed: ::core::marker::Copy + ::core::convert::Into<
         MetersPerSecond,
     > + ::core::convert::Into<MilesPerHour> + ::core::convert::Into<KilometersPerHour> {
     /// Converts to [`MetersPerSecond`](crate::MetersPerSecond) (`m/s`).

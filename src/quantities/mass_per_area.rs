@@ -12,7 +12,7 @@ use super::*;
 ///  All these trait methods do
 ///          is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
 ///          const-compatible inherent methods.
-pub trait MassPerArea: ::core::convert::Into<
+pub trait MassPerArea: ::core::marker::Copy + ::core::convert::Into<
         GramsPerSquareCentimeter,
     > + ::core::convert::Into<
         PoundsPerSquareFoot,

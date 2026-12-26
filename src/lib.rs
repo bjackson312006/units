@@ -15,6 +15,5 @@ pub use unknown::UnknownUnit;
 mod tests;
 
 /// Trait representing a unit.
-/// 
-/// u_TODO add the rest of the traits that all the unit types implement to here
-pub trait Unit: core::fmt::Display {}
+pub trait Unit: Copy + core::fmt::Display {}
+// u_TODO add the rest of the traits that all the unit types implement to here

@@ -383,7 +383,7 @@ fn quantity_trait_tokens(m: &Model, qi: usize, units: &[usize]) -> TokenStream {
     quote! {
         #(#attrs)*
         #[doc = #doc]
-        pub trait #name: #(::core::convert::Into<#unit_names>)+* {
+        pub trait #name: ::core::marker::Copy + #(::core::convert::Into<#unit_names>)+* {
             #(#as_fns)*
             #(#into_fns)*
         }

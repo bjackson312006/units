@@ -12,7 +12,7 @@ use super::*;
 ///  All these trait methods do
 ///          is forward to the const-compatible inherent methods on the types. If you are in a const context, you should use the
 ///          const-compatible inherent methods.
-pub trait Density: ::core::convert::Into<
+pub trait Density: ::core::marker::Copy + ::core::convert::Into<
         GramsPerCubicCentimeter,
     > + ::core::convert::Into<KilogramsPerCubicMeter> {
     /// Converts to [`GramsPerCubicCentimeter`](crate::GramsPerCubicCentimeter) (`g/cm³`).
