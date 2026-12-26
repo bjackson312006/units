@@ -14,6 +14,16 @@ pub use unknown::UnknownUnit;
 #[cfg(test)]
 mod tests;
 
-/// Trait representing a unit.
-pub trait Unit: Copy + core::fmt::Display {}
-// u_TODO add the rest of the traits that all the unit types implement to here
+core::cfg_select! {
+    feature = "defmt" => {
+        /// Trait representing a unit.
+        pub trait Unit: Copy + core::fmt::Display + defmt::Format {}
+        // u_TODO add the rest of the traits that all the unit types implement to here
+    },
+
+    _ => {
+        /// Trait representing a unit.
+        pub trait Unit: Copy + core::fmt::Display {}
+        // u_TODO add the rest of the traits that all the unit types implement to here
+    }
+}
