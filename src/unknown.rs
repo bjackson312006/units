@@ -54,13 +54,13 @@ use crate::internal::{Dimension, Raw, Scale};
 /// scale (Micro versus Milli). Obviously, this is a meaningless value, because you are adding together two values with different prefixes.
 /// 
 /// To get a result with a normal type, you just need to explicitly convert one of the operands to the unit of the other:
-/// ```rust
+/// ```rust,no_run
 /// let v = Microvolts::new(13.0) + Millivolts::new(124.3).into_microvolts();
 /// // `v` will be of type `Microvolts`
 /// ```
 /// 
 /// On the other hand, you probably should NOT just do this:
-/// ```rust
+/// ```rust,no_run
 /// let v = (Microvolts::new(13.0) + Millivolts::new(124.3)).into_f32(); // don't do this
 /// // `v` will be of type `f32`
 /// ```

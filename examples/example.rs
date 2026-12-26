@@ -1,3 +1,5 @@
+//! Example that shows how the crate can be used.
+//! 
 //! ```text
 //! cargo run -p units --example tour --target x86_64-unknown-linux-gnu
 //! ```
@@ -5,36 +7,47 @@
 
 use units::*;
 
-#[unsafe(no_mangle)]
-fn do_thing(i: Milliamps, r: Kiloohms) -> impl Unit {
-    i * r
-}
-
 fn main() {
-    //let v = do_thing(Milliamps::new(121.3), Kiloohms::new(19.0));
-
+    // Test different relations.
     let v = Microamps::new(12.0) * Kiloohms::new(13.0);
+    let p = Volts::new(10.2) * Microamps::new(12.49);
+    let i = Millivolts::new(12.0) / Ohms::new(0.0);
+    println!("{v}, {p}, {i}");
 
-    let c1 = Microamps::new(1312.324) * 13.24;
+    // You can add units.
+    let t1 = Celsius::new(12.1) + Celsius::new(0.5);
+    let t2 = Celsius::new(4.5) - Celsius::new(10.0);
+    println!("{t1}, {t2}");
 
-    let t2 = Celsius::new(30.0);
+    // You can multiply units by scalars.
+    let v1 = Volts::new(12.11) * 0.25;
+    println!("{v1}");
 
-    let mut t = Celsius::new(30.0) + Celsius::new(20.0);
+    // You can calculate ratios/percentages.
+    let ratio = Feet::new(10.0) / Feet::new(25.0);
+    println!("{ratio}");
 
-    let ft = Feet::new(15.3);
-    let miles = Miles::new(124.2);
-    let sqft = ft * miles.into_feet();
-    let f = Fahrenheit::new(10.23) + Celsius::new(135.35).into_fahrenheit();
-    let v = ft.as_miles() * 2.0;
+    // Most implrtantly, you can do lots of unit conversions.
+    let s1 = Meters::new(10.0) / Seconds::new(15.0);
+    let s2 = s1.into_miles_per_hour();
+    let s3 = s1.into_kilometers_per_hour();
+    println!("{s1}, {s2}, {s3}");
 
-    let v2 = Kiloamps::new(12.0) * Hectoohms::new(123.43);
+    // You can do all of this stuff in const.
+    const UNIT_RES: OhmsPerMillimeter = const {
+        const fn copper_thickness(weight: OuncesPerSquareFoot) -> Micrometers { Micrometers::new(34.8).mul(weight.div(OuncesPerSquareFoot::new(1.0))) }
+        const fn copper_resistivity(temp: Celsius) -> OhmMeters { 
+            const T_20: Celsius = Celsius::new(20.0);
+            const P_20: OhmMeters = OhmMeters::new(1.724e-8);
+            const ALPHA: f32 = 0.00393;
+            P_20.mul(1.0 + ALPHA * temp.sub(T_20).into_f32())
+        }
 
-    let v3 = (Microvolts::new(13.0) + Millivolts::new(124.3)).into_f32();
-
-    let v4: UnknownUnit<dim::Current, unknown::ops::Add<scale::ExpNeg<6>, scale::ExpNeg<3>>>= Microamps::new(13.0) + Milliamps::new(35.0);
-
-    let v5 = Microvolts::new(1425.4) % Microvolts::new(13353.4);
-
-    let r = Celsius::new(10.0) / Celsius::new(5.0);
-    println!("{f}");
+        const TRACE_WIDTH: Millimeters = Millimeters::new(0.71);
+        const COPPER_AREADENSITY: OuncesPerSquareFoot = OuncesPerSquareFoot::new(0.5);
+        const AREA: SquareMicrometers = copper_thickness(COPPER_AREADENSITY).mul(TRACE_WIDTH.into_micrometers());
+        let topm = copper_resistivity(Celsius::new(20.0)).div(AREA);
+        topm.into_ohms_per_millimeter()
+    };
+    println!("{UNIT_RES}");
 }
