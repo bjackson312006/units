@@ -470,3 +470,16 @@ fn unit_and_quantity_traits_are_copy() {
     assert!(close(a.as_f32(), 2e3));
     assert!(close(b.as_f32(), 2e6));
 }
+
+#[test]
+fn f32_ext_types_raw_values() {
+    let t: Celsius = 0.34_f32.celsius();
+    assert_eq!(t, Celsius::new(0.34));
+    let r: MilliohmsPerFoot = 2.5_f32.milliohms_per_foot();
+    assert_eq!(r, MilliohmsPerFoot::new(2.5));
+    let a: MetersPerSecondSquared = 9.8_f32.meters_per_second_squared();
+    assert_eq!(a, MetersPerSecondSquared::new(9.8));
+    
+    let v: Millivolts = 19.25.microamps() * 4.5.kiloohms();
+    assert_eq!(v, Millivolts::new(86.625));
+}

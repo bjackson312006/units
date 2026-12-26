@@ -14,6 +14,12 @@ fn main() {
     let i = Millivolts::new(12.0) / Ohms::new(0.0);
     println!("{v}, {p}, {i}");
 
+    // You can do this using the `F32Ext` typer methods instead of `::new()` if you prefer.
+    let v = 12.0.microamps() * 13.0.kiloohms();
+    let p = 10.2.volts() * 12.49.microamps();
+    let i = 12.0.millivolts() / 0.0.ohms();
+    println!("{v}, {p}, {i}");
+
     // You can add units.
     let t1 = Celsius::new(12.1) + Celsius::new(0.5);
     let t2 = Celsius::new(4.5) - Celsius::new(10.0);

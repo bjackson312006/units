@@ -38,6 +38,8 @@ pub use mass::*;
 pub use acceleration::*;
 pub use mass_per_area::*;
 pub use density::*;
+mod f32_ext;
+pub use f32_ext::F32Ext;
 /// Module containing dimension marker types.
 ///
 /// You do not need to use these directly. They are just for error messages and the type solver.

@@ -24,6 +24,9 @@ pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
         #(mod #modules;)*
         #(pub use #modules::*;)*
 
+        mod f32_ext;
+        pub use f32_ext::F32Ext;
+
         /// Module containing dimension marker types. 
         /// 
         /// You do not need to use these directly. They are just for error messages and the type solver. 
@@ -55,7 +58,51 @@ pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
             #(#units)*
         })
     });
-    std::iter::once(("mod".to_owned(), root)).chain(quantities).collect()
+    let f32_ext = ("f32_ext".to_owned(), f32_ext_tokens(m, &by_scale));
+    std::iter::once(("mod".to_owned(), root)).chain(quantities).chain([f32_ext]).collect()
+}
+
+/// Generates the `F32Ext` trait, which has one method per unit (e.g., `12.0_f32.volts()`). `by_scale` must have the units of every quantity.
+fn f32_ext_tokens(m: &Model, by_scale: &[Vec<usize>]) -> TokenStream {
+    let units = || by_scale.iter().flatten().map(|&ui| &m.units[ui].name);
+    let methods = units().map(|ty| {
+        let method = format_ident!("{}", snake(ty));
+        let doc = format!("Types this `f32` as [`{ty}`](crate::{ty}).");
+        quote! {
+            #[doc = #doc]
+            #[must_use]
+            fn #method(self) -> #ty;
+        }
+    });
+    let impls = units().map(|ty| {
+        let method = format_ident!("{}", snake(ty));
+        quote!(#[inline] fn #method(self) -> #ty { #ty::new(self) })
+    });
+    quote! {
+        use super::*;
+
+        /// Extension trait that allows you to type any `f32` as a unit.
+        ///
+        /// All of these methods are zero-cost. They do not perform any conversions. They just forward to the `new` method on the unit type.
+        ///
+        /// # Example
+        /// ```rust
+        /// use units::*;
+        ///
+        /// let temp: Celsius = 0.34_f32.celsius();
+        /// assert_eq!(temp, Celsius::new(0.34));
+        /// ```
+        ///
+        /// # Note
+        /// Trait methods can't be called in `const`. If you are in a const context, you should use the `new` method on the unit type (e.g., `Celsius::new(0.34)`).
+        pub trait F32Ext {
+            #(#methods)*
+        }
+
+        impl F32Ext for f32 {
+            #(#impls)*
+        }
+    }
 }
 
 /// Returns an iterator over all the quantities.
