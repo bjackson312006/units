@@ -388,6 +388,8 @@ pub mod dim {
     /// | [`SquareKilometers`](crate::SquareKilometers) | `km²` | 1 km² = 10⁶ m² |
     /// | [`SquareCentimeters`](crate::SquareCentimeters) | `cm²` | 1 cm² = 10⁻⁴ m² |
     /// | [`SquareMillimeters`](crate::SquareMillimeters) | `mm²` | 1 mm² = 10⁻⁶ m² |
+    /// | [`SquareMicrometers`](crate::SquareMicrometers) | `µm²` | 1 µm² = 10⁻¹² m² |
+    /// | [`SquareNanometers`](crate::SquareNanometers) | `nm²` | 1 nm² = 10⁻¹⁸ m² |
     /// | [`SquareFeet`](crate::SquareFeet) | `ft²` | 1 ft² = 0.09290304 m² |
     /// | [`SquareYards`](crate::SquareYards) | `yd²` | 1 yd² = 0.83612736 m² |
     ///
@@ -142900,9 +142902,6 @@ impl crate::internal::Named<crate::internal::ExpNeg<20>> for dim::Area {
 impl crate::internal::Named<crate::internal::ExpNeg<19>> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<19>>;
 }
-impl crate::internal::Named<crate::internal::ExpNeg<18>> for dim::Area {
-    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<18>>;
-}
 impl crate::internal::Named<crate::internal::ExpNeg<17>> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<17>>;
 }
@@ -142917,9 +142916,6 @@ impl crate::internal::Named<crate::internal::ExpNeg<14>> for dim::Area {
 }
 impl crate::internal::Named<crate::internal::ExpNeg<13>> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<13>>;
-}
-impl crate::internal::Named<crate::internal::ExpNeg<12>> for dim::Area {
-    type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<12>>;
 }
 impl crate::internal::Named<crate::internal::ExpNeg<11>> for dim::Area {
     type T = crate::unknown::UnknownUnit<dim::Area, crate::internal::ExpNeg<11>>;

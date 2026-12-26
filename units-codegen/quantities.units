@@ -59,6 +59,8 @@ quantity Area {
     SquareKilometers "km²" = Kilometers * Kilometers;
     SquareCentimeters "cm²" = Centimeters * Centimeters;
     SquareMillimeters "mm²" = Millimeters * Millimeters;
+    SquareMicrometers "µm²" = Micrometers * Micrometers;
+    SquareNanometers "nm²" = Nanometers * Nanometers;
     SquareFeet "ft²" = Feet * Feet;
     SquareYards "yd²" = Yards * Yards;
 }
