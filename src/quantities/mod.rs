@@ -82,7 +82,6 @@ pub mod dim {
     /// - `Voltage / Voltage = f32` (a ratio of two values in the same unit)
     pub struct Voltage;
     impl crate::internal::sealed::Sealed for Voltage {}
-    impl crate::internal::Dimension for Voltage {}
     /// Electric current.
     ///
     ///
@@ -118,7 +117,6 @@ pub mod dim {
     /// - `Current / Current = f32` (a ratio of two values in the same unit)
     pub struct Current;
     impl crate::internal::sealed::Sealed for Current {}
-    impl crate::internal::Dimension for Current {}
     /// Electrical resistance.
     ///
     ///
@@ -155,7 +153,6 @@ pub mod dim {
     /// - `Resistance / Resistance = f32` (a ratio of two values in the same unit)
     pub struct Resistance;
     impl crate::internal::sealed::Sealed for Resistance {}
-    impl crate::internal::Dimension for Resistance {}
     /// Power.
     ///
     ///
@@ -191,7 +188,6 @@ pub mod dim {
     /// - `Power / Power = f32` (a ratio of two values in the same unit)
     pub struct Power;
     impl crate::internal::sealed::Sealed for Power {}
-    impl crate::internal::Dimension for Power {}
     /// Duration.
     ///
     ///
@@ -230,7 +226,6 @@ pub mod dim {
     /// - `Time / Time = f32` (a ratio of two values in the same unit)
     pub struct Time;
     impl crate::internal::sealed::Sealed for Time {}
-    impl crate::internal::Dimension for Time {}
     /// Electric charge.
     ///
     ///
@@ -282,7 +277,6 @@ pub mod dim {
     /// - `Charge / Charge = f32` (a ratio of two values in the same unit)
     pub struct Charge;
     impl crate::internal::sealed::Sealed for Charge {}
-    impl crate::internal::Dimension for Charge {}
     /// Thermodynamic temperature.
     ///
     ///
@@ -333,7 +327,6 @@ pub mod dim {
     /// - `Temperature / Temperature = f32` (a ratio of two values in the same unit. Units with an offset (e.g., °C) do not use this.)
     pub struct Temperature;
     impl crate::internal::sealed::Sealed for Temperature {}
-    impl crate::internal::Dimension for Temperature {}
     /// Length.
     ///
     ///
@@ -376,7 +369,6 @@ pub mod dim {
     /// - `Length / Length = f32` (a ratio of two values in the same unit)
     pub struct Length;
     impl crate::internal::sealed::Sealed for Length {}
-    impl crate::internal::Dimension for Length {}
     /// Area.
     ///
     ///
@@ -403,7 +395,6 @@ pub mod dim {
     /// - `Area / Area = f32` (a ratio of two values in the same unit)
     pub struct Area;
     impl crate::internal::sealed::Sealed for Area {}
-    impl crate::internal::Dimension for Area {}
     /// Speed.
     ///
     ///
@@ -425,7 +416,6 @@ pub mod dim {
     /// - `Speed / Speed = f32` (a ratio of two values in the same unit)
     pub struct Speed;
     impl crate::internal::sealed::Sealed for Speed {}
-    impl crate::internal::Dimension for Speed {}
     /// Electrical resistance per unit length.
     ///
     ///
@@ -468,7 +458,6 @@ pub mod dim {
     /// - `ResistancePerLength / ResistancePerLength = f32` (a ratio of two values in the same unit)
     pub struct ResistancePerLength;
     impl crate::internal::sealed::Sealed for ResistancePerLength {}
-    impl crate::internal::Dimension for ResistancePerLength {}
     /// Electrical resistivity.
     ///
     ///
@@ -494,7 +483,6 @@ pub mod dim {
     /// - `Resistivity / Resistivity = f32` (a ratio of two values in the same unit)
     pub struct Resistivity;
     impl crate::internal::sealed::Sealed for Resistivity {}
-    impl crate::internal::Dimension for Resistivity {}
     /// Energy.
     ///
     ///
@@ -525,7 +513,6 @@ pub mod dim {
     /// - `Energy / Energy = f32` (a ratio of two values in the same unit)
     pub struct Energy;
     impl crate::internal::sealed::Sealed for Energy {}
-    impl crate::internal::Dimension for Energy {}
     /// Capacitance.
     ///
     ///
@@ -549,7 +536,6 @@ pub mod dim {
     /// - `Capacitance / Capacitance = f32` (a ratio of two values in the same unit)
     pub struct Capacitance;
     impl crate::internal::sealed::Sealed for Capacitance {}
-    impl crate::internal::Dimension for Capacitance {}
     /// Force.
     ///
     ///
@@ -574,7 +560,6 @@ pub mod dim {
     /// - `Force / Force = f32` (a ratio of two values in the same unit)
     pub struct Force;
     impl crate::internal::sealed::Sealed for Force {}
-    impl crate::internal::Dimension for Force {}
     /// Mass.
     ///
     ///
@@ -611,7 +596,6 @@ pub mod dim {
     /// - `Mass / Mass = f32` (a ratio of two values in the same unit)
     pub struct Mass;
     impl crate::internal::sealed::Sealed for Mass {}
-    impl crate::internal::Dimension for Mass {}
     /// Acceleration.
     ///
     ///
@@ -631,7 +615,6 @@ pub mod dim {
     /// - `Acceleration / Acceleration = f32` (a ratio of two values in the same unit)
     pub struct Acceleration;
     impl crate::internal::sealed::Sealed for Acceleration {}
-    impl crate::internal::Dimension for Acceleration {}
     /// Mass per unit area, also known as area density. Not the same as normal Density (since that is mass per volume).
     ///
     ///
@@ -657,7 +640,6 @@ pub mod dim {
     /// - `MassPerArea / MassPerArea = f32` (a ratio of two values in the same unit)
     pub struct MassPerArea;
     impl crate::internal::sealed::Sealed for MassPerArea {}
-    impl crate::internal::Dimension for MassPerArea {}
     /// Mass per unit volume.
     ///
     ///
@@ -676,7 +658,6 @@ pub mod dim {
     /// - `Density / Density = f32` (a ratio of two values in the same unit)
     pub struct Density;
     impl crate::internal::sealed::Sealed for Density {}
-    impl crate::internal::Dimension for Density {}
 }
 /// Module containig all the different scales used in this crate.
 ///
@@ -686,245 +667,187 @@ pub mod scale {
     /// Scale of [`Hours`](crate::Hours), [`AmpHours`](crate::AmpHours), [`WattHours`](crate::WattHours): SI base = self * 3600.
     pub struct HoursScale;
     impl crate::internal::sealed::Sealed for HoursScale {}
-    impl crate::internal::Scale for HoursScale {}
     /// Scale of [`AttoampHours`](crate::AttoampHours): SI base = self * 3.6⋅10⁻¹⁵.
     pub struct AttoampHoursScale;
     impl crate::internal::sealed::Sealed for AttoampHoursScale {}
-    impl crate::internal::Scale for AttoampHoursScale {}
     /// Scale of [`FemtoampHours`](crate::FemtoampHours): SI base = self * 3.6⋅10⁻¹².
     pub struct FemtoampHoursScale;
     impl crate::internal::sealed::Sealed for FemtoampHoursScale {}
-    impl crate::internal::Scale for FemtoampHoursScale {}
     /// Scale of [`PicoampHours`](crate::PicoampHours): SI base = self * 3.6⋅10⁻⁹.
     pub struct PicoampHoursScale;
     impl crate::internal::sealed::Sealed for PicoampHoursScale {}
-    impl crate::internal::Scale for PicoampHoursScale {}
     /// Scale of [`NanoampHours`](crate::NanoampHours): SI base = self * 3.6⋅10⁻⁶.
     pub struct NanoampHoursScale;
     impl crate::internal::sealed::Sealed for NanoampHoursScale {}
-    impl crate::internal::Scale for NanoampHoursScale {}
     /// Scale of [`MicroampHours`](crate::MicroampHours): SI base = self * 0.0036.
     pub struct MicroampHoursScale;
     impl crate::internal::sealed::Sealed for MicroampHoursScale {}
-    impl crate::internal::Scale for MicroampHoursScale {}
     /// Scale of [`MilliampHours`](crate::MilliampHours), [`MilliwattHours`](crate::MilliwattHours): SI base = self * 3.6.
     pub struct MilliampHoursScale;
     impl crate::internal::sealed::Sealed for MilliampHoursScale {}
-    impl crate::internal::Scale for MilliampHoursScale {}
     /// Scale of [`CentiampHours`](crate::CentiampHours): SI base = self * 36.
     pub struct CentiampHoursScale;
     impl crate::internal::sealed::Sealed for CentiampHoursScale {}
-    impl crate::internal::Scale for CentiampHoursScale {}
     /// Scale of [`DeciampHours`](crate::DeciampHours): SI base = self * 360.
     pub struct DeciampHoursScale;
     impl crate::internal::sealed::Sealed for DeciampHoursScale {}
-    impl crate::internal::Scale for DeciampHoursScale {}
     /// Scale of [`DecaampHours`](crate::DecaampHours): SI base = self * 36000.
     pub struct DecaampHoursScale;
     impl crate::internal::sealed::Sealed for DecaampHoursScale {}
-    impl crate::internal::Scale for DecaampHoursScale {}
     /// Scale of [`HectoampHours`](crate::HectoampHours): SI base = self * 360000.
     pub struct HectoampHoursScale;
     impl crate::internal::sealed::Sealed for HectoampHoursScale {}
-    impl crate::internal::Scale for HectoampHoursScale {}
     /// Scale of [`KiloampHours`](crate::KiloampHours), [`KilowattHours`](crate::KilowattHours): SI base = self * 3.6⋅10⁶.
     pub struct KiloampHoursScale;
     impl crate::internal::sealed::Sealed for KiloampHoursScale {}
-    impl crate::internal::Scale for KiloampHoursScale {}
     /// Scale of [`MegaampHours`](crate::MegaampHours), [`MegawattHours`](crate::MegawattHours): SI base = self * 3.6⋅10⁹.
     pub struct MegaampHoursScale;
     impl crate::internal::sealed::Sealed for MegaampHoursScale {}
-    impl crate::internal::Scale for MegaampHoursScale {}
     /// Scale of [`GigaampHours`](crate::GigaampHours), [`GigawattHours`](crate::GigawattHours): SI base = self * 3.6⋅10¹².
     pub struct GigaampHoursScale;
     impl crate::internal::sealed::Sealed for GigaampHoursScale {}
-    impl crate::internal::Scale for GigaampHoursScale {}
     /// Scale of [`TeraampHours`](crate::TeraampHours): SI base = self * 3.6⋅10¹⁵.
     pub struct TeraampHoursScale;
     impl crate::internal::sealed::Sealed for TeraampHoursScale {}
-    impl crate::internal::Scale for TeraampHoursScale {}
     /// Scale of [`PetaampHours`](crate::PetaampHours): SI base = self * 3.6⋅10¹⁸.
     pub struct PetaampHoursScale;
     impl crate::internal::sealed::Sealed for PetaampHoursScale {}
-    impl crate::internal::Scale for PetaampHoursScale {}
     /// Scale of [`Celsius`](crate::Celsius): SI base = self * 1 + 273.15.
     pub struct CelsiusScale;
     impl crate::internal::sealed::Sealed for CelsiusScale {}
-    impl crate::internal::Scale for CelsiusScale {}
     /// Scale of [`Exacelsius`](crate::Exacelsius): SI base = self * 10¹⁸ + 273.15.
     pub struct ExacelsiusScale;
     impl crate::internal::sealed::Sealed for ExacelsiusScale {}
-    impl crate::internal::Scale for ExacelsiusScale {}
     /// Scale of [`Petacelsius`](crate::Petacelsius): SI base = self * 10¹⁵ + 273.15.
     pub struct PetacelsiusScale;
     impl crate::internal::sealed::Sealed for PetacelsiusScale {}
-    impl crate::internal::Scale for PetacelsiusScale {}
     /// Scale of [`Teracelsius`](crate::Teracelsius): SI base = self * 10¹² + 273.15.
     pub struct TeracelsiusScale;
     impl crate::internal::sealed::Sealed for TeracelsiusScale {}
-    impl crate::internal::Scale for TeracelsiusScale {}
     /// Scale of [`Gigacelsius`](crate::Gigacelsius): SI base = self * 10⁹ + 273.15.
     pub struct GigacelsiusScale;
     impl crate::internal::sealed::Sealed for GigacelsiusScale {}
-    impl crate::internal::Scale for GigacelsiusScale {}
     /// Scale of [`Megacelsius`](crate::Megacelsius): SI base = self * 10⁶ + 273.15.
     pub struct MegacelsiusScale;
     impl crate::internal::sealed::Sealed for MegacelsiusScale {}
-    impl crate::internal::Scale for MegacelsiusScale {}
     /// Scale of [`Kilocelsius`](crate::Kilocelsius): SI base = self * 10³ + 273.15.
     pub struct KilocelsiusScale;
     impl crate::internal::sealed::Sealed for KilocelsiusScale {}
-    impl crate::internal::Scale for KilocelsiusScale {}
     /// Scale of [`Hectocelsius`](crate::Hectocelsius): SI base = self * 10² + 273.15.
     pub struct HectocelsiusScale;
     impl crate::internal::sealed::Sealed for HectocelsiusScale {}
-    impl crate::internal::Scale for HectocelsiusScale {}
     /// Scale of [`Decacelsius`](crate::Decacelsius): SI base = self * 10¹ + 273.15.
     pub struct DecacelsiusScale;
     impl crate::internal::sealed::Sealed for DecacelsiusScale {}
-    impl crate::internal::Scale for DecacelsiusScale {}
     /// Scale of [`Decicelsius`](crate::Decicelsius): SI base = self * 10⁻¹ + 273.15.
     pub struct DecicelsiusScale;
     impl crate::internal::sealed::Sealed for DecicelsiusScale {}
-    impl crate::internal::Scale for DecicelsiusScale {}
     /// Scale of [`Centicelsius`](crate::Centicelsius): SI base = self * 10⁻² + 273.15.
     pub struct CenticelsiusScale;
     impl crate::internal::sealed::Sealed for CenticelsiusScale {}
-    impl crate::internal::Scale for CenticelsiusScale {}
     /// Scale of [`Millicelsius`](crate::Millicelsius): SI base = self * 10⁻³ + 273.15.
     pub struct MillicelsiusScale;
     impl crate::internal::sealed::Sealed for MillicelsiusScale {}
-    impl crate::internal::Scale for MillicelsiusScale {}
     /// Scale of [`Microcelsius`](crate::Microcelsius): SI base = self * 10⁻⁶ + 273.15.
     pub struct MicrocelsiusScale;
     impl crate::internal::sealed::Sealed for MicrocelsiusScale {}
-    impl crate::internal::Scale for MicrocelsiusScale {}
     /// Scale of [`Nanocelsius`](crate::Nanocelsius): SI base = self * 10⁻⁹ + 273.15.
     pub struct NanocelsiusScale;
     impl crate::internal::sealed::Sealed for NanocelsiusScale {}
-    impl crate::internal::Scale for NanocelsiusScale {}
     /// Scale of [`Picocelsius`](crate::Picocelsius): SI base = self * 10⁻¹² + 273.15.
     pub struct PicocelsiusScale;
     impl crate::internal::sealed::Sealed for PicocelsiusScale {}
-    impl crate::internal::Scale for PicocelsiusScale {}
     /// Scale of [`Femtocelsius`](crate::Femtocelsius): SI base = self * 10⁻¹⁵ + 273.15.
     pub struct FemtocelsiusScale;
     impl crate::internal::sealed::Sealed for FemtocelsiusScale {}
-    impl crate::internal::Scale for FemtocelsiusScale {}
     /// Scale of [`Attocelsius`](crate::Attocelsius): SI base = self * 10⁻¹⁸ + 273.15.
     pub struct AttocelsiusScale;
     impl crate::internal::sealed::Sealed for AttocelsiusScale {}
-    impl crate::internal::Scale for AttocelsiusScale {}
     /// Scale of [`Fahrenheit`](crate::Fahrenheit): SI base = self * 5/9 + 45967/180.
     pub struct FahrenheitScale;
     impl crate::internal::sealed::Sealed for FahrenheitScale {}
-    impl crate::internal::Scale for FahrenheitScale {}
     /// Scale of [`Feet`](crate::Feet): SI base = self * 0.3048.
     pub struct FeetScale;
     impl crate::internal::sealed::Sealed for FeetScale {}
-    impl crate::internal::Scale for FeetScale {}
     /// Scale of [`Yards`](crate::Yards): SI base = self * 0.9144.
     pub struct YardsScale;
     impl crate::internal::sealed::Sealed for YardsScale {}
-    impl crate::internal::Scale for YardsScale {}
     /// Scale of [`Miles`](crate::Miles): SI base = self * 1609.344.
     pub struct MilesScale;
     impl crate::internal::sealed::Sealed for MilesScale {}
-    impl crate::internal::Scale for MilesScale {}
     /// Scale of [`Mils`](crate::Mils): SI base = self * 2.54⋅10⁻⁵.
     pub struct MilsScale;
     impl crate::internal::sealed::Sealed for MilsScale {}
-    impl crate::internal::Scale for MilsScale {}
     /// Scale of [`SquareFeet`](crate::SquareFeet): SI base = self * 0.09290304.
     pub struct SquareFeetScale;
     impl crate::internal::sealed::Sealed for SquareFeetScale {}
-    impl crate::internal::Scale for SquareFeetScale {}
     /// Scale of [`SquareYards`](crate::SquareYards): SI base = self * 0.83612736.
     pub struct SquareYardsScale;
     impl crate::internal::sealed::Sealed for SquareYardsScale {}
-    impl crate::internal::Scale for SquareYardsScale {}
     /// Scale of [`KilometersPerHour`](crate::KilometersPerHour): SI base = self * 5/18.
     pub struct KilometersPerHourScale;
     impl crate::internal::sealed::Sealed for KilometersPerHourScale {}
-    impl crate::internal::Scale for KilometersPerHourScale {}
     /// Scale of [`MilesPerHour`](crate::MilesPerHour): SI base = self * 0.44704.
     pub struct MilesPerHourScale;
     impl crate::internal::sealed::Sealed for MilesPerHourScale {}
-    impl crate::internal::Scale for MilesPerHourScale {}
     /// Scale of [`OhmsPerKilometer`](crate::OhmsPerKilometer): SI base = self * 10⁻³.
     ///
     /// This is the same scale as [`MilliohmsPerMeter`](crate::MilliohmsPerMeter). It is a separate type so that the units are different types.
     pub struct OhmsPerKilometerScale;
     impl crate::internal::sealed::Sealed for OhmsPerKilometerScale {}
-    impl crate::internal::Scale for OhmsPerKilometerScale {}
     /// Scale of [`OhmsPerCentimeter`](crate::OhmsPerCentimeter): SI base = self * 10².
     ///
     /// This is the same scale as [`HectoohmsPerMeter`](crate::HectoohmsPerMeter). It is a separate type so that the units are different types.
     pub struct OhmsPerCentimeterScale;
     impl crate::internal::sealed::Sealed for OhmsPerCentimeterScale {}
-    impl crate::internal::Scale for OhmsPerCentimeterScale {}
     /// Scale of [`OhmsPerMillimeter`](crate::OhmsPerMillimeter): SI base = self * 10³.
     ///
     /// This is the same scale as [`KiloohmsPerMeter`](crate::KiloohmsPerMeter). It is a separate type so that the units are different types.
     pub struct OhmsPerMillimeterScale;
     impl crate::internal::sealed::Sealed for OhmsPerMillimeterScale {}
-    impl crate::internal::Scale for OhmsPerMillimeterScale {}
     /// Scale of [`OhmsPerMicrometer`](crate::OhmsPerMicrometer): SI base = self * 10⁶.
     ///
     /// This is the same scale as [`MegaohmsPerMeter`](crate::MegaohmsPerMeter). It is a separate type so that the units are different types.
     pub struct OhmsPerMicrometerScale;
     impl crate::internal::sealed::Sealed for OhmsPerMicrometerScale {}
-    impl crate::internal::Scale for OhmsPerMicrometerScale {}
     /// Scale of [`OhmsPerFoot`](crate::OhmsPerFoot): SI base = self * 1250/381.
     pub struct OhmsPerFootScale;
     impl crate::internal::sealed::Sealed for OhmsPerFootScale {}
-    impl crate::internal::Scale for OhmsPerFootScale {}
     /// Scale of [`MilliohmsPerFoot`](crate::MilliohmsPerFoot): SI base = self * 5/1524.
     pub struct MilliohmsPerFootScale;
     impl crate::internal::sealed::Sealed for MilliohmsPerFootScale {}
-    impl crate::internal::Scale for MilliohmsPerFootScale {}
     /// Scale of [`MicroohmsPerFoot`](crate::MicroohmsPerFoot): SI base = self * 1/304800.
     pub struct MicroohmsPerFootScale;
     impl crate::internal::sealed::Sealed for MicroohmsPerFootScale {}
-    impl crate::internal::Scale for MicroohmsPerFootScale {}
     /// Scale of [`OhmsPerMile`](crate::OhmsPerMile): SI base = self * 125/201168.
     pub struct OhmsPerMileScale;
     impl crate::internal::sealed::Sealed for OhmsPerMileScale {}
-    impl crate::internal::Scale for OhmsPerMileScale {}
     /// Scale of [`OhmMillimeters`](crate::OhmMillimeters): SI base = self * 10⁻³.
     ///
     /// This is the same scale as [`MilliohmMeters`](crate::MilliohmMeters). It is a separate type so that the units are different types.
     pub struct OhmMillimetersScale;
     impl crate::internal::sealed::Sealed for OhmMillimetersScale {}
-    impl crate::internal::Scale for OhmMillimetersScale {}
     /// Scale of [`PoundsForce`](crate::PoundsForce): SI base = self * 4.4482216152605.
     pub struct PoundsForceScale;
     impl crate::internal::sealed::Sealed for PoundsForceScale {}
-    impl crate::internal::Scale for PoundsForceScale {}
     /// Scale of [`Ounces`](crate::Ounces): SI base = self * 0.028349523125.
     pub struct OuncesScale;
     impl crate::internal::sealed::Sealed for OuncesScale {}
-    impl crate::internal::Scale for OuncesScale {}
     /// Scale of [`Pounds`](crate::Pounds): SI base = self * 0.45359237.
     pub struct PoundsScale;
     impl crate::internal::sealed::Sealed for PoundsScale {}
-    impl crate::internal::Scale for PoundsScale {}
     /// Scale of [`StandardGravities`](crate::StandardGravities): SI base = self * 9.80665.
     pub struct StandardGravitiesScale;
     impl crate::internal::sealed::Sealed for StandardGravitiesScale {}
-    impl crate::internal::Scale for StandardGravitiesScale {}
     /// Scale of [`OuncesPerSquareFoot`](crate::OuncesPerSquareFoot): SI base = self * 45359237/148644864.
     pub struct OuncesPerSquareFootScale;
     impl crate::internal::sealed::Sealed for OuncesPerSquareFootScale {}
-    impl crate::internal::Scale for OuncesPerSquareFootScale {}
     /// Scale of [`OuncesPerSquareYard`](crate::OuncesPerSquareYard): SI base = self * 45359237/1337803776.
     pub struct OuncesPerSquareYardScale;
     impl crate::internal::sealed::Sealed for OuncesPerSquareYardScale {}
-    impl crate::internal::Scale for OuncesPerSquareYardScale {}
     /// Scale of [`PoundsPerSquareFoot`](crate::PoundsPerSquareFoot): SI base = self * 45359237/9290304.
     pub struct PoundsPerSquareFootScale;
     impl crate::internal::sealed::Sealed for PoundsPerSquareFootScale {}
-    impl crate::internal::Scale for PoundsPerSquareFootScale {}
 }
 impl crate::internal::MulDimension<dim::Voltage> for dim::Scalar {
     type Output = dim::Voltage;
@@ -20012,10 +19935,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -20033,10 +19953,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -20054,10 +19971,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -20075,10 +19989,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -20096,10 +20007,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -20117,10 +20025,7 @@ for crate::internal::ExpNeg<21> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<21> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<21>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<21> {
     type Output = crate::unknown::ops::Div<
@@ -21551,10 +21456,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21572,10 +21474,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21593,10 +21492,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21614,10 +21510,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21635,10 +21528,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21656,10 +21546,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -21677,10 +21564,7 @@ for crate::internal::ExpNeg<18> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<18>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<18> {
     type Output = crate::unknown::ops::Div<
@@ -23105,10 +22989,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23126,10 +23007,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23147,10 +23025,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23168,10 +23043,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23189,10 +23061,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23210,10 +23079,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23231,10 +23097,7 @@ for crate::internal::ExpNeg<15> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<15> {
     type Output = crate::unknown::ops::Div<
@@ -23341,10 +23204,7 @@ for crate::internal::ExpNeg<15> {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for crate::internal::ExpNeg<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<15>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for crate::internal::ExpNeg<15> {
@@ -24653,10 +24513,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24674,10 +24531,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24695,10 +24549,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24716,10 +24567,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24737,10 +24585,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24758,10 +24603,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24779,10 +24621,7 @@ for crate::internal::ExpNeg<12> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<12> {
     type Output = crate::unknown::ops::Div<
@@ -24889,10 +24728,7 @@ for crate::internal::ExpNeg<12> {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for crate::internal::ExpNeg<12> {
@@ -24912,10 +24748,7 @@ for crate::internal::ExpNeg<12> {
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale>
 for crate::internal::ExpNeg<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<12>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale>
 for crate::internal::ExpNeg<12> {
@@ -26172,10 +26005,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26192,10 +26022,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26213,10 +26040,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26234,10 +26058,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26255,10 +26076,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26276,10 +26094,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26297,10 +26112,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26402,10 +26214,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26423,10 +26232,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -26444,10 +26250,7 @@ for crate::internal::ExpNeg<9> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<9>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<9> {
     type Output = crate::unknown::ops::Div<
@@ -27767,10 +27570,7 @@ for crate::internal::ExpNeg<8> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<8> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<8>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<8> {
     type Output = crate::unknown::ops::Div<
@@ -27788,10 +27588,7 @@ for crate::internal::ExpNeg<8> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<8> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<8>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<8> {
     type Output = crate::unknown::ops::Div<
@@ -27830,10 +27627,7 @@ for crate::internal::ExpNeg<8> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<8> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<8>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<8> {
     type Output = crate::unknown::ops::Div<
@@ -27872,10 +27666,7 @@ for crate::internal::ExpNeg<8> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<8> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<8>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<8> {
     type Output = crate::unknown::ops::Div<
@@ -29178,10 +28969,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29198,10 +28986,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29219,10 +29004,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29240,10 +29022,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29261,10 +29040,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29282,10 +29058,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29303,10 +29076,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29408,10 +29178,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29429,10 +29196,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29450,10 +29214,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -29471,10 +29232,7 @@ for crate::internal::ExpNeg<6> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::ExpNeg<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<6>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::ExpNeg<6> {
     type Output = crate::unknown::ops::Div<
@@ -30788,10 +30546,7 @@ for crate::internal::ExpNeg<5> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<5> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<5>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<5> {
     type Output = crate::unknown::ops::Div<
@@ -30809,10 +30564,7 @@ for crate::internal::ExpNeg<5> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<5> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<5>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<5> {
     type Output = crate::unknown::ops::Div<
@@ -30830,10 +30582,7 @@ for crate::internal::ExpNeg<5> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<5> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<5>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<5> {
     type Output = crate::unknown::ops::Div<
@@ -30872,10 +30621,7 @@ for crate::internal::ExpNeg<5> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<5> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<5>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<5> {
     type Output = crate::unknown::ops::Div<
@@ -32300,10 +32046,7 @@ for crate::internal::ExpNeg<4> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<4> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<4>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Div<
@@ -32321,10 +32064,7 @@ for crate::internal::ExpNeg<4> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<4> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<4>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Div<
@@ -32342,10 +32082,7 @@ for crate::internal::ExpNeg<4> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<4> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<4>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Div<
@@ -32363,10 +32100,7 @@ for crate::internal::ExpNeg<4> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<4> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<4>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Div<
@@ -32405,10 +32139,7 @@ for crate::internal::ExpNeg<4> {
     >;
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale> for crate::internal::ExpNeg<4> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<4>,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale> for crate::internal::ExpNeg<4> {
     type Output = crate::unknown::ops::Div<
@@ -33681,10 +33412,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33701,10 +33429,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33722,10 +33447,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33743,10 +33465,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33764,10 +33483,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33785,10 +33501,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33806,10 +33519,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33827,10 +33537,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33848,10 +33555,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33911,10 +33615,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33932,10 +33633,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33953,10 +33651,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33974,10 +33669,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -33995,10 +33687,7 @@ for crate::internal::ExpNeg<3> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::ExpNeg<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<3>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::ExpNeg<3> {
     type Output = crate::unknown::ops::Div<
@@ -35181,10 +34870,7 @@ for crate::internal::ExpNeg<2> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<2>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Div<
@@ -35306,10 +34992,7 @@ for crate::internal::ExpNeg<2> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<2>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Div<
@@ -35327,10 +35010,7 @@ for crate::internal::ExpNeg<2> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<2>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Div<
@@ -35348,10 +35028,7 @@ for crate::internal::ExpNeg<2> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<2>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Div<
@@ -35369,10 +35046,7 @@ for crate::internal::ExpNeg<2> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<2>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<2> {
     type Output = crate::unknown::ops::Div<
@@ -36690,10 +36364,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -36815,10 +36486,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -36836,10 +36504,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -36857,10 +36522,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -36878,10 +36540,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -36899,10 +36558,7 @@ for crate::internal::ExpNeg<1> {
     >;
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale> for crate::internal::ExpNeg<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::ExpNeg<1>,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale> for crate::internal::ExpNeg<1> {
     type Output = crate::unknown::ops::Div<
@@ -39464,7 +39120,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<crate::internal::Exp<1>, scale::CelsiusScale>;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<crate::internal::Exp<1>, scale::CelsiusScale>;
@@ -39603,10 +39259,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<1>,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<
@@ -39624,10 +39277,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<1>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<
@@ -39645,10 +39295,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<1>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<
@@ -39666,10 +39313,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<1>,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<
@@ -39687,10 +39331,7 @@ for crate::internal::Exp<1> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<1> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<1>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<1> {
     type Output = crate::unknown::ops::Div<
@@ -40898,7 +40539,7 @@ for crate::internal::Exp<2> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<2> {
-    type Output = crate::unknown::ops::Mul<crate::internal::Exp<2>, scale::CelsiusScale>;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Div<crate::internal::Exp<2>, scale::CelsiusScale>;
@@ -41058,10 +40699,7 @@ for crate::internal::Exp<2> {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for crate::internal::Exp<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<2>,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Div<
@@ -41079,10 +40717,7 @@ for crate::internal::Exp<2> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::Exp<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<2>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Div<
@@ -41100,10 +40735,7 @@ for crate::internal::Exp<2> {
     >;
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale> for crate::internal::Exp<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<2>,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Div<
@@ -41121,10 +40753,7 @@ for crate::internal::Exp<2> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<2> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<2>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<2> {
     type Output = crate::unknown::ops::Div<
@@ -42311,7 +41940,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<crate::internal::Exp<3>, scale::CelsiusScale>;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<crate::internal::Exp<3>, scale::CelsiusScale>;
@@ -42345,10 +41974,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42366,10 +41992,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42387,10 +42010,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42408,10 +42028,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42429,10 +42046,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42492,10 +42106,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42513,10 +42124,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42534,10 +42142,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42555,10 +42160,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42576,10 +42178,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42597,10 +42196,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42618,10 +42214,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -42639,10 +42232,7 @@ for crate::internal::Exp<3> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<3> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<3>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<3> {
     type Output = crate::unknown::ops::Div<
@@ -43724,7 +43314,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<crate::internal::Exp<6>, scale::CelsiusScale>;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<crate::internal::Exp<6>, scale::CelsiusScale>;
@@ -43779,10 +43369,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43800,10 +43387,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43821,10 +43405,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43842,10 +43423,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43947,10 +43525,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43968,10 +43543,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -43989,10 +43561,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -44010,10 +43579,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -44031,10 +43597,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -44052,10 +43615,7 @@ for crate::internal::Exp<6> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<6> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<6>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<6> {
     type Output = crate::unknown::ops::Div<
@@ -45143,7 +44703,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<crate::internal::Exp<9>, scale::CelsiusScale>;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<crate::internal::Exp<9>, scale::CelsiusScale>;
@@ -45219,10 +44779,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45240,10 +44797,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45261,10 +44815,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45366,10 +44917,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45387,10 +44935,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45408,10 +44953,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45429,10 +44971,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45450,10 +44989,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -45471,10 +45007,7 @@ for crate::internal::Exp<9> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<9> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<9>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<9> {
     type Output = crate::unknown::ops::Div<
@@ -46576,10 +46109,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46680,10 +46210,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46701,10 +46228,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46806,10 +46330,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46827,10 +46348,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46848,10 +46366,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46869,10 +46384,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46890,10 +46402,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -46911,10 +46420,7 @@ for crate::internal::Exp<12> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<12> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<12>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<12> {
     type Output = crate::unknown::ops::Div<
@@ -48021,10 +47527,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48146,10 +47649,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48251,10 +47751,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48272,10 +47769,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48293,10 +47787,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48314,10 +47805,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48335,10 +47823,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -48356,10 +47841,7 @@ for crate::internal::Exp<15> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<15> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<15>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<15> {
     type Output = crate::unknown::ops::Div<
@@ -49466,10 +48948,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49696,10 +49175,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49717,10 +49193,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49738,10 +49211,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49759,10 +49229,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49780,10 +49247,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -49801,10 +49265,7 @@ for crate::internal::Exp<18> {
     >;
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale> for crate::internal::Exp<18> {
-    type Output = crate::unknown::ops::Mul<
-        crate::internal::Exp<18>,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale> for crate::internal::Exp<18> {
     type Output = crate::unknown::ops::Div<
@@ -74114,16 +73575,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74135,16 +73590,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74156,16 +73605,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74177,16 +73620,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74217,16 +73654,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74277,16 +73708,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74297,16 +73722,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74317,16 +73736,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74351,10 +73764,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, crate::internal::Exp<1>>;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<scale::CelsiusScale, crate::internal::Exp<1>>;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74365,10 +73778,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, crate::internal::Exp<2>>;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<scale::CelsiusScale, crate::internal::Exp<2>>;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74379,10 +73792,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, crate::internal::Exp<3>>;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<scale::CelsiusScale, crate::internal::Exp<3>>;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74393,10 +73806,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, crate::internal::Exp<6>>;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<scale::CelsiusScale, crate::internal::Exp<6>>;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74407,10 +73820,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<scale::CelsiusScale, crate::internal::Exp<9>>;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<scale::CelsiusScale, crate::internal::Exp<9>>;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74421,16 +73834,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74441,16 +73848,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -74461,16 +73862,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75189,16 +74584,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75210,16 +74599,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmsPerCentimeterScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75231,16 +74614,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75252,16 +74629,10 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75343,16 +74714,10 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::CelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75489,10 +74854,7 @@ for scale::CelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75510,10 +74872,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75531,10 +74890,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75552,10 +74908,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75573,10 +74926,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75615,10 +74965,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75678,10 +75025,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -75801,10 +75145,7 @@ impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::ExacelsiusSca
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75821,10 +75162,7 @@ impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::ExacelsiusSca
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75841,10 +75179,7 @@ impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::ExacelsiusSca
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75861,10 +75196,7 @@ impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::ExacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75882,10 +75214,7 @@ impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::ExacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -75903,10 +75232,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::ExacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -76733,10 +76059,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -76785,10 +76108,7 @@ for scale::ExacelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -76808,10 +76128,7 @@ for scale::ExacelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::ExacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -76905,10 +76222,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::ExacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::ExacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::ExacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77066,10 +76380,7 @@ for scale::ExacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77087,10 +76398,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77108,10 +76416,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77129,10 +76434,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77150,10 +76452,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77192,10 +76491,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::PetacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -77255,16 +76551,10 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77375,16 +76665,10 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77402,10 +76686,7 @@ impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::PetacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77423,10 +76704,7 @@ impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::PetacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77444,10 +76722,7 @@ impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::PetacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77465,10 +76740,7 @@ impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::PetacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -77486,10 +76758,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::PetacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78327,17 +77596,11 @@ for scale::PetacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78373,17 +77636,11 @@ for scale::PetacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78403,10 +77660,7 @@ for scale::PetacelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78506,16 +77760,10 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PetacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PetacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PetacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78668,10 +77916,7 @@ for scale::PetacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -78689,10 +77934,7 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -78710,10 +77952,7 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -78731,10 +77970,7 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -78752,10 +77988,7 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::TeracelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -78794,16 +78027,10 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78857,16 +78084,10 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78977,16 +78198,10 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -78998,16 +78213,10 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79025,10 +78234,7 @@ impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::TeracelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79046,10 +78252,7 @@ impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::TeracelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79067,10 +78270,7 @@ impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::TeracelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79088,10 +78288,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::TeracelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79929,17 +79126,11 @@ for scale::TeracelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79975,17 +79166,11 @@ for scale::TeracelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -79998,17 +79183,11 @@ for scale::TeracelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80108,16 +79287,10 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::TeracelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::TeracelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::TeracelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80270,10 +79443,7 @@ for scale::TeracelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::GigacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -80291,10 +79461,7 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::GigacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -80312,10 +79479,7 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::GigacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -80333,10 +79497,7 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::GigacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -80354,16 +79515,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80375,10 +79530,7 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::GigacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -80396,16 +79548,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80459,16 +79605,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80579,16 +79719,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80600,16 +79734,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80621,16 +79749,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80648,10 +79770,7 @@ impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::GigacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80669,10 +79788,7 @@ impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::GigacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -80690,10 +79806,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::GigacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81531,17 +80644,11 @@ for scale::GigacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81577,17 +80684,11 @@ for scale::GigacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81600,17 +80701,11 @@ for scale::GigacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81710,16 +80805,10 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::GigacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::GigacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::GigacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81872,10 +80961,7 @@ for scale::GigacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -81893,10 +80979,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -81914,10 +80997,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -81935,16 +81015,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81956,16 +81030,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -81977,10 +81045,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -81998,16 +81063,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82019,10 +81078,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -82040,10 +81096,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::MegacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -82061,16 +81114,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82181,16 +81228,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82202,16 +81243,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82223,16 +81258,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82244,16 +81273,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82271,10 +81294,7 @@ impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::MegacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -82292,10 +81312,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::MegacelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83133,17 +82150,11 @@ for scale::MegacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83179,17 +82190,11 @@ for scale::MegacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83202,17 +82207,11 @@ for scale::MegacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83312,16 +82311,10 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MegacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MegacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MegacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83474,10 +82467,7 @@ for scale::MegacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83495,10 +82485,7 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83516,16 +82503,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83537,16 +82518,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83558,16 +82533,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83600,16 +82569,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83621,10 +82584,7 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83642,10 +82602,7 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83663,16 +82620,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83684,10 +82635,7 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83705,10 +82653,7 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::KilocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -83747,10 +82692,7 @@ impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::KilocelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83768,10 +82710,7 @@ impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::KilocelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83783,16 +82722,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83804,16 +82737,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83825,16 +82752,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83846,16 +82767,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83867,16 +82782,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -83894,10 +82803,7 @@ impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::KilocelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -84735,17 +83641,11 @@ for scale::KilocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -84765,10 +83665,7 @@ for scale::KilocelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -84781,17 +83678,11 @@ for scale::KilocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -84804,17 +83695,11 @@ for scale::KilocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -84914,16 +83799,10 @@ for scale::KilocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::KilocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::KilocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::KilocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -85189,10 +84068,7 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -85231,10 +84107,7 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -85252,16 +84125,10 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -85273,10 +84140,7 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -85294,10 +84158,7 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -85315,16 +84176,10 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -85351,16 +84206,10 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -85378,10 +84227,7 @@ impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::HectocelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -85399,10 +84245,7 @@ impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::HectocelsiusS
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86354,10 +85197,7 @@ for scale::HectocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::HectocelsiusScale {
@@ -86384,10 +85224,7 @@ for scale::HectocelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86407,10 +85244,7 @@ for scale::HectocelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::HectocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86533,10 +85367,7 @@ for scale::HectocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::HectocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::HectocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::HectocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -86806,10 +85637,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::Decacelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86848,10 +85676,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::Decacelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86863,10 +85688,7 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::DecacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -86884,10 +85706,7 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::DecacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -86905,16 +85724,10 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86926,16 +85739,10 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86962,16 +85769,10 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -86983,16 +85784,10 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -87010,10 +85805,7 @@ impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::DecacelsiusSc
     >;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -87956,10 +86748,7 @@ for scale::DecacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::DecacelsiusScale {
@@ -87979,17 +86768,11 @@ for scale::DecacelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
 for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88009,10 +86792,7 @@ for scale::DecacelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecacelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88135,10 +86915,7 @@ for scale::DecacelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::DecacelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecacelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DecacelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -88402,10 +87179,7 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::DecicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -88444,10 +87218,7 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::DecicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -88471,10 +87242,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::Decicelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88492,10 +87260,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::Decicelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88507,16 +87272,10 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88528,16 +87287,10 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88564,16 +87317,10 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88585,16 +87332,10 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -88606,10 +87347,7 @@ for scale::DecicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::DecicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -89565,10 +88303,7 @@ for scale::DecicelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -89581,17 +88316,11 @@ for scale::DecicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
 for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -89604,10 +88333,7 @@ for scale::DecicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::DecicelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::DecicelsiusScale {
@@ -89743,10 +88469,7 @@ impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::Decicelsiu
     >;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::DecicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::DecicelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90018,10 +88741,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::Centicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90060,10 +88780,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::Centicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90075,16 +88792,10 @@ for scale::CenticelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90102,10 +88813,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::Centicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90123,10 +88831,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::Centicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90138,16 +88843,10 @@ for scale::CenticelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90174,16 +88873,10 @@ for scale::CenticelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -90195,10 +88888,7 @@ for scale::CenticelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::CenticelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -90216,10 +88906,7 @@ for scale::CenticelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::CenticelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -91184,10 +89871,7 @@ for scale::CenticelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91200,10 +89884,7 @@ for scale::CenticelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
 for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::CenticelsiusScale {
@@ -91223,10 +89904,7 @@ for scale::CenticelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::CenticelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::CenticelsiusScale {
@@ -91362,10 +90040,7 @@ impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::Centicelsi
     >;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::CenticelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::CenticelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91526,10 +90201,7 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91549,10 +90221,7 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91565,17 +90234,11 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<15>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91588,17 +90251,11 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91610,16 +90267,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91652,16 +90303,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91679,10 +90324,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::Millicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91700,10 +90342,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::Millicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91715,16 +90354,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91742,10 +90375,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<2>> for scale::Millicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<2>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<2>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91763,10 +90393,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<1>> for scale::Millicelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<1>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::ExpNeg<1>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91793,10 +90420,7 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<1>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<1>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<1>> for scale::MillicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -91814,10 +90438,7 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<2>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<2>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<2>> for scale::MillicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -91835,16 +90456,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91856,16 +90471,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91877,16 +90486,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91898,16 +90501,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91919,16 +90516,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -91940,10 +90531,7 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::MillicelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -92796,17 +91384,11 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -92819,10 +91401,7 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerCentimeterScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        scale::OhmsPerCentimeterScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerCentimeterScale>
 for scale::MillicelsiusScale {
@@ -92842,17 +91421,11 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -92865,17 +91438,11 @@ for scale::MillicelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -92975,16 +91542,10 @@ for scale::MillicelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MillicelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MillicelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MillicelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93145,10 +91706,7 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93168,10 +91726,7 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93191,10 +91746,7 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93207,17 +91759,11 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<12>>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93229,16 +91775,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93256,10 +91796,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::Microcelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93271,16 +91808,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93298,10 +91829,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<5>> for scale::Microcelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<5>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<5>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93319,10 +91847,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<4>> for scale::Microcelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<4>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<4>,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93334,16 +91859,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93454,16 +91973,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93475,16 +91988,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93496,16 +92003,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93517,16 +92018,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -93538,10 +92033,7 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::MicrocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -93559,10 +92051,7 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::MicrocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -94415,17 +92904,11 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94461,17 +92944,11 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94484,17 +92961,11 @@ for scale::MicrocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94594,16 +93065,10 @@ for scale::MicrocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::MicrocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::MicrocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::MicrocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94762,10 +93227,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::Nanocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94783,10 +93245,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::Nanocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94804,10 +93263,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::Nanocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94825,10 +93281,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::Nanocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94840,16 +93293,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94867,10 +93314,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<8>> for scale::Nanocelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<8>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<8>,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94882,16 +93326,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -94945,16 +93383,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -95065,16 +93497,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -95086,16 +93512,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -95107,16 +93527,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -95128,10 +93542,7 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::NanocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -95149,10 +93560,7 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::NanocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -95170,10 +93578,7 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::NanocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -96017,17 +94422,11 @@ for scale::NanocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96063,17 +94462,11 @@ for scale::NanocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96086,17 +94479,11 @@ for scale::NanocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96196,16 +94583,10 @@ for scale::NanocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::NanocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::NanocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::NanocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96364,10 +94745,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::Picocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96385,10 +94763,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::Picocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96406,10 +94781,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::Picocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96427,10 +94799,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::Picocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96448,10 +94817,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::Picocelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96484,16 +94850,10 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96547,16 +94907,10 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96667,16 +95021,10 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96688,16 +95036,10 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -96709,10 +95051,7 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::PicocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -96730,10 +95069,7 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::PicocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -96751,10 +95087,7 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::PicocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -96772,10 +95105,7 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::PicocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -97619,17 +95949,11 @@ for scale::PicocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -97665,17 +95989,11 @@ for scale::PicocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -97688,17 +96006,11 @@ for scale::PicocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -97798,16 +96110,10 @@ for scale::PicocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::PicocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::PicocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::PicocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -97968,10 +96274,7 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -97991,10 +96294,7 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98014,10 +96314,7 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98037,10 +96334,7 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98058,10 +96352,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::Femtocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98100,10 +96391,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::Femtocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98157,16 +96445,10 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98277,16 +96559,10 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -98298,10 +96574,7 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -98319,10 +96592,7 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -98340,10 +96610,7 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -98361,10 +96628,7 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -98382,10 +96646,7 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::FemtocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99238,17 +97499,11 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerKilometerScale>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99284,17 +97539,11 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99307,10 +97556,7 @@ for scale::FemtocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::FemtocelsiusScale {
@@ -99417,16 +97663,10 @@ for scale::FemtocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::FemtocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::FemtocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::FemtocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99585,10 +97825,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<21>> for scale::Attocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<21>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<21>,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99606,10 +97843,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<18>> for scale::Attocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<18>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<18>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99627,10 +97861,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<15>> for scale::Attocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<15>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<15>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99648,10 +97879,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<12>> for scale::Attocelsi
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<12>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<12>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99669,10 +97897,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<9>> for scale::Attocelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<9>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<9>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99711,10 +97936,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<6>> for scale::Attocelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<6>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<6>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99774,10 +97996,7 @@ impl crate::internal::MulScale<crate::internal::ExpNeg<3>> for scale::Attocelsiu
     >;
 }
 impl crate::internal::DivScale<crate::internal::ExpNeg<3>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        crate::internal::ExpNeg<3>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -99888,10 +98107,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<3>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<3>,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<3>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99909,10 +98125,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<6>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<6>,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<6>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99930,10 +98143,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<9>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<9>,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<9>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99951,10 +98161,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<12>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<12>,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<12>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99972,10 +98179,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<15>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<15>,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<15>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -99993,10 +98197,7 @@ for scale::AttocelsiusScale {
     >;
 }
 impl crate::internal::MulScale<crate::internal::Exp<18>> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        crate::internal::Exp<18>,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<crate::internal::Exp<18>> for scale::AttocelsiusScale {
     type Output = crate::unknown::ops::Div<
@@ -100847,10 +99048,7 @@ for scale::AttocelsiusScale {
 }
 impl crate::internal::DivScale<scale::OhmsPerKilometerScale>
 for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        scale::OhmsPerKilometerScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -100886,10 +99084,7 @@ for scale::AttocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMillimeterScale>
 for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        scale::OhmsPerMillimeterScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMillimeterScale>
 for scale::AttocelsiusScale {
@@ -100909,10 +99104,7 @@ for scale::AttocelsiusScale {
 }
 impl crate::internal::MulScale<scale::OhmsPerMicrometerScale>
 for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::AttocelsiusScale,
-        scale::OhmsPerMicrometerScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::OhmsPerMicrometerScale>
 for scale::AttocelsiusScale {
@@ -101025,10 +99217,7 @@ impl crate::internal::MulScale<scale::OhmMillimetersScale> for scale::Attocelsiu
     >;
 }
 impl crate::internal::DivScale<scale::OhmMillimetersScale> for scale::AttocelsiusScale {
-    type Output = crate::unknown::ops::Div<
-        scale::AttocelsiusScale,
-        scale::OhmMillimetersScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl<
     Op: crate::internal::CombineOp,
@@ -114799,10 +112988,7 @@ for scale::OhmsPerKilometerScale {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerKilometerScale {
     type Output = crate::unknown::ops::Div<
@@ -114820,10 +113006,7 @@ for scale::OhmsPerKilometerScale {
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmsPerKilometerScale {
     type Output = crate::unknown::ops::Div<
@@ -114842,10 +113025,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114865,10 +113045,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114888,10 +113065,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114911,10 +113085,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114934,10 +113105,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114957,10 +113125,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -114980,10 +113145,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -115049,10 +113211,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -115072,10 +113231,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -115095,10 +113251,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -115118,10 +113271,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -115141,10 +113291,7 @@ for scale::OhmsPerKilometerScale {
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale>
 for scale::OhmsPerKilometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerKilometerScale,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale>
 for scale::OhmsPerKilometerScale {
@@ -116386,10 +114533,7 @@ for scale::OhmsPerCentimeterScale {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerCentimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerCentimeterScale,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerCentimeterScale {
     type Output = crate::unknown::ops::Div<
@@ -116569,10 +114713,7 @@ for scale::OhmsPerCentimeterScale {
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale>
 for scale::OhmsPerCentimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerCentimeterScale,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale>
 for scale::OhmsPerCentimeterScale {
@@ -116592,10 +114733,7 @@ for scale::OhmsPerCentimeterScale {
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale>
 for scale::OhmsPerCentimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerCentimeterScale,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale>
 for scale::OhmsPerCentimeterScale {
@@ -116615,10 +114753,7 @@ for scale::OhmsPerCentimeterScale {
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale>
 for scale::OhmsPerCentimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerCentimeterScale,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale>
 for scale::OhmsPerCentimeterScale {
@@ -116638,10 +114773,7 @@ for scale::OhmsPerCentimeterScale {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for scale::OhmsPerCentimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerCentimeterScale,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for scale::OhmsPerCentimeterScale {
@@ -117967,10 +116099,7 @@ for scale::OhmsPerMillimeterScale {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerMillimeterScale {
     type Output = crate::unknown::ops::Div<
@@ -118012,10 +116141,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118035,10 +116161,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118058,10 +116181,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118081,10 +116201,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118104,10 +116221,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118173,10 +116287,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::DecicelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::DecicelsiusScale,
-    >;
+    type Output = scale::HectocelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecicelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118196,10 +116307,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::CenticelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::CenticelsiusScale,
-    >;
+    type Output = scale::DecacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CenticelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118219,10 +116327,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118242,10 +116347,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118265,10 +116367,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118288,10 +116387,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118311,10 +116407,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -118334,10 +116427,7 @@ for scale::OhmsPerMillimeterScale {
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale>
 for scale::OhmsPerMillimeterScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMillimeterScale,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale>
 for scale::OhmsPerMillimeterScale {
@@ -119551,10 +117641,7 @@ for scale::OhmsPerMicrometerScale {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmsPerMicrometerScale {
     type Output = crate::unknown::ops::Div<
@@ -119619,10 +117706,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::ExacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119642,10 +117726,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119665,10 +117746,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119688,10 +117766,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119803,10 +117878,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119826,10 +117898,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119849,10 +117918,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119872,10 +117938,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119895,10 +117958,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -119918,10 +117978,7 @@ for scale::OhmsPerMicrometerScale {
 }
 impl crate::internal::MulScale<scale::AttocelsiusScale>
 for scale::OhmsPerMicrometerScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmsPerMicrometerScale,
-        scale::AttocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::AttocelsiusScale>
 for scale::OhmsPerMicrometerScale {
@@ -127718,10 +125775,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::CelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::CelsiusScale,
-    >;
+    type Output = scale::MillicelsiusScale;
 }
 impl crate::internal::DivScale<scale::CelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127738,10 +125792,7 @@ impl<
     >;
 }
 impl crate::internal::MulScale<scale::ExacelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::ExacelsiusScale,
-    >;
+    type Output = scale::PetacelsiusScale;
 }
 impl crate::internal::DivScale<scale::ExacelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127759,10 +125810,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::PetacelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::PetacelsiusScale,
-    >;
+    type Output = scale::TeracelsiusScale;
 }
 impl crate::internal::DivScale<scale::PetacelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127780,10 +125828,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::TeracelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::TeracelsiusScale,
-    >;
+    type Output = scale::GigacelsiusScale;
 }
 impl crate::internal::DivScale<scale::TeracelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127801,10 +125846,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::GigacelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::GigacelsiusScale,
-    >;
+    type Output = scale::MegacelsiusScale;
 }
 impl crate::internal::DivScale<scale::GigacelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127822,10 +125864,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::MegacelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::MegacelsiusScale,
-    >;
+    type Output = scale::KilocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MegacelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127843,10 +125882,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::KilocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::KilocelsiusScale,
-    >;
+    type Output = scale::CelsiusScale;
 }
 impl crate::internal::DivScale<scale::KilocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127864,10 +125900,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::HectocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::HectocelsiusScale,
-    >;
+    type Output = scale::DecicelsiusScale;
 }
 impl crate::internal::DivScale<scale::HectocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127885,10 +125918,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::DecacelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::DecacelsiusScale,
-    >;
+    type Output = scale::CenticelsiusScale;
 }
 impl crate::internal::DivScale<scale::DecacelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127948,10 +125978,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::MillicelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::MillicelsiusScale,
-    >;
+    type Output = scale::MicrocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MillicelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127969,10 +125996,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::MicrocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::MicrocelsiusScale,
-    >;
+    type Output = scale::NanocelsiusScale;
 }
 impl crate::internal::DivScale<scale::MicrocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -127990,10 +126014,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::NanocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::NanocelsiusScale,
-    >;
+    type Output = scale::PicocelsiusScale;
 }
 impl crate::internal::DivScale<scale::NanocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -128011,10 +126032,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::PicocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::PicocelsiusScale,
-    >;
+    type Output = scale::FemtocelsiusScale;
 }
 impl crate::internal::DivScale<scale::PicocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -128032,10 +126050,7 @@ for scale::OhmMillimetersScale {
     >;
 }
 impl crate::internal::MulScale<scale::FemtocelsiusScale> for scale::OhmMillimetersScale {
-    type Output = crate::unknown::ops::Mul<
-        scale::OhmMillimetersScale,
-        scale::FemtocelsiusScale,
-    >;
+    type Output = scale::AttocelsiusScale;
 }
 impl crate::internal::DivScale<scale::FemtocelsiusScale> for scale::OhmMillimetersScale {
     type Output = crate::unknown::ops::Div<
@@ -147313,4 +145328,1317 @@ impl<
     B: crate::internal::Scale,
 > crate::internal::Named<crate::unknown::ops::Rem<A, B>> for dim::Density {
     type T = crate::unknown::UnknownUnit<dim::Density, crate::unknown::ops::Rem<A, B>>;
+}
+impl crate::internal::Dimension for dim::Scalar {
+    type Exponents = crate::exponents::exponents!();
+}
+impl crate::internal::Dimension for dim::Voltage {
+    type Exponents = crate::exponents::exponents!(P Z Z,);
+}
+impl crate::internal::Dimension for dim::Current {
+    type Exponents = crate::exponents::exponents!(Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Resistance {
+    type Exponents = crate::exponents::exponents!(P Z Z, N Z Z,);
+}
+impl crate::internal::Dimension for dim::Power {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Time {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Charge {
+    type Exponents = crate::exponents::exponents!(Z Z Z, P Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Temperature {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Length {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, Z Z Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Area {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, Z Z Z, Z Z Z, N P Z,);
+}
+impl crate::internal::Dimension for dim::Speed {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, N Z Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::ResistancePerLength {
+    type Exponents = crate::exponents::exponents!(P Z Z, N Z Z, Z Z Z, Z Z Z, N Z Z,);
+}
+impl crate::internal::Dimension for dim::Resistivity {
+    type Exponents = crate::exponents::exponents!(P Z Z, N Z Z, Z Z Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Energy {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Capacitance {
+    type Exponents = crate::exponents::exponents!(N Z Z, P Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::Force {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z, P Z Z, Z Z Z, N Z Z,);
+}
+impl crate::internal::Dimension for dim::Mass {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z, Z P Z, Z Z Z, P N Z,);
+}
+impl crate::internal::Dimension for dim::Acceleration {
+    type Exponents = crate::exponents::exponents!(Z Z Z, Z Z Z, P N Z, Z Z Z, P Z Z,);
+}
+impl crate::internal::Dimension for dim::MassPerArea {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z, Z P Z, Z Z Z, N N Z,);
+}
+impl crate::internal::Dimension for dim::Density {
+    type Exponents = crate::exponents::exponents!(P Z Z, P Z Z, Z P Z, Z Z Z, P P N,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<42> {
+    type Exponents = crate::exponents::exponents!(Z P P P N,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<39> {
+    type Exponents = crate::exponents::exponents!(Z N N N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<36> {
+    type Exponents = crate::exponents::exponents!(Z Z N N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<33> {
+    type Exponents = crate::exponents::exponents!(Z P N N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<30> {
+    type Exponents = crate::exponents::exponents!(Z N Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<29> {
+    type Exponents = crate::exponents::exponents!(P N Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<27> {
+    type Exponents = crate::exponents::exponents!(Z Z Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<26> {
+    type Exponents = crate::exponents::exponents!(P Z Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<25> {
+    type Exponents = crate::exponents::exponents!(N P Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<24> {
+    type Exponents = crate::exponents::exponents!(Z P Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<23> {
+    type Exponents = crate::exponents::exponents!(P P Z N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<22> {
+    type Exponents = crate::exponents::exponents!(N N P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<21> {
+    type Exponents = crate::exponents::exponents!(Z N P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<20> {
+    type Exponents = crate::exponents::exponents!(P N P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<19> {
+    type Exponents = crate::exponents::exponents!(N Z P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<18> {
+    type Exponents = crate::exponents::exponents!(Z Z P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<17> {
+    type Exponents = crate::exponents::exponents!(P Z P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<16> {
+    type Exponents = crate::exponents::exponents!(N P P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<15> {
+    type Exponents = crate::exponents::exponents!(Z P P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<14> {
+    type Exponents = crate::exponents::exponents!(P P P N Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<13> {
+    type Exponents = crate::exponents::exponents!(N N N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<12> {
+    type Exponents = crate::exponents::exponents!(Z N N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<11> {
+    type Exponents = crate::exponents::exponents!(P N N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<10> {
+    type Exponents = crate::exponents::exponents!(N Z N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<9> {
+    type Exponents = crate::exponents::exponents!(Z Z N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<8> {
+    type Exponents = crate::exponents::exponents!(P Z N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<7> {
+    type Exponents = crate::exponents::exponents!(N P N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<6> {
+    type Exponents = crate::exponents::exponents!(Z P N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<5> {
+    type Exponents = crate::exponents::exponents!(P P N Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<4> {
+    type Exponents = crate::exponents::exponents!(N N Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<3> {
+    type Exponents = crate::exponents::exponents!(Z N Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<2> {
+    type Exponents = crate::exponents::exponents!(P N Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::ExpNeg<1> {
+    type Exponents = crate::exponents::exponents!(N Z Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<0> {
+    type Exponents = crate::exponents::exponents!();
+}
+impl crate::internal::Scale for crate::internal::Exp<1> {
+    type Exponents = crate::exponents::exponents!(P Z Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<2> {
+    type Exponents = crate::exponents::exponents!(N P Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<3> {
+    type Exponents = crate::exponents::exponents!(Z P Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<4> {
+    type Exponents = crate::exponents::exponents!(P P Z Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<5> {
+    type Exponents = crate::exponents::exponents!(N N P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<6> {
+    type Exponents = crate::exponents::exponents!(Z N P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<7> {
+    type Exponents = crate::exponents::exponents!(P N P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<8> {
+    type Exponents = crate::exponents::exponents!(N Z P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<9> {
+    type Exponents = crate::exponents::exponents!(Z Z P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<10> {
+    type Exponents = crate::exponents::exponents!(P Z P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<11> {
+    type Exponents = crate::exponents::exponents!(N P P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<12> {
+    type Exponents = crate::exponents::exponents!(Z P P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<13> {
+    type Exponents = crate::exponents::exponents!(P P P Z Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<14> {
+    type Exponents = crate::exponents::exponents!(N N N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<15> {
+    type Exponents = crate::exponents::exponents!(Z N N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<16> {
+    type Exponents = crate::exponents::exponents!(P N N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<17> {
+    type Exponents = crate::exponents::exponents!(N Z N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<18> {
+    type Exponents = crate::exponents::exponents!(Z Z N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<19> {
+    type Exponents = crate::exponents::exponents!(P Z N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<20> {
+    type Exponents = crate::exponents::exponents!(N P N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<21> {
+    type Exponents = crate::exponents::exponents!(Z P N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<22> {
+    type Exponents = crate::exponents::exponents!(P P N P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<23> {
+    type Exponents = crate::exponents::exponents!(N N Z P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<24> {
+    type Exponents = crate::exponents::exponents!(Z N Z P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<26> {
+    type Exponents = crate::exponents::exponents!(N Z Z P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<27> {
+    type Exponents = crate::exponents::exponents!(Z Z Z P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<30> {
+    type Exponents = crate::exponents::exponents!(Z P Z P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<33> {
+    type Exponents = crate::exponents::exponents!(Z N P P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<36> {
+    type Exponents = crate::exponents::exponents!(Z Z P P Z,);
+}
+impl crate::internal::Scale for crate::internal::Exp<39> {
+    type Exponents = crate::exponents::exponents!(Z P P P Z,);
+}
+impl crate::internal::Scale for scale::HoursScale {
+    type Exponents = crate::exponents::exponents!(N P Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::AttoampHoursScale {
+    type Exponents = crate::exponents::exponents!(N P P N Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::FemtoampHoursScale {
+    type Exponents = crate::exponents::exponents!(N N N Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::PicoampHoursScale {
+    type Exponents = crate::exponents::exponents!(N Z N Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::NanoampHoursScale {
+    type Exponents = crate::exponents::exponents!(N P N Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::MicroampHoursScale {
+    type Exponents = crate::exponents::exponents!(N N Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::MilliampHoursScale {
+    type Exponents = crate::exponents::exponents!(N Z Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::CentiampHoursScale {
+    type Exponents = crate::exponents::exponents!(Z Z Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::DeciampHoursScale {
+    type Exponents = crate::exponents::exponents!(P Z Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::DecaampHoursScale {
+    type Exponents = crate::exponents::exponents!(Z P Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::HectoampHoursScale {
+    type Exponents = crate::exponents::exponents!(P P Z Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::KiloampHoursScale {
+    type Exponents = crate::exponents::exponents!(N N P Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::MegaampHoursScale {
+    type Exponents = crate::exponents::exponents!(N Z P Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::GigaampHoursScale {
+    type Exponents = crate::exponents::exponents!(N P P Z Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::TeraampHoursScale {
+    type Exponents = crate::exponents::exponents!(N N N P Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::PetaampHoursScale {
+    type Exponents = crate::exponents::exponents!(N Z N P Z, Z; Z; N P Z Z, N P Z Z,);
+}
+impl crate::internal::Scale for scale::CelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z Z Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::ExacelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z Z N P Z, P;);
+}
+impl crate::internal::Scale for scale::PetacelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z N N P Z, P;);
+}
+impl crate::internal::Scale for scale::TeracelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z P P Z Z, P;);
+}
+impl crate::internal::Scale for scale::GigacelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z Z P Z Z, P;);
+}
+impl crate::internal::Scale for scale::MegacelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z N P Z Z, P;);
+}
+impl crate::internal::Scale for scale::KilocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z P Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::HectocelsiusScale {
+    type Exponents = crate::exponents::exponents!(N P Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::DecacelsiusScale {
+    type Exponents = crate::exponents::exponents!(P Z Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::DecicelsiusScale {
+    type Exponents = crate::exponents::exponents!(N Z Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::CenticelsiusScale {
+    type Exponents = crate::exponents::exponents!(P N Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::MillicelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z N Z Z Z, P;);
+}
+impl crate::internal::Scale for scale::MicrocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z P N Z Z, P;);
+}
+impl crate::internal::Scale for scale::NanocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z Z N Z Z, P;);
+}
+impl crate::internal::Scale for scale::PicocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z N N Z Z, P;);
+}
+impl crate::internal::Scale for scale::FemtocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z P P N Z, P;);
+}
+impl crate::internal::Scale for scale::AttocelsiusScale {
+    type Exponents = crate::exponents::exponents!(Z Z P N Z, P;);
+}
+impl crate::internal::Scale for scale::FahrenheitScale {
+    type Exponents = crate::exponents::exponents!(P Z Z Z Z, Z; P; N Z Z Z, P N Z Z,);
+}
+impl crate::internal::Scale for scale::FeetScale {
+    type Exponents = crate::exponents::exponents!(
+        N N Z Z Z, Z; Z; Z P Z Z, P Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::YardsScale {
+    type Exponents = crate::exponents::exponents!(
+        N N Z Z Z, Z; Z; Z P Z Z, N P Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::MilesScale {
+    type Exponents = crate::exponents::exponents!(
+        Z N Z Z Z, Z; Z; P N P Z, N P Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::MilsScale {
+    type Exponents = crate::exponents::exponents!(
+        N P N Z Z, Z; Z; P Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::SquareFeetScale {
+    type Exponents = crate::exponents::exponents!(
+        P Z N Z Z, Z; Z; Z N P Z, N P Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N P Z Z,
+    );
+}
+impl crate::internal::Scale for scale::SquareYardsScale {
+    type Exponents = crate::exponents::exponents!(
+        P Z N Z Z, Z; Z; Z N P Z, P P Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N P Z Z,
+    );
+}
+impl crate::internal::Scale for scale::KilometersPerHourScale {
+    type Exponents = crate::exponents::exponents!(P Z Z Z Z, Z; Z; P N Z Z, P N Z Z,);
+}
+impl crate::internal::Scale for scale::MilesPerHourScale {
+    type Exponents = crate::exponents::exponents!(
+        P P N Z Z, Z; Z; N N P Z, Z Z Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OhmsPerKilometerScale {
+    type Exponents = crate::exponents::exponents!(Z N Z Z Z,);
+}
+impl crate::internal::Scale for scale::OhmsPerCentimeterScale {
+    type Exponents = crate::exponents::exponents!(N P Z Z Z,);
+}
+impl crate::internal::Scale for scale::OhmsPerMillimeterScale {
+    type Exponents = crate::exponents::exponents!(Z P Z Z Z,);
+}
+impl crate::internal::Scale for scale::OhmsPerMicrometerScale {
+    type Exponents = crate::exponents::exponents!(Z N P Z Z,);
+}
+impl crate::internal::Scale for scale::OhmsPerFootScale {
+    type Exponents = crate::exponents::exponents!(
+        P P Z Z Z, Z; Z; Z N Z Z, N Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::MilliohmsPerFootScale {
+    type Exponents = crate::exponents::exponents!(
+        P Z Z Z Z, Z; Z; Z N Z Z, N Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::MicroohmsPerFootScale {
+    type Exponents = crate::exponents::exponents!(
+        P N Z Z Z, Z; Z; Z N Z Z, N Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OhmsPerMileScale {
+    type Exponents = crate::exponents::exponents!(
+        Z P Z Z Z, Z; Z; N P N Z, P N Z Z, Z Z Z Z, N Z Z Z, Z Z Z Z, N Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OhmMillimetersScale {
+    type Exponents = crate::exponents::exponents!(Z N Z Z Z,);
+}
+impl crate::internal::Scale for scale::PoundsForceScale {
+    type Exponents = crate::exponents::exponents!(
+        Z N N Z Z, Z; Z; N Z Z Z, Z Z Z Z, N P Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z, P
+        Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OuncesScale {
+    type Exponents = crate::exponents::exponents!(
+        P Z N Z Z, Z; Z; N N Z Z, Z Z Z Z, P Z Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::PoundsScale {
+    type Exponents = crate::exponents::exponents!(
+        P Z N Z Z, Z; Z; Z Z Z Z, Z Z Z Z, P Z Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::StandardGravitiesScale {
+    type Exponents = crate::exponents::exponents!(
+        N N Z Z Z, Z; Z; N Z Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, P
+        Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OuncesPerSquareFootScale {
+    type Exponents = crate::exponents::exponents!(
+        Z Z Z Z Z, Z; Z; N Z N Z, P N Z Z, P Z Z Z, P Z Z Z, P Z Z Z, P N Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::OuncesPerSquareYardScale {
+    type Exponents = crate::exponents::exponents!(
+        Z Z Z Z Z, Z; Z; N Z N Z, N N Z Z, P Z Z Z, P Z Z Z, P Z Z Z, P N Z Z, P Z Z Z,
+    );
+}
+impl crate::internal::Scale for scale::PoundsPerSquareFootScale {
+    type Exponents = crate::exponents::exponents!(
+        Z Z Z Z Z, Z; Z; Z P N Z, P N Z Z, P Z Z Z, P Z Z Z, P Z Z Z, P N Z Z, P Z Z Z,
+    );
+}
+/// Search trees for finding a dimension/scale from its exponents. See `exponents::Node`.
+pub(crate) mod nodes {
+    use super::{dim, scale};
+    crate::exponents::node!(
+        Dim0 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z,), crate
+        ::exponents::FoundDim < dim::Area > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Scalar > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Length > >
+    );
+    crate::exponents::node!(
+        Dim1 : crate ::exponents::Miss, Dim0, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim2 : crate ::exponents::Miss, Dim1, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim3 : crate ::exponents::Miss, Dim2, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Temperature > >
+    );
+    crate::exponents::node!(
+        Dim4 : crate ::exponents::Miss, Dim3, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim5 : crate ::exponents::Miss, Dim4, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim6 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z, Z Z Z, P Z
+        Z,), crate ::exponents::FoundDim < dim::Acceleration > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Time > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim7 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, Z Z Z, P Z
+        Z,), crate ::exponents::FoundDim < dim::Speed > >, Dim5, Dim6
+    );
+    crate::exponents::node!(
+        Dim8 : crate ::exponents::Miss, Dim7, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim9 : crate ::exponents::Miss, Dim8, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim10 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Current > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Charge > >
+    );
+    crate::exponents::node!(
+        Dim11 : crate ::exponents::Miss, Dim10, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim12 : crate ::exponents::Miss, Dim11, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Dim13 : crate ::exponents::Miss, Dim9, Dim12);
+    crate::exponents::node!(
+        Dim14 : crate ::exponents::Miss, Dim13, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim15 : crate ::exponents::Miss, Dim14, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim16 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::ResistancePerLength > >, crate ::exponents::Exactly
+        < crate ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Resistance
+        > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Resistivity > >
+    );
+    crate::exponents::node!(
+        Dim17 : crate ::exponents::Miss, Dim16, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim18 : crate ::exponents::Miss, Dim17, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim19 : crate ::exponents::Miss, Dim18, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim20 : crate ::exponents::Miss, Dim19, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim21 : crate ::exponents::Miss, Dim20, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim22 : crate ::exponents::Miss, Dim21, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim23 : crate ::exponents::Miss, Dim22, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim24 : crate ::exponents::Miss, Dim23, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim25 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Mass > >, crate ::exponents::Miss, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(N,), crate
+        ::exponents::FoundDim < dim::Density > >
+    );
+    crate::exponents::node!(
+        Dim26 : crate ::exponents::Exactly < crate ::exponents::exponents!(N Z,), crate
+        ::exponents::FoundDim < dim::MassPerArea > >, crate ::exponents::Miss, Dim25
+    );
+    crate::exponents::node!(
+        Dim27 : crate ::exponents::Miss, Dim26, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim28 : crate ::exponents::Miss, Dim27, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim29 : crate ::exponents::Miss, Dim28, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim30 : crate ::exponents::Miss, Dim29, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim31 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Power > >, Dim30
+    );
+    crate::exponents::node!(
+        Dim32 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundDim < dim::Force > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundDim < dim::Energy > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim33 : crate ::exponents::Miss, Dim32, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim34 : crate ::exponents::Miss, Dim33, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim35 : crate ::exponents::Miss, Dim34, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim36 : crate ::exponents::Miss, Dim35, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim37 : crate ::exponents::Miss, Dim36, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Dim38 : crate ::exponents::Miss, Dim31, Dim37);
+    crate::exponents::node!(
+        Dim39 : crate ::exponents::Miss, Dim38, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim40 : crate ::exponents::Miss, Dim39, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim41 : Dim24, crate ::exponents::Exactly < crate ::exponents::exponents!(),
+        crate ::exponents::FoundDim < dim::Voltage > >, Dim40
+    );
+    crate::exponents::node!(
+        Dim42 : crate ::exponents::Miss, Dim41, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Dim43 : crate ::exponents::Miss, Dim42, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        DimRoot : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, P Z Z,
+        P Z Z,), crate ::exponents::FoundDim < dim::Capacitance > >, Dim15, Dim43
+    );
+    crate::exponents::node!(
+        Scale45 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::FemtoampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 13 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale46 : crate ::exponents::Miss, Scale45, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale47 : crate ::exponents::Miss, Scale46, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale48 : crate ::exponents::Miss, Scale47, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale49 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::TeraampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 14 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale50 : crate ::exponents::Miss, Scale49, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale51 : crate ::exponents::Miss, Scale50, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale52 : crate ::exponents::Miss, Scale51, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Scale53 : crate ::exponents::Miss, Scale48, Scale52);
+    crate::exponents::node!(
+        Scale54 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z
+        Z, P Z Z Z,), crate ::exponents::FoundScale < scale::StandardGravitiesScale > >,
+        crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, N P Z Z,), crate
+        ::exponents::FoundScale < scale::MicroampHoursScale > >
+    );
+    crate::exponents::node!(
+        Scale55 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, Z Z Z
+        Z, Z Z Z Z, Z Z Z Z, P Z Z Z,), crate ::exponents::FoundScale < scale::YardsScale
+        > >, crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(Z Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, P Z Z Z,), crate
+        ::exponents::FoundScale < scale::FeetScale > >
+    );
+    crate::exponents::node!(
+        Scale56 : crate ::exponents::Miss, Scale55, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale57 : crate ::exponents::Miss, Scale56, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale58 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 4 > > >, Scale57
+    );
+    crate::exponents::node!(Scale59 : Scale54, Scale58, crate ::exponents::Miss);
+    crate::exponents::node!(
+        Scale60 : crate ::exponents::Miss, Scale59, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale61 : crate ::exponents::Miss, Scale60, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale62 : crate ::exponents::Miss, Scale61, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale63 : crate ::exponents::Miss, Scale62, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 23 > > >
+    );
+    crate::exponents::node!(
+        Scale64 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::KiloampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 5 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale65 : crate ::exponents::Miss, Scale64, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale66 : crate ::exponents::Miss, Scale65, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale67 : crate ::exponents::Miss, Scale66, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale68 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 22 > > >, Scale67, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale69 : Scale53, Scale63, Scale68);
+    crate::exponents::node!(
+        Scale70 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::PicoampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 10 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale71 : crate ::exponents::Miss, Scale70, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale72 : crate ::exponents::Miss, Scale71, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale73 : crate ::exponents::Miss, Scale72, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale74 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::PetaampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 17 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale75 : crate ::exponents::Miss, Scale74, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale76 : crate ::exponents::Miss, Scale75, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale77 : crate ::exponents::Miss, Scale76, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Scale78 : crate ::exponents::Miss, Scale73, Scale77);
+    crate::exponents::node!(
+        Scale79 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::MilliampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 1 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale80 : crate ::exponents::Miss, Scale79, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale81 : crate ::exponents::Miss, Scale80, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::DecicelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale82 : crate ::exponents::Miss, Scale81, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale83 : crate ::exponents::Miss, Scale82, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 26 > > >
+    );
+    crate::exponents::node!(
+        Scale84 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::MegaampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 8 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale85 : crate ::exponents::Miss, Scale84, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale86 : crate ::exponents::Miss, Scale85, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale87 : crate ::exponents::Miss, Scale86, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale88 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 19 > > >, Scale87, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale89 : Scale78, Scale83, Scale88);
+    crate::exponents::node!(
+        Scale90 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::NanoampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 7 > > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(Z Z Z, Z Z Z Z, Z Z Z Z, Z Z
+        Z Z, Z Z Z Z, P Z Z Z,), crate ::exponents::FoundScale < scale::MilsScale > >
+    );
+    crate::exponents::node!(
+        Scale91 : crate ::exponents::Miss, Scale90, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale92 : crate ::exponents::Miss, Scale91, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale93 : crate ::exponents::Miss, Scale92, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale94 : crate ::exponents::Miss, Scale93, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 20 > > >
+    );
+    crate::exponents::node!(
+        Scale95 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P Z
+        Z,), crate ::exponents::FoundScale < scale::HoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 2 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale96 : crate ::exponents::Miss, Scale95, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale97 : crate ::exponents::Miss, Scale96, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::HectocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale98 : crate ::exponents::Miss, Scale97, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale99 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 25 > > >, Scale98, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale100 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P
+        Z Z,), crate ::exponents::FoundScale < scale::AttoampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 16 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale101 : crate ::exponents::Miss, Scale100, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale102 : crate ::exponents::Miss, Scale101, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale103 : crate ::exponents::Miss, Scale102, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale104 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P
+        Z Z,), crate ::exponents::FoundScale < scale::GigaampHoursScale > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 11 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale105 : crate ::exponents::Miss, Scale104, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale106 : crate ::exponents::Miss, Scale105, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale107 : crate ::exponents::Miss, Scale106, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Scale108 : Scale103, Scale107, crate ::exponents::Miss);
+    crate::exponents::node!(Scale109 : Scale94, Scale99, Scale108);
+    crate::exponents::node!(Scale110 : Scale69, Scale89, Scale109);
+    crate::exponents::node!(
+        Scale111 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z Z, Z Z
+        Z Z, N P Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z, P Z Z Z,), crate
+        ::exponents::FoundScale < scale::PoundsForceScale > >, crate ::exponents::Exactly
+        < crate ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 12 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale112 : crate ::exponents::Miss, Scale111, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale113 : crate ::exponents::Miss, Scale112, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::PicocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale114 : crate ::exponents::Miss, Scale113, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale115 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 15 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < scale::PetacelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale116 : crate ::exponents::Miss, Scale115, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale117 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 39 > > >, Scale114, Scale116
+    );
+    crate::exponents::node!(
+        Scale118 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 3 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(N P Z, N P Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,),
+        crate ::exponents::FoundScale < scale::MilesScale > >
+    );
+    crate::exponents::node!(
+        Scale119 : crate ::exponents::Miss, Scale118, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale120 : crate ::exponents::Miss, Scale119, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::MillicelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale121 : crate ::exponents::Miss, Scale120, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale122 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 30 > > >, Scale121, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 24 > > >
+    );
+    crate::exponents::node!(
+        Scale123 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 6 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < scale::MegacelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale124 : crate ::exponents::Miss, Scale123, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale125 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 21 > > >, Scale124, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 33 > > >
+    );
+    crate::exponents::node!(Scale126 : Scale117, Scale122, Scale125);
+    crate::exponents::node!(
+        Scale127 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 9 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::NanocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale128 : crate ::exponents::Miss, Scale127, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale129 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 18 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < scale::ExacelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale130 : crate ::exponents::Miss, Scale129, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale131 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 36 > > >, Scale128, Scale130
+    );
+    crate::exponents::node!(
+        Scale132 : crate ::exponents::Exactly < crate ::exponents::exponents!(N Z Z, P Z
+        Z Z, P Z Z Z, P Z Z Z, P N Z Z, P Z Z Z,), crate ::exponents::FoundScale <
+        scale::OuncesPerSquareYardScale > >, crate ::exponents::Miss, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(N Z Z, P Z Z Z, P Z Z Z, P Z
+        Z Z, P N Z Z, P Z Z Z,), crate ::exponents::FoundScale <
+        scale::OuncesPerSquareFootScale > >
+    );
+    crate::exponents::node!(
+        Scale133 : crate ::exponents::Miss, Scale132, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale134 : Scale133, crate ::exponents::Miss, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale135 : crate ::exponents::Miss, Scale134, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(Z Z, N P Z Z,), crate ::exponents::FoundScale <
+        scale::CentiampHoursScale > >
+    );
+    crate::exponents::node!(
+        Scale136 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 0 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(N Z, P N Z
+        Z, P Z Z Z, P Z Z Z, P Z Z Z, P N Z Z, P Z Z Z,), crate ::exponents::FoundScale <
+        scale::PoundsPerSquareFootScale > >
+    );
+    crate::exponents::node!(Scale137 : Scale135, Scale136, crate ::exponents::Miss);
+    crate::exponents::node!(
+        Scale138 : crate ::exponents::Miss, Scale137, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale139 : crate ::exponents::Miss, Scale138, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < scale::CelsiusScale >
+        >
+    );
+    crate::exponents::node!(
+        Scale140 : crate ::exponents::Miss, Scale139, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale141 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 27 > > >, Scale140, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 27 > > >
+    );
+    crate::exponents::node!(
+        Scale142 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 18 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::AttocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale143 : crate ::exponents::Miss, Scale142, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale144 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 9 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < scale::GigacelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale145 : crate ::exponents::Miss, Scale144, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale146 : Scale143, Scale145, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 36 > > >
+    );
+    crate::exponents::node!(Scale147 : Scale131, Scale141, Scale146);
+    crate::exponents::node!(
+        Scale148 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 6 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::MicrocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale149 : crate ::exponents::Miss, Scale148, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale150 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 33 > > >, Scale149, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 21 > > >
+    );
+    crate::exponents::node!(
+        Scale151 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z, P N Z Z,
+        Z Z Z Z, N Z Z Z, Z Z Z Z, N Z Z Z,), crate ::exponents::FoundScale <
+        scale::OhmsPerMileScale > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(Z, N P Z Z,), crate ::exponents::FoundScale <
+        scale::DecaampHoursScale > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale152 : crate ::exponents::Miss, crate ::exponents::Miss, Scale151
+    );
+    crate::exponents::node!(
+        Scale153 : Scale152, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 3 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale154 : crate ::exponents::Miss, Scale153, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale155 : crate ::exponents::Miss, Scale154, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::KilocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale156 : crate ::exponents::Miss, Scale155, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale157 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 24 > > >, Scale156, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 30 > > >
+    );
+    crate::exponents::node!(
+        Scale158 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 15 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::FemtocelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale159 : crate ::exponents::Miss, Scale158, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale160 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 12 > > >, crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < scale::TeracelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale161 : crate ::exponents::Miss, Scale160, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale162 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 42 > > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 39 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale163 : Scale159, Scale161, Scale162);
+    crate::exponents::node!(Scale164 : Scale150, Scale157, Scale163);
+    crate::exponents::node!(Scale165 : Scale126, Scale147, Scale164);
+    crate::exponents::node!(
+        Scale166 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 11 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 16 > > >
+    );
+    crate::exponents::node!(
+        Scale167 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, N Z Z
+        Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,), crate ::exponents::FoundScale <
+        scale::MicroohmsPerFootScale > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 2 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale168 : crate ::exponents::Miss, Scale167, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale169 : crate ::exponents::Miss, Scale168, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale170 : crate ::exponents::Miss, Scale169, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::CenticelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale171 : crate ::exponents::Miss, Scale170, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale172 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 29 > > >, Scale171, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale173 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 20 > > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 7 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale174 : Scale166, Scale172, Scale173);
+    crate::exponents::node!(
+        Scale175 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, Z Z
+        Z Z, Z Z Z Z, Z Z Z Z, N P Z Z,), crate ::exponents::FoundScale <
+        scale::SquareFeetScale > >, crate ::exponents::Miss, crate ::exponents::Exactly <
+        crate ::exponents::exponents!(P Z Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N P Z Z,), crate
+        ::exponents::FoundScale < scale::SquareYardsScale > >
+    );
+    crate::exponents::node!(
+        Scale176 : crate ::exponents::Miss, Scale175, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale177 : crate ::exponents::Miss, crate ::exponents::Miss, Scale176
+    );
+    crate::exponents::node!(
+        Scale178 : crate ::exponents::Miss, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 8 > > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(Z Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,), crate
+        ::exponents::FoundScale < scale::PoundsScale > >
+    );
+    crate::exponents::node!(
+        Scale179 : crate ::exponents::Miss, Scale178, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale180 : crate ::exponents::Miss, Scale179, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale181 : crate ::exponents::Miss, Scale180, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale182 : crate ::exponents::Miss, Scale181, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale183 : crate ::exponents::Miss, Scale182, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale184 : crate ::exponents::Miss, Scale183, crate ::exponents::Miss
+    );
+    crate::exponents::node!(Scale185 : Scale177, Scale184, crate ::exponents::Miss);
+    crate::exponents::node!(
+        Scale186 : crate ::exponents::Exactly < crate ::exponents::exponents!(N Z Z, Z Z
+        Z Z, P Z Z Z, P Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,), crate ::exponents::FoundScale
+        < scale::OuncesScale > >, Scale185, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale187 : crate ::exponents::Miss, Scale186, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale188 : crate ::exponents::Miss, Scale187, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale189 : crate ::exponents::Miss, Scale188, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale190 : crate ::exponents::Miss, Scale189, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 19 > > >
+    );
+    crate::exponents::node!(
+        Scale191 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, N Z Z
+        Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,), crate ::exponents::FoundScale <
+        scale::MilliohmsPerFootScale > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 1 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale192 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P
+        Z Z,), crate ::exponents::FoundScale < scale::DeciampHoursScale > >, Scale191,
+        crate ::exponents::Exactly < crate ::exponents::exponents!(N Z Z, P N Z Z,),
+        crate ::exponents::FoundScale < scale::KilometersPerHourScale > >
+    );
+    crate::exponents::node!(
+        Scale193 : crate ::exponents::Miss, Scale192, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(N Z Z Z, P N Z Z,), crate ::exponents::FoundScale <
+        scale::FahrenheitScale > >
+    );
+    crate::exponents::node!(
+        Scale194 : crate ::exponents::Miss, Scale193, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale <
+        scale::DecacelsiusScale > >
+    );
+    crate::exponents::node!(
+        Scale195 : crate ::exponents::Miss, Scale194, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale196 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 26 > > >, Scale195, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale197 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 17 > > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 10 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale198 : Scale190, Scale196, Scale197);
+    crate::exponents::node!(
+        Scale199 : crate ::exponents::Exactly < crate ::exponents::exponents!(N P Z, Z Z
+        Z Z, Z Z Z Z, P Z Z Z, Z Z Z Z, P Z Z Z,), crate ::exponents::FoundScale <
+        scale::MilesPerHourScale > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate
+        ::internal::ExpNeg < 5 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale200 : crate ::exponents::Miss, Scale199, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale201 : crate ::exponents::Miss, Scale200, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale202 : crate ::exponents::Miss, Scale201, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale203 : crate ::exponents::Miss, Scale202, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 22 > > >
+    );
+    crate::exponents::node!(
+        Scale204 : crate ::exponents::Exactly < crate ::exponents::exponents!(Z Z, N Z Z
+        Z, Z Z Z Z, Z Z Z Z, Z Z Z Z, N Z Z Z,), crate ::exponents::FoundScale <
+        scale::OhmsPerFootScale > >, crate ::exponents::Exactly < crate
+        ::exponents::exponents!(), crate ::exponents::FoundScale < crate ::internal::Exp
+        < 4 > > >, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale205 : crate ::exponents::Exactly < crate ::exponents::exponents!(P Z Z, N P
+        Z Z,), crate ::exponents::FoundScale < scale::HectoampHoursScale > >, Scale204,
+        crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale206 : crate ::exponents::Miss, Scale205, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale207 : crate ::exponents::Miss, Scale206, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale208 : crate ::exponents::Miss, Scale207, crate ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale209 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 23 > > >, Scale208, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(
+        Scale210 : crate ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::ExpNeg < 14 > > >, crate
+        ::exponents::Exactly < crate ::exponents::exponents!(), crate
+        ::exponents::FoundScale < crate ::internal::Exp < 13 > > >, crate
+        ::exponents::Miss
+    );
+    crate::exponents::node!(Scale211 : Scale203, Scale209, Scale210);
+    crate::exponents::node!(Scale212 : Scale174, Scale198, Scale211);
+    crate::exponents::node!(ScaleRoot : Scale110, Scale165, Scale212);
 }

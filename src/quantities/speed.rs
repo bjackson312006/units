@@ -125,7 +125,7 @@ impl MetersPerSecond {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -137,7 +137,7 @@ impl MetersPerSecond {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -149,7 +149,7 @@ impl MetersPerSecond {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -170,7 +170,7 @@ impl MetersPerSecond {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -185,7 +185,7 @@ impl MetersPerSecond {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -273,7 +273,7 @@ impl ::core::convert::From<MetersPerSecond> for KilometersPerHour {
         value.into_kilometers_per_hour()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for MetersPerSecond
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MetersPerSecond
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -286,7 +286,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for MetersPerSecond
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MetersPerSecond
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -299,7 +299,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for MetersPerSecond
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MetersPerSecond
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -343,7 +343,7 @@ impl ::core::ops::DivAssign<f32> for MetersPerSecond {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for MetersPerSecond
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MetersPerSecond
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -353,7 +353,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for MetersPerSecond
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MetersPerSecond
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -528,7 +528,7 @@ impl KilometersPerHour {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -540,7 +540,7 @@ impl KilometersPerHour {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -552,7 +552,7 @@ impl KilometersPerHour {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -573,7 +573,7 @@ impl KilometersPerHour {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -588,7 +588,7 @@ impl KilometersPerHour {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -676,7 +676,7 @@ impl ::core::convert::From<KilometersPerHour> for MilesPerHour {
         value.into_miles_per_hour()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for KilometersPerHour
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for KilometersPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -689,7 +689,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for KilometersPerHour
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for KilometersPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -702,7 +702,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for KilometersPerHour
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for KilometersPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -746,7 +746,7 @@ impl ::core::ops::DivAssign<f32> for KilometersPerHour {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for KilometersPerHour
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for KilometersPerHour
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -756,7 +756,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for KilometersPerHour
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for KilometersPerHour
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -931,7 +931,7 @@ impl MilesPerHour {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -943,7 +943,7 @@ impl MilesPerHour {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -955,7 +955,7 @@ impl MilesPerHour {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -976,7 +976,7 @@ impl MilesPerHour {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -991,7 +991,7 @@ impl MilesPerHour {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1079,7 +1079,7 @@ impl ::core::convert::From<MilesPerHour> for KilometersPerHour {
         value.into_kilometers_per_hour()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for MilesPerHour
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MilesPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1092,7 +1092,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for MilesPerHour
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MilesPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1105,7 +1105,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for MilesPerHour
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MilesPerHour
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -1149,7 +1149,7 @@ impl ::core::ops::DivAssign<f32> for MilesPerHour {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for MilesPerHour
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MilesPerHour
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -1159,7 +1159,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for MilesPerHour
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MilesPerHour
 where
     Self: crate::internal::DivBy<R>,
 {

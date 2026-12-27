@@ -245,7 +245,7 @@ impl KilogramsPerSquareMeter {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -257,7 +257,7 @@ impl KilogramsPerSquareMeter {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -269,7 +269,7 @@ impl KilogramsPerSquareMeter {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -290,7 +290,7 @@ impl KilogramsPerSquareMeter {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -305,7 +305,7 @@ impl KilogramsPerSquareMeter {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -463,7 +463,7 @@ impl ::core::convert::From<KilogramsPerSquareMeter> for MicrogramsPerSquareCenti
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for KilogramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for KilogramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -476,7 +476,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for KilogramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for KilogramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -489,7 +489,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for KilogramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for KilogramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -533,7 +533,7 @@ impl ::core::ops::DivAssign<f32> for KilogramsPerSquareMeter {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for KilogramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for KilogramsPerSquareMeter
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -543,7 +543,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for KilogramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for KilogramsPerSquareMeter
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -806,7 +806,7 @@ impl GramsPerSquareMeter {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -818,7 +818,7 @@ impl GramsPerSquareMeter {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -830,7 +830,7 @@ impl GramsPerSquareMeter {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -851,7 +851,7 @@ impl GramsPerSquareMeter {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -866,7 +866,7 @@ impl GramsPerSquareMeter {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1024,7 +1024,7 @@ impl ::core::convert::From<GramsPerSquareMeter> for MicrogramsPerSquareCentimete
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for GramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for GramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1037,7 +1037,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for GramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for GramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1050,7 +1050,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for GramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for GramsPerSquareMeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -1094,7 +1094,7 @@ impl ::core::ops::DivAssign<f32> for GramsPerSquareMeter {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for GramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for GramsPerSquareMeter
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -1104,7 +1104,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for GramsPerSquareMeter
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for GramsPerSquareMeter
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -1367,7 +1367,7 @@ impl GramsPerSquareCentimeter {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -1379,7 +1379,7 @@ impl GramsPerSquareCentimeter {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -1391,7 +1391,7 @@ impl GramsPerSquareCentimeter {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -1412,7 +1412,7 @@ impl GramsPerSquareCentimeter {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -1427,7 +1427,7 @@ impl GramsPerSquareCentimeter {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1585,7 +1585,7 @@ impl ::core::convert::From<GramsPerSquareCentimeter> for MicrogramsPerSquareCent
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for GramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for GramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1598,7 +1598,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for GramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for GramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1611,7 +1611,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for GramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for GramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -1655,7 +1655,7 @@ impl ::core::ops::DivAssign<f32> for GramsPerSquareCentimeter {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for GramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for GramsPerSquareCentimeter
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -1665,7 +1665,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for GramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for GramsPerSquareCentimeter
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -1924,7 +1924,7 @@ impl MilligramsPerSquareCentimeter {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -1936,7 +1936,7 @@ impl MilligramsPerSquareCentimeter {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -1948,7 +1948,7 @@ impl MilligramsPerSquareCentimeter {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -1969,7 +1969,7 @@ impl MilligramsPerSquareCentimeter {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -1984,7 +1984,7 @@ impl MilligramsPerSquareCentimeter {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -2143,8 +2143,7 @@ for MicrogramsPerSquareCentimeter {
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R>
-for MilligramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MilligramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -2157,8 +2156,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R>
-for MilligramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MilligramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -2171,8 +2169,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R>
-for MilligramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MilligramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -2216,8 +2213,7 @@ impl ::core::ops::DivAssign<f32> for MilligramsPerSquareCentimeter {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R>
-for MilligramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MilligramsPerSquareCentimeter
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -2227,8 +2223,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R>
-for MilligramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MilligramsPerSquareCentimeter
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -2488,7 +2483,7 @@ impl MicrogramsPerSquareCentimeter {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -2500,7 +2495,7 @@ impl MicrogramsPerSquareCentimeter {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -2512,7 +2507,7 @@ impl MicrogramsPerSquareCentimeter {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -2533,7 +2528,7 @@ impl MicrogramsPerSquareCentimeter {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -2548,7 +2543,7 @@ impl MicrogramsPerSquareCentimeter {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -2707,8 +2702,7 @@ impl ::core::convert::From<MicrogramsPerSquareCentimeter> for GramsPerSquareMete
         value.into_grams_per_square_meter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R>
-for MicrogramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MicrogramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -2721,8 +2715,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R>
-for MicrogramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MicrogramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -2735,8 +2728,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R>
-for MicrogramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MicrogramsPerSquareCentimeter
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -2780,8 +2772,7 @@ impl ::core::ops::DivAssign<f32> for MicrogramsPerSquareCentimeter {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R>
-for MicrogramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MicrogramsPerSquareCentimeter
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -2791,8 +2782,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R>
-for MicrogramsPerSquareCentimeter
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MicrogramsPerSquareCentimeter
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -3056,7 +3046,7 @@ impl OuncesPerSquareFoot {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -3068,7 +3058,7 @@ impl OuncesPerSquareFoot {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -3080,7 +3070,7 @@ impl OuncesPerSquareFoot {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -3101,7 +3091,7 @@ impl OuncesPerSquareFoot {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -3116,7 +3106,7 @@ impl OuncesPerSquareFoot {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -3274,7 +3264,7 @@ impl ::core::convert::From<OuncesPerSquareFoot> for MicrogramsPerSquareCentimete
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for OuncesPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for OuncesPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -3287,7 +3277,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for OuncesPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for OuncesPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -3300,7 +3290,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for OuncesPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for OuncesPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -3344,7 +3334,7 @@ impl ::core::ops::DivAssign<f32> for OuncesPerSquareFoot {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for OuncesPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for OuncesPerSquareFoot
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -3354,7 +3344,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for OuncesPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for OuncesPerSquareFoot
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -3617,7 +3607,7 @@ impl OuncesPerSquareYard {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -3629,7 +3619,7 @@ impl OuncesPerSquareYard {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -3641,7 +3631,7 @@ impl OuncesPerSquareYard {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -3662,7 +3652,7 @@ impl OuncesPerSquareYard {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -3677,7 +3667,7 @@ impl OuncesPerSquareYard {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -3835,7 +3825,7 @@ impl ::core::convert::From<OuncesPerSquareYard> for MicrogramsPerSquareCentimete
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for OuncesPerSquareYard
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for OuncesPerSquareYard
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -3848,7 +3838,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for OuncesPerSquareYard
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for OuncesPerSquareYard
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -3861,7 +3851,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for OuncesPerSquareYard
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for OuncesPerSquareYard
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -3905,7 +3895,7 @@ impl ::core::ops::DivAssign<f32> for OuncesPerSquareYard {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for OuncesPerSquareYard
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for OuncesPerSquareYard
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -3915,7 +3905,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for OuncesPerSquareYard
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for OuncesPerSquareYard
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -4178,7 +4168,7 @@ impl PoundsPerSquareFoot {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -4190,7 +4180,7 @@ impl PoundsPerSquareFoot {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -4202,7 +4192,7 @@ impl PoundsPerSquareFoot {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -4223,7 +4213,7 @@ impl PoundsPerSquareFoot {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -4238,7 +4228,7 @@ impl PoundsPerSquareFoot {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -4396,7 +4386,7 @@ impl ::core::convert::From<PoundsPerSquareFoot> for MicrogramsPerSquareCentimete
         value.into_micrograms_per_square_centimeter()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for PoundsPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for PoundsPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -4409,7 +4399,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for PoundsPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for PoundsPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -4422,7 +4412,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for PoundsPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for PoundsPerSquareFoot
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -4466,7 +4456,7 @@ impl ::core::ops::DivAssign<f32> for PoundsPerSquareFoot {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for PoundsPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for PoundsPerSquareFoot
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -4476,7 +4466,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for PoundsPerSquareFoot
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for PoundsPerSquareFoot
 where
     Self: crate::internal::DivBy<R>,
 {

@@ -323,7 +323,7 @@ impl Joules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -335,7 +335,7 @@ impl Joules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -347,7 +347,7 @@ impl Joules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -368,7 +368,7 @@ impl Joules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -383,7 +383,7 @@ impl Joules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -597,7 +597,7 @@ impl ::core::convert::From<Joules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Joules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Joules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -610,7 +610,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Joules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Joules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -623,7 +623,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Joules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Joules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -667,7 +667,7 @@ impl ::core::ops::DivAssign<f32> for Joules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Joules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Joules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -677,7 +677,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Joules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Joules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -996,7 +996,7 @@ impl Gigajoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -1008,7 +1008,7 @@ impl Gigajoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -1020,7 +1020,7 @@ impl Gigajoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -1041,7 +1041,7 @@ impl Gigajoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -1056,7 +1056,7 @@ impl Gigajoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1270,7 +1270,7 @@ impl ::core::convert::From<Gigajoules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Gigajoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Gigajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1283,7 +1283,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Gigajoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Gigajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1296,7 +1296,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Gigajoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Gigajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -1340,7 +1340,7 @@ impl ::core::ops::DivAssign<f32> for Gigajoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Gigajoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Gigajoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -1350,7 +1350,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Gigajoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Gigajoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -1669,7 +1669,7 @@ impl Megajoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -1681,7 +1681,7 @@ impl Megajoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -1693,7 +1693,7 @@ impl Megajoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -1714,7 +1714,7 @@ impl Megajoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -1729,7 +1729,7 @@ impl Megajoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1943,7 +1943,7 @@ impl ::core::convert::From<Megajoules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Megajoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Megajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1956,7 +1956,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Megajoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Megajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1969,7 +1969,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Megajoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Megajoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -2013,7 +2013,7 @@ impl ::core::ops::DivAssign<f32> for Megajoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Megajoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Megajoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -2023,7 +2023,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Megajoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Megajoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -2342,7 +2342,7 @@ impl Kilojoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -2354,7 +2354,7 @@ impl Kilojoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -2366,7 +2366,7 @@ impl Kilojoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -2387,7 +2387,7 @@ impl Kilojoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -2402,7 +2402,7 @@ impl Kilojoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -2616,7 +2616,7 @@ impl ::core::convert::From<Kilojoules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Kilojoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Kilojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -2629,7 +2629,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Kilojoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Kilojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -2642,7 +2642,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Kilojoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Kilojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -2686,7 +2686,7 @@ impl ::core::ops::DivAssign<f32> for Kilojoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Kilojoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Kilojoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -2696,7 +2696,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Kilojoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Kilojoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -3015,7 +3015,7 @@ impl Millijoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -3027,7 +3027,7 @@ impl Millijoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -3039,7 +3039,7 @@ impl Millijoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -3060,7 +3060,7 @@ impl Millijoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -3075,7 +3075,7 @@ impl Millijoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -3289,7 +3289,7 @@ impl ::core::convert::From<Millijoules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Millijoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Millijoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -3302,7 +3302,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Millijoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Millijoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -3315,7 +3315,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Millijoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Millijoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -3359,7 +3359,7 @@ impl ::core::ops::DivAssign<f32> for Millijoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Millijoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Millijoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -3369,7 +3369,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Millijoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Millijoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -3688,7 +3688,7 @@ impl Microjoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -3700,7 +3700,7 @@ impl Microjoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -3712,7 +3712,7 @@ impl Microjoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -3733,7 +3733,7 @@ impl Microjoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -3748,7 +3748,7 @@ impl Microjoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -3962,7 +3962,7 @@ impl ::core::convert::From<Microjoules> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Microjoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Microjoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -3975,7 +3975,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Microjoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Microjoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -3988,7 +3988,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Microjoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Microjoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -4032,7 +4032,7 @@ impl ::core::ops::DivAssign<f32> for Microjoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Microjoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Microjoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -4042,7 +4042,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Microjoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Microjoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -4361,7 +4361,7 @@ impl Nanojoules {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -4373,7 +4373,7 @@ impl Nanojoules {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -4385,7 +4385,7 @@ impl Nanojoules {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -4406,7 +4406,7 @@ impl Nanojoules {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -4421,7 +4421,7 @@ impl Nanojoules {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -4635,7 +4635,7 @@ impl ::core::convert::From<Nanojoules> for Microjoules {
         value.into_microjoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Nanojoules
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Nanojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -4648,7 +4648,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Nanojoules
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Nanojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -4661,7 +4661,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Nanojoules
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Nanojoules
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -4705,7 +4705,7 @@ impl ::core::ops::DivAssign<f32> for Nanojoules {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Nanojoules
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Nanojoules
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -4715,7 +4715,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Nanojoules
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Nanojoules
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -5034,7 +5034,7 @@ impl WattHours {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -5046,7 +5046,7 @@ impl WattHours {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -5058,7 +5058,7 @@ impl WattHours {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -5079,7 +5079,7 @@ impl WattHours {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -5094,7 +5094,7 @@ impl WattHours {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -5308,7 +5308,7 @@ impl ::core::convert::From<WattHours> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for WattHours
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for WattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -5321,7 +5321,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for WattHours
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for WattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -5334,7 +5334,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for WattHours
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for WattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -5378,7 +5378,7 @@ impl ::core::ops::DivAssign<f32> for WattHours {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for WattHours
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for WattHours
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -5388,7 +5388,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for WattHours
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for WattHours
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -5707,7 +5707,7 @@ impl GigawattHours {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -5719,7 +5719,7 @@ impl GigawattHours {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -5731,7 +5731,7 @@ impl GigawattHours {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -5752,7 +5752,7 @@ impl GigawattHours {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -5767,7 +5767,7 @@ impl GigawattHours {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -5981,7 +5981,7 @@ impl ::core::convert::From<GigawattHours> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for GigawattHours
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for GigawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -5994,7 +5994,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for GigawattHours
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for GigawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -6007,7 +6007,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for GigawattHours
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for GigawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -6051,7 +6051,7 @@ impl ::core::ops::DivAssign<f32> for GigawattHours {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for GigawattHours
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for GigawattHours
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -6061,7 +6061,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for GigawattHours
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for GigawattHours
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -6380,7 +6380,7 @@ impl MegawattHours {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -6392,7 +6392,7 @@ impl MegawattHours {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -6404,7 +6404,7 @@ impl MegawattHours {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -6425,7 +6425,7 @@ impl MegawattHours {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -6440,7 +6440,7 @@ impl MegawattHours {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -6654,7 +6654,7 @@ impl ::core::convert::From<MegawattHours> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for MegawattHours
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MegawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -6667,7 +6667,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for MegawattHours
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MegawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -6680,7 +6680,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for MegawattHours
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MegawattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -6724,7 +6724,7 @@ impl ::core::ops::DivAssign<f32> for MegawattHours {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for MegawattHours
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MegawattHours
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -6734,7 +6734,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for MegawattHours
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MegawattHours
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -7053,7 +7053,7 @@ impl KilowattHours {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -7065,7 +7065,7 @@ impl KilowattHours {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -7077,7 +7077,7 @@ impl KilowattHours {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -7098,7 +7098,7 @@ impl KilowattHours {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -7113,7 +7113,7 @@ impl KilowattHours {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -7327,7 +7327,7 @@ impl ::core::convert::From<KilowattHours> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for KilowattHours
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for KilowattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -7340,7 +7340,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for KilowattHours
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for KilowattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -7353,7 +7353,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for KilowattHours
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for KilowattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -7397,7 +7397,7 @@ impl ::core::ops::DivAssign<f32> for KilowattHours {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for KilowattHours
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for KilowattHours
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -7407,7 +7407,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for KilowattHours
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for KilowattHours
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -7726,7 +7726,7 @@ impl MilliwattHours {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -7738,7 +7738,7 @@ impl MilliwattHours {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -7750,7 +7750,7 @@ impl MilliwattHours {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -7771,7 +7771,7 @@ impl MilliwattHours {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -7786,7 +7786,7 @@ impl MilliwattHours {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -8000,7 +8000,7 @@ impl ::core::convert::From<MilliwattHours> for Nanojoules {
         value.into_nanojoules()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for MilliwattHours
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for MilliwattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -8013,7 +8013,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for MilliwattHours
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for MilliwattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -8026,7 +8026,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for MilliwattHours
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for MilliwattHours
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -8070,7 +8070,7 @@ impl ::core::ops::DivAssign<f32> for MilliwattHours {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for MilliwattHours
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for MilliwattHours
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -8080,7 +8080,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for MilliwattHours
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for MilliwattHours
 where
     Self: crate::internal::DivBy<R>,
 {

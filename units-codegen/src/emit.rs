@@ -6,6 +6,7 @@ use std::collections::{BTreeSet, HashMap};
 use proc_macro2::{Ident, TokenStream};
 use quote::{format_ident, quote};
 
+use crate::exponents::exponent_tokens;
 use crate::model::{Model, ScaleRef, Unit};
 use crate::parse::Op;
 use crate::rational::Rational;
@@ -19,6 +20,7 @@ pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
     let dim_table = dim_table_tokens(m);
     let scale_table = scale_table_tokens(m);
     let named_fallbacks = named_fallback_tokens(m);
+    let exponents = exponent_tokens(m, &result_scales(m), |q| dim_path(m, q), |s| scale_path(m, s));
 
     let root = quote! {
         #(mod #modules;)*
@@ -47,6 +49,7 @@ pub fn emit(m: &Model) -> Vec<(String, TokenStream)> {
         #dim_table
         #scale_table
         #named_fallbacks
+        #exponents
     };
 
     let quantities = modules.iter().enumerate().map(|(qi, module)| {
@@ -236,9 +239,13 @@ fn scale_table_tokens(m: &Model) -> TokenStream {
     out
 }
 
+/// Returns every scale that a unit or an operation between two units can have.
+fn result_scales(m: &Model) -> BTreeSet<ScaleRef> {
+    m.operand_scales.iter().copied().chain(m.scale_rows.iter().map(|r| r.out)).collect()
+}
+
 fn named_fallback_tokens(m: &Model) -> TokenStream {
-    let mut scales: BTreeSet<ScaleRef> = m.operand_scales.iter().copied().collect();
-    scales.extend(m.scale_rows.iter().map(|r| r.out));
+    let scales = result_scales(m);
     let declared: HashMap<(usize, ScaleRef), &Ident> =
         m.units.iter().map(|u| ((u.quantity, u.scale), &u.name)).collect();
     let named = |q: Option<usize>, s: ScaleRef| match q {
@@ -529,7 +536,6 @@ fn dim_tokens(m: &Model, qi: usize) -> TokenStream {
         #[doc = #doc]
         pub struct #name;
         impl crate::internal::sealed::Sealed for #name {}
-        impl crate::internal::Dimension for #name {}
     }
 }
 
@@ -557,7 +563,6 @@ fn named_scale_tokens(m: &Model, i: usize) -> TokenStream {
         #[doc = #doc]
         pub struct #name;
         impl crate::internal::sealed::Sealed for #name {}
-        impl crate::internal::Scale for #name {}
     }
 }
 
@@ -708,7 +713,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
             #[inline]
             #[must_use]
-            pub const fn add<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
+            pub const fn add<R: crate::internal::Operand>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
             where
                 Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
             {
@@ -718,7 +723,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
             #[inline]
             #[must_use]
-            pub const fn sub<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
+            pub const fn sub<R: crate::internal::Operand>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
             where
                 Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
             {
@@ -728,7 +733,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
             #[inline]
             #[must_use]
-            pub const fn rem<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
+            pub const fn rem<R: crate::internal::Operand>(self, rhs: R) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
             where
                 Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
             {
@@ -748,7 +753,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
             #[inline]
             #[must_use]
-            pub const fn mul<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::MulBy<R>>::Output
+            pub const fn mul<R: crate::internal::Operand>(self, rhs: R) -> <Self as crate::internal::MulBy<R>>::Output
             where
                 Self: crate::internal::MulBy<R>,
             {
@@ -761,7 +766,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
             #[inline]
             #[must_use]
-            pub const fn div<R: crate::internal::UnitInternal>(self, rhs: R) -> <Self as crate::internal::DivBy<R>>::Output
+            pub const fn div<R: crate::internal::Operand>(self, rhs: R) -> <Self as crate::internal::DivBy<R>>::Output
             where
                 Self: crate::internal::DivBy<R>,
             {
@@ -823,7 +828,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
 
         #(#from_impls)*
 
-        impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for #name
+        impl<R: crate::internal::Operand> ::core::ops::Add<R> for #name
         where
             Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
         {
@@ -834,7 +839,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
         }
 
-        impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for #name
+        impl<R: crate::internal::Operand> ::core::ops::Sub<R> for #name
         where
             Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
         {
@@ -845,7 +850,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
         }
 
-        impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for #name
+        impl<R: crate::internal::Operand> ::core::ops::Rem<R> for #name
         where
             Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
         {
@@ -892,7 +897,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
         }
 
-        impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for #name
+        impl<R: crate::internal::Operand> ::core::ops::Mul<R> for #name
         where
             Self: crate::internal::MulBy<R>,
         {
@@ -903,7 +908,7 @@ fn unit_tokens(m: &Model, u: &Unit, siblings: &[usize]) -> TokenStream {
             }
         }
 
-        impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for #name
+        impl<R: crate::internal::Operand> ::core::ops::Div<R> for #name
         where
             Self: crate::internal::DivBy<R>,
         {

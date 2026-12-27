@@ -483,3 +483,155 @@ fn f32_ext_types_raw_values() {
     let v: Millivolts = 19.25.microamps() * 4.5.kiloohms();
     assert_eq!(v, Millivolts::new(86.625));
 }
+
+#[test]
+fn unknown_unit_turns_back_into_a_real_unit() {
+    // Voltage divider.
+    let (r1, tap, vref) = (Ohms::new(10_000.0), Volts::new(0.25), Volts::new(1.25));
+    let r2: Ohms = (r1 * tap) / (vref - tap);
+    assert_eq!(r2, Ohms::new(2_500.0));
+
+    // It doesn't matter what order the operands are in.
+    let r2: Ohms = (tap * r1) / (vref - tap);
+    assert_eq!(r2, Ohms::new(2_500.0));
+    let v: Volts = (r1 * tap) / r1;
+    assert_eq!(v, tap);
+    let r2: Ohms = r1 / (vref - tap) * tap;
+    assert_eq!(r2, Ohms::new(2_500.0));
+
+    // The result doesn't need to be one of the original quantities.
+    let p: Watts = Volts::new(3.0) * Volts::new(3.0) / Ohms::new(2.0);
+    assert_eq!(p, Watts::new(4.5));
+    let p: Watts = Amps::new(3.0) * Amps::new(3.0) * Ohms::new(2.0);
+    assert_eq!(p, Watts::new(18.0));
+    let e: Joules = 0.5 * Farads::new(2.0) * (Volts::new(3.0) * Volts::new(3.0));
+    assert_eq!(e, Joules::new(9.0));
+    let d: Meters = 0.5 * MetersPerSecondSquared::new(10.0) * (Seconds::new(2.0) * Seconds::new(2.0));
+    assert_eq!(d, Meters::new(20.0));
+
+    // A ratio is still a plain `f32`.
+    let ratio: f32 = (r1 * tap) / (tap * r1);
+    assert_eq!(ratio, 1.0);
+
+    const R2: Ohms = Ohms::new(10_000.0).mul(Volts::new(0.25)).div(Volts::new(1.0));
+    assert_eq!(R2, Ohms::new(2_500.0));
+}
+
+#[test]
+fn unknown_unit_works_on_the_right() {
+    let g = 1.0 / Ohms::new(4.0);
+    let i: Amps = Volts::new(8.0) * g;
+    assert_eq!(i, Amps::new(2.0));
+    let r: Ohms = 1.0 / g;
+    assert_eq!(r, Ohms::new(4.0));
+    let r: Ohms = 1.0 / (1.0 / Ohms::new(4.0) + 1.0 / Ohms::new(4.0));
+    assert_eq!(r, Ohms::new(2.0));
+    let i: Amps = Volts::new(8.0) / (Ohms::new(4.0) * Seconds::new(1.0)) * Seconds::new(1.0);
+    assert_eq!(i, Amps::new(2.0));
+
+    const I: Amps = Volts::new(8.0).mul(Volts::new(2.0).div(Volts::new(2.0).mul(Ohms::new(4.0))));
+    assert_eq!(I, Amps::new(2.0));
+}
+
+#[test]
+fn unknown_unit_keeps_track_of_scale() {
+    use crate::dim::{Scalar, Voltage};
+    use crate::scale::Exp;
+
+    let r: Milliohms = (Kiloohms::new(2.0) * Millivolts::new(3.0)) / Kilovolts::new(4.0);
+    assert_eq!(r.as_f32(), 1.5);
+    let p: Microwatts = Millivolts::new(3.0) * Millivolts::new(3.0) / Ohms::new(2.0);
+    assert_eq!(p.as_f32(), 4.5);
+
+    // A valid dimension with a weird scale can be brought back to a normal scale.
+    let x: UnknownUnit<Voltage, Exp<5>> = Kiloamps::new(2.0) * Hectoohms::new(3.0);
+    let v: Volts = x * (Volts::new(1.0) / Hectovolts::new(1.0)) * (Volts::new(1.0) / Kilovolts::new(1.0));
+    assert_eq!(v.as_f32(), 6.0);
+    let x: UnknownUnit<Scalar, Exp<3>> = Kilovolts::new(6.0) / Volts::new(2.0);
+    let i: Kiloamps = x * Amps::new(2.0);
+    assert_eq!(i.as_f32(), 6.0);
+
+    // Scales that aren't a power of ten work too, even if the intermediate one doesn't exist.
+    let l: Feet = Feet::new(2.0) * Miles::new(3.0) / Miles::new(1.5);
+    assert_eq!(l, Feet::new(4.0));
+    let a: SquareFeet = Feet::new(2.0) * Feet::new(3.0) * Feet::new(4.0) / Feet::new(2.0);
+    assert_eq!(a, SquareFeet::new(12.0));
+    let v: MilesPerHour = MilesPerHour::new(60.0) / Hours::new(2.0) * Hours::new(1.0);
+    assert_eq!(v, MilesPerHour::new(30.0));
+
+    // Multiplying by something with a normal scale doesn't change which unit this is (there's two units with this scale).
+    let r: OhmsPerMillimeter = OhmsPerMillimeter::new(2.0) * Volts::new(3.0) / Volts::new(3.0);
+    assert_eq!(r, OhmsPerMillimeter::new(2.0));
+}
+
+#[test]
+fn unknown_unit_can_be_added_to_the_same_dimension_and_scale() {
+    use crate::dim::Voltage;
+    use crate::scale::{Exp, ExpNeg};
+    use crate::unknown::ops::{Add, Mul};
+
+    // Parallel resistors.
+    let (r1, r2) = (Ohms::new(6.0), Ohms::new(3.0));
+    let r: Ohms = (r1 * r2) / (r1 + r2);
+    assert_eq!(r, Ohms::new(2.0));
+
+    // The operands are in a different order on each side here.
+    let (v1, v2) = (Volts::new(9.0), Volts::new(3.0));
+    let v: Volts = (v1 * r2 + r1 * v2) / (r1 + r2);
+    assert_eq!(v, Volts::new(5.0));
+    let v: Volts = (v1 * r2 - r1 * v2) / (r1 + r2);
+    assert_eq!(v, Volts::new(1.0));
+    let v: Volts = -(v1 * r2 % (r1 * v2)) / (r1 + r2);
+    assert_eq!(v, Volts::new(-1.0));
+
+    // This is just like adding two normal units with a different scale.
+    let x: UnknownUnit<Mul<Voltage, Voltage>, Add<Exp<0>, ExpNeg<3>>> = Volts::new(1.0) * Volts::new(2.0) + Volts::new(3.0) * Millivolts::new(4.0);
+    assert_eq!(x.into_f32(), 14.0);
+}
+
+#[test]
+fn multiplying_unknown_unit_by_f32_does_not_change_its_type() {
+    use crate::dim::Voltage;
+    use crate::scale::Exp;
+    use crate::unknown::ops::Mul;
+
+    let x: UnknownUnit<Mul<Voltage, Voltage>, Exp<0>> = 2.0 * (Volts::new(2.0) * Volts::new(3.0)) * 4.0 / 2.0;
+    assert_eq!(x.into_f32(), 24.0);
+}
+
+/// Checks that a meaningless value can't turn back into a real unit, no matter what you do to it.
+#[test]
+fn meaningless_values_stay_unknown() {
+    use crate::dim::{Scalar, Voltage};
+    use crate::scale::{CelsiusScale, Exp, ExpNeg};
+    use crate::unknown::ops::{Add, Div, Mul};
+
+    type Mixed = Add<ExpNeg<3>, ExpNeg<6>>;
+    let x: UnknownUnit<Voltage, Mixed> = Millivolts::new(1.0) + Microvolts::new(1.0);
+    let y: UnknownUnit<Voltage, Mixed> = x * 2.0;
+    assert_eq!(y.into_f32(), 4.0);
+    let y: UnknownUnit<Scalar, Div<Mixed, Mixed>> = x / x;
+    assert_eq!(y.into_f32(), 1.0);
+    let y: UnknownUnit<Voltage, Div<Mul<Mixed, ExpNeg<3>>, ExpNeg<3>>> = x * Milliohms::new(2.0) / Milliohms::new(2.0);
+    assert_eq!(y.into_f32(), 2.0);
+    let y: UnknownUnit<Voltage, Add<Mixed, Mixed>> = x + x;
+    assert_eq!(y.into_f32(), 4.0);
+
+    let x: UnknownUnit<Add<Voltage, Scalar>, Exp<0>> = Volts::new(1.0) + 1.0;
+    let y: UnknownUnit<Div<Add<Voltage, Scalar>, Voltage>, Exp<0>> = x / Volts::new(2.0);
+    assert_eq!(y.into_f32(), 1.0);
+
+    // A ratio of two temperatures in °C can't be used to scale something else.
+    let x: UnknownUnit<Scalar, Div<CelsiusScale, CelsiusScale>> = Celsius::new(30.0) / Celsius::new(20.0);
+    let y: UnknownUnit<Voltage, Div<CelsiusScale, CelsiusScale>> = x * Volts::new(2.0);
+    assert_eq!(y.into_f32(), 3.0);
+    let y: UnknownUnit<Voltage, Div<CelsiusScale, CelsiusScale>> = Celsius::new(30.0) * Volts::new(2.0) / Celsius::new(20.0);
+    assert_eq!(y.into_f32(), 3.0);
+
+    // A weighted average is fine though.
+    let (r1, r2) = (Ohms::new(1.0), Ohms::new(3.0));
+    let t: Celsius = (Celsius::new(20.0) * r1 + Celsius::new(40.0) * r2) / (r1 + r2);
+    assert_eq!(t, Celsius::new(35.0));
+    let t: Millicelsius = Celsius::new(20.0) * Millivolts::new(3.0) / Volts::new(2.0);
+    assert_eq!(t, Millicelsius::new(30.0));
+}

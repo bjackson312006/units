@@ -433,7 +433,7 @@ impl Ohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -445,7 +445,7 @@ impl Ohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -457,7 +457,7 @@ impl Ohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -478,7 +478,7 @@ impl Ohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -493,7 +493,7 @@ impl Ohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -777,7 +777,7 @@ impl ::core::convert::From<Ohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Ohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Ohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -790,7 +790,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Ohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Ohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -803,7 +803,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Ohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Ohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -847,7 +847,7 @@ impl ::core::ops::DivAssign<f32> for Ohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Ohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Ohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -857,7 +857,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Ohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Ohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -1256,7 +1256,7 @@ impl Exaohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -1268,7 +1268,7 @@ impl Exaohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -1280,7 +1280,7 @@ impl Exaohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -1301,7 +1301,7 @@ impl Exaohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -1316,7 +1316,7 @@ impl Exaohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -1600,7 +1600,7 @@ impl ::core::convert::From<Exaohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Exaohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Exaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -1613,7 +1613,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Exaohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Exaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -1626,7 +1626,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Exaohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Exaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -1670,7 +1670,7 @@ impl ::core::ops::DivAssign<f32> for Exaohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Exaohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Exaohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -1680,7 +1680,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Exaohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Exaohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -2079,7 +2079,7 @@ impl Petaohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -2091,7 +2091,7 @@ impl Petaohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -2103,7 +2103,7 @@ impl Petaohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -2124,7 +2124,7 @@ impl Petaohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -2139,7 +2139,7 @@ impl Petaohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -2423,7 +2423,7 @@ impl ::core::convert::From<Petaohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Petaohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Petaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -2436,7 +2436,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Petaohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Petaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -2449,7 +2449,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Petaohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Petaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -2493,7 +2493,7 @@ impl ::core::ops::DivAssign<f32> for Petaohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Petaohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Petaohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -2503,7 +2503,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Petaohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Petaohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -2902,7 +2902,7 @@ impl Teraohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -2914,7 +2914,7 @@ impl Teraohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -2926,7 +2926,7 @@ impl Teraohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -2947,7 +2947,7 @@ impl Teraohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -2962,7 +2962,7 @@ impl Teraohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -3246,7 +3246,7 @@ impl ::core::convert::From<Teraohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Teraohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Teraohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -3259,7 +3259,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Teraohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Teraohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -3272,7 +3272,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Teraohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Teraohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -3316,7 +3316,7 @@ impl ::core::ops::DivAssign<f32> for Teraohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Teraohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Teraohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -3326,7 +3326,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Teraohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Teraohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -3725,7 +3725,7 @@ impl Gigaohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -3737,7 +3737,7 @@ impl Gigaohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -3749,7 +3749,7 @@ impl Gigaohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -3770,7 +3770,7 @@ impl Gigaohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -3785,7 +3785,7 @@ impl Gigaohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -4069,7 +4069,7 @@ impl ::core::convert::From<Gigaohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Gigaohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Gigaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -4082,7 +4082,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Gigaohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Gigaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -4095,7 +4095,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Gigaohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Gigaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -4139,7 +4139,7 @@ impl ::core::ops::DivAssign<f32> for Gigaohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Gigaohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Gigaohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -4149,7 +4149,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Gigaohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Gigaohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -4548,7 +4548,7 @@ impl Megaohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -4560,7 +4560,7 @@ impl Megaohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -4572,7 +4572,7 @@ impl Megaohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -4593,7 +4593,7 @@ impl Megaohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -4608,7 +4608,7 @@ impl Megaohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -4892,7 +4892,7 @@ impl ::core::convert::From<Megaohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Megaohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Megaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -4905,7 +4905,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Megaohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Megaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -4918,7 +4918,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Megaohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Megaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -4962,7 +4962,7 @@ impl ::core::ops::DivAssign<f32> for Megaohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Megaohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Megaohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -4972,7 +4972,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Megaohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Megaohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -5371,7 +5371,7 @@ impl Kiloohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -5383,7 +5383,7 @@ impl Kiloohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -5395,7 +5395,7 @@ impl Kiloohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -5416,7 +5416,7 @@ impl Kiloohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -5431,7 +5431,7 @@ impl Kiloohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -5715,7 +5715,7 @@ impl ::core::convert::From<Kiloohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Kiloohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Kiloohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -5728,7 +5728,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Kiloohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Kiloohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -5741,7 +5741,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Kiloohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Kiloohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -5785,7 +5785,7 @@ impl ::core::ops::DivAssign<f32> for Kiloohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Kiloohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Kiloohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -5795,7 +5795,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Kiloohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Kiloohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -6194,7 +6194,7 @@ impl Hectoohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -6206,7 +6206,7 @@ impl Hectoohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -6218,7 +6218,7 @@ impl Hectoohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -6239,7 +6239,7 @@ impl Hectoohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -6254,7 +6254,7 @@ impl Hectoohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -6538,7 +6538,7 @@ impl ::core::convert::From<Hectoohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Hectoohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Hectoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -6551,7 +6551,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Hectoohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Hectoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -6564,7 +6564,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Hectoohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Hectoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -6608,7 +6608,7 @@ impl ::core::ops::DivAssign<f32> for Hectoohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Hectoohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Hectoohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -6618,7 +6618,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Hectoohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Hectoohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -7017,7 +7017,7 @@ impl Decaohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -7029,7 +7029,7 @@ impl Decaohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -7041,7 +7041,7 @@ impl Decaohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -7062,7 +7062,7 @@ impl Decaohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -7077,7 +7077,7 @@ impl Decaohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -7361,7 +7361,7 @@ impl ::core::convert::From<Decaohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Decaohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Decaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -7374,7 +7374,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Decaohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Decaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -7387,7 +7387,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Decaohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Decaohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -7431,7 +7431,7 @@ impl ::core::ops::DivAssign<f32> for Decaohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Decaohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Decaohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -7441,7 +7441,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Decaohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Decaohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -7840,7 +7840,7 @@ impl Deciohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -7852,7 +7852,7 @@ impl Deciohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -7864,7 +7864,7 @@ impl Deciohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -7885,7 +7885,7 @@ impl Deciohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -7900,7 +7900,7 @@ impl Deciohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -8184,7 +8184,7 @@ impl ::core::convert::From<Deciohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Deciohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Deciohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -8197,7 +8197,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Deciohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Deciohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -8210,7 +8210,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Deciohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Deciohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -8254,7 +8254,7 @@ impl ::core::ops::DivAssign<f32> for Deciohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Deciohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Deciohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -8264,7 +8264,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Deciohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Deciohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -8663,7 +8663,7 @@ impl Centiohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -8675,7 +8675,7 @@ impl Centiohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -8687,7 +8687,7 @@ impl Centiohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -8708,7 +8708,7 @@ impl Centiohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -8723,7 +8723,7 @@ impl Centiohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -9007,7 +9007,7 @@ impl ::core::convert::From<Centiohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Centiohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Centiohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -9020,7 +9020,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Centiohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Centiohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -9033,7 +9033,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Centiohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Centiohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -9077,7 +9077,7 @@ impl ::core::ops::DivAssign<f32> for Centiohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Centiohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Centiohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -9087,7 +9087,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Centiohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Centiohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -9486,7 +9486,7 @@ impl Milliohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -9498,7 +9498,7 @@ impl Milliohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -9510,7 +9510,7 @@ impl Milliohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -9531,7 +9531,7 @@ impl Milliohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -9546,7 +9546,7 @@ impl Milliohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -9830,7 +9830,7 @@ impl ::core::convert::From<Milliohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Milliohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Milliohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -9843,7 +9843,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Milliohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Milliohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -9856,7 +9856,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Milliohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Milliohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -9900,7 +9900,7 @@ impl ::core::ops::DivAssign<f32> for Milliohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Milliohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Milliohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -9910,7 +9910,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Milliohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Milliohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -10309,7 +10309,7 @@ impl Microohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -10321,7 +10321,7 @@ impl Microohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -10333,7 +10333,7 @@ impl Microohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -10354,7 +10354,7 @@ impl Microohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -10369,7 +10369,7 @@ impl Microohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -10653,7 +10653,7 @@ impl ::core::convert::From<Microohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Microohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Microohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -10666,7 +10666,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Microohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Microohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -10679,7 +10679,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Microohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Microohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -10723,7 +10723,7 @@ impl ::core::ops::DivAssign<f32> for Microohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Microohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Microohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -10733,7 +10733,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Microohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Microohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -11132,7 +11132,7 @@ impl Nanoohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -11144,7 +11144,7 @@ impl Nanoohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -11156,7 +11156,7 @@ impl Nanoohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -11177,7 +11177,7 @@ impl Nanoohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -11192,7 +11192,7 @@ impl Nanoohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -11476,7 +11476,7 @@ impl ::core::convert::From<Nanoohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Nanoohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Nanoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -11489,7 +11489,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Nanoohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Nanoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -11502,7 +11502,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Nanoohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Nanoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -11546,7 +11546,7 @@ impl ::core::ops::DivAssign<f32> for Nanoohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Nanoohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Nanoohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -11556,7 +11556,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Nanoohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Nanoohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -11955,7 +11955,7 @@ impl Picoohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -11967,7 +11967,7 @@ impl Picoohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -11979,7 +11979,7 @@ impl Picoohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -12000,7 +12000,7 @@ impl Picoohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -12015,7 +12015,7 @@ impl Picoohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -12299,7 +12299,7 @@ impl ::core::convert::From<Picoohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Picoohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Picoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -12312,7 +12312,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Picoohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Picoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -12325,7 +12325,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Picoohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Picoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -12369,7 +12369,7 @@ impl ::core::ops::DivAssign<f32> for Picoohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Picoohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Picoohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -12379,7 +12379,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Picoohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Picoohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -12778,7 +12778,7 @@ impl Femtoohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -12790,7 +12790,7 @@ impl Femtoohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -12802,7 +12802,7 @@ impl Femtoohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -12823,7 +12823,7 @@ impl Femtoohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -12838,7 +12838,7 @@ impl Femtoohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -13122,7 +13122,7 @@ impl ::core::convert::From<Femtoohms> for Attoohms {
         value.into_attoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Femtoohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Femtoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -13135,7 +13135,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Femtoohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Femtoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -13148,7 +13148,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Femtoohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Femtoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -13192,7 +13192,7 @@ impl ::core::ops::DivAssign<f32> for Femtoohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Femtoohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Femtoohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -13202,7 +13202,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Femtoohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Femtoohms
 where
     Self: crate::internal::DivBy<R>,
 {
@@ -13601,7 +13601,7 @@ impl Attoohms {
     /// `self + rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn add<R: crate::internal::UnitInternal>(
+    pub const fn add<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpAdd>>::Output
@@ -13613,7 +13613,7 @@ impl Attoohms {
     /// `self - rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn sub<R: crate::internal::UnitInternal>(
+    pub const fn sub<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpSub>>::Output
@@ -13625,7 +13625,7 @@ impl Attoohms {
     /// `self % rhs` but usable in `const`. `rhs` can be any unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn rem<R: crate::internal::UnitInternal>(
+    pub const fn rem<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::CombineBy<R, crate::internal::OpRem>>::Output
@@ -13646,7 +13646,7 @@ impl Attoohms {
     /// * `rhs` - Value to multiply. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn mul<R: crate::internal::UnitInternal>(
+    pub const fn mul<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::MulBy<R>>::Output
@@ -13661,7 +13661,7 @@ impl Attoohms {
     /// * `rhs` - Value to divide. Can be another unit or a plain `f32`.
     #[inline]
     #[must_use]
-    pub const fn div<R: crate::internal::UnitInternal>(
+    pub const fn div<R: crate::internal::Operand>(
         self,
         rhs: R,
     ) -> <Self as crate::internal::DivBy<R>>::Output
@@ -13945,7 +13945,7 @@ impl ::core::convert::From<Attoohms> for Femtoohms {
         value.into_femtoohms()
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Add<R> for Attoohms
+impl<R: crate::internal::Operand> ::core::ops::Add<R> for Attoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpAdd>,
 {
@@ -13958,7 +13958,7 @@ where
         crate::internal::add(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Sub<R> for Attoohms
+impl<R: crate::internal::Operand> ::core::ops::Sub<R> for Attoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpSub>,
 {
@@ -13971,7 +13971,7 @@ where
         crate::internal::sub(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Rem<R> for Attoohms
+impl<R: crate::internal::Operand> ::core::ops::Rem<R> for Attoohms
 where
     Self: crate::internal::CombineBy<R, crate::internal::OpRem>,
 {
@@ -14015,7 +14015,7 @@ impl ::core::ops::DivAssign<f32> for Attoohms {
         self.0 /= rhs;
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Mul<R> for Attoohms
+impl<R: crate::internal::Operand> ::core::ops::Mul<R> for Attoohms
 where
     Self: crate::internal::MulBy<R>,
 {
@@ -14025,7 +14025,7 @@ where
         crate::internal::mul(self, rhs)
     }
 }
-impl<R: crate::internal::UnitInternal> ::core::ops::Div<R> for Attoohms
+impl<R: crate::internal::Operand> ::core::ops::Div<R> for Attoohms
 where
     Self: crate::internal::DivBy<R>,
 {

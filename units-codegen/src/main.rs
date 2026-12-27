@@ -58,6 +58,7 @@
 //! ```
 
 mod emit;
+mod exponents;
 mod model;
 mod parse;
 mod rational;
